@@ -20,7 +20,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 ANALYZERS = ["apartment-analyzer", "auto", "financial", "franchise", "furniture-analyzer", "healthcare", "higher-ed",
-             "home-services", "legal", "restaurants", "travel"]
+             "home-services", "legal", "restaurants", "travel", "ecommerce"]
 TOP = 50
 
 

@@ -1,0 +1,1 @@
+{"level":"zip","parent":{"level":"county","id":"13301"},"base":{"level":"dma","ids":["520"]},"rows":[{"id":"30807","v":{}},{"id":"30819","v":{}},{"id":"30821","v":{"score@any":76.92,"demand@any":69.23,"spend@any":100}},{"id":"30828","v":{"score@any":73.08,"demand@any":80.77,"spend@any":50.0}},{"id":"31045","v":{}}]}

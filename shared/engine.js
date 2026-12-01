@@ -150,7 +150,8 @@
     "restaurants-fast-casual": ["Restaurants (Fast-Casual)", "Albany-Schenectady-Troy TV market"],
     "pizza-restaurants-delivery": ["Pizza Restaurants/Delivery", "Albany-Schenectady-Troy TV market"],
     "restaurants-full-service": ["Restaurants (Full-Service)", "Albany-Schenectady-Troy TV market"],
-    "catering-chef-meal-prep": ["Catering/Chef Services/Meal Prep Services", "Albany-Schenectady-Troy TV market"]
+    "catering-chef-meal-prep": ["Catering/Chef Services/Meal Prep Services", "Albany-Schenectady-Troy TV market"],
+    "ecommerce-retailers": ["E-commerce Retailers", "Albany-Schenectady-Troy TV market"]
   };
   var CATEGORY_REPORTS = {
     "auto": { newcar: ["auto-dealerships"], newtruck: ["auto-dealerships"], usedcar: ["used-car-dealers"], usedtruck: ["used-car-dealers"] },
@@ -166,6 +167,7 @@
       affordable: ["apartment-rental-management"], student: ["apartment-rental-management"], senior: ["senior-living-care"] },
     "restaurants": { qsr: ["restaurants-quick-serve"], fastcasual: ["restaurants-fast-casual"], pizza: ["pizza-restaurants-delivery"],
       full: ["restaurants-full-service"], catering: ["catering-chef-meal-prep"] },
+    "ecommerce": { any: ["ecommerce-retailers"] },
     "furniture-analyzer": { any: ["furniture-stores"], living: ["furniture-stores"], bedroom: ["furniture-stores"], mattress: ["bedding-mattress-stores"],
       dining: ["furniture-stores"], outdoor: ["furniture-stores"], baby: ["furniture-stores"] },
     "healthcare": { primary: ["medical-clinics"], hospital: ["medical-clinics"], urgent: ["urgent-care-centers"], pharmacy: ["drugstores-pharmacies"],
@@ -184,6 +186,7 @@
   }
   // Button wording where the category name reads better singular ("New Car report", not "New Cars report").
   var REPORT_LABELS = { auto: { newcar: "New Car", newtruck: "New Truck and SUV", usedcar: "Used Car", usedtruck: "Used Truck and SUV" },
+    ecommerce: { any: "E-commerce Retailers" },
     travel: { hotels: "Hotels & Lodging", resorts: "Resorts", cruises: "Cruise Ships", casinos: "Casinos", tours: "Tour Operators", cvb: "Convention & Visitors Bureaus" } };
   function analyzerFolder() { return (location.pathname.split("/").filter(Boolean)[0] || "").toLowerCase(); }
   function categoryReports(sub) {
@@ -1244,7 +1247,7 @@
     }
     if (window.AdtaxiRadius) go();
     else {
-      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261201d";   // version tag: browsers fetch the new file after an update
+      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261201e";   // version tag: browsers fetch the new file after an update
       sc.onload = go; sc.onerror = function () { self.showError("The radius tool didn't load. Refresh the page and try again."); };
       document.head.appendChild(sc);
     }

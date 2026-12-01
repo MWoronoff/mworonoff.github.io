@@ -534,6 +534,10 @@
                        note: "search first, since travel puts more of its digital budget into search than any other industry, plus social and retargeting through long booking windows." },
     // AudienceSCAN 2026, restaurant customers' 30-day ad response vs. all adults: streaming TV +16–42%, search +17–37%, social +17–36%,
     // mobile app or text +16–31% (pizza customers highest). Short, local, near-me decisions: search and social first; little retargeting.
+    // AudienceSCAN 2026, Online First Shoppers' 30-day ad response vs. all adults: display +14%, pre-roll video and text links +13%,
+    // social and podcasts +12%, search and mobile +11%; traditional TV +3%, mail +1%. AdMall: shopping/retail media, social and search lead.
+    ecommerce:       { mod: { shopping: 1.5, retarget: 1.3, social: 1.2, search: 1.1, display: 1.1, ctv: 0.9, dooh: 0.5 },
+                       note: "shopping ads, retargeting and social first, where online shoppers discover and come back to buy, with display and search close behind." },
     restaurants:     { mod: { search: 1.3, social: 1.3, ctv: 1.1, dooh: 1.1, retarget: 0.8, shopping: 0 },
                        note: "search and social first for near-me, same-day decisions, plus streaming TV, which restaurant customers (pizza most of all) respond to well above average." },
     // EMARKETER 2026, B2B advertisers (the closest measure for franchise recruiting): search 46% and social 45% of digital, video only 11%

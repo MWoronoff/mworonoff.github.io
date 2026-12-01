@@ -56,7 +56,7 @@ function pageName_(path) {
   var parts = p.split("/").filter(String), area = parts[0] || "";
   var NAMES = { analyzers: "Hub", auto: "Auto", "apartment-analyzer": "Apartments", financial: "Financial", franchise: "Franchise",
     "furniture-analyzer": "Furniture", healthcare: "Healthcare", "higher-ed": "Higher education", "home-services": "Home services",
-    legal: "Legal", travel: "Travel", TV: "TV-to-Digital", "crm-analyzer": "Customer Analysis", "media-mix": "Media Mix Planner",
+    legal: "Legal", restaurants: "Restaurants", ecommerce: "Ecommerce", travel: "Travel", TV: "TV-to-Digital", "crm-analyzer": "Customer Analysis", "media-mix": "Media Mix Planner",
     radius: "ZIP Radius Audience Builder", "zip-analyzer": "ZIP Analyzer", reports: "Reports" };
   var label = NAMES[area] || area.replace(/-/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); });
   var rest = parts.slice(1).join("/").replace(/\.html$/, "");

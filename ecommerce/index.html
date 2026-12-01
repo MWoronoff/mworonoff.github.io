@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/shared/gate.js?v=4"></script>
+<script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
+(function(){var V="20261201e";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecommerce Market Analyzer</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../shared/adtaxi-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../shared/vendor/leaflet-1.9.4/leaflet.css">
+<link rel="stylesheet" href="../shared/engine.css?v=20261201e">
+<link rel="stylesheet" href="../shared/depth.css?v=20261119a">
+</head>
+<body>
+<div id="app"><p class="az-loading">Loading the Ecommerce Market Analyzer…</p></div>
+<script src="../shared/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script src="../shared/vendor/topojson-client-3.1.0.min.js"></script>
+<script src="../shared/engine.js?v=20261201e"></script>
+<script src="radius-config.js?v=20261201e"></script>
+<script>
+AdtaxiAnalyzer.start({
+ "title": "Ecommerce Market Analyzer",
+ "subtitle": "Where online retailers' likely customers are: Market Potential Scores for DMAs, metros, counties and ZIPs, to focus ad dollars on the highest-potential geographies.",
+ "logo": "../shared/adtaxi-logo.svg",
+ "exportName": "ecommerce",
+ "links": [
+  {
+   "label": "Home",
+   "url": "../analyzers/"
+  }
+ ],
+ "radiusDefault": 10,
+ "radiusProfiles": true,
+ "defaultLevel": "us",
+ "usMapLevel": "dma",
+ "drill": true,
+ "zipScore": {
+  "weights": {
+   "demand": 0.45,
+   "spend": 0.15
+  },
+  "subs": {
+   "any": {
+    "demand": [
+     "density",
+     "density",
+     "density",
+     "a2544_share",
+     "a2544_share",
+     "a2544_share",
+     "nokids_share",
+     "nokids_share",
+     "nokids_share",
+     "rent_share",
+     "rent_share",
+     "inc150_share",
+     "inc150_share"
+    ],
+    "spend": "inc75_share"
+   }
+  },
+  "note": "A measure listed more than once counts that many times in Consumer Demand (its weight); matches data-build/build_ecommerce.py."
+ },
+ "levels": {
+  "us": {
+   "label": "U.S.",
+   "data": "data/us.json"
+  },
+  "dma": {
+   "label": "DMA",
+   "data": "data/dma.json",
+   "geo": "../shared/geo/dma.topo.json",
+   "idField": "dma_code"
+  },
+  "metro": {
+   "label": "Metro",
+   "data": "data/metro.json",
+   "geo": "../shared/geo/metro.topo.json",
+   "idField": "cbsa_code"
+  },
+  "county": {
+   "label": "County",
+   "data": "data/county.json",
+   "geo": "../shared/geo/county.topo.json",
+   "idField": "fips"
+  },
+  "uszip": {
+   "label": "ZIP",
+   "data": "data/zip_us.json",
+   "points": true
+  },
+  "zip": {
+   "label": "ZIPs in market",
+   "data": "data/zip/{level}/{id}.json",
+   "geo": "../shared/geo/zip/{level}/{id}.json",
+   "idField": "zip"
+  }
+ },
+ "statesGeo": "../shared/geo/states.topo.json",
+ "subcategoryLabel": "Line",
+ "subcategories": [
+  {
+   "id": "any",
+   "label": "Online-first shoppers (any category)"
+  }
+ ],
+ "measures": [
+  {
+   "key": "score",
+   "label": "Market Potential Score",
+   "short": "Score",
+   "format": "score",
+   "perSub": true,
+   "levels": [
+    "dma",
+    "metro",
+    "county",
+    "zip"
+   ],
+   "help": "0–100. Consumer Demand 45%, Category Spending 25%, Spending Power 15%, Online Readiness 15%, each a percentile among markets at the same level. The total is then scaled so the strongest market at each level scores 100 and the weakest 0. ZIPs use Demand and Spending Power only. Counties have no Category Spending; under 10,000 residents aren't ranked."
+  },
+  {
+   "key": "demand",
+   "label": "Consumer Demand",
+   "short": "Demand",
+   "format": "score",
+   "perSub": true,
+   "levels": [
+    "dma",
+    "metro",
+    "county",
+    "zip"
+   ],
+   "help": "Weighted average of the percentiles for the online-first shopper measures from the AudienceSCAN profile (see How scores work)."
+  },
+  {
+   "key": "category",
+   "label": "Category Spending",
+   "short": "Category $",
+   "format": "score",
+   "perSub": true,
+   "levels": [
+    "dma",
+    "metro"
+   ],
+   "help": "Average of the percentiles for EASI household spending on seven categories often bought online, per household and in total."
+  },
+  {
+   "key": "spend",
+   "label": "Spending Power",
+   "short": "Spend",
+   "format": "score",
+   "perSub": true,
+   "levels": [
+    "dma",
+    "metro",
+    "county",
+    "zip"
+   ],
+   "help": "Percentile of the share of households earning $75K or more."
+  },
+  {
+   "key": "comp",
+   "label": "Online Readiness",
+   "short": "Online",
+   "format": "score",
+   "perSub": true,
+   "levels": [
+    "dma",
+    "metro",
+    "county"
+   ],
+   "help": "Percentile of the share of households with a broadband internet subscription (Census ACS). Higher scores higher. Online sellers' competitors aren't local, so this takes the place of local competition."
+  },
+  {
+   "key": "bband_share",
+   "label": "Households with broadband",
+   "short": "Broadband %",
+   "format": "pct",
+   "help": "Share of households with a broadband internet subscription of any type (Census ACS B28002)."
+  },
+  {
+   "key": "easi_hh",
+   "label": "Online-category spending per household (EASI)",
+   "short": "$/HH",
+   "format": "money",
+   "perSub": true,
+   "levels": [
+    "us",
+    "dma",
+    "metro"
+   ],
+   "hideWhenUnavailable": true,
+   "help": "EASI 2025 annual household spending on apparel and services, furniture, pets, sports and exercise equipment, computers, cosmetics and bath, and stereos and speakers: all channels, online and in store."
+  },
+  {
+   "key": "easi_idx",
+   "label": "Spending index vs. U.S.",
+   "short": "Spend idx",
+   "format": "index",
+   "perSub": true,
+   "levels": [
+    "us",
+    "dma",
+    "metro"
+   ],
+   "hideWhenUnavailable": true,
+   "help": "Spending per household divided by the U.S. average, times 100."
+  },
+  {
+   "key": "easi_total",
+   "label": "Total online-category spending, est. annual",
+   "short": "Total $",
+   "format": "moneyM",
+   "perSub": true,
+   "levels": [
+    "us",
+    "dma",
+    "metro"
+   ],
+   "hideWhenUnavailable": true,
+   "help": "EASI spending per household times the households in this market: the size of the prize. Includes in-store purchases."
+  },
+  {
+   "key": "easi_apparel",
+   "label": "Apparel and services, per household (EASI)",
+   "short": "Apparel $",
+   "format": "money",
+   "levels": [
+    "us",
+    "dma",
+    "metro"
+   ],
+   "hideWhenUnavailable": true
+  },
+  {
+   "key": "easi_pets",
+   "label": "Pets, per household (EASI)",
+   "short": "Pets $",
+   "format": "money",
+   "levels": [
+    "us",
+    "dma",
+    "metro"
+   ],
+   "hideWhenUnavailable": true
+  },
+  {
+   "key": "easi_furniture",
+   "label": "Furniture, per household (EASI)",
+   "short": "Furniture $",
+   "format": "money",
+   "levels": [
+    "us",
+    "dma",
+    "metro"
+   ],
+   "hideWhenUnavailable": true
+  },
+  {
+   "key": "easi_sports",
+   "label": "Sports and exercise equipment, per household (EASI)",
+   "short": "Sports $",
+   "format": "money",
+   "levels": [
+    "us",
+    "dma",
+    "metro"
+   ],
+   "hideWhenUnavailable": true
+  },
+  {
+   "key": "easi_beauty",
+   "label": "Cosmetics, perfume and bath, per household (EASI)",
+   "short": "Beauty $",
+   "format": "money",
+   "levels": [
+    "us",
+    "dma",
+    "metro"
+   ],
+   "hideWhenUnavailable": true
+  },
+  {
+   "key": "easi_computers",
+   "label": "Computers and hardware, per household (EASI)",
+   "short": "Computers $",
+   "format": "money",
+   "levels": [
+    "us",
+    "dma",
+    "metro"
+   ],
+   "hideWhenUnavailable": true
+  },
+  {
+   "key": "easi_audio",
+   "label": "Stereos, speakers and sound equipment, per household (EASI)",
+   "short": "Audio $",
+   "format": "money",
+   "levels": [
+    "us",
+    "dma",
+    "metro"
+   ],
+   "hideWhenUnavailable": true
+  },
+  {
+   "key": "density",
+   "label": "Households per square mile",
+   "short": "HH/sq mi",
+   "format": "int",
+   "help": "Households divided by land area. Online-first shoppers are 18% more likely than average to live in a city (AudienceSCAN)."
+  },
+  {
+   "key": "population",
+   "label": "Population",
+   "short": "Pop.",
+   "format": "int"
+  },
+  {
+   "key": "households",
+   "label": "Households",
+   "short": "HH",
+   "format": "int"
+  },
+  {
+   "key": "a2544_share",
+   "label": "Share of adults 25–44",
+   "short": "25–44 %",
+   "format": "pct",
+   "help": "Online-first shoppers over-index at ages 25–44 (+15%, AudienceSCAN)."
+  },
+  {
+   "key": "a25_44",
+   "label": "Adults 25–44",
+   "short": "25–44",
+   "format": "int"
+  },
+  {
+   "key": "nokids_share",
+   "label": "Share of households without children",
+   "short": "No kids %",
+   "format": "pct",
+   "help": "Online-first shoppers are 16% more likely to have no children and none planned (AudienceSCAN)."
+  },
+  {
+   "key": "rent_share",
+   "label": "Renter share",
+   "short": "Rent %",
+   "format": "pct",
+   "help": "Online-first shoppers are 12% more likely to rent (AudienceSCAN)."
+  },
+  {
+   "key": "renters",
+   "label": "Renter households",
+   "short": "Renters",
+   "format": "int"
+  },
+  {
+   "key": "own_share",
+   "label": "Homeownership rate",
+   "short": "Own %",
+   "format": "pct"
+  },
+  {
+   "key": "inc75_share",
+   "label": "Households earning $75K+",
+   "short": "$75K+",
+   "format": "pct"
+  },
+  {
+   "key": "inc150_share",
+   "label": "Households earning $150K+",
+   "short": "$150K+",
+   "format": "pct",
+   "help": "Online-first shoppers are 12% more likely to earn $150K+ (AudienceSCAN)."
+  }
+ ],
+ "rankBy": [
+  "score",
+  "easi_total",
+  "bband_share",
+  "density"
+ ],
+ "defaultRank": "score",
+ "components": [
+  "demand",
+  "category",
+  "spend",
+  "comp"
+ ],
+ "detailMeasures": [
+  "easi_hh",
+  "easi_idx",
+  "easi_total",
+  "easi_apparel",
+  "easi_pets",
+  "easi_furniture",
+  "easi_sports",
+  "easi_beauty",
+  "easi_computers",
+  "easi_audio",
+  "bband_share",
+  "density",
+  "population",
+  "households",
+  "a25_44",
+  "a2544_share",
+  "nokids_share",
+  "renters",
+  "rent_share",
+  "inc75_share",
+  "inc150_share"
+ ],
+ "tableColumns": [
+  "score",
+  "easi_idx",
+  "easi_total",
+  "bband_share",
+  "a2544_share",
+  "inc150_share",
+  "density"
+ ],
+ "methodology": [
+  {
+   "title": "Market Potential Score",
+   "body": [
+    "Where are an online retailer's likely customers, and which geographies deserve the most ad dollars?",
+    "Score = 45% Consumer Demand + 25% Category Spending + 15% Spending Power + 15% Online Readiness. Each part is a percentile (0–100) against markets at the same level. The total is then scaled so the strongest market at each level scores 100 and the weakest 0 (a market’s ZIPs: its best ZIP is 100); rankings don’t change. Counties rank without Category Spending (no county EASI); ZIPs use Consumer Demand and Spending Power only. No score is shown when a part has no data."
+   ]
+  },
+  {
+   "title": "Consumer Demand",
+   "body": [
+    "Census measures picked and weighted from the 2026 AudienceSCAN Online First Shoppers profile (12.6% of U.S. adults prefer an internet-based store when price and quality are similar), averaged as percentiles.",
+    "Households per square mile (urban +18%), share of adults 25–44 (+15%) and share of households without children (+16%), each weighted 1.5; renter share (+12%) and share of households earning $150K+ (+12%), each weighted 1. Gender is about even, so it's left out."
+   ]
+  },
+  {
+   "title": "Category Spending",
+   "body": "EASI 2025 household spending, per household and in total, on seven categories often bought online: apparel and services, pets, furniture, sports and exercise equipment, cosmetics and bath, computers, and stereos and speakers. EASI counts all purchases, online and in store, so this measures the size of the categories, not online sales alone. DMAs and metros only; Palm Springs uses the Riverside–San Bernardino metro's rate."
+  },
+  {
+   "title": "Spending Power",
+   "body": "Share of households earning $75K+ (Census ACS)."
+  },
+  {
+   "title": "Online Readiness",
+   "body": "Share of households with a broadband internet subscription of any type (Census ACS B28002), higher scores higher. An online seller's competitors are national, not local, so this takes the place of the local competition part used in the other analyzers."
+  },
+  {
+   "title": "Finding markets",
+   "body": "Start with the U.S. totals and the DMAs ranked under them. Look inside a DMA to rank its metros, counties and ZIPs within that market; look inside a metro for its counties and ZIPs, or a county for its ZIPs. The breadcrumb above the map steps back. Tick DMAs and choose Rank metros in these DMAs to rank the metros, counties and ZIPs across all of them. Click ZIP to rank ZIPs nationwide, useful for an online seller with no store. Tick boxes in any list to build one combined target area; each ZIP is counted once. ZIPs under 500 residents, or mostly group quarters, are shown but not ranked."
+  },
+  {
+   "title": "Advertising response",
+   "body": [
+    "Trade area view only, after the area is chosen: the percent of online-first shoppers and of all U.S. adults who acted on an ad in each of 17 media in the past 30 days (AudienceSCAN 2026). Rates cover everyone in each group, not just media users, and measure response, not reach. National data, the same for every market.",
+    "\"Vs. average\" is a percent difference: 34.2% vs. 30.0% is 14% more likely, not 4 points."
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "label": "2026 AudienceSCAN® study (Online First Shoppers profile and advertising response)"
+  },
+  {
+   "label": "Census American Community Survey 5-year (including B28002, internet subscriptions)"
+  },
+  {
+   "label": "EASI Demographics 2025 (household spending by category)"
+  },
+  {
+   "label": "Deluxe ZIP file (Q4 2025)"
+  },
+  {
+   "label": "ZIP-level DMA list",
+   "url": "https://github.com/BritCrit/dma_county_zip"
+  }
+ ],
+ "sourcesNote": "Category spending: EASI. Customer measures, income and broadband: Census ACS. Customer profile and ad response: AudienceSCAN 2026. Population, households and land area: Deluxe.",
+ "adResponse": {
+  "title": "How {aud} respond to advertising",
+  "source": "2026 AudienceSCAN® study",
+  "note": "National survey data: the percent who saw or heard an ad of each type that led them to take action in the past 30 days. Percentages are based on all U.S. adults and on everyone in the target group, not on users of each medium. \"Vs. average\" is how much more likely the target group is to have responded than all U.S. adults (a percent difference, not percentage points). The same national figures apply to every market.",
+  "subs": {
+   "any": {
+    "short": "Online First Shoppers",
+    "audience": "online-first shoppers",
+    "rows": [
+     [
+      "Ad on a social network",
+      40.3,
+      35.9
+     ],
+     [
+      "Mobile phone app or text message",
+      40.8,
+      36.6
+     ],
+     [
+      "Ad on search results pages (like on Google, Yahoo or Bing)",
+      39.6,
+      35.8
+     ],
+     [
+      "Streaming TV advertising (such as Hulu, Pluto TV or YouTube TV)",
+      39.5,
+      36.7
+     ],
+     [
+      "Ad that plays before or during the video you want to watch",
+      35.0,
+      31.1
+     ],
+     [
+      "Online display ads (banners and pop-up ads)",
+      34.2,
+      30.0
+     ],
+     [
+      "Text link ad on a website",
+      30.8,
+      27.3
+     ],
+     [
+      "Television (traditional, including cable or satellite subscription)",
+      35.9,
+      34.7
+     ],
+     [
+      "Emailed ad or newsletter",
+      31.3,
+      28.6
+     ],
+     [
+      "Ad on a podcast",
+      25.5,
+      22.7
+     ],
+     [
+      "Ads/Coupons in your mailbox",
+      30.3,
+      29.9
+     ],
+     [
+      "Newspaper (print, online, mobile or tablet)",
+      24.9,
+      23.5
+     ],
+     [
+      "Advertising circulars in your mailbox or inserted in the newspaper",
+      27.3,
+      27.2
+     ],
+     [
+      "Radio (over-the-air, online, mobile or tablet)",
+      25.9,
+      25.5
+     ],
+     [
+      "Outdoor ad/sign/billboard/transit",
+      24.2,
+      23.6
+     ],
+     [
+      "Ads at movie theater",
+      22.6,
+      21.5
+     ],
+     [
+      "Magazine (print, online, mobile or on tablet)",
+      22.5,
+      21.5
+     ]
+    ]
+   }
+  }
+ },
+ "radius": true
+});
+</script>
+</body>
+</html>
