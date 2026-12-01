@@ -9,8 +9,8 @@
    Remove this script (one line in each page's <head>) when the site moves behind the company server's sign-in. */
 (function () {
   var KEY = "az-signin3", DAYS = 30, SIGNIN = "/analyzers/signin.html";
-  var LOG_URL = "";      // Apps Script logger web app URL (Execute as me, Anyone)
-  var REPORT_URL = "";   // Apps Script report web app URL (Execute as user accessing)
+  var LOG_URL = "https://script.google.com/macros/s/AKfycbxaXaYEUDDiv2eYXKOHNAVel3L8OXYhNtWAUdTgksNfNTLI9R_tk-dfI52HDcOemQY28g/exec";      // Apps Script logger web app URL (Execute as me, Anyone)
+  var REPORT_URL = "https://script.google.com/a/macros/adtaxi.com/s/AKfycbwoStf-DSZL1OpAV8mLkSmfq5fiy4CLo1CREWKS92Fl2wR-xky0oBdo9AqV5I_r38fEdg/exec";   // Apps Script report web app URL (Execute as user accessing)
   var ADMINS = ["mworonoff@adtaxi.com", "jflanagan@adtaxi.com"];
   var IDLE_MIN = 30, PING_S = 60;
 
