@@ -1,0 +1,108 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<base target="_top">
+<style>
+  :root { --navy: #0f2742; --teal: #0f7e70; --ink: #182432; --muted: #5a6d81; --line: #dce4ec; --paper: #f4f7fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 Inter, "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--paper); }
+  header { background: var(--navy); color: #fff; padding: 18px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 20px; }
+  header p { margin: 2px 0 0; color: #b9cbe0; font-size: 13px; }
+  .seg { display: inline-flex; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: 3px; }
+  .seg button { border: 0; background: transparent; color: #e3edf6; font: 600 13px Inter, Arial, sans-serif; padding: 8px 16px; border-radius: 999px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: #fff; color: var(--navy); }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 28px 40px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+  .kpi b { display: block; font-size: 26px; color: var(--navy); }
+  .kpi span { color: var(--muted); font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); cursor: pointer; user-select: none; }
+  th.num, td.num { text-align: right; }
+  th[aria-sort] { color: var(--navy); }
+  tbody tr:hover { background: #f7fafc; }
+  .who b { display: block; } .who span { color: var(--muted); font-size: 12px; }
+  h2 { margin: 0 0 12px; font-size: 16px; color: var(--navy); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } td, th { white-space: normal; } }
+  .bar { height: 10px; background: #e9eff4; border-radius: 5px; overflow: hidden; min-width: 80px; }
+  .bar i { display: block; height: 100%; background: var(--teal); }
+  .note { color: var(--muted); font-size: 12px; margin: 10px 0 0; }
+  .msg { padding: 40px; text-align: center; color: var(--muted); }
+  input[type=search] { font: inherit; padding: 8px 10px; border: 1px solid #c9d3dd; border-radius: 6px; min-width: 240px; margin-bottom: 12px; }
+  button.dl { font: 600 13px Inter, Arial, sans-serif; border: 1px solid #c9d3dd; background: #fff; color: var(--navy); border-radius: 6px; padding: 8px 12px; cursor: pointer; float: right; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Analyzer site activity</h1><p id="asof">Loading&hellip;</p></div>
+  <div class="seg" role="group" aria-label="Report">
+    <button type="button" data-v="users" aria-pressed="true">By user</button>
+    <button type="button" data-v="summary" aria-pressed="false">Summary</button>
+  </div>
+</header>
+<main id="main"><div class="msg">Loading the report&hellip;</div></main>
+<script>
+var R = null, view = "users", sortKey = "last", sortDir = -1, q = "";
+var NF = new Intl.NumberFormat("en-US");
+function dur(s) { s = Math.round(s || 0); if (s < 60) return s + " sec"; var h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60); return h ? h + " h " + m + " min" : m + " min"; }
+function day(iso) { return iso ? new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "–"; }
+function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+document.querySelectorAll(".seg button").forEach(function (b) {
+  b.onclick = function () { view = b.dataset.v; document.querySelectorAll(".seg button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); draw(); };
+});
+google.script.run.withSuccessHandler(function (r) { R = r; document.getElementById("asof").textContent = "As of " + new Date(r.asOf).toLocaleString("en-US"); draw(); })
+  .withFailureHandler(function () { document.getElementById("main").innerHTML = '<div class="msg">This report is private. Ask the site owner for access.</div>'; document.getElementById("asof").textContent = ""; })
+  .getReport();
+
+function users() {
+  return R.users.map(function (u) { u.avg = u.visits ? u.seconds / u.visits : 0; return u; })
+    .filter(function (u) { return !q || (u.name + " " + u.email + " " + u.company).toLowerCase().indexOf(q) >= 0; })
+    .sort(function (a, b) { var x = a[sortKey], y = b[sortKey]; if (typeof x === "string" || typeof y === "string") return sortDir * String(x || "").localeCompare(String(y || "")); return sortDir * ((x || 0) - (y || 0)); });
+}
+function draw() {
+  var m = document.getElementById("main");
+  if (!R) return;
+  if (!R.users.length) { m.innerHTML = '<div class="msg">No visits recorded yet.</div>'; return; }
+  if (view === "users") {
+    var cols = [["name", "User"], ["company", "Company"], ["visits", "Visits", 1], ["pages", "Pages", 1], ["seconds", "Time on site", 1], ["avg", "Avg. per visit", 1], ["first", "First visit"], ["last", "Last visit"]];
+    var list = users();
+    m.innerHTML = '<div class="card"><button class="dl" id="dl">Download CSV</button><input type="search" id="q" placeholder="Search name, email or company" value="' + esc(q) + '">' +
+      "<table><thead><tr>" + cols.map(function (c) { return '<th data-k="' + c[0] + '"' + (c[2] ? ' class="num"' : "") + (sortKey === c[0] ? ' aria-sort="' + (sortDir > 0 ? "ascending" : "descending") + '"' : "") + ">" + c[1] + (sortKey === c[0] ? (sortDir > 0 ? " \u25B2" : " \u25BC") : "") + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      list.map(function (u) {
+        return '<tr><td class="who"><b>' + esc(u.name || u.email) + "</b><span>" + esc(u.email) + "</span></td><td>" + esc(u.company) + '</td><td class="num">' + NF.format(u.visits) +
+          '</td><td class="num">' + NF.format(u.pages) + '</td><td class="num">' + dur(u.seconds) + '</td><td class="num">' + dur(u.avg) + "</td><td>" + day(u.first) + "</td><td>" + day(u.last) + "</td></tr>";
+      }).join("") + '</tbody></table><p class="note">' + list.length + " of " + R.users.length + " users. Time counts only while a page is open and on screen. A new visit starts after 30 minutes without activity.</p></div>";
+    m.querySelectorAll("th").forEach(function (th) { th.onclick = function () { var k = th.dataset.k; if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = (k === "name" || k === "company") ? 1 : -1; } draw(); }; });
+    var qi = document.getElementById("q"); qi.oninput = function () { q = qi.value.trim().toLowerCase(); var pos = qi.selectionStart; draw(); var n = document.getElementById("q"); n.focus(); n.setSelectionRange(pos, pos); };
+    document.getElementById("dl").onclick = function () {
+      var rows = [["Name", "Email", "Company", "Visits", "Pages", "Minutes on site", "Avg. minutes per visit", "First visit", "Last visit"]].concat(list.map(function (u) {
+        return [u.name, u.email, u.company, u.visits, u.pages, Math.round(u.seconds / 60), Math.round(u.avg / 60), day(u.first), day(u.last)]; }));
+      var csv = rows.map(function (r) { return r.map(function (v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }).join("\n");
+      var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "analyzer-site-users.csv"; a.click();
+    };
+  } else {
+    var t = { users: R.users.length, visits: 0, pages: 0, seconds: 0 };
+    R.users.forEach(function (u) { t.visits += u.visits; t.pages += u.pages; t.seconds += u.seconds; });
+    var cos = {}; R.users.forEach(function (u) { var c = u.company || "Not given"; cos[c] = cos[c] || { n: 0, v: 0, s: 0 }; cos[c].n++; cos[c].v += u.visits; cos[c].s += u.seconds; });
+    var coList = Object.keys(cos).map(function (k) { return [k, cos[k]]; }).sort(function (a, b) { return b[1].v - a[1].v; });
+    var wmax = Math.max.apply(null, R.weeks.map(function (w) { return w[1]; }).concat([1])), pmax = Math.max.apply(null, R.pages.map(function (p) { return p[1]; }).concat([1]));
+    m.innerHTML = '<div class="card kpis">' +
+      [[NF.format(t.users), "Users"], [NF.format(t.visits), "Visits"], [NF.format(t.pages), "Pages viewed"], [dur(t.seconds), "Total time on site"],
+       [dur(t.visits ? t.seconds / t.visits : 0), "Avg. time per visit"], [(t.users ? t.visits / t.users : 0).toFixed(1), "Avg. visits per user"]]
+        .map(function (k) { return '<div class="kpi"><b>' + k[0] + "</b><span>" + k[1] + "</span></div>"; }).join("") + "</div>" +
+      '<div class="two"><div class="card"><h2>Visits by week</h2><table><tbody>' +
+      R.weeks.slice(-12).reverse().map(function (w) { return "<tr><td>Week of " + day(w[0] + "T12:00:00") + '</td><td class="num">' + NF.format(w[1]) + '</td><td style="width:45%"><div class="bar"><i style="width:' + (w[1] / wmax * 100) + '%"></i></div></td></tr>'; }).join("") +
+      '</tbody></table></div><div class="card"><h2>Most-viewed areas</h2><table><tbody>' +
+      R.pages.map(function (p) { return "<tr><td>" + esc(p[0]) + '</td><td class="num">' + NF.format(p[1]) + '</td><td style="width:45%"><div class="bar"><i style="width:' + (p[1] / pmax * 100) + '%"></i></div></td></tr>'; }).join("") +
+      '</tbody></table></div></div><div class="card"><h2>By company</h2><table><thead><tr><th>Company</th><th class="num">Users</th><th class="num">Visits</th><th class="num">Time on site</th></tr></thead><tbody>' +
+      coList.map(function (c) { return "<tr><td>" + esc(c[0]) + '</td><td class="num">' + NF.format(c[1].n) + '</td><td class="num">' + NF.format(c[1].v) + '</td><td class="num">' + dur(c[1].s) + "</td></tr>"; }).join("") +
+      "</tbody></table></div>";
+  }
+}
+</script>
+</body>
+</html>
