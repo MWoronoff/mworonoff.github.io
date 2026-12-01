@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=4"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261201e";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261201f";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ecommerce Market Analyzer</title>
 <meta name="robots" content="noindex">
@@ -13,15 +13,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../shared/vendor/leaflet-1.9.4/leaflet.css">
-<link rel="stylesheet" href="../shared/engine.css?v=20261201e">
+<link rel="stylesheet" href="../shared/engine.css?v=20261201f">
 <link rel="stylesheet" href="../shared/depth.css?v=20261119a">
 </head>
 <body>
 <div id="app"><p class="az-loading">Loading the Ecommerce Market Analyzer…</p></div>
 <script src="../shared/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script src="../shared/vendor/topojson-client-3.1.0.min.js"></script>
-<script src="../shared/engine.js?v=20261201e"></script>
-<script src="radius-config.js?v=20261201e"></script>
+<script src="../shared/engine.js?v=20261201f"></script>
+<script src="radius-config.js?v=20261201f"></script>
 <script>
 AdtaxiAnalyzer.start({
  "title": "Ecommerce Market Analyzer",
@@ -60,6 +60,161 @@ AdtaxiAnalyzer.start({
      "rent_share",
      "inc150_share",
      "inc150_share"
+    ],
+    "spend": "inc75_share"
+   },
+   "apparel": {
+    "demand": [
+     "density",
+     "density",
+     "density",
+     "a2544_share",
+     "a2544_share",
+     "a2544_share",
+     "nokids_share",
+     "nokids_share",
+     "nokids_share",
+     "rent_share",
+     "rent_share",
+     "inc150_share",
+     "inc150_share",
+     "female_share",
+     "female_share",
+     "female_share",
+     "female_share",
+     "kids_share",
+     "kids_share",
+     "kids_share",
+     "a3554_share"
+    ],
+    "spend": "inc75_share"
+   },
+   "home": {
+    "demand": [
+     "density",
+     "density",
+     "density",
+     "a2544_share",
+     "a2544_share",
+     "a2544_share",
+     "nokids_share",
+     "nokids_share",
+     "nokids_share",
+     "rent_share",
+     "rent_share",
+     "inc150_share",
+     "inc150_share",
+     "inc150_share",
+     "inc150_share",
+     "inc150_share",
+     "a1834_share",
+     "a1834_share",
+     "kids_share",
+     "kids_share"
+    ],
+    "spend": "inc75_share"
+   },
+   "pets": {
+    "demand": [
+     "density",
+     "density",
+     "density",
+     "a2544_share",
+     "a2544_share",
+     "a2544_share",
+     "nokids_share",
+     "nokids_share",
+     "nokids_share",
+     "rent_share",
+     "rent_share",
+     "inc150_share",
+     "inc150_share",
+     "a3554_share",
+     "a3554_share",
+     "a3554_share",
+     "kids_share",
+     "kids_share",
+     "own_share",
+     "own_share",
+     "female_share",
+     "female_share"
+    ],
+    "spend": "inc75_share"
+   },
+   "sports": {
+    "demand": [
+     "density",
+     "density",
+     "density",
+     "a2544_share",
+     "a2544_share",
+     "a2544_share",
+     "nokids_share",
+     "nokids_share",
+     "nokids_share",
+     "rent_share",
+     "rent_share",
+     "inc150_share",
+     "inc150_share",
+     "inc150_share",
+     "inc150_share",
+     "kids_share",
+     "kids_share",
+     "male_share",
+     "a3554_share",
+     "own_share"
+    ],
+    "spend": "inc75_share"
+   },
+   "electronics": {
+    "demand": [
+     "density",
+     "density",
+     "density",
+     "a2544_share",
+     "a2544_share",
+     "a2544_share",
+     "a2544_share",
+     "nokids_share",
+     "nokids_share",
+     "nokids_share",
+     "rent_share",
+     "rent_share",
+     "inc150_share",
+     "inc150_share",
+     "inc150_share",
+     "inc150_share",
+     "inc150_share",
+     "inc150_share",
+     "male_share",
+     "male_share",
+     "male_share"
+    ],
+    "spend": "inc75_share"
+   },
+   "beauty": {
+    "demand": [
+     "density",
+     "density",
+     "density",
+     "a2544_share",
+     "a2544_share",
+     "a2544_share",
+     "nokids_share",
+     "nokids_share",
+     "nokids_share",
+     "rent_share",
+     "rent_share",
+     "rent_share",
+     "rent_share",
+     "rent_share",
+     "inc150_share",
+     "inc150_share",
+     "female_share",
+     "female_share",
+     "female_share",
+     "female_share",
+     "a3554_share"
     ],
     "spend": "inc75_share"
    }
@@ -102,11 +257,35 @@ AdtaxiAnalyzer.start({
   }
  },
  "statesGeo": "../shared/geo/states.topo.json",
- "subcategoryLabel": "Line",
+ "subcategoryLabel": "Product line",
  "subcategories": [
   {
    "id": "any",
    "label": "Online-first shoppers (any category)"
+  },
+  {
+   "id": "apparel",
+   "label": "Apparel and shoes"
+  },
+  {
+   "id": "home",
+   "label": "Home and furniture"
+  },
+  {
+   "id": "pets",
+   "label": "Pet supplies"
+  },
+  {
+   "id": "sports",
+   "label": "Sporting goods"
+  },
+  {
+   "id": "electronics",
+   "label": "Electronics and computers"
+  },
+  {
+   "id": "beauty",
+   "label": "Beauty and personal care"
   }
  ],
  "measures": [
@@ -122,7 +301,7 @@ AdtaxiAnalyzer.start({
     "county",
     "zip"
    ],
-   "help": "0–100. Consumer Demand 45%, Category Spending 25%, Spending Power 15%, Online Readiness 15%, each a percentile among markets at the same level. The total is then scaled so the strongest market at each level scores 100 and the weakest 0. ZIPs use Demand and Spending Power only. Counties have no Category Spending; under 10,000 residents aren't ranked."
+   "help": "0–100. Consumer Demand 45%, Category Spending 25%, Spending Power 15%, Online Readiness 15%, Consumer Demand blends the online-first profile with each line's buyer profile; each part a percentile among markets at the same level. The total is then scaled so the strongest market at each level scores 100 and the weakest 0. ZIPs use Demand and Spending Power only. Counties have no Category Spending; under 10,000 residents aren't ranked."
   },
   {
    "key": "demand",
@@ -148,7 +327,7 @@ AdtaxiAnalyzer.start({
     "dma",
     "metro"
    ],
-   "help": "Average of the percentiles for EASI household spending on seven categories often bought online, per household and in total."
+   "help": "Average of the percentiles for EASI household spending on this line, per household and in total. Any category uses all seven online categories combined."
   },
   {
    "key": "spend",
@@ -186,7 +365,7 @@ AdtaxiAnalyzer.start({
   },
   {
    "key": "easi_hh",
-   "label": "Online-category spending per household (EASI)",
+   "label": "Spending per household on this line (EASI)",
    "short": "$/HH",
    "format": "money",
    "perSub": true,
@@ -196,7 +375,7 @@ AdtaxiAnalyzer.start({
     "metro"
    ],
    "hideWhenUnavailable": true,
-   "help": "EASI 2025 annual household spending on apparel and services, furniture, pets, sports and exercise equipment, computers, cosmetics and bath, and stereos and speakers: all channels, online and in store."
+   "help": "EASI 2025 annual household spending on this line, all channels (online and in store): apparel and services; furniture; pets; sports and exercise equipment; computers plus stereos and speakers; cosmetics, perfume and bath. Any category adds all seven."
   },
   {
    "key": "easi_idx",
@@ -214,7 +393,7 @@ AdtaxiAnalyzer.start({
   },
   {
    "key": "easi_total",
-   "label": "Total online-category spending, est. annual",
+   "label": "Total spending on this line, est. annual",
    "short": "Total $",
    "format": "moneyM",
    "perSub": true,
@@ -363,6 +542,39 @@ AdtaxiAnalyzer.start({
    "format": "int"
   },
   {
+   "key": "female_share",
+   "label": "Women's share of adults",
+   "short": "Women %",
+   "format": "pct",
+   "help": "Apparel (women's shoes buyers, index 152) and beauty (140) lean female; Scarborough 2026."
+  },
+  {
+   "key": "male_share",
+   "label": "Men's share of adults",
+   "short": "Men %",
+   "format": "pct",
+   "help": "Sports equipment (130) and electronics (119) buyers lean male; Scarborough 2026."
+  },
+  {
+   "key": "kids_share",
+   "label": "Share of households with children",
+   "short": "Kids %",
+   "format": "pct"
+  },
+  {
+   "key": "a3554_share",
+   "label": "Share of adults 35–54",
+   "short": "35–54 %",
+   "format": "pct"
+  },
+  {
+   "key": "a1834_share",
+   "label": "Share of adults 18–34",
+   "short": "18–34 %",
+   "format": "pct",
+   "help": "Furniture buyers over-index at ages 18–34 (112–116, Scarborough 2026)."
+  },
+  {
    "key": "own_share",
    "label": "Homeownership rate",
    "short": "Own %",
@@ -416,7 +628,12 @@ AdtaxiAnalyzer.start({
   "renters",
   "rent_share",
   "inc75_share",
-  "inc150_share"
+  "inc150_share",
+  "female_share",
+  "kids_share",
+  "a3554_share",
+  "a1834_share",
+  "own_share"
  ],
  "tableColumns": [
   "score",
@@ -438,13 +655,15 @@ AdtaxiAnalyzer.start({
   {
    "title": "Consumer Demand",
    "body": [
-    "Census measures picked and weighted from the 2026 AudienceSCAN Online First Shoppers profile (12.6% of U.S. adults prefer an internet-based store when price and quality are similar), averaged as percentiles.",
-    "Households per square mile (urban +18%), share of adults 25–44 (+15%) and share of households without children (+16%), each weighted 1.5; renter share (+12%) and share of households earning $150K+ (+12%), each weighted 1. Gender is about even, so it's left out."
+    "Census measures picked and weighted from customer profiles, averaged as percentiles.",
+    "Any category: the 2026 AudienceSCAN Online First Shoppers profile (12.6% of U.S. adults prefer an internet-based store when price and quality are similar): households per square mile (urban +18%), share of adults 25–44 (+15%) and households without children (+16%), each weighted 1.5; renter share (+12%) and $150K+ income (+12%), each weighted 1.",
+    "Product lines: 60% the online-first profile above and 40% the line's buyer profile from Scarborough USA+ 2026 (index vs. all adults). Where the two agree a measure gets more weight; where they pull opposite ways the blend lands in between.",
+    "Apparel and shoes (women's shoes buyers): women 152, parents 123, ages 35–54. Home and furniture (furniture buyers): $150K+ income (139 at $250K+), ages 18–34 (112–116), parents 116. Pet supplies (pet supply store shoppers): ages 35–54, parents 111, homeowners 106, women 106. Sporting goods (sports equipment buyers): parents 157, $250K+ 182, men 130, ages 35–54, homeowners 115. Electronics and computers (consumer electronics buyers): $250K+ 142, men 119, ages 25–44. Beauty and personal care (people using the internet for apparel and beauty ideas): women 140, renters 112, ages 45–54 (118)."
    ]
   },
   {
    "title": "Category Spending",
-   "body": "EASI 2025 household spending, per household and in total, on seven categories often bought online: apparel and services, pets, furniture, sports and exercise equipment, cosmetics and bath, computers, and stereos and speakers. EASI counts all purchases, online and in store, so this measures the size of the categories, not online sales alone. DMAs and metros only; Palm Springs uses the Riverside–San Bernardino metro's rate."
+   "body": "EASI 2025 household spending, per household and in total, on each line: apparel and services; furniture; pets; sports and exercise equipment; computers plus stereos and speakers; cosmetics, perfume and bath. Any category adds all seven. EASI counts all purchases, online and in store, so this measures the size of each category, not online sales alone. DMAs and metros only; Palm Springs uses the Riverside–San Bernardino metro's rate."
   },
   {
    "title": "Spending Power",
@@ -471,6 +690,9 @@ AdtaxiAnalyzer.start({
    "label": "2026 AudienceSCAN® study (Online First Shoppers profile and advertising response)"
   },
   {
+   "label": "Scarborough USA+ 2026 Release 2 (buyer profiles for each product line)"
+  },
+  {
    "label": "Census American Community Survey 5-year (including B28002, internet subscriptions)"
   },
   {
@@ -484,13 +706,559 @@ AdtaxiAnalyzer.start({
    "url": "https://github.com/BritCrit/dma_county_zip"
   }
  ],
- "sourcesNote": "Category spending: EASI. Customer measures, income and broadband: Census ACS. Customer profile and ad response: AudienceSCAN 2026. Population, households and land area: Deluxe.",
+ "sourcesNote": "Category spending: EASI. Customer measures, income and broadband: Census ACS. Customer profiles: AudienceSCAN 2026 (online-first shoppers) and Scarborough USA+ 2026 (product-line buyers). Ad response: AudienceSCAN 2026. Population, households and land area: Deluxe.",
  "adResponse": {
   "title": "How {aud} respond to advertising",
   "source": "2026 AudienceSCAN® study",
-  "note": "National survey data: the percent who saw or heard an ad of each type that led them to take action in the past 30 days. Percentages are based on all U.S. adults and on everyone in the target group, not on users of each medium. \"Vs. average\" is how much more likely the target group is to have responded than all U.S. adults (a percent difference, not percentage points). The same national figures apply to every market.",
+  "note": "National survey data: the percent who saw or heard an ad of each type that led them to take action in the past 30 days. Percentages are based on all U.S. adults and on everyone in the target group, not on users of each medium. \"Vs. average\" is how much more likely the target group is to have responded than all U.S. adults (a percent difference, not percentage points). Every product line uses the online-first shoppers group. The same national figures apply to every market.",
   "subs": {
    "any": {
+    "short": "Online First Shoppers",
+    "audience": "online-first shoppers",
+    "rows": [
+     [
+      "Ad on a social network",
+      40.3,
+      35.9
+     ],
+     [
+      "Mobile phone app or text message",
+      40.8,
+      36.6
+     ],
+     [
+      "Ad on search results pages (like on Google, Yahoo or Bing)",
+      39.6,
+      35.8
+     ],
+     [
+      "Streaming TV advertising (such as Hulu, Pluto TV or YouTube TV)",
+      39.5,
+      36.7
+     ],
+     [
+      "Ad that plays before or during the video you want to watch",
+      35.0,
+      31.1
+     ],
+     [
+      "Online display ads (banners and pop-up ads)",
+      34.2,
+      30.0
+     ],
+     [
+      "Text link ad on a website",
+      30.8,
+      27.3
+     ],
+     [
+      "Television (traditional, including cable or satellite subscription)",
+      35.9,
+      34.7
+     ],
+     [
+      "Emailed ad or newsletter",
+      31.3,
+      28.6
+     ],
+     [
+      "Ad on a podcast",
+      25.5,
+      22.7
+     ],
+     [
+      "Ads/Coupons in your mailbox",
+      30.3,
+      29.9
+     ],
+     [
+      "Newspaper (print, online, mobile or tablet)",
+      24.9,
+      23.5
+     ],
+     [
+      "Advertising circulars in your mailbox or inserted in the newspaper",
+      27.3,
+      27.2
+     ],
+     [
+      "Radio (over-the-air, online, mobile or tablet)",
+      25.9,
+      25.5
+     ],
+     [
+      "Outdoor ad/sign/billboard/transit",
+      24.2,
+      23.6
+     ],
+     [
+      "Ads at movie theater",
+      22.6,
+      21.5
+     ],
+     [
+      "Magazine (print, online, mobile or on tablet)",
+      22.5,
+      21.5
+     ]
+    ]
+   },
+   "apparel": {
+    "short": "Online First Shoppers",
+    "audience": "online-first shoppers",
+    "rows": [
+     [
+      "Ad on a social network",
+      40.3,
+      35.9
+     ],
+     [
+      "Mobile phone app or text message",
+      40.8,
+      36.6
+     ],
+     [
+      "Ad on search results pages (like on Google, Yahoo or Bing)",
+      39.6,
+      35.8
+     ],
+     [
+      "Streaming TV advertising (such as Hulu, Pluto TV or YouTube TV)",
+      39.5,
+      36.7
+     ],
+     [
+      "Ad that plays before or during the video you want to watch",
+      35.0,
+      31.1
+     ],
+     [
+      "Online display ads (banners and pop-up ads)",
+      34.2,
+      30.0
+     ],
+     [
+      "Text link ad on a website",
+      30.8,
+      27.3
+     ],
+     [
+      "Television (traditional, including cable or satellite subscription)",
+      35.9,
+      34.7
+     ],
+     [
+      "Emailed ad or newsletter",
+      31.3,
+      28.6
+     ],
+     [
+      "Ad on a podcast",
+      25.5,
+      22.7
+     ],
+     [
+      "Ads/Coupons in your mailbox",
+      30.3,
+      29.9
+     ],
+     [
+      "Newspaper (print, online, mobile or tablet)",
+      24.9,
+      23.5
+     ],
+     [
+      "Advertising circulars in your mailbox or inserted in the newspaper",
+      27.3,
+      27.2
+     ],
+     [
+      "Radio (over-the-air, online, mobile or tablet)",
+      25.9,
+      25.5
+     ],
+     [
+      "Outdoor ad/sign/billboard/transit",
+      24.2,
+      23.6
+     ],
+     [
+      "Ads at movie theater",
+      22.6,
+      21.5
+     ],
+     [
+      "Magazine (print, online, mobile or on tablet)",
+      22.5,
+      21.5
+     ]
+    ]
+   },
+   "home": {
+    "short": "Online First Shoppers",
+    "audience": "online-first shoppers",
+    "rows": [
+     [
+      "Ad on a social network",
+      40.3,
+      35.9
+     ],
+     [
+      "Mobile phone app or text message",
+      40.8,
+      36.6
+     ],
+     [
+      "Ad on search results pages (like on Google, Yahoo or Bing)",
+      39.6,
+      35.8
+     ],
+     [
+      "Streaming TV advertising (such as Hulu, Pluto TV or YouTube TV)",
+      39.5,
+      36.7
+     ],
+     [
+      "Ad that plays before or during the video you want to watch",
+      35.0,
+      31.1
+     ],
+     [
+      "Online display ads (banners and pop-up ads)",
+      34.2,
+      30.0
+     ],
+     [
+      "Text link ad on a website",
+      30.8,
+      27.3
+     ],
+     [
+      "Television (traditional, including cable or satellite subscription)",
+      35.9,
+      34.7
+     ],
+     [
+      "Emailed ad or newsletter",
+      31.3,
+      28.6
+     ],
+     [
+      "Ad on a podcast",
+      25.5,
+      22.7
+     ],
+     [
+      "Ads/Coupons in your mailbox",
+      30.3,
+      29.9
+     ],
+     [
+      "Newspaper (print, online, mobile or tablet)",
+      24.9,
+      23.5
+     ],
+     [
+      "Advertising circulars in your mailbox or inserted in the newspaper",
+      27.3,
+      27.2
+     ],
+     [
+      "Radio (over-the-air, online, mobile or tablet)",
+      25.9,
+      25.5
+     ],
+     [
+      "Outdoor ad/sign/billboard/transit",
+      24.2,
+      23.6
+     ],
+     [
+      "Ads at movie theater",
+      22.6,
+      21.5
+     ],
+     [
+      "Magazine (print, online, mobile or on tablet)",
+      22.5,
+      21.5
+     ]
+    ]
+   },
+   "pets": {
+    "short": "Online First Shoppers",
+    "audience": "online-first shoppers",
+    "rows": [
+     [
+      "Ad on a social network",
+      40.3,
+      35.9
+     ],
+     [
+      "Mobile phone app or text message",
+      40.8,
+      36.6
+     ],
+     [
+      "Ad on search results pages (like on Google, Yahoo or Bing)",
+      39.6,
+      35.8
+     ],
+     [
+      "Streaming TV advertising (such as Hulu, Pluto TV or YouTube TV)",
+      39.5,
+      36.7
+     ],
+     [
+      "Ad that plays before or during the video you want to watch",
+      35.0,
+      31.1
+     ],
+     [
+      "Online display ads (banners and pop-up ads)",
+      34.2,
+      30.0
+     ],
+     [
+      "Text link ad on a website",
+      30.8,
+      27.3
+     ],
+     [
+      "Television (traditional, including cable or satellite subscription)",
+      35.9,
+      34.7
+     ],
+     [
+      "Emailed ad or newsletter",
+      31.3,
+      28.6
+     ],
+     [
+      "Ad on a podcast",
+      25.5,
+      22.7
+     ],
+     [
+      "Ads/Coupons in your mailbox",
+      30.3,
+      29.9
+     ],
+     [
+      "Newspaper (print, online, mobile or tablet)",
+      24.9,
+      23.5
+     ],
+     [
+      "Advertising circulars in your mailbox or inserted in the newspaper",
+      27.3,
+      27.2
+     ],
+     [
+      "Radio (over-the-air, online, mobile or tablet)",
+      25.9,
+      25.5
+     ],
+     [
+      "Outdoor ad/sign/billboard/transit",
+      24.2,
+      23.6
+     ],
+     [
+      "Ads at movie theater",
+      22.6,
+      21.5
+     ],
+     [
+      "Magazine (print, online, mobile or on tablet)",
+      22.5,
+      21.5
+     ]
+    ]
+   },
+   "sports": {
+    "short": "Online First Shoppers",
+    "audience": "online-first shoppers",
+    "rows": [
+     [
+      "Ad on a social network",
+      40.3,
+      35.9
+     ],
+     [
+      "Mobile phone app or text message",
+      40.8,
+      36.6
+     ],
+     [
+      "Ad on search results pages (like on Google, Yahoo or Bing)",
+      39.6,
+      35.8
+     ],
+     [
+      "Streaming TV advertising (such as Hulu, Pluto TV or YouTube TV)",
+      39.5,
+      36.7
+     ],
+     [
+      "Ad that plays before or during the video you want to watch",
+      35.0,
+      31.1
+     ],
+     [
+      "Online display ads (banners and pop-up ads)",
+      34.2,
+      30.0
+     ],
+     [
+      "Text link ad on a website",
+      30.8,
+      27.3
+     ],
+     [
+      "Television (traditional, including cable or satellite subscription)",
+      35.9,
+      34.7
+     ],
+     [
+      "Emailed ad or newsletter",
+      31.3,
+      28.6
+     ],
+     [
+      "Ad on a podcast",
+      25.5,
+      22.7
+     ],
+     [
+      "Ads/Coupons in your mailbox",
+      30.3,
+      29.9
+     ],
+     [
+      "Newspaper (print, online, mobile or tablet)",
+      24.9,
+      23.5
+     ],
+     [
+      "Advertising circulars in your mailbox or inserted in the newspaper",
+      27.3,
+      27.2
+     ],
+     [
+      "Radio (over-the-air, online, mobile or tablet)",
+      25.9,
+      25.5
+     ],
+     [
+      "Outdoor ad/sign/billboard/transit",
+      24.2,
+      23.6
+     ],
+     [
+      "Ads at movie theater",
+      22.6,
+      21.5
+     ],
+     [
+      "Magazine (print, online, mobile or on tablet)",
+      22.5,
+      21.5
+     ]
+    ]
+   },
+   "electronics": {
+    "short": "Online First Shoppers",
+    "audience": "online-first shoppers",
+    "rows": [
+     [
+      "Ad on a social network",
+      40.3,
+      35.9
+     ],
+     [
+      "Mobile phone app or text message",
+      40.8,
+      36.6
+     ],
+     [
+      "Ad on search results pages (like on Google, Yahoo or Bing)",
+      39.6,
+      35.8
+     ],
+     [
+      "Streaming TV advertising (such as Hulu, Pluto TV or YouTube TV)",
+      39.5,
+      36.7
+     ],
+     [
+      "Ad that plays before or during the video you want to watch",
+      35.0,
+      31.1
+     ],
+     [
+      "Online display ads (banners and pop-up ads)",
+      34.2,
+      30.0
+     ],
+     [
+      "Text link ad on a website",
+      30.8,
+      27.3
+     ],
+     [
+      "Television (traditional, including cable or satellite subscription)",
+      35.9,
+      34.7
+     ],
+     [
+      "Emailed ad or newsletter",
+      31.3,
+      28.6
+     ],
+     [
+      "Ad on a podcast",
+      25.5,
+      22.7
+     ],
+     [
+      "Ads/Coupons in your mailbox",
+      30.3,
+      29.9
+     ],
+     [
+      "Newspaper (print, online, mobile or tablet)",
+      24.9,
+      23.5
+     ],
+     [
+      "Advertising circulars in your mailbox or inserted in the newspaper",
+      27.3,
+      27.2
+     ],
+     [
+      "Radio (over-the-air, online, mobile or tablet)",
+      25.9,
+      25.5
+     ],
+     [
+      "Outdoor ad/sign/billboard/transit",
+      24.2,
+      23.6
+     ],
+     [
+      "Ads at movie theater",
+      22.6,
+      21.5
+     ],
+     [
+      "Magazine (print, online, mobile or on tablet)",
+      22.5,
+      21.5
+     ]
+    ]
+   },
+   "beauty": {
     "short": "Online First Shoppers",
     "audience": "online-first shoppers",
     "rows": [

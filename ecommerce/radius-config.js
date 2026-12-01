@@ -16,6 +16,12 @@ window.ADTAXI_RADIUS = {
   profileLabel: "Target audience",
   profiles: [
     { id: "any", label: "Online-first shoppers", note: "Adults 25–44: online-first shoppers over-index at ages 25–44 (+15%), among households with no children and none planned (+16%), in cities (+18%), among renters (+12%) and at $150K+ income (+12%); gender is about even (AudienceSCAN 2026). An online seller isn't tied to a store, so a large radius or a custom list of top ZIPs usually fits best.", sel: { age: ["25_34", "35_44"] } },
+    { id: "apparel", label: "Apparel and shoes", note: "Women 25–54: women's shoe buyers are 52% more likely to be women and over-index among parents (123) and ages 35–54 (Scarborough 2026), blended with the online-first profile (ages 25–44, AudienceSCAN 2026).", sel: { gender: ["f"], age: ["25_34", "35_44", "45_54"] } },
+    { id: "home", label: "Home and furniture", note: "Adults 18–44 with household income of $100K or more: furniture buyers over-index at $100K+ (118–139) and ages 18–34 (112–116) (Scarborough 2026).", sel: { age: ["18_24", "25_34", "35_44"], income5: ["100_150", "150p"] } },
+    { id: "pets", label: "Pet supplies", note: "Adults 25–54: pet supply shoppers over-index at ages 35–64, among parents (111) and homeowners (106) (Scarborough 2026); online-first shoppers skew 25–44.", sel: { age: ["25_34", "35_44", "45_54"] } },
+    { id: "sports", label: "Sporting goods", note: "Adults 25–54 in households with children: sports equipment buyers over-index among parents (157), at $250K+ income (182), among men (130) and at ages 35–44 (138) (Scarborough 2026).", sel: { age: ["25_34", "35_44", "45_54"], kids: true } },
+    { id: "electronics", label: "Electronics and computers", note: "Men 25–54 with household income of $100K or more: consumer electronics buyers over-index at $250K+ (142) and among men (119) (Scarborough 2026).", sel: { gender: ["m"], age: ["25_34", "35_44", "45_54"], income5: ["100_150", "150p"] } },
+    { id: "beauty", label: "Beauty and personal care", note: "Women 25–54: people who look up apparel and beauty ideas online are 40% more likely to be women, over-index among renters (112) and peak at ages 45–54 (118) (Scarborough 2026).", sel: { gender: ["f"], age: ["25_34", "35_44", "45_54"] } },
     { id: "any-affluent", label: "Online-first shoppers, $100K+", note: "Adults 25–44 with household income of $100K or more: the higher-spending part of the online-first audience (+12% at $150K+, AudienceSCAN 2026).", sel: { age: ["25_34", "35_44"], income5: ["100_150", "150p"] } }
   ],
   methodology: [

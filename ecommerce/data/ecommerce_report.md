@@ -13,8 +13,11 @@ Built 2026-12-01. Result: **PASSED**
 | EASI spending matched to DMAs | PASS | 210 of 210 |
 | EASI spending matched to metros | PASS | 387 of 387 |
 | EASI online-category total, DMAs vs. EASI's own total | PASS | 98.7% of EASI's $561.6B |
-| DMA scores within 0–100 | PASS | 0 out of range; 210 scores computed, 0 not computed (missing input) |
-| Metro scores within 0–100 | PASS | 0 out of range; 387 scores computed, 0 not computed (missing input) |
+| DMA scores within 0–100 | PASS | 0 out of range; 1,470 scores computed, 0 not computed (missing input) |
+| Metro scores within 0–100 | PASS | 0 out of range; 2,709 scores computed, 0 not computed (missing input) |
+| Consumer Demand weights (out of about 20) | INFO | any: density 3, a2544_share 3, nokids_share 3, rent_share 2, inc150_share 2; apparel: density 3, a2544_share 3, nokids_share 3, rent_share 2, inc150_share 2, female_share 4, kids_share 3, a3554_share 1; home: density 3, a2544_share 3, nokids_share 3, rent_share 2, inc150_share 5, a1834_share 2, kids_share 2; pets: density 3, a2544_share 3, nokids_share 3, rent_share 2, inc150_share 2, a3554_share 3, kids_share 2, own_share 2, female_share 2; sports: density 3, a2544_share 3, nokids_share 3, rent_share 2, inc150_share 4, kids_share 2, male_share 1, a3554_share 1, own_share 1; electronics: density 3, a2544_share 4, nokids_share 3, rent_share 2, inc150_share 6, male_share 3; beauty: density 3, a2544_share 3, nokids_share 3, rent_share 5, inc150_share 2, female_share 4, a3554_share 1 |
+| Lines rank DMAs differently (rank correlation with any category) | INFO | apparel 0.98; home 0.99; pets 0.98; sports 0.98; electronics 0.99; beauty 0.98 |
+| U.S. female share | PASS | 51.0% (expected 49%–53%) |
 | U.S. own share | PASS | 65.2% (expected 58%–72%) |
 | U.S. kids share | PASS | 29.5% (expected 22%–36%) |
 | U.S. inc150 share | PASS | 23.0% (expected 12%–30%) |
@@ -22,4 +25,4 @@ Built 2026-12-01. Result: **PASSED**
 | U.S. a2544 share | PASS | 34.4% (expected 30%–40%) |
 | EASI online-category spending vs. $150K+ share across DMAs | INFO | correlation 0.80 |
 | Counties built from ZIPs | PASS | 3,144 counties (2,400 with 10,000+ residents are ranked) |
-| County scores within 0–100 | PASS | 0 out of range; 2,400 scores computed |
+| County scores within 0–100 | PASS | 0 out of range; 16,800 scores computed |

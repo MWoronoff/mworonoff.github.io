@@ -167,7 +167,8 @@
       affordable: ["apartment-rental-management"], student: ["apartment-rental-management"], senior: ["senior-living-care"] },
     "restaurants": { qsr: ["restaurants-quick-serve"], fastcasual: ["restaurants-fast-casual"], pizza: ["pizza-restaurants-delivery"],
       full: ["restaurants-full-service"], catering: ["catering-chef-meal-prep"] },
-    "ecommerce": { any: ["ecommerce-retailers"] },
+    "ecommerce": { any: ["ecommerce-retailers"], apparel: ["ecommerce-retailers"], home: ["ecommerce-retailers"], pets: ["ecommerce-retailers"],
+      sports: ["ecommerce-retailers"], electronics: ["ecommerce-retailers"], beauty: ["ecommerce-retailers"] },
     "furniture-analyzer": { any: ["furniture-stores"], living: ["furniture-stores"], bedroom: ["furniture-stores"], mattress: ["bedding-mattress-stores"],
       dining: ["furniture-stores"], outdoor: ["furniture-stores"], baby: ["furniture-stores"] },
     "healthcare": { primary: ["medical-clinics"], hospital: ["medical-clinics"], urgent: ["urgent-care-centers"], pharmacy: ["drugstores-pharmacies"],
@@ -186,7 +187,8 @@
   }
   // Button wording where the category name reads better singular ("New Car report", not "New Cars report").
   var REPORT_LABELS = { auto: { newcar: "New Car", newtruck: "New Truck and SUV", usedcar: "Used Car", usedtruck: "Used Truck and SUV" },
-    ecommerce: { any: "E-commerce Retailers" },
+    ecommerce: { any: "E-commerce Retailers", apparel: "E-commerce Retailers", home: "E-commerce Retailers", pets: "E-commerce Retailers",
+      sports: "E-commerce Retailers", electronics: "E-commerce Retailers", beauty: "E-commerce Retailers" },
     travel: { hotels: "Hotels & Lodging", resorts: "Resorts", cruises: "Cruise Ships", casinos: "Casinos", tours: "Tour Operators", cvb: "Convention & Visitors Bureaus" } };
   function analyzerFolder() { return (location.pathname.split("/").filter(Boolean)[0] || "").toLowerCase(); }
   function categoryReports(sub) {
@@ -1247,7 +1249,7 @@
     }
     if (window.AdtaxiRadius) go();
     else {
-      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261201e";   // version tag: browsers fetch the new file after an update
+      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261201f";   // version tag: browsers fetch the new file after an update
       sc.onload = go; sc.onerror = function () { self.showError("The radius tool didn't load. Refresh the page and try again."); };
       document.head.appendChild(sc);
     }

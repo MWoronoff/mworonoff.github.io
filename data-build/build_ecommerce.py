@@ -1,6 +1,6 @@
 """Builds the Ecommerce Market Analyzer data (Market Potential Scores) into ecommerce/data/.
 
-Shows online retailers where their likely customers are, for one line to start: online-first shoppers (any category).
+Shows online retailers where their likely customers are: online-first shoppers (any category) and six product lines.
 Runs offline from files already in this repo (no downloads):
   - shared/audience/zip_audience*.json: Census ACS 2020-2024 by ZIP (households, ages, income, children, owners)
   - data-build/master/zip_acs.csv.gz: Census ACS B28002, households with a broadband internet subscription
@@ -8,7 +8,8 @@ Runs offline from files already in this repo (no downloads):
   - data-build/sources/easi_ecommerce_spend_dma.csv / _metro.csv: EASI 2025 household spending on seven categories
     often bought online: apparel and services, furniture, pets, sports and exercise equipment, computers, cosmetics,
     and stereos and speakers
-Customer profile (which Census measures drive Consumer Demand): 2026 AudienceSCAN Online First Shoppers. See DEMAND.
+Customer profiles (which Census measures drive Consumer Demand): 2026 AudienceSCAN Online First Shoppers for every line,
+blended with each line's 2026 Scarborough USA+ buyer profile (60% online-first, 40% category buyers). See SUBCATS.
 
 An online seller's competitors aren't local, so the score has no local-competition part. Online Readiness takes its
 place: the share of households with a broadband internet subscription (higher scores higher).
@@ -36,17 +37,54 @@ PALM_SPRINGS, RIVERSIDE_METRO = "804", "40140"
 
 # AudienceSCAN 2026, Online First Shoppers (12.6% of U.S. adults) vs. all U.S. adults:
 #   urban +18%, ages 25-44 +15%, no children and none planned +16%, renters +12%, income $150K+ +12%; gender about even
+ONLINE = {"density": 1.5, "a2544_share": 1.5, "nokids_share": 1.5, "rent_share": 1, "inc150_share": 1}
+ONLINE_SHARE = 0.6   # product lines: 60% online-first profile, 40% the line's buyer profile
+# Scarborough USA+ 2026 buyer profiles (index vs. all adults; only differences of about 10 points or more are used):
+#   Sports equipment bought: men 130, ages 35-44 138 / 45-54 117, parents 157, $250K+ 182 / $100-250K 139, owners 115
+#   Other consumer electronics bought: men 119, $250K+ 142 / $100-250K 123, ages 25-54 105-108
+#   Women's shoes bought (apparel): women 152, parents 123, ages 35-54 109-110
+#   Pet supply store shopped: ages 35-64 107-113, parents 111, women 106, owners 106, apartment 79
+#   Furniture bought: $250K+ 139 / $100-250K 118, ages 18-34 112-116, parents 116, under $35K 68
+#   Used internet for apparel/beauty ideas: women 140, renters 112, apartment 109, ages 45-54 118
+CATEGORY = {
+    "apparel":     {"female_share": 1.5, "kids_share": 1, "a3554_share": 0.5},
+    "home":        {"inc150_share": 1.5, "a1834_share": 1, "kids_share": 1},
+    "pets":        {"a3554_share": 1, "kids_share": 0.5, "own_share": 0.5, "female_share": 0.5},
+    "sports":      {"kids_share": 1.5, "inc150_share": 1.5, "male_share": 1, "a3554_share": 1, "own_share": 1},
+    "electronics": {"male_share": 1, "inc150_share": 1.5, "a2544_share": 0.5},
+    "beauty":      {"female_share": 1.5, "rent_share": 1, "a3554_share": 0.5},
+}
+
+
+def blend(cat):
+    """Integer weights (each measure's count out of about 20), so the page's ZIP re-ranking can list them as repeats."""
+    if not cat: return {k: int(round(w * 2)) for k, w in ONLINE.items()}
+    on, ca = sum(ONLINE.values()), sum(cat.values())
+    w = {}
+    for k, v in ONLINE.items(): w[k] = w.get(k, 0) + v / on * ONLINE_SHARE
+    for k, v in cat.items(): w[k] = w.get(k, 0) + v / ca * (1 - ONLINE_SHARE)
+    return {k: int(round(v * 20)) for k, v in w.items() if round(v * 20) > 0}
+
+
 SUBCATS = [
-    {"id": "any", "label": "Online-first shoppers (any category)",
-     "easi": ["apparel", "furniture", "pets", "sports", "computers", "beauty", "audio"],
-     "demand": {"density": 1.5, "a2544_share": 1.5, "nokids_share": 1.5, "rent_share": 1, "inc150_share": 1}},
+    {"id": "any", "label": "Online-first shoppers (any category)", "easi": ["apparel", "furniture", "pets", "sports", "computers", "beauty", "audio"], "demand": blend(None)},
+    {"id": "apparel", "label": "Apparel and shoes", "easi": ["apparel"], "demand": blend(CATEGORY["apparel"])},
+    {"id": "home", "label": "Home and furniture", "easi": ["furniture"], "demand": blend(CATEGORY["home"])},
+    {"id": "pets", "label": "Pet supplies", "easi": ["pets"], "demand": blend(CATEGORY["pets"])},
+    {"id": "sports", "label": "Sporting goods", "easi": ["sports"], "demand": blend(CATEGORY["sports"])},
+    {"id": "electronics", "label": "Electronics and computers", "easi": ["computers", "audio"], "demand": blend(CATEGORY["electronics"])},
+    {"id": "beauty", "label": "Beauty and personal care", "easi": ["beauty"], "demand": blend(CATEGORY["beauty"])},
 ]
 DEMAND_LABELS = {"density": "Households per square mile", "a2544_share": "Share of adults 25-44",
                  "nokids_share": "Share of households without children", "rent_share": "Renter share",
-                 "inc150_share": "Share of households earning $150K+"}
-COUNTS = ["population", "households", "adults", "owners", "renters", "hh_kids", "a25_44", "inc75", "inc150", "bband"]
+                 "inc150_share": "Share of households earning $150K+", "kids_share": "Share of households with children",
+                 "own_share": "Homeowner share", "female_share": "Women's share of adults", "male_share": "Men's share of adults",
+                 "a3554_share": "Share of adults 35-54", "a1834_share": "Share of adults 18-34"}
+COUNTS = ["population", "households", "adults", "owners", "renters", "hh_kids", "a25_44", "inc75", "inc150", "bband", "women", "men"]
 RATE_PARTS = {"own_share": ("owners", "hh_tot"), "rent_share": ("renters", "hh_tot"), "kids_share": ("hh_kids", "hh_tot"),
               "nokids_share": ("hh_nokids", "hh_tot"), "a2544_share": ("a25_44", "adults18"),
+              "female_share": ("women", "adults18"), "male_share": ("men", "adults18"), "a3554_share": ("a35_54", "adults18"),
+              "a1834_share": ("a18_34", "adults18"),
               "inc75_share": ("inc75", "inc_tot"), "inc150_share": ("inc150", "inc_tot"), "bband_share": ("bband", "bb_tot")}
 RATES = list(RATE_PARTS)
 
@@ -83,15 +121,19 @@ def main():
 
     aud = json.load(open(os.path.join(ROOT, "shared", "audience", "zip_audience.json")))
     main_cols = ["adults18", "hh_kids", "hh_tot", "inc_tot", "inc_75_100", "inc_100_150", "inc_150_200", "inc_200p", "own_tot",
-                 "m25_34", "m35_44", "f25_34", "f35_44"]
+                 "m18_24", "m25_34", "m35_44", "m45_54", "m55p", "f18_24", "f25_34", "f35_44", "f45_54", "f55p"]
     acs = load_audience("zip_audience.json", main_cols)
     acs["inc75"] = acs[["inc_75_100", "inc_100_150", "inc_150_200", "inc_200p"]].sum(axis=1, min_count=4)
     acs["inc150"] = acs[["inc_150_200", "inc_200p"]].sum(axis=1, min_count=2)
     acs["a25_44"] = acs[["m25_34", "m35_44", "f25_34", "f35_44"]].sum(axis=1, min_count=4)
+    acs["a35_54"] = acs[["m35_44", "m45_54", "f35_44", "f45_54"]].sum(axis=1, min_count=4)
+    acs["a18_34"] = acs[["m18_24", "m25_34", "f18_24", "f25_34"]].sum(axis=1, min_count=4)
+    acs["men"] = acs[["m18_24", "m25_34", "m35_44", "m45_54", "m55p"]].sum(axis=1, min_count=5)
+    acs["women"] = acs[["f18_24", "f25_34", "f35_44", "f45_54", "f55p"]].sum(axis=1, min_count=5)
     acs = acs.rename(columns={"own_tot": "owners"})
     acs["renters"] = (acs.hh_tot - acs.owners).clip(lower=0)
     acs["hh_nokids"] = (acs.hh_tot - acs.hh_kids).clip(lower=0)
-    z = z.merge(acs[["zip", "adults18", "hh_kids", "hh_nokids", "hh_tot", "inc_tot", "inc75", "inc150", "owners", "renters", "a25_44"]], on="zip", how="left")
+    z = z.merge(acs[["zip", "adults18", "hh_kids", "hh_nokids", "hh_tot", "inc_tot", "inc75", "inc150", "owners", "renters", "a25_44", "a35_54", "a18_34", "men", "women"]], on="zip", how="left")
     bb = pd.read_csv(os.path.join(MASTER, "zip_acs.csv.gz"), dtype={"zip": str}, usecols=["zip", "B28002_E001", "B28002_E004"])
     bb = bb.drop_duplicates("zip").set_index("zip")
     z["bb_tot"] = z.zip.map(pd.to_numeric(bb.B28002_E001, errors="coerce"))
@@ -103,7 +145,7 @@ def main():
     rep.append(("Land area matched (Deluxe, square miles)", "PASS" if z.land.notna().mean() > 0.9 else "FAIL", f"{z.land.notna().mean():.1%} of ZIPs"))
 
     SUM_COLS = ["population", "households", "adults18", "owners", "renters", "hh_kids", "hh_nokids", "hh_tot", "inc_tot", "inc75", "inc150",
-                "a25_44", "bband", "bb_tot"]
+                "a25_44", "a35_54", "a18_34", "men", "women", "bband", "bb_tot"]
 
     def agg(g):
         r = {c: g[c].sum(min_count=1) for c in SUM_COLS}
@@ -191,7 +233,10 @@ def main():
         sc = df[[f"score@{s['id']}" for s in SUBCATS]]
         bad = int(((sc < 0) | (sc > 100)).sum().sum())
         rep.append((f"{name} scores within 0–100", "PASS" if bad == 0 else "FAIL", f"{bad} out of range; {int(sc.notna().sum().sum()):,} scores computed, {int(sc.isna().sum().sum()):,} not computed (missing input)"))
-    for k, lo, hi in (("own_share", .58, .72), ("kids_share", .22, .36), ("inc150_share", .12, .30), ("bband_share", .80, .95), ("a2544_share", .30, .40)):
+    rep.append(("Consumer Demand weights (out of about 20)", "INFO", "; ".join(f"{x['id']}: " + ", ".join(f"{k} {v}" for k, v in x["demand"].items()) for x in SUBCATS)))
+    cor = dma[[f"score@{x['id']}" for x in SUBCATS]].rank().corr()
+    rep.append(("Lines rank DMAs differently (rank correlation with any category)", "INFO", "; ".join(f"{x['id']} {cor.loc['score@any', 'score@' + x['id']]:.2f}" for x in SUBCATS[1:])))
+    for k, lo, hi in (("female_share", .49, .53), ("own_share", .58, .72), ("kids_share", .22, .36), ("inc150_share", .12, .30), ("bband_share", .80, .95), ("a2544_share", .30, .40)):
         v_ = us[k].iloc[0]
         rep.append((f"U.S. {k.replace('_', ' ')}", "PASS" if lo <= v_ <= hi else "FAIL", f"{v_:.1%} (expected {lo:.0%}–{hi:.0%})"))
     corr = dma[["easi_hh@any", "inc150_share"]].corr().iloc[0, 1]
