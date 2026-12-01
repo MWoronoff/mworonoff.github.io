@@ -145,7 +145,12 @@
     "cruise-ships": ["Cruise Ships", "Albany TV market"],
     "casinos": ["Casinos", "Albany TV market"],
     "tour-operators": ["Tour Operators", "Albany TV market"],
-    "convention-visitors-bureaus": ["Convention and Visitors Bureaus", "Albany TV market"]
+    "convention-visitors-bureaus": ["Convention and Visitors Bureaus", "Albany TV market"],
+    "restaurants-quick-serve": ["Restaurants (Quick-Serve)", "Albany-Schenectady-Troy TV market"],
+    "restaurants-fast-casual": ["Restaurants (Fast-Casual)", "Albany-Schenectady-Troy TV market"],
+    "pizza-restaurants-delivery": ["Pizza Restaurants/Delivery", "Albany-Schenectady-Troy TV market"],
+    "restaurants-full-service": ["Restaurants (Full-Service)", "Albany-Schenectady-Troy TV market"],
+    "catering-chef-meal-prep": ["Catering/Chef Services/Meal Prep Services", "Albany-Schenectady-Troy TV market"]
   };
   var CATEGORY_REPORTS = {
     "auto": { newcar: ["auto-dealerships"], newtruck: ["auto-dealerships"], usedcar: ["used-car-dealers"], usedtruck: ["used-car-dealers"] },
@@ -159,6 +164,8 @@
       graduate: ["colleges-universities"], adult: ["colleges-universities"] },
     "apartment-analyzer": { all: ["apartment-rental-management"], luxury: ["apartment-rental-management"], mid: ["apartment-rental-management"],
       affordable: ["apartment-rental-management"], student: ["apartment-rental-management"], senior: ["senior-living-care"] },
+    "restaurants": { qsr: ["restaurants-quick-serve"], fastcasual: ["restaurants-fast-casual"], pizza: ["pizza-restaurants-delivery"],
+      full: ["restaurants-full-service"], catering: ["catering-chef-meal-prep"] },
     "furniture-analyzer": { any: ["furniture-stores"], living: ["furniture-stores"], bedroom: ["furniture-stores"], mattress: ["bedding-mattress-stores"],
       dining: ["furniture-stores"], outdoor: ["furniture-stores"], baby: ["furniture-stores"] },
     "healthcare": { primary: ["medical-clinics"], hospital: ["medical-clinics"], urgent: ["urgent-care-centers"], pharmacy: ["drugstores-pharmacies"],
@@ -1237,7 +1244,7 @@
     }
     if (window.AdtaxiRadius) go();
     else {
-      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261201b";   // version tag: browsers fetch the new file after an update
+      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261201c";   // version tag: browsers fetch the new file after an update
       sc.onload = go; sc.onerror = function () { self.showError("The radius tool didn't load. Refresh the page and try again."); };
       document.head.appendChild(sc);
     }

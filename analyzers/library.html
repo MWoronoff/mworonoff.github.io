@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=3"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261201b";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261201c";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>From the Research Library</title>
 <meta name="robots" content="noindex">
@@ -221,7 +221,12 @@
     "cruise-ships": ["Cruise Ships", "Albany TV market"],
     "casinos": ["Casinos", "Albany TV market"],
     "tour-operators": ["Tour Operators", "Albany TV market"],
-    "convention-visitors-bureaus": ["Convention and Visitors Bureaus", "Albany TV market"]
+    "convention-visitors-bureaus": ["Convention and Visitors Bureaus", "Albany TV market"],
+    "restaurants-quick-serve": ["Restaurants (Quick-Serve)", "Albany-Schenectady-Troy TV market"],
+    "restaurants-fast-casual": ["Restaurants (Fast-Casual)", "Albany-Schenectady-Troy TV market"],
+    "pizza-restaurants-delivery": ["Pizza Restaurants/Delivery", "Albany-Schenectady-Troy TV market"],
+    "restaurants-full-service": ["Restaurants (Full-Service)", "Albany-Schenectady-Troy TV market"],
+    "catering-chef-meal-prep": ["Catering/Chef Services/Meal Prep Services", "Albany-Schenectady-Troy TV market"]
   };
   // Same order as the hub's category tiles. slides: file prefix in shared/slides; reports: files in /reports/
   var CATS = [
@@ -243,7 +248,9 @@
     { id: "auto", name: "Auto", path: "/auto/", slides: "auto", slideName: "Automotive",
       reports: ["auto-dealerships", "used-car-dealers"] },
     { id: "travel", name: "Travel", path: "/travel/", slides: "travel", slideName: "Travel",
-      reports: ["hotels-lodging", "resorts", "cruise-ships", "casinos", "tour-operators", "convention-visitors-bureaus"] }
+      reports: ["hotels-lodging", "resorts", "cruise-ships", "casinos", "tour-operators", "convention-visitors-bureaus"] },
+    { id: "restaurants", name: "Restaurants", path: "/restaurants/", slides: null,
+      reports: ["restaurants-quick-serve", "restaurants-fast-casual", "pizza-restaurants-delivery", "restaurants-full-service", "catering-chef-meal-prep"] }
   ];
   var PLATFORMS = [
     { id: "streaming-tv", name: "Streaming TV", line: "Who streams TV and video, and how often" },

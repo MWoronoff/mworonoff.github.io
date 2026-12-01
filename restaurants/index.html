@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/shared/gate.js?v=3"></script>
+<script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
+(function(){var V="20261201c";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurant Market Analyzer</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../shared/adtaxi-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../shared/vendor/leaflet-1.9.4/leaflet.css">
+<link rel="stylesheet" href="../shared/engine.css?v=20261201c">
+<link rel="stylesheet" href="../shared/depth.css?v=20261119a">
+</head>
+<body>
+<div id="app"><p class="az-loading">Loading the Restaurant Market Analyzer…</p></div>
+<script src="../shared/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script src="../shared/vendor/topojson-client-3.1.0.min.js"></script>
+<script src="../shared/engine.js?v=20261201c"></script>
+<script src="radius-config.js?v=20261201c"></script>
+<script>
+AdtaxiAnalyzer.start({
+ "title": "Restaurant Market Analyzer",
+ "subtitle": "Where restaurants' likely customers are: Market Potential Scores for DMAs, metros, counties and ZIPs across five restaurant lines, to focus ad dollars on the highest-potential geographies.",
+ "logo": "../shared/adtaxi-logo.svg",
+ "exportName": "restaurants",
+ "links": [
+  {
+   "label": "Home",
+   "url": "../analyzers/"
+  }
+ ],
+ "radiusDefault": 10,
+ "radiusProfiles": true,
+ "defaultLevel": "us",
+ "usMapLevel": "dma",
+ "drill": true,
+ "zipScore": {
+  "weights": {
+   "demand": 0.4,
+   "spend": 0.15
+  },
+  "subs": {
+   "qsr": {
+    "demand": [
+     "kids_share",
+     "kids_share",
+     "hh_kids",
+     "a35_54",
+     "density"
+    ],
+    "spend": "inc75_share"
+   },
+   "fastcasual": {
+    "demand": [
+     "inc150_share",
+     "inc150_share",
+     "inc150_share",
+     "inc150_share",
+     "own_share",
+     "own_share",
+     "kids_share",
+     "kids_share",
+     "sfd_share"
+    ],
+    "spend": "inc75_share"
+   },
+   "pizza": {
+    "demand": [
+     "kids_share",
+     "kids_share",
+     "kids_share",
+     "kids_share",
+     "hh_kids",
+     "hh_kids",
+     "a25_54",
+     "a25_54",
+     "density",
+     "density",
+     "density"
+    ],
+    "spend": "inc75_share"
+   },
+   "full": {
+    "demand": [
+     "inc150_share",
+     "inc150_share",
+     "inc150_share",
+     "inc150_share",
+     "own_share",
+     "own_share",
+     "kids_share",
+     "kids_share",
+     "households",
+     "households",
+     "sfd_share"
+    ],
+    "spend": "inc75_share"
+   },
+   "catering": {
+    "demand": [
+     "inc150_share",
+     "inc150_share",
+     "inc150_share",
+     "inc150_share",
+     "inc75_share",
+     "inc75_share",
+     "own_share",
+     "own_share",
+     "kids_share",
+     "kids_share",
+     "sfd_share"
+    ],
+    "spend": "inc75_share"
+   }
+  },
+  "note": "A measure listed more than once counts that many times in Consumer Demand (its weight); matches data-build/build_restaurants.py."
+ },
+ "levels": {
+  "us": {
+   "label": "U.S.",
+   "data": "data/us.json"
+  },
+  "dma": {
+   "label": "DMA",
+   "data": "data/dma.json",
+   "geo": "../shared/geo/dma.topo.json",
+   "idField": "dma_code"
+  },
+  "metro": {
+   "label": "Metro",
+   "data": "data/metro.json",
+   "geo": "../shared/geo/metro.topo.json",
+   "idField": "cbsa_code"
+  },
+  "county": {
+   "label": "County",
+   "data": "data/county.json",
+   "geo": "../shared/geo/county.topo.json",
+   "idField": "fips"
+  },
+  "uszip": {
+   "label": "ZIP",
+   "data": "data/zip_us.json",
+   "points": true
+  },
+  "zip": {
+   "label": "ZIPs in market",
+   "data": "data/zip/{level}/{id}.json",
+   "geo": "../shared/geo/zip/{level}/{id}.json",
+   "idField": "zip"
+  }
+ },
+ "statesGeo": "../shared/geo/states.topo.json",
+ "subcategoryLabel": "Restaurant line",
+ "subcategories": [
+  {
+   "id": "qsr",
+   "label": "Quick-service (QSR)"
+  },
+  {
+   "id": "fastcasual",
+   "label": "Fast casual"
+  },
+  {
+   "id": "pizza",
+   "label": "Pizza and delivery"
+  },
+  {
+   "id": "full",
+   "label": "Full-service (casual and family)"
+  },
+  {
+   "id": "catering",
+   "label": "Catering"
+  }
+ ],
+ "measures": [
+  {
+   "key": "score",
+   "label": "Market Potential Score",
+   "short": "Score",
+   "format": "score",
+   "perSub": true,
+   "levels": [
+    "dma",
+    "metro",
+    "county",
+    "zip"
+   ],
+   "help": "0–100. Consumer Demand 40%, Category Spending 25%, Spending Power 15%, Competition 20%, each a percentile among markets at the same level. The total is then scaled so the strongest market at each level scores 100 and the weakest 0. ZIPs use Demand and Spending Power only. Counties have no Category Spending; under 10,000 residents aren't ranked."
+  },
+  {
+   "key": "demand",
+   "label": "Consumer Demand",
+   "short": "Demand",
+   "format": "score",
+   "perSub": true,
+   "levels": [
+    "dma",
+    "metro",
+    "county",
+    "zip"
+   ],
+   "help": "Weighted average of the percentiles for this line's customer measures, set from its AudienceSCAN customer profile (see How scores work)."
+  },
+  {
+   "key": "category",
+   "label": "Category Spending",
+   "short": "Category $",
+   "format": "score",
+   "perSub": true,
+   "levels": [
+    "dma",
+    "metro"
+   ],
+   "help": "Average of the percentiles for EASI household spending on this line (fast food, full-service restaurants or catered affairs), per household and in total."
+  },
+  {
+   "key": "spend",
+   "label": "Spending Power",
+   "short": "Spend",
+   "format": "score",
+   "perSub": true,
+   "levels": [
+    "dma",
+    "metro",
+    "county",
+    "zip"
+   ],
+   "help": "Percentile of the share of households earning $75K or more."
+  },
+  {
+   "key": "comp",
+   "label": "Competition",
+   "short": "Compete",
+   "format": "score",
+   "perSub": true,
+   "levels": [
+    "dma",
+    "metro",
+    "county"
+   ],
+   "help": "Percentile of this line's competitors per 10,000 households, reversed: fewer competing restaurants scores higher, since each ad dollar faces less competition."
+  },
+  {
+   "key": "density",
+   "label": "Households per square mile",
+   "short": "HH/sq mi",
+   "format": "int",
+   "help": "Households divided by land area. Denser markets put more customers within a short drive or delivery radius."
+  },
+  {
+   "key": "under",
+   "label": "Underserved",
+   "short": "Underserved",
+   "format": "text",
+   "perSub": true,
+   "levels": [
+    "dma",
+    "metro",
+    "county",
+    "zip"
+   ],
+   "help": "Strong customer demand (70th percentile or higher) but few competing restaurants of this type per household (30th percentile or lower). Shown, not scored."
+  },
+  {
+   "key": "easi_hh",
+   "label": "Spending per household (EASI)",
+   "short": "$/HH",
+   "format": "money",
+   "perSub": true,
+   "levels": [
+    "us",
+    "dma",
+    "metro"
+   ],
+   "hideWhenUnavailable": true,
+   "help": "EASI 2025 annual household spending on this line: fast food (QSR, fast casual, pizza), full-service restaurants, or catered affairs."
+  },
+  {
+   "key": "easi_idx",
+   "label": "Spending index vs. U.S.",
+   "short": "Spend idx",
+   "format": "index",
+   "perSub": true,
+   "levels": [
+    "us",
+    "dma",
+    "metro"
+   ],
+   "hideWhenUnavailable": true,
+   "help": "Spending per household divided by the U.S. average, times 100. Above 100 means households here spend more on this kind of dining than average."
+  },
+  {
+   "key": "easi_total",
+   "label": "Total spending, est. annual",
+   "short": "Total $",
+   "format": "moneyM",
+   "perSub": true,
+   "levels": [
+    "us",
+    "dma",
+    "metro"
+   ],
+   "hideWhenUnavailable": true,
+   "help": "EASI spending per household times the households in this market: the size of the prize."
+  },
+  {
+   "key": "est",
+   "label": "Restaurants and caterers (all types)",
+   "short": "Restaurants",
+   "format": "int",
+   "help": "Full-service and limited-service restaurants, snack and coffee bars, and caterers (NAICS 722511, 722513, 722515, 722320). Census ZIP Code Business Patterns 2023; ZIP cells with fewer than 3 aren't published."
+  },
+  {
+   "key": "per10k",
+   "label": "Restaurants per 10,000 households",
+   "short": "Per 10K HH",
+   "format": "dec2"
+  },
+  {
+   "key": "linest",
+   "label": "Competitors for this line",
+   "short": "Competitors",
+   "format": "int",
+   "perSub": true,
+   "help": "Restaurants that compete for this line's customers: limited-service (NAICS 722513) for fast casual and pizza, plus snack and coffee bars (722515) for quick-service; full-service restaurants (722511); caterers (722320). Census ZIP Code Business Patterns 2023."
+  },
+  {
+   "key": "lineper",
+   "label": "Competitors per 10,000 households",
+   "short": "Comp./10K HH",
+   "format": "dec2",
+   "perSub": true
+  },
+  {
+   "key": "population",
+   "label": "Population",
+   "short": "Pop.",
+   "format": "int"
+  },
+  {
+   "key": "households",
+   "label": "Households",
+   "short": "HH",
+   "format": "int"
+  },
+  {
+   "key": "owners",
+   "label": "Homeowner households",
+   "short": "Owners",
+   "format": "int"
+  },
+  {
+   "key": "own_share",
+   "label": "Homeownership rate",
+   "short": "Own %",
+   "format": "pct"
+  },
+  {
+   "key": "kids_share",
+   "label": "Share of households with children",
+   "short": "Kids %",
+   "format": "pct",
+   "subs": null
+  },
+  {
+   "key": "hh_kids",
+   "label": "Households with children (count)",
+   "short": "HH w/ kids",
+   "format": "int"
+  },
+  {
+   "key": "sfd_share",
+   "label": "Share of owner homes that are single-family detached",
+   "short": "SFD %",
+   "format": "pct",
+   "help": "Suburban signal: restaurant and takeout customers and party hosts over-index in the suburbs (AudienceSCAN)."
+  },
+  {
+   "key": "inc75_share",
+   "label": "Households earning $75K+",
+   "short": "$75K+",
+   "format": "pct"
+  },
+  {
+   "key": "a35_54",
+   "label": "Adults 35–54",
+   "short": "35–54",
+   "format": "int",
+   "help": "Fast food customers over-index at ages 35–54 (AudienceSCAN)."
+  },
+  {
+   "key": "a25_54",
+   "label": "Adults 25–54",
+   "short": "25–54",
+   "format": "int",
+   "help": "Pizza pick-up and delivery customers over-index at ages 25–54 (AudienceSCAN)."
+  },
+  {
+   "key": "inc150_share",
+   "label": "Households earning $150K+",
+   "short": "$150K+",
+   "format": "pct",
+   "help": "Restaurant and takeout customers and party hosts over-index most here (+38–39%, AudienceSCAN)."
+  },
+  {
+   "key": "away_share",
+   "label": "Eating out, share of all food spending",
+   "short": "Eat-out %",
+   "format": "pct",
+   "levels": [
+    "us",
+    "dma",
+    "metro"
+   ],
+   "hideWhenUnavailable": true,
+   "help": "EASI food away from home divided by all food spending."
+  }
+ ],
+ "rankBy": [
+  "score",
+  "easi_total",
+  "density"
+ ],
+ "defaultRank": "score",
+ "components": [
+  "demand",
+  "category",
+  "spend",
+  "comp"
+ ],
+ "detailMeasures": [
+  "easi_hh",
+  "easi_idx",
+  "easi_total",
+  "away_share",
+  "density",
+  "est",
+  "per10k",
+  "linest",
+  "lineper",
+  "under",
+  "population",
+  "households",
+  "hh_kids",
+  "kids_share",
+  "a35_54",
+  "a25_54",
+  "owners",
+  "own_share",
+  "sfd_share",
+  "inc75_share",
+  "inc150_share"
+ ],
+ "tableColumns": [
+  "score",
+  "easi_idx",
+  "easi_total",
+  "kids_share",
+  "inc150_share",
+  "density",
+  "under"
+ ],
+ "methodology": [
+  {
+   "title": "Market Potential Score",
+   "body": [
+    "Where are a restaurant's likely customers, and which geographies deserve the most ad dollars?",
+    "Score = 40% Consumer Demand + 25% Category Spending + 15% Spending Power + 20% Competition. Each part is a percentile (0–100) against markets at the same level. The total is then scaled so the strongest market at each level scores 100 and the weakest 0 (a market’s ZIPs: its best ZIP is 100); rankings don’t change. Counties rank without Category Spending (no county EASI); ZIPs use Consumer Demand and Spending Power only. No score is shown when a part has no data."
+   ]
+  },
+  {
+   "title": "Consumer Demand",
+   "body": [
+    "Census measures picked and weighted from each line's 2026 AudienceSCAN customer profile (differences vs. all U.S. adults), averaged as percentiles.",
+    "Quick-service: share of households with children (double weight; fast food customers +18–35% for children 2–17), households with children, adults 35–54 (+12–14%) and households per square mile (urban +9%). Income and homeownership are about average, so they're left out.",
+    "Fast casual: share of households earning $150K+ (double weight; restaurant and takeout customers +38%), homeownership (+11%), households with children (+28–34% for ages 10–15) and single-family homes (suburban +8%).",
+    "Pizza and delivery: share of households with children (double weight; +40–47%), households with children, adults 25–54 (+18–31%) and households per square mile (urban +20%, weighted 1.5).",
+    "Full-service: the fast casual measures plus households, since full-service draws from the same restaurant and takeout customers.",
+    "Catering: share of households earning $150K+ (double weight; party hosts +39%) and $75K+ (+16%), homeownership (+13%), households with children (+24–32%) and single-family homes (suburban +8%)."
+   ]
+  },
+  {
+   "title": "Category Spending",
+   "body": "EASI 2025 household spending, per household and in total: fast food for quick-service, fast casual and pizza; full-service restaurants for full-service; catered affairs for catering. DMAs and metros only; Palm Springs uses the Riverside–San Bernardino metro's rate."
+  },
+  {
+   "title": "Spending Power",
+   "body": "Share of households earning $75K+ (Census ACS)."
+  },
+  {
+   "title": "Competition",
+   "body": "This line's competitors per 10,000 households, reversed: fewer scores higher. Census ZIP Code Business Patterns 2023: limited-service restaurants (NAICS 722513) for fast casual and pizza; plus snack and coffee bars (722515) for quick-service, which AdMall includes in quick-serve; full-service restaurants (722511); caterers (722320). Census doesn't split limited-service by format, so quick-service, fast casual and pizza share most of one count."
+  },
+  {
+   "title": "Underserved",
+   "body": "Strong customer demand (70th percentile+) with few competing restaurants of this type per household (30th percentile or lower). Shown, not scored."
+  },
+  {
+   "title": "Restaurants on the map",
+   "body": "Circles sized by all restaurants and caterers in each market or ZIP (Census Business Patterns). Counts by area, not addresses. ZIPs with fewer than 3 show no circle."
+  },
+  {
+   "title": "Households per square mile",
+   "body": "Households divided by land area (Deluxe). Part of Consumer Demand for quick-service and pizza, where customers skew urban."
+  },
+  {
+   "title": "Finding markets",
+   "body": "Start with the U.S. totals and the DMAs ranked under them. Look inside a DMA to rank its metros, counties and ZIPs within that market; look inside a metro for its counties and ZIPs, or a county for its ZIPs. The breadcrumb above the map steps back. Tick DMAs and choose Rank metros in these DMAs to rank the metros, counties and ZIPs across all of them. Metros that reach past a DMA's edge are marked Partly outside. Tick boxes in any list (DMAs, metros, counties or ZIPs) to build one combined trade area; each ZIP is counted once. ZIPs are ranked on Consumer Demand and Spending Power. ZIPs under 500 residents, or mostly group quarters, are shown but not ranked."
+  },
+  {
+   "title": "Advertising response",
+   "body": [
+    "Trade area view only, after the area is chosen: the percent of the target group and of all U.S. adults who acted on an ad in each of 17 media in the past 30 days (AudienceSCAN 2026). Rates cover everyone in each group, not just media users, and measure response, not reach. National data, the same for every market.",
+    "Target groups: fast food customers (Quick-service), restaurant or takeout customers (Fast casual and Full-service), pizza pick-up or delivery customers (Pizza and delivery) and party hosts and attendees (Catering).",
+    "\"Vs. average\" is a percent difference: 52.0% vs. 36.7% is 42% more likely, not 15 points."
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "label": "Census ZIP Code Business Patterns 2023",
+   "url": "https://www.census.gov/programs-surveys/cbp.html"
+  },
+  {
+   "label": "2026 AudienceSCAN® study (customer profiles and advertising response)"
+  },
+  {
+   "label": "Census American Community Survey 5-year"
+  },
+  {
+   "label": "EASI Demographics 2025 (household spending on food away from home)"
+  },
+  {
+   "label": "Deluxe ZIP file (Q4 2025)"
+  },
+  {
+   "label": "ZIP-level DMA list",
+   "url": "https://github.com/BritCrit/dma_county_zip"
+  }
+ ],
+ "sourcesNote": "Restaurant spending: EASI. Restaurants: Census Business Patterns. Customer measures and income: Census ACS. Customer profiles and ad response: AudienceSCAN 2026. Population, households and land area: Deluxe.",
+ "pointLayer": {
+  "key": "est",
+  "label": "Show restaurants",
+  "unit": "restaurants and caterers",
+  "legend": "Circle size = restaurants and caterers in the area",
+  "zipNote": "Census doesn't publish ZIPs with fewer than 3."
+ },
+ "adResponse": {
+  "title": "How {aud} respond to advertising",
+  "source": "2026 AudienceSCAN® study",
+  "note": "National survey data: the percent who saw or heard an ad of each type that led them to take action in the past 30 days. Percentages are based on all U.S. adults and on everyone in the target group, not on users of each medium. Each restaurant line uses its own target group; fast casual and full-service share one. \"Vs. average\" is how much more likely the target group is to have responded than all U.S. adults (a percent difference, not percentage points). The same national figures apply to every market.",
+  "subs": {
+   "qsr": {
+    "short": "Fast Food Customers",
+    "audience": "fast food customers",
+    "rows": [
+     [
+      "Streaming TV advertising (such as Hulu, Pluto TV or YouTube TV)",
+      44.3,
+      36.7
+     ],
+     [
+      "Ad on a social network",
+      42.1,
+      35.9
+     ],
+     [
+      "Ad on search results pages (like on Google, Yahoo or Bing)",
+      41.9,
+      35.8
+     ],
+     [
+      "Television (traditional, including cable or satellite subscription)",
+      40.9,
+      34.7
+     ],
+     [
+      "Mobile phone app or text message",
+      42.3,
+      36.6
+     ],
+     [
+      "Ad that plays before or during the video you want to watch",
+      36.6,
+      31.1
+     ],
+     [
+      "Online display ads (banners and pop-up ads)",
+      35.6,
+      30.0
+     ],
+     [
+      "Text link ad on a website",
+      31.5,
+      27.3
+     ],
+     [
+      "Ads/Coupons in your mailbox",
+      33.1,
+      29.9
+     ],
+     [
+      "Emailed ad or newsletter",
+      32.1,
+      28.6
+     ],
+     [
+      "Radio (over-the-air, online, mobile or tablet)",
+      29.2,
+      25.5
+     ],
+     [
+      "Outdoor ad/sign/billboard/transit",
+      27.3,
+      23.6
+     ],
+     [
+      "Newspaper (print, online, mobile or tablet)",
+      27.0,
+      23.5
+     ],
+     [
+      "Advertising circulars in your mailbox or inserted in the newspaper",
+      30.2,
+      27.2
+     ],
+     [
+      "Ad on a podcast",
+      26.0,
+      22.7
+     ],
+     [
+      "Ads at movie theater",
+      25.0,
+      21.5
+     ],
+     [
+      "Magazine (print, online, mobile or on tablet)",
+      23.7,
+      21.5
+     ]
+    ]
+   },
+   "fastcasual": {
+    "short": "Restaurant or Takeout Customers",
+    "audience": "restaurant or takeout customers",
+    "rows": [
+     [
+      "Ad on a social network",
+      43.3,
+      35.9
+     ],
+     [
+      "Ad on search results pages (like on Google, Yahoo or Bing)",
+      42.7,
+      35.8
+     ],
+     [
+      "Streaming TV advertising (such as Hulu, Pluto TV or YouTube TV)",
+      42.5,
+      36.7
+     ],
+     [
+      "Online display ads (banners and pop-up ads)",
+      35.6,
+      30.0
+     ],
+     [
+      "Emailed ad or newsletter",
+      34.3,
+      28.6
+     ],
+     [
+      "Television (traditional, including cable or satellite subscription)",
+      39.4,
+      34.7
+     ],
+     [
+      "Ads/Coupons in your mailbox",
+      35.2,
+      29.9
+     ],
+     [
+      "Ad that plays before or during the video you want to watch",
+      36.1,
+      31.1
+     ],
+     [
+      "Mobile phone app or text message",
+      40.2,
+      36.6
+     ],
+     [
+      "Text link ad on a website",
+      31.6,
+      27.3
+     ],
+     [
+      "Advertising circulars in your mailbox or inserted in the newspaper",
+      31.5,
+      27.2
+     ],
+     [
+      "Newspaper (print, online, mobile or tablet)",
+      27.1,
+      23.5
+     ],
+     [
+      "Radio (over-the-air, online, mobile or tablet)",
+      28.8,
+      25.5
+     ],
+     [
+      "Ad on a podcast",
+      26.0,
+      22.7
+     ],
+     [
+      "Outdoor ad/sign/billboard/transit",
+      26.8,
+      23.6
+     ],
+     [
+      "Ads at movie theater",
+      24.9,
+      21.5
+     ],
+     [
+      "Magazine (print, online, mobile or on tablet)",
+      24.7,
+      21.5
+     ]
+    ]
+   },
+   "pizza": {
+    "short": "Pizza Pick-Up or Delivery Customers",
+    "audience": "pizza pick-up or delivery customers",
+    "rows": [
+     [
+      "Streaming TV advertising (such as Hulu, Pluto TV or YouTube TV)",
+      52.0,
+      36.7
+     ],
+     [
+      "Ad on search results pages (like on Google, Yahoo or Bing)",
+      48.9,
+      35.8
+     ],
+     [
+      "Ad on a social network",
+      48.9,
+      35.9
+     ],
+     [
+      "Online display ads (banners and pop-up ads)",
+      43.3,
+      30.0
+     ],
+     [
+      "Mobile phone app or text message",
+      49.0,
+      36.6
+     ],
+     [
+      "Ad that plays before or during the video you want to watch",
+      43.8,
+      31.1
+     ],
+     [
+      "Television (traditional, including cable or satellite subscription)",
+      45.3,
+      34.7
+     ],
+     [
+      "Radio (over-the-air, online, mobile or tablet)",
+      35.6,
+      25.5
+     ],
+     [
+      "Text link ad on a website",
+      37.3,
+      27.3
+     ],
+     [
+      "Ads at movie theater",
+      31.2,
+      21.5
+     ],
+     [
+      "Ad on a podcast",
+      31.8,
+      22.7
+     ],
+     [
+      "Emailed ad or newsletter",
+      37.5,
+      28.6
+     ],
+     [
+      "Ads/Coupons in your mailbox",
+      38.3,
+      29.9
+     ],
+     [
+      "Outdoor ad/sign/billboard/transit",
+      31.8,
+      23.6
+     ],
+     [
+      "Newspaper (print, online, mobile or tablet)",
+      31.6,
+      23.5
+     ],
+     [
+      "Magazine (print, online, mobile or on tablet)",
+      29.5,
+      21.5
+     ],
+     [
+      "Advertising circulars in your mailbox or inserted in the newspaper",
+      34.9,
+      27.2
+     ]
+    ]
+   },
+   "full": {
+    "short": "Restaurant or Takeout Customers",
+    "audience": "restaurant or takeout customers",
+    "rows": [
+     [
+      "Ad on a social network",
+      43.3,
+      35.9
+     ],
+     [
+      "Ad on search results pages (like on Google, Yahoo or Bing)",
+      42.7,
+      35.8
+     ],
+     [
+      "Streaming TV advertising (such as Hulu, Pluto TV or YouTube TV)",
+      42.5,
+      36.7
+     ],
+     [
+      "Online display ads (banners and pop-up ads)",
+      35.6,
+      30.0
+     ],
+     [
+      "Emailed ad or newsletter",
+      34.3,
+      28.6
+     ],
+     [
+      "Television (traditional, including cable or satellite subscription)",
+      39.4,
+      34.7
+     ],
+     [
+      "Ads/Coupons in your mailbox",
+      35.2,
+      29.9
+     ],
+     [
+      "Ad that plays before or during the video you want to watch",
+      36.1,
+      31.1
+     ],
+     [
+      "Mobile phone app or text message",
+      40.2,
+      36.6
+     ],
+     [
+      "Text link ad on a website",
+      31.6,
+      27.3
+     ],
+     [
+      "Advertising circulars in your mailbox or inserted in the newspaper",
+      31.5,
+      27.2
+     ],
+     [
+      "Newspaper (print, online, mobile or tablet)",
+      27.1,
+      23.5
+     ],
+     [
+      "Radio (over-the-air, online, mobile or tablet)",
+      28.8,
+      25.5
+     ],
+     [
+      "Ad on a podcast",
+      26.0,
+      22.7
+     ],
+     [
+      "Outdoor ad/sign/billboard/transit",
+      26.8,
+      23.6
+     ],
+     [
+      "Ads at movie theater",
+      24.9,
+      21.5
+     ],
+     [
+      "Magazine (print, online, mobile or on tablet)",
+      24.7,
+      21.5
+     ]
+    ]
+   },
+   "catering": {
+    "short": "Party Hosts / Attendees",
+    "audience": "party hosts and attendees",
+    "rows": [
+     [
+      "Ad on a social network",
+      43.0,
+      35.9
+     ],
+     [
+      "Ad on search results pages (like on Google, Yahoo or Bing)",
+      40.7,
+      35.8
+     ],
+     [
+      "Streaming TV advertising (such as Hulu, Pluto TV or YouTube TV)",
+      41.2,
+      36.7
+     ],
+     [
+      "Mobile phone app or text message",
+      40.6,
+      36.6
+     ],
+     [
+      "Emailed ad or newsletter",
+      33.9,
+      28.6
+     ],
+     [
+      "Television (traditional, including cable or satellite subscription)",
+      39.0,
+      34.7
+     ],
+     [
+      "Advertising circulars in your mailbox or inserted in the newspaper",
+      32.6,
+      27.2
+     ],
+     [
+      "Online display ads (banners and pop-up ads)",
+      34.7,
+      30.0
+     ],
+     [
+      "Ad that plays before or during the video you want to watch",
+      35.5,
+      31.1
+     ],
+     [
+      "Ads/Coupons in your mailbox",
+      34.4,
+      29.9
+     ],
+     [
+      "Text link ad on a website",
+      31.0,
+      27.3
+     ],
+     [
+      "Newspaper (print, online, mobile or tablet)",
+      27.0,
+      23.5
+     ],
+     [
+      "Outdoor ad/sign/billboard/transit",
+      26.6,
+      23.6
+     ],
+     [
+      "Magazine (print, online, mobile or on tablet)",
+      24.8,
+      21.5
+     ],
+     [
+      "Ad on a podcast",
+      25.5,
+      22.7
+     ],
+     [
+      "Radio (over-the-air, online, mobile or tablet)",
+      27.1,
+      25.5
+     ],
+     [
+      "Ads at movie theater",
+      23.1,
+      21.5
+     ]
+    ]
+   }
+  }
+ },
+ "radius": true
+});
+</script>
+</body>
+</html>

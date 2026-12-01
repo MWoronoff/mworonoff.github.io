@@ -532,6 +532,10 @@
     // EMARKETER 2026: travel puts 61% of digital into search (the most of any industry); social is ~73% of its display
     travel:          { mod: { search: 1.3, social: 1.1, retarget: 1.2, display: 0.7, shopping: 0 },
                        note: "search first, since travel puts more of its digital budget into search than any other industry, plus social and retargeting through long booking windows." },
+    // AudienceSCAN 2026, restaurant customers' 30-day ad response vs. all adults: streaming TV +16–42%, search +17–37%, social +17–36%,
+    // mobile app or text +16–31% (pizza customers highest). Short, local, near-me decisions: search and social first; little retargeting.
+    restaurants:     { mod: { search: 1.3, social: 1.3, ctv: 1.1, dooh: 1.1, retarget: 0.8, shopping: 0 },
+                       note: "search and social first for near-me, same-day decisions, plus streaming TV, which restaurant customers (pizza most of all) respond to well above average." },
     // EMARKETER 2026, B2B advertisers (the closest measure for franchise recruiting): search 46% and social 45% of digital, video only 11%
     franchise:       { mod: { search: 1.2, social: 1.1, retarget: 1.2, youtube: 0.7, ctv: 0.7, dooh: 0.6, shopping: 0 },
                        note: "search, social and retargeting through a long decision, with less video, which B2B advertisers use sparingly." }

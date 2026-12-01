@@ -21,6 +21,7 @@ CATS = [  # (key used by the page, analyzer folder, score field)
     ("auto", "auto", "score@newtruck"),
     ("franchise", "franchise", "score@exec"),
     ("travel", "travel", "score@resorts"),
+    ("restaurants", "restaurants", "score@qsr"),
 ]
 
 def albers(lon, lat):

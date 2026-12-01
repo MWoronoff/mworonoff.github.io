@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=3"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261201b";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261201c";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Digital Media Mix Planner</title>
 <meta name="robots" content="noindex">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="../shared/engine.css?v=20261201b">
+<link rel="stylesheet" href="../shared/engine.css?v=20261201c">
 <style>
   .mm-main { max-width: 1240px; margin: 0 auto; padding: 22px 20px 40px; }
   .mm-draft { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; font-size: 13px; }
@@ -147,7 +147,7 @@
   <div class="mm-sheet" id="sheet" aria-live="polite"></div>
 </main>
 
-<script src="../shared/media-plan.js?v=20261121a"></script>
+<script src="../shared/media-plan.js?v=20261201c"></script>
 <script src="../shared/results.js?v=20261119a"></script>
 <script>
 /* =====================  SETTINGS (draft: edit here)  =====================
@@ -206,6 +206,18 @@ var CATEGORIES = [
     short: "travel", tuned: "search first, since travel puts more of its digital budget into search than any other industry, plus social and retargeting to stay in front of travelers through long booking windows.",
     market: "listings on online travel agencies such as Expedia and Booking.com, and Google Hotel Ads, are usually managed through the property's booking engine, outside this plan.",
     note: "National totals for all travel advertisers, including airlines, cruise lines and online travel agencies; local hotel, resort and attraction mixes vary." },
+  { id: "restaurants", label: "Restaurants", noun: "restaurant", heading: "How restaurants spend locally", local: true, noTotal: true, digital: 0.622, traditional: 0.378,
+    intro: "Local quick-service restaurant ad spend: how the budget splits by medium.",
+    media: [ { label: "Digital/online", share: 0.622, sub: "incl. search, social and mobile" }, { label: "TV, radio and outdoor", share: 0.226 }, { label: "Print", share: 0.152 } ],
+    facts: [ "Restaurants budget about 2.73% of sales for advertising, about $26,840 a year for an average location in the Albany–Schenectady–Troy market; pizza shops spend closer to 1%.",
+             "Quick-service restaurants' most-used channels: email 68.7%, social media 58.2%, mobile website 41.8%, mobile app 40.3% and SMS 20.9%.",
+             "Fridays and Saturdays are the busiest days and lunch the busiest daypart; Tuesday is usually the slowest day." ],
+    fine: "Quick-service mix for the Albany–Schenectady–Troy market (BIA); full-service restaurants and bars there put 64.5% into digital. Nationally, quick-service puts 61.5% into digital and 8.4% into broadcast TV.",
+    short: "restaurants", tuned: "search and social first for near-me, same-day decisions, plus streaming TV, which restaurant customers (pizza most of all) respond to well above average.",
+    market: "delivery-app placements (DoorDash, Uber Eats, Grubhub) and loyalty-app offers are bought through those platforms, outside this plan.",
+    footSrc: "BIA local ad spend via SalesFuel AdMall",
+    source: "SalesFuel AdMall: BIA local media spending, Albany–Schenectady–Troy TV market (quick-service restaurants); channel use: MoEngage, The State of Cross-Channel Marketing for QSRs (April 2025); busy days: RestaurantLife (March 2023)",
+    note: "One market's local mix; restaurant mixes vary by format and market." },
   { id: "legal", label: "Legal", noun: "law firm", heading: "How law firms spend", local: true, total: 9.3, digital: 4.675, traditional: 4.625,
     intro: "U.S. local law firm ad spend, 2026, and how the budget splits by medium.",
     media: [ { label: "Mobile", share: 0.2328, sub: "incl. search and social" }, { label: "Direct mail", share: 0.1908 }, { label: "Local TV", share: 0.1778, sub: "broadcast and station digital" }, { label: "Other", share: 0.1199, sub: "email, directories, OOH, magazines" }, { label: "PC/laptop", share: 0.1019, sub: "incl. search and display" }, { label: "Newspaper", share: 0.0689, sub: "print and digital" }, { label: "Radio", share: 0.0400, sub: "broadcast and streaming" }, { label: "CTV/streaming", share: 0.0370 }, { label: "Cable TV", share: 0.0310 } ],

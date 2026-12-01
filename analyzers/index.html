@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=3"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261201b";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261201c";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adtaxi Market Analyzers</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Adtaxi market analyzers: market potential for ten business categories, scored for every U.S. county, metro and ZIP code, plus ZIP radius, customer and TV planning tools.">
+<meta name="description" content="Adtaxi market analyzers: market potential for eleven business categories, scored for every U.S. county, metro and ZIP code, plus ZIP radius, customer and TV planning tools.">
 <link rel="icon" href="/shared/adtaxi-logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -591,7 +591,7 @@
           </svg></div>
           <div class="tool-body">
             <h3>Category Reports</h3>
-            <p>AdMall reports for 44 business types, from dentists and HVAC dealers to credit unions.</p>
+            <p>AdMall reports for 49 business types, from dentists and HVAC dealers to credit unions.</p>
             <div class="tool-actions"><select class="lib-pick" data-view="reports" aria-label="Category for reports"></select><a class="btn btn-navy" data-go="reports" href="/analyzers/library.html?view=reports">View reports</a></div>
           </div>
         </article>
@@ -661,7 +661,7 @@
 <script>
 (function () {
   var CATS = [["apartments", "Apartments"], ["auto", "Auto"], ["financial", "Financial"], ["furniture", "Furniture"], ["healthcare", "Healthcare"],
-              ["higher-ed", "Higher Education"], ["home-services", "Home Services"], ["legal", "Legal"], ["travel", "Travel"]];
+              ["higher-ed", "Higher Education"], ["home-services", "Home Services"], ["legal", "Legal"], ["restaurants", "Restaurants"], ["travel", "Travel"]];
   var PF = [["streaming-tv", "Streaming TV"], ["ctv", "Connected TV"], ["social", "Social"], ["search", "Search"], ["streaming-audio", "Streaming audio"], ["ecommerce", "Ecommerce"]];
   document.querySelectorAll(".lib-pick").forEach(function (sel) {
     var v = sel.getAttribute("data-view"), list = v === "digital" ? PF : CATS, go = document.querySelector('[data-go="' + v + '"]');
@@ -735,13 +735,13 @@
           <tbody>
             <tr><td>U.S. Census Bureau ACS</td><td>Population, age, income, education, households, housing and commuting for every ZIP and county</td><td>All analyzers and tools</td></tr>
             <tr><td>Deluxe ZIP database</td><td>235 demographic and household measures for 41,558 ZIP codes</td><td>All analyzers and tools (population and households)</td></tr>
-            <tr><td>EASI Demographics</td><td>Consumer spending by category: medical, legal, tuition, home repair, furniture, rent, retirement savings, vehicles</td><td>Category analyzers</td></tr>
+            <tr><td>EASI Demographics</td><td>Consumer spending by category: medical, legal, tuition, home repair, furniture, rent, retirement savings, vehicles, travel, eating out</td><td>Category analyzers</td></tr>
             <tr><td>Census Business Patterns</td><td>Competing businesses by ZIP and county</td><td>Category analyzers, Customer Analysis (CRM)</td></tr>
             <tr><td>CDC PLACES</td><td>Local health estimates such as hearing, dental and chronic conditions</td><td>Healthcare, Customer Analysis (CRM)</td></tr>
             <tr><td>IRS Statistics of Income</td><td>Household income and tax-return detail by ZIP</td><td>Financial, Franchise Development, Customer Analysis (CRM)</td></tr>
             <tr><td>HMDA mortgage data (FFIEC/CFPB)</td><td>Home purchase, refinance and home equity loans made in each ZIP</td><td>Financial</td></tr>
             <tr><td>FDIC Summary of Deposits and NCUA call reports</td><td>Bank and credit union branches and deposits</td><td>Financial</td></tr>
-            <tr><td>AdMall Local Account Intelligence</td><td>Category reports for 44 business types</td><td>Category report buttons, Research Library</td></tr>
+            <tr><td>AdMall Local Account Intelligence</td><td>Category reports for 49 business types</td><td>Category report buttons, Research Library</td></tr>
             <tr><td>AudienceSCAN</td><td>How each buyer group responds to different kinds of advertising</td><td>Category analyzers, radius tool</td></tr>
             <tr><td>Comscore Media Trend</td><td>Monthly visits to category websites</td><td>Timing tab</td></tr>
             <tr><td>Census Monthly Retail Trade, The Conference Board, University of Michigan, Federal Reserve Beige Book</td><td>Retail sales, consumer confidence and sentiment, and regional business conditions</td><td>Economic snapshot, Timing tab</td></tr>
@@ -796,6 +796,9 @@
     { key: "travel", name: "Travel", path: "/travel/", shown: "Resorts",
       desc: "Feeder markets for travel businesses: likely guests by household income, age, family stage and travel spending.",
       lines: "Hotels and lodging, resorts, cruises, casinos, tour operators, visitors bureaus" },
+    { key: "restaurants", name: "Restaurants", path: "/restaurants/", shown: "Quick-service (QSR)",
+      desc: "Diners by family stage, age, income, homeownership, density and spending on eating out.",
+      lines: "Quick-service (QSR), fast casual, pizza and delivery, full-service, catering" },
     { key: "franchise", name: "Franchise Development", chip: "Franchise", path: "/franchise/", shown: "Master franchise candidates", crm: false,
       desc: "Potential franchise owners by age, household income, management background, tax-return wealth signals and local businesses.",
       lines: "Master and multi-unit candidates, first-time franchise buyers" }
