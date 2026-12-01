@@ -45,14 +45,14 @@ ONLINE_SHARE = 0.6   # product lines: 60% online-first profile, 40% the line's b
 #   Women's shoes bought (apparel): women 152, parents 123, ages 35-54 109-110
 #   Pet supply store shopped: ages 35-64 107-113, parents 111, women 106, owners 106, apartment 79
 #   Furniture bought: $250K+ 139 / $100-250K 118, ages 18-34 112-116, parents 116, under $35K 68
-#   Used internet for apparel/beauty ideas: women 140, renters 112, apartment 109, ages 45-54 118
+#   Skincare products bought online, past 6 months: women 136, ages 35-44 121 / 45-54 115, parents 118, $100-250K 119 / $250K+ 114
 CATEGORY = {
     "apparel":     {"female_share": 1.5, "kids_share": 1, "a3554_share": 0.5},
     "home":        {"inc150_share": 1.5, "a1834_share": 1, "kids_share": 1},
     "pets":        {"a3554_share": 1, "kids_share": 0.5, "own_share": 0.5, "female_share": 0.5},
     "sports":      {"kids_share": 1.5, "inc150_share": 1.5, "male_share": 1, "a3554_share": 1, "own_share": 1},
     "electronics": {"male_share": 1, "inc150_share": 1.5, "a2544_share": 0.5},
-    "beauty":      {"female_share": 1.5, "rent_share": 1, "a3554_share": 0.5},
+    "beauty":      {"female_share": 1.5, "a3554_share": 1, "kids_share": 1, "inc150_share": 0.5},
 }
 
 
