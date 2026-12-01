@@ -51,5 +51,8 @@
     "us": 0.511
    }
   ]
- }
+ },
+ "visits": 45801382,
+ "visitsPerDailyVisitor": 1.25,
+ "uniquesPerDay": 1221370
 }

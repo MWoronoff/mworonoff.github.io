@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=2"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261127d";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261201a";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adtaxi Market Analyzers</title>
 <meta name="robots" content="noindex">
@@ -351,12 +351,14 @@
       // One entity: the unduplicated audience across MediaNews Group, Tribune Publishing and The San Diego Union-Tribune
       var gross = j.groups.reduce(function (a, g) { return a + (g.monthly || 0); }, 0);
       var uMonth = j.unduplicated > 0 ? j.unduplicated : gross, vMonth = j.views || 0;
-      var uDay = uMonth / days, vDay = vMonth / days;
+      // Daily uniques: readers come back several days a month, so monthly uniques ÷ 30 is too low. Estimate from comScore visits:
+      // visits ÷ 30 ÷ visits per daily visitor (1.25, assumed). Replace with comScore Average Daily Visitors when available.
+      var uDay = j.uniquesPerDay > 0 ? j.uniquesPerDay : uMonth / days, vDay = vMonth / days;
       var mMonth = j.minutes || 0, mDay = mMonth / days;
       document.getElementById("vis-umonth").textContent = "since 5 a.m. Eastern";
       document.getElementById("vis-vmonth").textContent = "\u00a0";   // kept blank so the numbers line up with Uniques today
       document.getElementById("vis-mmonth").textContent = "\u00a0";
-      document.getElementById("vis-foot").textContent = "Source: comScore 2026. Paced through the day; updates every few seconds. Gender and income show the audience mix (index: 100 = U.S. internet users).";
+      document.getElementById("vis-foot").textContent = "Source: comScore 2026. Paced through the day; updates every few seconds. Daily uniques estimated from comScore visits. Gender and income show the audience mix (index: 100 = U.S. internet users).";
       var elU = document.getElementById("vis-total"), elV = document.getElementById("vis-views");
       var elM = document.getElementById("vis-minutes"), nowBox = document.getElementById("vis-now");
       function stack(box, label) {
