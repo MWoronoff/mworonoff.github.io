@@ -14,35 +14,21 @@ function doGet() {
     .addMetaTag("viewport", "width=device-width, initial-scale=1");
 }
 
-// Called from the page: returns users and summary figures. Fails for anyone without access to the Sheet.
+// Called from the page: returns each visit and page view, so the page can filter by time period and visitor.
+// Fails for anyone without access to the Sheet.
 function getReport() {
   var ss = SpreadsheetApp.openById(SHEET_ID);
   var vs = ss.getSheetByName("Visits"), ps = ss.getSheetByName("Pages");
-  var visits = vs ? vs.getDataRange().getValues().slice(1) : [];
-  var pages = ps ? ps.getDataRange().getValues().slice(1) : [];
-  var users = {}, weeks = {}, top = {};
-  visits.forEach(function (r) {
-    var email = String(r[1] || "").toLowerCase(); if (!email) return;
-    var u = users[email] || (users[email] = { email: email, name: "", company: "", visits: 0, pages: 0, seconds: 0, first: null, last: null });
-    if (r[2]) u.name = String(r[2]); if (r[3]) u.company = String(r[3]);
-    u.visits += 1; u.pages += Number(r[6]) || 0; u.seconds += Number(r[7]) || 0;
-    var st = r[4] instanceof Date ? r[4] : null, la = r[5] instanceof Date ? r[5] : st;
-    if (st && (!u.first || st < u.first)) u.first = st;
-    if (la && (!u.last || la > u.last)) u.last = la;
-    if (st) { var wk = weekStart_(st); weeks[wk] = (weeks[wk] || 0) + 1; }
+  var iso = function (d) { return d instanceof Date ? d.toISOString() : null; };
+  var visits = (vs ? vs.getDataRange().getValues().slice(1) : []).filter(function (r) { return r[1] && r[4] instanceof Date; }).map(function (r) {
+    // [email, name, company, start, last activity, pages, seconds]
+    return [String(r[1]).toLowerCase(), String(r[2] || ""), String(r[3] || ""), iso(r[4]), iso(r[5]) || iso(r[4]), Number(r[6]) || 0, Number(r[7]) || 0];
   });
-  pages.forEach(function (r) { var p = pageName_(String(r[3] || "")); if (p) top[p] = (top[p] || 0) + 1; });
-  var list = Object.keys(users).map(function (k) {
-    var u = users[k];
-    u.first = u.first ? u.first.toISOString() : null; u.last = u.last ? u.last.toISOString() : null;
-    return u;
-  }).sort(function (a, b) { return (b.last || "").localeCompare(a.last || ""); });
-  return {
-    asOf: new Date().toISOString(),
-    users: list,
-    weeks: Object.keys(weeks).sort().map(function (k) { return [k, weeks[k]]; }),
-    pages: Object.keys(top).map(function (k) { return [k, top[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 10)
-  };
+  var views = (ps ? ps.getDataRange().getValues().slice(1) : []).filter(function (r) { return r[0] instanceof Date && r[2]; }).map(function (r) {
+    // [time, email, page name]
+    return [iso(r[0]), String(r[2]).toLowerCase(), pageName_(String(r[3] || ""))];
+  });
+  return { asOf: new Date().toISOString(), visits: visits, views: views };
 }
 
 function weekStart_(d) {
