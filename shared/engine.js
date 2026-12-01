@@ -33,18 +33,18 @@
   function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
 
   // Site view: "digital" (default) or "print" (Digital & Print: newspaper coverage on the map, lists, market details and
-  // trade area). ?view=print|digital sets it; the choice is remembered in this browser and carried in the page address.
+  // trade area). ?view=print|digital sets it; the choice holds for the rest of the visit (this tab) and is carried in the page address. Each new visit opens in Digital.
   var SHARED = ((document.currentScript && document.currentScript.src) || "../shared/engine.js").replace(/engine\.js[^/]*$/, "");
   var NEWS_FILE = SHARED + "media/newspapers.json";
   var AdtaxiView = window.AdtaxiView = window.AdtaxiView || {
     isPrint: function () {
       var q = /[?&]view=(print|digital)\b/.exec(location.search);
-      if (q) { try { localStorage.setItem("az-view", q[1]); } catch (e) {} return q[1] === "print"; }
-      try { return localStorage.getItem("az-view") === "print"; } catch (e) { return false; }
+      if (q) { try { sessionStorage.setItem("az-view", q[1]); } catch (e) {} return q[1] === "print"; }
+      try { return sessionStorage.getItem("az-view") === "print"; } catch (e) { return false; }
     },
     // Switch views: remember the choice and reload this page in the other view (the address keeps its #view details)
     set: function (v) {
-      try { localStorage.setItem("az-view", v); } catch (e) {}
+      try { sessionStorage.setItem("az-view", v); } catch (e) {}
       var u = new URL(location.href); u.searchParams.set("view", v); location.replace(u.toString());
     },
     // Keep ?view= in the address so a copied or shared link opens in the same view
@@ -1244,7 +1244,7 @@
     }
     if (window.AdtaxiRadius) go();
     else {
-      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261201c";   // version tag: browsers fetch the new file after an update
+      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261201d";   // version tag: browsers fetch the new file after an update
       sc.onload = go; sc.onerror = function () { self.showError("The radius tool didn't load. Refresh the page and try again."); };
       document.head.appendChild(sc);
     }

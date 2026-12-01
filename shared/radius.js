@@ -21,10 +21,10 @@
   var RzView = {
     isPrint: function () {
       var q = /[?&]view=(print|digital)\b/.exec(location.search);
-      if (q) { try { localStorage.setItem("az-view", q[1]); } catch (e) {} return q[1] === "print"; }
-      try { return localStorage.getItem("az-view") === "print"; } catch (e) { return false; }
+      if (q) { try { sessionStorage.setItem("az-view", q[1]); } catch (e) {} return q[1] === "print"; }
+      try { return sessionStorage.getItem("az-view") === "print"; } catch (e) { return false; }
     },
-    set: function (v) { try { localStorage.setItem("az-view", v); } catch (e) {} var u = new URL(location.href); u.searchParams.set("view", v); location.replace(u.toString()); },
+    set: function (v) { try { sessionStorage.setItem("az-view", v); } catch (e) {} var u = new URL(location.href); u.searchParams.set("view", v); location.replace(u.toString()); },
     mark: function (print) { try { var u = new URL(location.href); if (u.searchParams.get("view") !== (print ? "print" : "digital")) { u.searchParams.set("view", print ? "print" : "digital"); history.replaceState(history.state, "", u.toString()); } } catch (e) {} }
   };
   // Guided steps (numbered steps, one highlighted next field, allocation right after the results). Preview with ?guide=1;
@@ -1533,7 +1533,7 @@
     if (window.AdtaxiPlan) { done(); return; }
     if (loadPlan.waiting) { loadPlan.waiting.push(done); return; }
     loadPlan.waiting = [done];
-    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261201c";
+    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261201d";
     sc.onload = function () { var w = loadPlan.waiting; loadPlan.waiting = null; w.forEach(function (f) { f(); }); };
     sc.onerror = function () { loadPlan.waiting = null; };
     document.head.appendChild(sc);

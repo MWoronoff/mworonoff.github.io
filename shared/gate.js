@@ -46,9 +46,10 @@
     try { localStorage.setItem("az-visit", JSON.stringify(v)); } catch (e) {}
     return v.id;
   }
+  try { localStorage.removeItem("az-view"); } catch (e) {}   // the view used to be kept between visits; now each visit opens in Digital
   function viewMode() {
     var q = /[?&]view=(print|digital)\b/.exec(location.search);
-    try { return q ? q[1] : (localStorage.getItem("az-view") || "digital"); } catch (e) { return "digital"; }
+    try { return q ? q[1] : (sessionStorage.getItem("az-view") || "digital"); } catch (e) { return "digital"; }
   }
   function send(d) {
     if (!LOG_URL) return;
