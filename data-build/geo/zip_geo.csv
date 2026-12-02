@@ -37051,7 +37051,6 @@ zip,city,state,county,county_fips,cbsa_code,cbsa_name,cbsa_type,dma_code,dma_nam
 91746,La Puente,CA,LOS ANGELES,06037,31080,Los Angeles-Long Beach-Anaheim CA,Metro,803,LOS ANGELES,zip,False,28387,7106,34.043272,-117.995326
 91747,La Puente,CA,LOS ANGELES,06037,31080,Los Angeles-Long Beach-Anaheim CA,Metro,803,LOS ANGELES,zip,False,0,0,34.0203,-117.9487
 91748,Rowland Heights,CA,LOS ANGELES,06037,31080,Los Angeles-Long Beach-Anaheim CA,Metro,803,LOS ANGELES,zip,False,42463,13965,33.979848,-117.903167
-91749,La Puente,CA,LOS ANGELES,06037,31080,Los Angeles-Long Beach-Anaheim CA,Metro,803,LOS ANGELES,zip,False,0,0,34.0203,-117.9487
 91750,La Verne,CA,LOS ANGELES,06037,31080,Los Angeles-Long Beach-Anaheim CA,Metro,803,LOS ANGELES,zip,False,32692,12254,34.147762,-117.752063
 91752,Mira Loma,CA,RIVERSIDE,06065,40140,Riverside-San Bernardino-Ontario CA,Metro,803,LOS ANGELES,zip,False,37983,10593,33.989521,-117.531614
 91754,Monterey Park,CA,LOS ANGELES,06037,31080,Los Angeles-Long Beach-Anaheim CA,Metro,803,LOS ANGELES,zip,False,32248,11874,34.052575,-118.147786
@@ -37293,7 +37292,7 @@ zip,city,state,county,county_fips,cbsa_code,cbsa_name,cbsa_type,dma_code,dma_nam
 92239,Desert Center,CA,RIVERSIDE,06065,40140,Riverside-San Bernardino-Ontario CA,Metro,804,PALM SPRINGS,zip,False,144,57,33.753378,-115.44675
 92240,Desert Hot Springs,CA,RIVERSIDE,06065,40140,Riverside-San Bernardino-Ontario CA,Metro,804,PALM SPRINGS,zip,False,41615,14115,33.953914,-116.538468
 92241,Desert Hot Springs,CA,RIVERSIDE,06065,40140,Riverside-San Bernardino-Ontario CA,Metro,804,PALM SPRINGS,zip,False,8884,3959,33.857239,-116.334926
-92242,Earp,CA,SAN BERNARDINO,06071,40140,Riverside-San Bernardino-Ontario CA,Metro,803,LOS ANGELES,zip,False,1359,734,34.180686,-114.352744
+92242,Big River,CA,SAN BERNARDINO,06071,40140,Riverside-San Bernardino-Ontario CA,Metro,803,LOS ANGELES,zip,False,1359,734,34.180686,-114.352744
 92243,El Centro,CA,IMPERIAL,06025,20940,El Centro CA,Metro,771,YUMA-EL CENTRO,zip,False,49069,14260,32.770882,-115.602258
 92244,El Centro,CA,IMPERIAL,06025,20940,El Centro CA,Metro,771,YUMA-EL CENTRO,zip,False,0,0,32.7919,-115.5622
 92247,La Quinta,CA,RIVERSIDE,06065,40140,Riverside-San Bernardino-Ontario CA,Metro,804,PALM SPRINGS,zip,False,0,0,33.675703,-116.303988
