@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap");
 /* Adtaxi analyzer engine — shared styles for Healthcare, Legal and later Home Services. */
 :root {
   --navy: #0f2742;
@@ -856,3 +857,19 @@ details.az-sources.az-fold > summary { font-size: 14px; font-weight: 700; }
 .rz-ch-soon th, .rz-ch-soon td { color: #8a99a8; }
 .rz-ch-gross { border-top: 1px solid #ead9b5; }
 .rz-ch-gross b { font-size: 17px; }
+
+/* adtaxi.com look (Dec 2026): Poppins headings, white-then-mint titles, pill-shaped buttons and switches */
+.az-title h1, .az-detail h2, .az-table-head h2, .az-modal h2, .az-modal h3, .rz-filters-head h2, .az-ad-head h2, .az-sources h2,
+.az-panel h2, .az-panel h3, .az-sp-right h3, .az-tabs button { font-family: "Poppins", "Inter", "Segoe UI", Arial, sans-serif; letter-spacing: 0; }
+.az-title h1 { font-weight: 600; }
+.az-btn, a.az-btn { border-radius: 999px; padding-left: 16px; padding-right: 16px; }
+.rz-presets .az-btn { padding-left: 12px; padding-right: 12px; }
+.az-seg { border-radius: 999px; }
+.az-seg button:first-child { padding-left: 14px; }
+.az-seg button:last-child { padding-right: 14px; }
+@media (max-width: 760px) { .az-seg { border-radius: 12px; } }
+/* phones: title on top, the Digital | Digital & Print | Admin switch below it (it used to squeeze the title into a narrow column) */
+@media (max-width: 760px) {
+  .az-header-inner { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .az-header .az-viewswitch { max-width: 100%; }
+}
