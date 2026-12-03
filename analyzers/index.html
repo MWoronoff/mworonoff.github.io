@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=5"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261203p";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261203q";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adtaxi Market Analyzers</title>
 <meta name="robots" content="noindex">
@@ -40,7 +40,27 @@
   .brand img { width: 64px; height: 64px; }
   .brand span { font-family: var(--display); font-weight: 600; font-size: 20px; white-space: nowrap; }
   .bar nav { display: flex; gap: 22px; flex-wrap: nowrap; white-space: nowrap; }
-  .viewrow { display: flex; justify-content: flex-end; margin-top: -6px; padding-bottom: 6px; }
+  .viewrow { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 10px 20px; margin-top: -6px; padding-bottom: 6px; }
+  /* Site Activity (Digital & Print view): a live strip in the menu bar; "Audience mix" opens the bars in a panel under the menu */
+  #visits { display: none !important; }
+  .vstrip { display: none; align-items: center; color: #cfe0ee; font-size: 13px; background: rgba(255,255,255,.06); border: 1px solid rgba(207,224,238,.22); border-radius: 999px; padding: 5px 6px 5px 14px; white-space: nowrap; margin-right: auto; }
+  body.print-view .vstrip.ready { display: inline-flex; }
+  .vstrip .lbl { font-weight: 600; color: #fff; margin-right: 6px; display: inline-flex; align-items: center; gap: 8px; }
+  .vstrip .dot { width: 8px; height: 8px; border-radius: 50%; background: #3fd3b4; box-shadow: 0 0 0 4px rgba(63,211,180,.2); }
+  .vstrip .who { color: #9fb6cb; margin-right: 10px; }
+  @media (max-width: 1320px) { .vstrip .who { display: none; } }
+  .vstrip .k { padding: 0 11px; border-left: 1px solid rgba(207,224,238,.22); }
+  .vstrip .k b { color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; margin-left: 6px; }
+  .vstrip button { margin-left: 8px; font: inherit; font-size: 13px; font-weight: 600; color: #0c2138; background: #8fe0c9; border: 0; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  .vstrip button:hover { background: #a8ead7; }
+  .vpanel { background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 10px 24px rgba(15,39,66,.08); }
+  .vpanel[hidden] { display: none; }
+  .vpanel .wrap { padding-top: 18px; padding-bottom: 14px; }
+  .vpanel .vis-charts { border-top: 0; padding-top: 0; }
+  .vpanel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .vpanel-head h2 { margin: 0; font-size: 17px; color: var(--navy); font-family: var(--display); }
+  .vpanel-head button { font: inherit; font-size: 13px; font-weight: 600; border: 1px solid #c9d6e2; background: #fff; color: var(--navy); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  @media (max-width: 760px) { .vstrip { margin-right: 0; } .vstrip .who, .vstrip .k.v, .vstrip .k.m { display: none; } }
   .bar nav a { color: #cfe0ee; text-decoration: none; font-size: 14px; font-weight: 500; }
   .bar nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
   /* Site view switch: Digital | Digital & Print (same switch as in each analyzer) */
@@ -310,6 +330,11 @@
     </nav>
   </div>
   <div class="wrap viewrow">
+    <div class="vstrip" id="vstrip" aria-label="Site Activity: MediaNews Group, Tribune Publishing and The San Diego Union-Tribune">
+      <span class="lbl"><span class="dot" aria-hidden="true"></span>Site Activity</span><span class="who" title="MediaNews Group · Tribune Publishing · The San Diego Union-Tribune">MNG · Tribune · SDUT</span>
+      <span class="k">Uniques today<b id="vs-u">–</b></span><span class="k v">Views<b id="vs-v">–</b></span><span class="k m">Minutes<b id="vs-m">–</b></span>
+      <button type="button" id="vs-btn" aria-expanded="false" aria-controls="vpanel">Audience mix &#9662;</button>
+    </div>
     <div class="viewswitch" role="group" aria-label="Site view">
       <button type="button" data-view="digital" aria-pressed="true" title="Digital media only"><span aria-hidden="true">&#9634;</span>Digital</button>
       <button type="button" data-view="print" aria-pressed="false" title="Add newspaper coverage for the trade area"><span aria-hidden="true">&#128240;</span>Digital &amp; Print</button>
@@ -464,11 +489,26 @@
       if (!vDay) document.querySelector(".vis-side").hidden = true;
       if (!mDay) document.querySelector(".vis-min").hidden = true;
       document.getElementById("visits").hidden = false;
+      // Move the bars and source line into the panel under the menu, and mirror the three counts into the strip
+      var pw = document.querySelector("#vpanel .wrap"), charts = document.querySelector("#visits .vis-charts"), foot = document.getElementById("vis-foot");
+      if (pw && charts) { pw.appendChild(charts); if (foot) pw.appendChild(foot); }
+      var strip = document.getElementById("vstrip"), panel = document.getElementById("vpanel"), btn = document.getElementById("vs-btn");
+      strip.classList.add("ready");
+      if (!vDay) strip.querySelector(".k.v").hidden = true;
+      if (!mDay) strip.querySelector(".k.m").hidden = true;
+      var pairs = [["vs-u", "vis-total"], ["vs-v", "vis-views"], ["vs-m", "vis-minutes"]];
+      setInterval(function () { pairs.forEach(function (p) { var a = document.getElementById(p[1]), b = document.getElementById(p[0]); if (a && b && b.textContent !== a.textContent) b.textContent = a.textContent; }); }, 250);
+      function setOpen(o) { panel.hidden = !o; btn.setAttribute("aria-expanded", String(o)); btn.innerHTML = o ? "Audience mix &#9652;" : "Audience mix &#9662;"; }
+      btn.addEventListener("click", function () { setOpen(panel.hidden); });
+      document.getElementById("vs-close").addEventListener("click", function () { setOpen(false); btn.focus(); });
     }).catch(function () {});
   }
 })();
 </script>
 
+<div class="vpanel" id="vpanel" hidden><div class="wrap">
+  <div class="vpanel-head"><h2>Site Activity: who's visiting today</h2><button type="button" id="vs-close">Close</button></div>
+</div></div>
 <main>
 
   <section class="block" id="categories" aria-labelledby="cat-title">
