@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=5"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261203j";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261203m";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Auto Market Analyzer</title>
 <meta name="robots" content="noindex">
@@ -13,14 +13,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../shared/vendor/leaflet-1.9.4/leaflet.css">
-<link rel="stylesheet" href="../shared/engine.css?v=20261203j">
+<link rel="stylesheet" href="../shared/engine.css?v=20261203m">
 <link rel="stylesheet" href="../shared/depth.css?v=20261119a">
 </head>
 <body>
 <div id="app"><p class="az-loading">Loading the Auto Market Analyzer…</p></div>
 <script src="../shared/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script src="../shared/vendor/topojson-client-3.1.0.min.js"></script>
-<script src="../shared/engine.js?v=20261203j"></script>
+<script src="../shared/engine.js?v=20261203m"></script>
 <script src="radius-config.js?v=20261119a"></script>
 <script>
 AdtaxiAnalyzer.start({
@@ -741,7 +741,7 @@ AdtaxiAnalyzer.start({
   },
   {
    "title": "Category ad spend",
-   "body": "Shown under advertising response. U.S. automotive ad spend for 2026 (EMARKETER), split into digital and traditional, with digital broken out by format. Programmatic is estimated by applying EMARKETER's U.S. programmatic shares for video and display to this category. National data, the same for every market."
+   "body": "Shown under advertising response. U.S. automotive ad spend for 2026 (eMarketer), split into digital and traditional, with digital broken out by format. Programmatic is estimated by applying eMarketer's U.S. programmatic shares for video and display to this category. National data, the same for every market."
   }
  ],
  "sources": [
@@ -766,14 +766,14 @@ AdtaxiAnalyzer.start({
    "label": "Deluxe ZIP file (Q4 2025)"
   },
   {
-   "label": "EMARKETER US ad spending forecasts, 2026 (category ad spend, programmatic)"
+   "label": "eMarketer US ad spending forecasts, 2026 (category ad spend, programmatic)"
   },
   {
    "label": "ZIP-level DMA list",
    "url": "https://github.com/BritCrit/dma_county_zip"
   }
  ],
- "sourcesNote": "Vehicle spending: EASI. Buyer profiles: Nielsen Scarborough. Vehicles, income, children and commuting: Census ACS. Rural ZIPs: USDA. Dealers: Census Business Patterns. Population and households: Deluxe. Ad response: AudienceSCAN 2026. Category ad spend: EMARKETER 2026.",
+ "sourcesNote": "Vehicle spending: EASI. Buyer profiles: Nielsen Scarborough. Vehicles, income, children and commuting: Census ACS. Rural ZIPs: USDA. Dealers: Census Business Patterns. Population and households: Deluxe. Ad response: AudienceSCAN 2026. Category ad spend: eMarketer 2026.",
  "radius": true,
  "pointLayer": {
   "key": "est",
@@ -809,7 +809,7 @@ AdtaxiAnalyzer.start({
   "social": 6.49,
   "programmatic": 14.73,
   "programmaticNote": "Estimate: U.S. programmatic shares of video (94.5%) and display (89.2%) applied to this category; search isn't bought programmatically.",
-  "note": "National totals for all automotive advertisers; local dealer mixes vary. Source: EMARKETER forecasts, May and August 2026."
+  "note": "National totals for all automotive advertisers; local dealer mixes vary. Source: eMarketer forecasts, May and August 2026."
  },
  "adResponse": {
   "title": "How your target group responds to advertising",

@@ -1161,12 +1161,13 @@
     this.benchPanel = el("section", { class: "az-bench", hidden: true, "aria-live": "polite" });
     this.timingPanel = el("section", { class: "az-bench az-timing", hidden: true, "aria-live": "polite" });
     this.tab = "markets";
-    var startOff = false; try { startOff = localStorage.getItem("az-startline-off") === "1"; } catch (e) {}
+    // The tips can be hidden for this visit to this analyzer; they come back next time (a new rep who closed them isn't left without guidance)
+    var startOff = false; try { localStorage.removeItem("az-startline-off"); startOff = sessionStorage.getItem("az-startline-off:" + location.pathname) === "1"; } catch (e) {}
     this.startOff = startOff;
     this.startLine = GUIDE ? el("div", { class: "az-startline az-only", role: "status", "aria-live": "polite" }, [
       this.startStep = el("b", { class: "az-startstep" }), this.startText = el("span"),
       el("button", { type: "button", class: "az-startx", "aria-label": "Hide these step-by-step tips", title: "Hide these tips (the green highlights stay)", text: "\u2715",
-        onclick: function () { self.startOff = true; try { localStorage.setItem("az-startline-off", "1"); } catch (e) {} self.startLine.hidden = true; } })]) : null;
+        onclick: function () { self.startOff = true; try { sessionStorage.setItem("az-startline-off:" + location.pathname, "1"); } catch (e) {} self.startLine.hidden = true; } })]) : null;
     this.tabParts = [controlBar, this.startLine, this.notice, this.errorBox, this.drillBar, stage, this.adPanel, this.tablePanel, sources, this.radiusBox];
     var main = el("main", { class: "az-main" }, [controlBar, this.startLine, this.notice, this.errorBox, this.drillBar, stage, this.adPanel, this.tablePanel, sources, this.radiusBox, this.benchPanel, this.timingPanel]);
     if (this.print) main.insertBefore(el("div", { class: "az-printband", role: "note" }, [
@@ -1227,7 +1228,7 @@
       if (!self.radius) {
         var RC = cfg.radius === true ? window.ADTAXI_RADIUS : cfg.radius;   // the site's radius-config.js sets ADTAXI_RADIUS
         var rc = {}; for (var k in RC) rc[k] = RC[k];
-        rc.embedded = true; rc.initial = { zip: opt.zip, r: opt.r, p: preset, mode: rmode, ca: opt.ca, hand: opt.hand, view: opt.view, carry: opt.carry };
+        rc.embedded = true; rc.stepOffset = (self.catField ? 1 : 0) + 2; rc.stepTotal = rc.stepOffset + 4; rc.initial = { zip: opt.zip, r: opt.r, p: preset, mode: rmode, ca: opt.ca, hand: opt.hand, view: opt.view, carry: opt.carry };
         if (opt.carry) self.lastCarry = opt.carry.key;
         rc.onState = function () { self.writeHash(); };
         rc.onView = function (v) { self.syncRadiusTabs(v); self.writeHash(); };
@@ -1249,7 +1250,7 @@
     }
     if (window.AdtaxiRadius) go();
     else {
-      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261203j";   // version tag: browsers fetch the new file after an update
+      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261203m";   // version tag: browsers fetch the new file after an update
       sc.onload = go; sc.onerror = function () { self.showError("The radius tool didn't load. Refresh the page and try again."); };
       document.head.appendChild(sc);
     }
@@ -1338,13 +1339,14 @@
     // The Start here banner says what to do next, in step order
     if (this.startLine) {
       this.startLine.hidden = rad || this.startOff;
-      var steps = (this.catField ? ["cat"] : []).concat(["geo", "pick"]).concat(this.cfg.radius ? ["trade"] : []);
+      // The whole journey is numbered once: line, geography, market, then the trade area's own steps (area, audience, plan, proposal)
+      var steps = (this.catField ? ["cat"] : []).concat(["geo", "pick"]).concat(this.cfg.radius ? ["trade", "audience", "plan", "proposal"] : []);
       var n = steps.indexOf(step), catWord = (this.catField && this.catField.firstChild && this.catField.firstChild.textContent || "category").toLowerCase();
       var TXT = {
         cat: "Choose " + (/^[aeiou]/.test(catWord) ? "an " : "a ") + catWord + " above. The map and rankings update to match.",
         geo: "Choose how to view markets: DMA, Metro, County or ZIPs.",
         pick: "Click a market on the map or in the ranked list to see its numbers. Tick the boxes to add several markets to one trade area.",
-        trade: "Open Trade area to size this business\u2019s area, count likely customers and build its plan."
+        trade: "Open Trade area to size this business\u2019s area, count likely customers and build its plan." + (this.print ? " In Digital & Print, Trade area also totals the newspapers' household penetration." : "")
       };
       if (n < 0) { this.startStep.textContent = "Next: "; this.startText.textContent = this.cfg.radius ? "Open Trade area to size this business\u2019s area and build its plan." : "Look inside a market to rank its counties and ZIPs, or export the list."; }
       else { this.startStep.textContent = "Step " + (n + 1) + " of " + steps.length + ": "; this.startText.textContent = TXT[step]; }
@@ -1567,7 +1569,11 @@
     var self = this, s = this.state;
     var wrap = el("div", { class: "az-mapmode" }, [el("span", { class: "az-mapmode-l", text: "Map" }),
       el("div", { class: "az-seg", role: "group", "aria-label": "Map" }, [["score", "Market potential"], ["news", "Newspaper"]].map(function (o) {
-        return el("button", { type: "button", "aria-pressed": String((on ? "news" : "score") === o[0]), text: o[1], onclick: function () { if ((on ? "news" : "score") !== o[0]) { s.mapMode = o[0]; self.renderMap(); } } });
+        var seen = false; try { seen = sessionStorage.getItem("az-newsmap-seen") === "1"; } catch (e) {}
+        return el("button", { type: "button", class: o[0] === "news" && !on && !seen && GUIDE ? "az-cue" : null, title: o[0] === "news" ? "Shade the map by print household penetration" : null,
+          "aria-pressed": String((on ? "news" : "score") === o[0]), text: o[1], onclick: function () {
+          if (o[0] === "news") { try { sessionStorage.setItem("az-newsmap-seen", "1"); } catch (e) {} }
+          if ((on ? "news" : "score") !== o[0]) { s.mapMode = o[0]; self.renderMap(); } } });
       }))]);
     if (on) { wrap.appendChild(newsChannelSeg()); wrap.appendChild(newsTypeDrop(s.newsType || "both", function (v) { s.newsType = v; self.renderMap(); })); }
     return wrap;

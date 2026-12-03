@@ -78,7 +78,7 @@
       var others = (inPlan.length ? [] : first.map(function (id) { return byId[id]; })).concat(rest);
       body.appendChild(el("section", { class: "az-results-sec" }, [el("h3", { text: inPlan.length ? "Other platforms" : "Platform guides" })]
         .concat(others.map(function (p, i) { return platform(p, !inPlan.length && i === 0); }))));
-      body.appendChild(el("p", { class: "az-results-note", text: "Source: Nielsen Scarborough USA+ Spring 2026; ad spend from EMARKETER. National figures. Select a slide to open it full size." }));
+      body.appendChild(el("p", { class: "az-results-note", text: "Source: Nielsen Scarborough USA+ Spring 2026; ad spend from eMarketer. National figures. Select a slide to open it full size." }));
     }
   };
 

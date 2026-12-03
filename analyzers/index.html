@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=5"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261203j";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261203m";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adtaxi Market Analyzers</title>
 <meta name="robots" content="noindex">
@@ -107,7 +107,7 @@
   .picker { display: grid; grid-template-columns: 280px minmax(0, 1fr); background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
   .pk-list { border-right: 1px solid var(--line); padding: 14px 0; background: #fbfcfd; }
   .pk-group { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 14px 22px 6px; }
-  .pk-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; border: 0; background: none; text-align: left; padding: 10px 22px 10px 19px; font: inherit; font-weight: 600; font-size: 16px; color: var(--navy); cursor: pointer; border-left: 3px solid transparent; }
+  .pk-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; border: 0; background: none; text-align: left; padding: var(--pk-pad, 10px) 22px var(--pk-pad, 10px) 19px; font: inherit; font-weight: 600; font-size: 16px; color: var(--navy); cursor: pointer; border-left: 3px solid transparent; }
   .pk-item span { font-size: 12.5px; font-weight: 500; color: var(--muted); white-space: nowrap; }
   .pk-item:hover { background: #eef4f8; }
   .pk-item:focus-visible { outline: 2px solid #1f7f7a; outline-offset: -2px; }
@@ -148,7 +148,7 @@
   .tools-2 .btn { min-height: 42px; }
   @media (max-width: 1280px) { .tools-2 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 1100px) { .tools-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  /* New from EMARKETER: recent reports for co-workers (internal reading) */
+  /* New from eMarketer: recent reports for co-workers (internal reading) */
   .emk { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
   .emk article { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; }
   .emk .when { font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
@@ -302,7 +302,7 @@
       <a href="#categories">Categories</a>
       <a href="#tools">Planning tools</a>
       <a href="#library">Research library</a>
-      <a href="#emarketer" id="nav-emarketer">EMARKETER</a>
+      <a href="#emarketer" id="nav-emarketer">eMarketer</a>
       <a href="#economy" id="nav-economy" hidden>Economy</a>
       <a href="#data">Data sources</a>
       <a href="/analyzers/guide.html">Sales guide</a>
@@ -689,7 +689,7 @@
   <section class="block" id="emarketer" aria-labelledby="emk-title">
     <div class="wrap">
       <div class="block-head">
-        <h2 id="emk-title">New from EMARKETER</h2>
+        <h2 id="emk-title">New from eMarketer</h2>
         <p>The latest outlooks on where advertising is heading. For internal use only.</p>
       </div>
       <div class="emk">
@@ -724,7 +724,7 @@
           <a class="btn btn-navy" href="/reports/emarketer/retail-trends-2027.pdf" target="_blank" rel="noopener">Open report (PDF)</a>
         </article>
       </div>
-      <p class="emk-note">Source: EMARKETER, November 2026.</p>
+      <p class="emk-note">Source: eMarketer, November 2026.</p>
     </div>
   </section>
 
@@ -764,7 +764,7 @@
             <tr><td>Comscore Media Trend</td><td>Monthly visits to category websites</td><td>Timing tab</td></tr>
             <tr><td>Census Monthly Retail Trade, The Conference Board, University of Michigan, Federal Reserve Beige Book</td><td>Retail sales, consumer confidence and sentiment, and regional business conditions</td><td>Economic snapshot, Timing tab</td></tr>
             <tr><td>Nielsen The Gauge</td><td>Streaming vs. broadcast and cable share of TV viewing, monthly</td><td>TV Set Viewing snapshot, TV-to-Digital Analyzer</td></tr>
-            <tr><td>EMARKETER</td><td>Ad spending by category, digital and traditional, by format</td><td>Media Mix Planner, Auto</td></tr>
+            <tr><td>eMarketer</td><td>Ad spending by category, digital and traditional, by format</td><td>Media Mix Planner, Auto</td></tr>
             <tr><td>BIA Advisory Services</td><td>Advertisers' spending by medium, local and national</td><td>Media Mix Planner, Travel</td></tr>
             <tr><td>WordStream, Hubfluence, Innovid, Annual Franchise Development Report</td><td>Search and social benchmarks, video CPMs, CTV completion rates and franchise lead costs for proposal estimates</td><td>Plan tab and proposals, Benchmarks tab</td></tr>
             <tr><td>Scarborough USA+</td><td>Measured broadcast TV audiences by market, and customer profiles (age, income, household) that set and check each line's target audience</td><td>TV-to-Digital Analyzer, category analyzers</td></tr>
@@ -870,6 +870,7 @@
     pkActs.innerHTML = "";
     pkActs.appendChild(el("a", { class: "go", href: c.path, text: "Open analyzer" }));
     if (window.__paintCat) window.__paintCat(pkCanvas);
+    if (window.__fitCatList) window.__fitCatList();
     try { localStorage.setItem("az-cat", c.key); } catch (e) {}
   }
   GROUPS.forEach(function (g) {
@@ -892,6 +893,17 @@
   });
   pkSel.addEventListener("change", function () { showCat(byKey[pkSel.value]); });
   catBox.appendChild(pkList); pkView.insertBefore(pkSel, pkView.firstChild); catBox.appendChild(pkView);
+  // Space the list so its last category lines up with the bottom of the map box (desktop only; the list is a dropdown on phones)
+  function fitList() {
+    if (!pkBtns.length || !pkList.offsetParent) return;
+    var map = pkView.querySelector(".cat-map"); if (!map) return;
+    catBox.style.removeProperty("--pk-pad");
+    var last = pkBtns[pkBtns.length - 1], gap = map.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom;
+    var pad = Math.max(4, Math.min(16, 10 + gap / (2 * pkBtns.length)));
+    catBox.style.setProperty("--pk-pad", pad.toFixed(2) + "px");
+  }
+  window.__fitCatList = fitList;
+  window.addEventListener("resize", function () { clearTimeout(fitList.t); fitList.t = setTimeout(fitList, 120); });
   var startKey = "restaurants"; try { var last = localStorage.getItem("az-cat"); if (byKey[last]) startKey = last; } catch (e) {}
   showCat(byKey[startKey] || CATS[0]);
 
@@ -945,6 +957,7 @@
     }
     function classOf(key) { var s = M.cats[key] || ""; return function (i) { var ch = s.charAt(i); return ch === "x" || ch === "" ? -1 : +ch; }; }
 
+    if (window.__fitCatList) setTimeout(window.__fitCatList, 0);
     window.__paintCat = function (cv) { var t = setup(cv); paintMap(t.ctx, t.scale, classOf(cv.getAttribute("data-cat")), LIGHT_MAP); };
     // the category picker's map (light, so it doesn't repeat the dark map at the top of the page)
     Array.prototype.forEach.call(document.querySelectorAll("canvas[data-cat]"), function (cv) { window.__paintCat(cv); });

@@ -618,10 +618,10 @@
     /* Two tabs: Trade area (where and who: controls, map, ranked ZIPs) and Plan (what to do about it: ad response,
        category ad spend, Recommended allocation, proposal). The Trade area ends with a hand-off to the Plan. */
     this.handBar = el("div", { class: "rz-handoff", hidden: true }, [this.handText = el("p"),
-      this.handBtn = el("button", { type: "button", class: "az-btn primary", text: "Build a plan from these ZIPs \u2192", onclick: function () { self.setView("plan"); } })]);
+      this.handBtn = el("button", { type: "button", class: "az-btn primary", text: "Build a plan from these ZIPs \u2192", onclick: function () { self.audTouched = true; self.setView("plan"); } })]);
     table.appendChild(this.handBar);
     this.planHead = el("section", { class: "az-panel rz-planhead", hidden: true }, [
-      el("div", { class: "rz-planhead-top" }, [el("h2", null, GUIDE ? [el("span", { class: "az-step", text: "3" }), "Plan"] : ["Plan"]),
+      el("div", { class: "rz-planhead-top" }, [el("h2", null, GUIDE ? [el("span", { class: "az-step", text: this.stepNo(3) }), "Plan"] : ["Plan"]),
         el("button", { type: "button", class: "az-btn", text: "\u2190 Change trade area", onclick: function () { self.setView("area"); } })]),
       this.planFrom = el("p", { class: "rz-planfrom" }), this.goalBox = el("div", { class: "rz-goals" })]);
     this.extraWrap = el("div", { class: "rz-extra-wrap", hidden: true }, [this.extra]);
@@ -631,10 +631,11 @@
     var stage = el("section", { class: "rz-stage" }, [this.filterPanel, right]);
     var main, stepHead = null, srcBox = sources;
     if (GUIDE) {
-      stepHead = el("div", { class: "az-stephead" }, [el("h2", null, [el("span", { class: "az-step", text: "1" }), "Trade area"]),
+      stepHead = el("div", { class: "az-stephead" }, [el("h2", null, [el("span", { class: "az-step", text: this.stepNo(1) }), "Trade area"]),
         el("span", { class: "az-stepsub", text: cfg.customArea ? "A center ZIP or town and a radius, or a custom list of places." : "A center ZIP or town and a radius." })]);
       var fh = this.filterPanel.querySelector(".rz-filters-head h2");
-      if (fh) { fh.insertBefore(el("span", { class: "az-step", text: "2" }), fh.firstChild); fh.appendChild(el("span", { class: "az-stepopt", text: "optional" })); }
+      if (fh) { fh.insertBefore(el("span", { class: "az-step", text: this.stepNo(2) }), fh.firstChild); fh.appendChild(el("span", { class: "az-stepopt", text: "recommended" })); }
+      this.filterPanel.addEventListener("change", function () { self.audTouched = true; self.guideNext(); });
       srcBox = el("details", { class: "az-panel az-sources az-fold" }, [el("summary", { text: "Sources" })].concat(Array.prototype.slice.call(sources.childNodes, 1)));
     }
     this.carryBar = el("div", { class: "rz-carry", hidden: true });
@@ -1456,7 +1457,11 @@
     var on = s.mapMode === "news";
     bar.appendChild(el("span", { class: "az-mapmode-l", text: "Map" }));
     bar.appendChild(el("div", { class: "az-seg", role: "group", "aria-label": "Map" }, [["score", "Audience"], ["news", "Newspaper"]].map(function (o) {
-      return el("button", { type: "button", "aria-pressed": String((on ? "news" : "score") === o[0]), text: o[1], onclick: function () { if ((on ? "news" : "score") !== o[0]) { s.mapMode = o[0]; self.renderMap(); } } });
+      var seen = false; try { seen = sessionStorage.getItem("az-newsmap-seen") === "1"; } catch (e) {}
+      return el("button", { type: "button", class: o[0] === "news" && !on && !seen && GUIDE ? "az-cue" : null, title: o[0] === "news" ? "Shade the map by print household penetration" : null,
+        "aria-pressed": String((on ? "news" : "score") === o[0]), text: o[1], onclick: function () {
+        if (o[0] === "news") { try { sessionStorage.setItem("az-newsmap-seen", "1"); } catch (e) {} }
+        if ((on ? "news" : "score") !== o[0]) { s.mapMode = o[0]; self.renderMap(); } } });
     })));
     if (on) { bar.appendChild(newsChannelSeg()); bar.appendChild(newsTypeDrop(s.newsType || "both", function (v) { s.newsType = v; self.renderNewsSummary(self.visible()); self.renderMap(); })); }
   };
@@ -1533,7 +1538,7 @@
     if (window.AdtaxiPlan) { done(); return; }
     if (loadPlan.waiting) { loadPlan.waiting.push(done); return; }
     loadPlan.waiting = [done];
-    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261203j";
+    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261203m";
     sc.onload = function () { var w = loadPlan.waiting; loadPlan.waiting = null; w.forEach(function (f) { f(); }); };
     sc.onerror = function () { loadPlan.waiting = null; };
     document.head.appendChild(sc);
@@ -1573,7 +1578,7 @@
     this.pComp = el("textarea", { rows: "3", placeholder: "One per line (optional)", "aria-label": "Local competitors" });
     this.pStatus = el("span", { class: "rz-pstatus", role: "status" });
     this.pBox = el("div", { class: "rz-proposal", hidden: true }, [
-      GUIDE ? el("p", { class: "rz-pstep" }, [el("span", { class: "az-step", text: "5" }), "Proposal"]) : null,
+      GUIDE ? el("p", { class: "rz-pstep" }, [el("span", { class: "az-step", text: this.stepNo(4) }), "Proposal"]) : null,
       el("p", { class: "rz-ptitle", text: "Proposal (PowerPoint, 2 slides): your trade area, then a package summary (investment, targeted impressions, reach and frequency, average CPM, clicks and leads) and the recommended platforms with why each one. Investment includes Adtaxi management. The file is editable." }),
       el("div", { class: "rz-pfields" }, [
         el("label", { class: "az-field" }, [el("span", { text: "Client or business name" }), this.pClient]),
@@ -1591,7 +1596,7 @@
       if (self.rows) self.afterRows();
     });
     return el("details", { class: "az-panel rz-budget", hidden: true }, [
-      GUIDE ? el("summary", null, [el("span", { class: "az-step", text: "4" }), "Recommended allocation"]) : el("summary", { text: "Recommended allocation" }),
+      el("summary", { text: "Recommended allocation" }),
       el("div", { class: "rz-budget-body" }, [
         el("div", { class: "rz-budget-controls" }, [
           el("label", { class: "az-field" }, [el("span", { text: "Media strategy" }), this.bStrat]),
@@ -1611,13 +1616,19 @@
         this.bFee])]);
   };
   /* ---------- Guided steps: highlight only the next thing the page needs ---------- */
+  // Step numbers: inside an analyzer they continue the analyzer's count (e.g. 4 Trade area of 7); on its own the Trade Area Tool starts at 1
+  Radius.prototype.stepNo = function (i) { return String((this.cfg.stepOffset || 0) + i); };
   Radius.prototype.guideNext = function () {
     if (!GUIDE || !this.root) return;
     var s = this.state, b = this.budget || {}, area = s.mode === "area";
     var hasZip = this.c && this.byZip && this.byZip[s.zip] !== undefined;
     var allocOpen = s.view === "plan" && this.budgetBox && !this.budgetBox.hidden && this.budgetBox.open;
     var steps = area ? [[!!(this.rows && this.rows.length), this.areaIn]] : [[hasZip || (!this.c && !!s.zip), this.centerField], [!!s.r, this.radiusField]];
-    if (s.view !== "plan" && this.handBar && !this.handBar.hidden) steps.push([false, this.handBtn]);   // the trade area is set: the plan is next
+    // the trade area is set: check the audience (once), then the plan is next
+    if (s.view !== "plan" && this.handBar && !this.handBar.hidden) {
+      if (this.filterPanel && !this.audTouched) steps.push([false, this.profileSel ? this.profileSel.parentNode : this.filterPanel.querySelector(".rz-filters-head")]);
+      steps.push([false, this.handBtn]);
+    }
     if (s.view === "plan") steps = [];
     if (allocOpen) steps = steps.concat([[!!b.strat, this.bStrat && this.bStrat.parentNode], [!!b.amount, this.bAmount && this.bAmount.parentNode],
       [this.pBox && !this.pBox.hidden, this.pBtn], [!!(this.pClient && this.pClient.value.trim()), this.pClient && this.pClient.parentNode]]);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=5"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261203j";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261203m";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Digital Media Mix Planner</title>
 <meta name="robots" content="noindex">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="../shared/engine.css?v=20261203j">
+<link rel="stylesheet" href="../shared/engine.css?v=20261203m">
 <style>
   .mm-main { max-width: 1240px; margin: 0 auto; padding: 22px 20px 40px; }
   .mm-draft { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; font-size: 13px; }
@@ -147,11 +147,11 @@
   <div class="mm-sheet" id="sheet" aria-live="polite"></div>
 </main>
 
-<script src="../shared/media-plan.js?v=20261203j"></script>
+<script src="../shared/media-plan.js?v=20261203m"></script>
 <script src="../shared/results.js?v=20261119a"></script>
 <script>
 /* =====================  SETTINGS (draft: edit here)  =====================
-   CATEGORIES: category ad spend, $ billions. Default source: EMARKETER 2026 (all U.S. advertisers,
+   CATEGORIES: category ad spend, $ billions. Default source: eMarketer 2026 (all U.S. advertisers,
                dollar-weighted toward national brands). Entries with local: true use BIA's U.S. local
                forecast (local advertisers only). media: spend shares by medium (BIA) instead of digital
                formats; noTotal: a modeled mix with no dollar total. mod: multipliers on the strategy's
@@ -173,17 +173,17 @@ var CATEGORIES = [
     facts: [ "Patients, not just advertisers: CTV viewers 65+ grow 5.5% in 2026, versus 1.8% across all ages.",
              "52.8% of Gen Z and 36.9% of millennials who look up health information use social media to do it, versus 14.4% of baby boomers.",
              "Local practices: 65% of patients search online before contacting a doctor, and more than 70% read reviews first." ],
-    source: "EMARKETER forecasts, 2026; patient research: Digital Silk, Modern Healthcare Marketing and Behavior (May 2025), via SalesFuel AdMall",
+    source: "eMarketer forecasts, 2026; patient research: Digital Silk, Modern Healthcare Marketing and Behavior (May 2025), via SalesFuel AdMall",
     short: "healthcare", tuned: "search first, for patients looking for care now, with lighter retargeting because health-related tracking is restricted.",
     rules: "privacy rules limit tracking on patient-facing web pages, and Google and Meta restrict targeting based on health conditions.",
-    note: "Healthcare providers only, excluding pharma. EMARKETER reports the healthcare-only digital total; the format split and traditional spend are estimated from its combined healthcare and pharma shares. National totals; local practice and hospital mixes vary." },
+    note: "Healthcare providers only, excluding pharma. eMarketer reports the healthcare-only digital total; the format split and traditional spend are estimated from its combined healthcare and pharma shares. National totals; local practice and hospital mixes vary." },
   { id: "financial", label: "Financial", noun: "financial services", digital: 57.94, traditional: 9.55, social: 16.50,
     formats: [ { label: "Search", value: 25.57 }, { label: "Digital video", value: 23.29, sub: "incl. CTV $4.4B" },
                { label: "Display", value: 8.16 }, { label: "Other digital", value: 0.92 } ],
     programmatic: 29.32,
     facts: [ "Banks, 2026 ad budgets: social 23%, paid search 17%, video/OTT 14%, display 10%, influencer 8%, TV and radio 6%, direct mail 3%.",
              "83% of bank marketers plan to increase digital in 2026, and 63% search (paid and SEO); only 7% plan to increase TV and 2% newspapers." ],
-    source: "EMARKETER forecasts, 2026; bank budgets: ABA Banking Journal, Where bank marketers are investing for 2026 (October 2025), via SalesFuel AdMall",
+    source: "eMarketer forecasts, 2026; bank budgets: ABA Banking Journal, Where bank marketers are investing for 2026 (October 2025), via SalesFuel AdMall",
     short: "financial services", tuned: "search and social, where banks put the largest shares of their budgets, with video to build familiarity.",
     rules: "credit and lending ads fall under Google's and Meta's special ad category rules, which limit targeting by age, gender and ZIP code.",
     note: "National totals for all financial services advertisers, including national banks, card issuers and insurers; local bank, credit union and advisor mixes vary." },
@@ -191,10 +191,10 @@ var CATEGORIES = [
     formats: [ { label: "Search", value: 6.632 }, { label: "Display, video and other", value: 8.378, sub: "incl. CTV about $956M" } ],
     facts: [ "Furniture stores, 2025 ad budgets: social 19%, internet and search 12%, network and cable TV 9%, newspapers 9%, with 37% in general promotions.",
              "Retail-wide, CTV spend grows 21.1% in 2026 while linear TV falls 11.1%." ],
-    source: "EMARKETER forecasts, 2026; store budgets: Furniture Today, 2025 furniture store performance (February 2026), via SalesFuel AdMall",
-    fine: "EMARKETER's Retail figures used for the split don't separate display from video.",
+    source: "eMarketer forecasts, 2026; store budgets: Furniture Today, 2025 furniture store performance (February 2026), via SalesFuel AdMall",
+    fine: "eMarketer's Retail figures used for the split don't separate display from video.",
     short: "furniture", tuned: "product ads, social and retargeting, matching how shoppers browse furniture before they buy.",
-    note: "EMARKETER reports the home furnishings digital total; the traditional spend and format split are estimated from its Retail shares. National totals; local store mixes vary." },
+    note: "eMarketer reports the home furnishings digital total; the traditional spend and format split are estimated from its Retail shares. National totals; local store mixes vary." },
   { id: "travel", label: "Travel", noun: "travel", digital: 10.38, traditional: 2.06, social: 2.67,
     formats: [ { label: "Search", value: 6.36 }, { label: "Digital video", value: 2.49, sub: "incl. CTV $0.8B" },
                { label: "Display", value: 1.18 }, { label: "Other digital", value: 0.35 } ],
@@ -202,21 +202,21 @@ var CATEGORIES = [
     facts: [ "Travel puts 61% of its digital budget into search, more than any other industry (41% across all industries): travelers research and compare before they book.",
              "Hotels and other lodging spend about $3.2 billion a year on digital ads, roughly 30% of all travel digital spend.",
              "Social takes nearly three-quarters of travel's display spend, and travel video spending grows faster than any industry's but technology's." ],
-    source: "EMARKETER forecasts, 2026",
+    source: "eMarketer forecasts, 2026",
     short: "travel", tuned: "search first, since travel puts more of its digital budget into search than any other industry, plus social and retargeting to stay in front of travelers through long booking windows.",
     market: "listings on online travel agencies such as Expedia and Booking.com, and Google Hotel Ads, are usually managed through the property's booking engine, outside this plan.",
     note: "National totals for all travel advertisers, including airlines, cruise lines and online travel agencies; local hotel, resort and attraction mixes vary." },
   { id: "ecommerce", label: "Ecommerce", noun: "online retail", heading: "How online retailers likely spend", noTotal: true, digital: 0.884, traditional: 0.116,
-    intro: "Modeled from EMARKETER's retail mix, the closest measured category: how the budget likely splits by medium.",
+    intro: "Modeled from eMarketer's retail mix, the closest measured category: how the budget likely splits by medium.",
     media: [ { label: "Display, video and other digital", share: 0.493, sub: "incl. social, CTV and retail media" }, { label: "Search", share: 0.391, sub: "incl. shopping ads" }, { label: "Traditional", share: 0.116 } ],
     facts: [ "Online retailers budget about 8.84% of sales for advertising, the most of any retail type (AdMall, nonstore retailers).",
              "12.6% of U.S. adults are online-first shoppers who prefer an internet-based store when price and quality are similar, up 1.6% from 2025 (AudienceSCAN).",
              "December and November are the top sales months; online-first shoppers are 19% more likely than average to have searched with ChatGPT or another AI tool after seeing an ad." ],
-    fine: "A model, not measured online-retailer spend: EMARKETER's 2026 Retail shares, the same split used for Furniture.",
+    fine: "A model, not measured online-retailer spend: eMarketer's 2026 Retail shares, the same split used for Furniture.",
     short: "online retailers", tuned: "shopping ads, retargeting and social first, where online shoppers discover and come back to buy, with display and search close behind.",
     market: "Amazon, Walmart and other retail media network ads are bought on those platforms, outside this plan.",
-    footSrc: "modeled from EMARKETER retail shares",
-    source: "EMARKETER forecasts, 2026 (Retail); SalesFuel AdMall, E-commerce Retailers; 2026 AudienceSCAN, Online First Shoppers",
+    footSrc: "modeled from eMarketer retail shares",
+    source: "eMarketer forecasts, 2026 (Retail); SalesFuel AdMall, E-commerce Retailers; 2026 AudienceSCAN, Online First Shoppers",
     note: "Replace with measured data when available." },
   { id: "restaurants", label: "Restaurants", noun: "restaurant", heading: "How restaurants spend locally", local: true, noTotal: true, digital: 0.622, traditional: 0.378,
     intro: "Local quick-service restaurant ad spend: how the budget splits by medium.",
@@ -309,10 +309,10 @@ var P = window.AdtaxiPlan, CHANNELS = P.CHANNELS, ROLES = P.ROLES, STRATEGIES = 
 
   var OUTLINE = "#182432", EMPTY = "—";
   var FORMAT_LABELS = ["Digital video", "Search", "Display", "Other digital"];
-  var SRC_EM = "EMARKETER forecasts, 2026", SRC_BIA = "BIA Advisory Services, U.S. Local Advertising Forecast (December 2025 release)";
+  var SRC_EM = "eMarketer forecasts, 2026", SRC_BIA = "BIA Advisory Services, U.S. Local Advertising Forecast (December 2025 release)";
   function srcOf(c) { return c && c.source ? c.source : c && c.local ? SRC_BIA : SRC_EM; }
   function scopeOf(c) { return c && c.local ? "U.S. local" : "U.S."; }
-  function footSrc(c) { return c.footSrc ? c.footSrc : c.local ? "BIA 2026 local forecast (local advertisers only)" : "EMARKETER 2026 (all U.S. advertisers)"; }
+  function footSrc(c) { return c.footSrc ? c.footSrc : c.local ? "BIA 2026 local forecast (local advertisers only)" : "eMarketer 2026 (all U.S. advertisers)"; }
   // Fill in after the frame is on the page, so colors grow in
   function grow(fn) { requestAnimationFrame(function () { requestAnimationFrame(fn); }); }
 
@@ -450,7 +450,7 @@ var P = window.AdtaxiPlan, CHANNELS = P.CHANNELS, ROLES = P.ROLES, STRATEGIES = 
     sheet.appendChild(el("p", { class: "mm-prompt" + (ready ? " mm-hide" : ""), text: ready ? "Plan ready." : !c && !s ? "Choose a category and a media strategy to fill in the charts." : !c ? "Now choose a category." : "Now choose a media strategy." }));
     // Both frames always show; data fills in once both selections are made
     sheet.appendChild(el("div", { class: "mm-grid" }, [categoryPanel(ready ? c : null), planPanel(ready ? c : null, ready ? s : null, budget)]));
-    sheet.appendChild(el("p", { class: "mm-foot", text: "A starting point for discussion, not a package: the right mix depends on the objective, geography, audience and competition. Estimates for planning. Category figures: " + (ready ? footSrc(c) : "EMARKETER 2026 or BIA local forecast") + "; scores and figures are modeled from public government and licensed third-party data." }));
+    sheet.appendChild(el("p", { class: "mm-foot", text: "A starting point for discussion, not a package: the right mix depends on the objective, geography, audience and competition. Estimates for planning. Category figures: " + (ready ? footSrc(c) : "eMarketer 2026 or BIA local forecast") + "; scores and figures are modeled from public government and licensed third-party data." }));
     sheet.appendChild(el("p", { class: "mm-foot", text: "Adtaxi Market Analyzers \u00b7 Fall 2026" }));
   }
   catSel.addEventListener("change", render); stratSel.addEventListener("change", render);
