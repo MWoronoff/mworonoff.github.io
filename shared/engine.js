@@ -1250,7 +1250,7 @@
     }
     if (window.AdtaxiRadius) go();
     else {
-      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261203m";   // version tag: browsers fetch the new file after an update
+      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261203o";   // version tag: browsers fetch the new file after an update
       sc.onload = go; sc.onerror = function () { self.showError("The radius tool didn't load. Refresh the page and try again."); };
       document.head.appendChild(sc);
     }
@@ -1659,6 +1659,11 @@
       "Radio (over-the-air, online, mobile or tablet)": "Radio", "Outdoor ad/sign/billboard/transit": "Outdoor", "Newspaper (print, online, mobile or tablet)": "Newspaper",
       "Ads at movie theater": "Movie theater", "Ad on a podcast": "Podcast", "Magazine (print, online, mobile or on tablet)": "Magazine" };
     var short = function (t) { return SHORT[t] || t.replace(/ \(.*\)$/, ""); };
+    // The summary points to what Adtaxi sells: digital media in the Digital view. In Digital & Print it also calls out newspaper
+    // when there's something good to say (this audience is more likely than average to act on a newspaper ad). The full list is unchanged.
+    var DIGITAL = { "Social": 1, "Streaming TV": 1, "Search": 1, "Mobile": 1, "Pre-roll": 1, "Online display": 1, "Email": 1, "Text link": 1, "Podcast": 1 };
+    var printView = !!this.print;
+    var sells = function (r) { return !!DIGITAL[short(r.label)]; };
     var list = function (a, f) { return a.map(function (r) { return short(r.label) + " (" + f(r) + ")"; }).join(", "); };
     var max = Math.max.apply(null, rows.map(function (r) { return r.aud; }));
     // Bars start above zero (10 points below the lowest value, rounded down to a multiple of 10, e.g. lowest about 40% -> axis starts at 30%) so differences between ad types stand out
@@ -1681,9 +1686,15 @@
           onclick: function () { self.radius.openSlides(byAud.map(function (r) { return short(r.label); })); } }) : null])
     ]));
     this.radius.adOrder = byAud.map(function (r) { return short(r.label); });
-    box.appendChild(el("div", { class: "az-ad-take" }, [
-      el("p", null, [el("b", { text: "Highest response: " }), list(byAud.slice(0, 3), function (r) { return pct(r.aud); })])
-    ]));
+    var soldTop = byAud.filter(sells).slice(0, 3), takeParts = [el("p", null, [el("b", { text: "Highest response, digital: " }), list(soldTop, function (r) { return pct(r.aud); })])];
+    if (printView) {
+      var np = rows.filter(function (r) { return short(r.label) === "Newspaper"; })[0];
+      if (np && np.diff != null && np.diff >= 0.05) {
+        takeParts.push(el("p", null, [el("b", { text: "Newspaper: " }), pct(np.aud) + " of " + ((d.audience || d.short || "this audience").toLowerCase()) + " acted on a newspaper ad in the past 30 days, " +
+          Math.round(np.diff * 100) + "% more likely than the average adult."]));
+      }
+    }
+    box.appendChild(el("div", { class: "az-ad-take" }, takeParts));
     // Two columns side by side (first 11 ad types on the left, the rest on the right) so the box stays short
     var ordered = sortKey === "diff" ? byDiff : byAud, SPLIT = 11;
     var colHead = function () {
