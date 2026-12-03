@@ -229,6 +229,7 @@
   .vpace .vstack { margin: 0 0 8px; }
   .vpace .vstack .lab { font-weight: 400; }
   .vpace .track { height: 14px; }
+  .vpace .u { transition: none; }
   .vstack .val { font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
   .vstack .val b { color: var(--teal); }
   .vdemo { margin-top: 14px; }
@@ -408,12 +409,12 @@
       // Pace: two separate bars on one shared scale, so each bar's length is its own number
       function stack(box, label) {
         box.innerHTML = '<div class="vp-h"></div>' +
-          '<div class="vstack"><span class="lab">New visitors</span><span class="track"><span class="u"></span></span><span class="val vu"></span></div>' +
-          '<div class="vstack"><span class="lab">Page views</span><span class="track"><span class="v"></span></span><span class="val vv"></span></div>';
+          '<div class="vstack"><span class="lab">New visitors today</span><span class="track"><span class="u"></span></span><span class="val vu"></span></div>' +
+          '<div class="vstack"><span class="lab">Page views now</span><span class="track"><span class="v"></span></span><span class="val vv"></span></div>';
         box.querySelector(".vp-h").textContent = label;
         return { u: box.querySelector(".u"), v: box.querySelector(".v"), vu: box.querySelector(".vu"), vv: box.querySelector(".vv") };
       }
-      var sNow = stack(nowBox, "Pace right now");
+      var sNow = stack(nowBox, "Traffic");
       // Audience mix: today's uniques split by gender and $100K+ household income (Comscore's monthly mix; the counts grow with the day)
       var D = j.demo, demoBox = document.getElementById("vis-demo"), elMen = document.getElementById("vis-men"), elWom = document.getElementById("vis-women");
       var incRows = [];
@@ -467,13 +468,15 @@
         };
         requestAnimationFrame(drift);
       }
-      // Both bars share one scale: views per second at about the day's busiest pace
+      // New visitors: a rolling total since 5 a.m. Eastern; the bar fills toward the full day's expected uniques
+      function paintTotal(s, u) {
+        s.u.style.width = Math.min(100, u / uDay * 100).toFixed(2) + "%";
+        s.vu.innerHTML = "<b>" + NF.format(u) + "</b> since 5 a.m. ET";
+      }
+      // Page views: the pace right now, per minute; the bar's scale is about the day's busiest pace
       var maxRate = (vDay || uDay) / 86400 * 1.6;
       function paint(s, u, v) {
-        s.u.style.width = Math.min(100, u / maxRate * 100).toFixed(2) + "%";
         s.v.style.width = Math.min(100, v / maxRate * 100).toFixed(2) + "%";
-        // Shown per minute (per second gave small decimals like "17.7" that read like a total)
-        s.vu.innerHTML = "<b>" + NF.format(u * 60) + "</b> a minute";
         s.vv.innerHTML = v ? "<b>" + NF.format(v * 60) + "</b> a minute" : "";
       }
       // Animate: every 3 seconds, work out the new totals and count up to them smoothly
@@ -495,7 +498,7 @@
       function frame(t) {
         var k = Math.min(1, (t - t0) / DUR), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
         shownU = fromU + (toU - fromU) * e; shownV = fromV + (toV - fromV) * e; shownM = fromM + (toM - fromM) * e;
-        elU.textContent = NF.format(shownU); if (vDay) elV.textContent = NF.format(shownV); if (mDay) elM.textContent = NF.format(shownM);
+        elU.textContent = NF.format(shownU); paintTotal(sNow, shownU); if (vDay) elV.textContent = NF.format(shownV); if (mDay) elM.textContent = NF.format(shownM);
 
         requestAnimationFrame(frame);
       }
