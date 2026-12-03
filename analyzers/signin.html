@@ -42,6 +42,11 @@
   label { display: block; font-size: 12.5px; font-weight: 500; color: var(--soft); margin-bottom: 12px; }
   input { display: block; width: 100%; margin-top: 5px; font: inherit; font-size: 15px; padding: 11px 16px; border-radius: 999px; border: 1px solid rgba(207,224,238,.35); background: var(--navy-3); color: #fff; }
   input::placeholder { color: #7f97ad; }
+  select { display: block; width: 100%; margin-top: 5px; font: inherit; font-size: 15px; padding: 11px 40px 11px 16px; border-radius: 999px; border: 1px solid rgba(207,224,238,.35); background: var(--navy-3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23cfe0ee' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center; color: #fff; appearance: none; -webkit-appearance: none; }
+  select:focus { outline: 3px solid rgba(63,211,180,.4); border-color: var(--mint-2); }
+  select[aria-invalid="true"] { border-color: var(--red); }
+  select option { color: #182432; background: #fff; }
+  label[hidden] { display: none; }
   input:focus { outline: 3px solid rgba(63,211,180,.4); border-color: var(--mint-2); }
   input[aria-invalid="true"] { border-color: var(--red); }
   .err { min-height: 20px; margin: 0 0 6px; color: var(--red); font-size: 13.5px; }
@@ -81,7 +86,16 @@
         <h2>Sign in to continue</h2>
         <p class="sub">For Adtaxi and MediaNews Group staff.</p>
         <label for="name">Name<input id="name" type="text" autocomplete="name" placeholder="First and last name" aria-describedby="err" required autofocus></label>
-        <label for="company">Company<input id="company" type="text" autocomplete="organization" placeholder="The Denver Post" aria-describedby="err" required></label>
+        <label for="company-pick">Company<select id="company-pick" aria-describedby="err" required>
+          <option value="">Choose your company</option>
+          <option>Adtaxi</option>
+          <option>MediaNews Group</option>
+          <option>Tribune Publishing</option>
+          <option>The San Diego Union-Tribune</option>
+          <option>NEPA</option>
+          <option value="other">Other (type it)</option>
+        </select></label>
+        <label for="company" id="company-other" hidden>Company name<input id="company" type="text" autocomplete="organization" placeholder="Your company" aria-describedby="err"></label>
         <label for="email">Email<input id="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="name@company.com" aria-describedby="err" required></label>
         <p class="err" id="err" role="alert"></p>
         <button type="submit">Continue</button>
@@ -100,6 +114,11 @@
 <script>
 (function () {
   var KEY = "az-signin3", DAYS = 30, HOME = "/analyzers/";
+  var pick = document.getElementById("company-pick"), otherRow = document.getElementById("company-other");
+  pick.addEventListener("change", function () {
+    err.textContent = ""; pick.removeAttribute("aria-invalid");
+    otherRow.hidden = pick.value !== "other"; if (!otherRow.hidden) co.focus();
+  });
   var f = document.getElementById("f"), inp = document.getElementById("email"), co = document.getElementById("company"), nm = document.getElementById("name"), err = document.getElementById("err");
 
   // Only follow a "next" address on this site (a path starting with a single "/")
@@ -114,8 +133,10 @@
 
   f.addEventListener("submit", function (e) {
     e.preventDefault();
-    var name = nm.value.trim().replace(/\s+/g, " "), company = co.value.trim(), email = inp.value.trim();
+    var name = nm.value.trim().replace(/\s+/g, " "), email = inp.value.trim();
+    var other = pick.value === "other", company = other ? co.value.trim() : pick.value;
     if (name.length < 2) return bad(nm, "Please enter your name.");
+    if (!pick.value) return bad(pick, "Please choose your company.");
     if (company.length < 2) return bad(co, "Please enter your company name.");
     if (!ok(email)) return bad(inp, email ? "Please check your email address." : "Please enter your email.");
     var rec = JSON.stringify({ name: name, company: company, email: email.toLowerCase(), t: Date.now() });
