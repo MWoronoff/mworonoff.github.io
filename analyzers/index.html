@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=5"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261203a";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261203b";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adtaxi Market Analyzers</title>
 <meta name="robots" content="noindex">
@@ -109,6 +109,10 @@
   .pk-item:focus-visible { outline: 2px solid #1f7f7a; outline-offset: -2px; }
   .pk-item[aria-selected="true"] { background: #e6f3f0; border-left-color: #1f7f7a; }
   .pk-select { display: none; }
+  .cat-map.light { background: #fff; border: 1px solid var(--line); padding: 14px 14px 8px; }
+  .cat-map.light small { color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .pk-scale { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; color: var(--muted); }
+  .pk-scale i { display: inline-block; width: 18px; height: 8px; border-radius: 2px; }
   .pk-view { padding: 26px 30px; display: flex; flex-direction: column; min-width: 0; }
   .pk-view h3 { font-family: var(--display); font-stretch: 112%; font-weight: 700; font-size: 30px; margin: 18px 0 6px; color: var(--navy); }
   .pk-view p { margin: 0 0 12px; color: var(--ink); font-size: 17px; max-width: 70ch; }
@@ -838,6 +842,8 @@
   var css = getComputedStyle(document.documentElement);
   var RAMP = ["--r0", "--r1", "--r2", "--r3", "--r4"].map(function (v) { return css.getPropertyValue(v).trim(); });
   var NODATA = css.getPropertyValue("--rx").trim();
+  // light version for the category picker: low potential pale, high potential deep teal, on white
+  var LIGHT_MAP = { ramp: ["#e3eef1", "#b7d9d5", "#79bfb2", "#2f9785", "#0f5f55"], nodata: "#f1f4f6", stateStroke: "rgba(15, 39, 66, .45)", stateLine: 0.9 };
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function el(tag, attrs, kids) {
     var e = document.createElement(tag);
@@ -862,7 +868,9 @@
   var pkView = el("div", { class: "pk-view", role: "tabpanel", "aria-live": "polite" });
   var pkCanvas = el("canvas", { width: 975, height: 613, "data-cat": "restaurants", role: "img" }), pkCap = el("small", {});
   var pkH = el("h3", {}), pkP = el("p", {}), pkChips = el("div", { class: "pk-chips" }), pkActs = el("div", { class: "pk-actions" });
-  pkView.appendChild(el("div", { class: "cat-map" }, [pkCanvas, pkCap]));
+  var pkScale = el("span", { class: "pk-scale", "aria-hidden": "true" }, [document.createTextNode("Lower ")].concat(LIGHT_MAP.ramp.map(function (c) { return el("i", { style: "background:" + c }); })).concat([document.createTextNode(" Higher")]));
+  var pkCapText = el("span", {}); pkCap.appendChild(pkCapText); pkCap.appendChild(pkScale);
+  pkView.appendChild(el("div", { class: "cat-map light" }, [pkCanvas, pkCap]));
   [pkH, pkP, pkChips, pkActs].forEach(function (n) { pkView.appendChild(n); });
   var pkBtns = [];
   function lineList(c) { return c.lines.split(/,\s*/).map(function (t) { return t.charAt(0).toUpperCase() + t.slice(1); }); }
@@ -871,7 +879,7 @@
     pkSel.value = c.key;
     var shown = c.shown.toLowerCase().replace(/\bsuvs\b/g, "SUVs").replace(/\bqsr\b/g, "QSR");
     pkCanvas.setAttribute("data-cat", c.key); pkCanvas.setAttribute("aria-label", c.name + ": market potential by county for " + shown);
-    pkCap.textContent = "Market potential by county: " + shown;
+    pkCapText.textContent = "Market potential by county: " + shown;
     pkH.textContent = c.name; pkP.textContent = c.desc;
     pkChips.innerHTML = ""; lineList(c).forEach(function (t) { pkChips.appendChild(el("span", { text: t })); });
     pkActs.innerHTML = "";
@@ -942,10 +950,10 @@
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
       for (var i = 0; i < paths.length; i++) {
         var c = cls(i);
-        ctx.fillStyle = c < 0 ? NODATA : RAMP[c];
+        ctx.fillStyle = c < 0 ? (opts.nodata || NODATA) : (opts.ramp || RAMP)[c];
         ctx.fill(paths[i]);
       }
-      ctx.lineWidth = opts.stateLine || 0.7; ctx.strokeStyle = "rgba(244, 247, 250, .38)"; ctx.stroke(states);
+      ctx.lineWidth = opts.stateLine || 0.7; ctx.strokeStyle = opts.stateStroke || "rgba(244, 247, 250, .38)"; ctx.stroke(states);
     }
     function setup(canvas) {
       var dpr = Math.min(2, window.devicePixelRatio || 1), cssW = canvas.getBoundingClientRect().width || canvas.width;
@@ -954,11 +962,9 @@
     }
     function classOf(key) { var s = M.cats[key] || ""; return function (i) { var ch = s.charAt(i); return ch === "x" || ch === "" ? -1 : +ch; }; }
 
-    window.__paintCat = function (cv) { var t = setup(cv); paintMap(t.ctx, t.scale, classOf(cv.getAttribute("data-cat")), { stateLine: 0.9 }); };
-    // the category picker's map
-    Array.prototype.forEach.call(document.querySelectorAll("canvas[data-cat]"), function (cv) {
-      var s = setup(cv); paintMap(s.ctx, s.scale, classOf(cv.getAttribute("data-cat")), { stateLine: 0.9 });
-    });
+    window.__paintCat = function (cv) { var t = setup(cv); paintMap(t.ctx, t.scale, classOf(cv.getAttribute("data-cat")), LIGHT_MAP); };
+    // the category picker's map (light, so it doesn't repeat the dark map at the top of the page)
+    Array.prototype.forEach.call(document.querySelectorAll("canvas[data-cat]"), function (cv) { window.__paintCat(cv); });
 
     // TV art: the covered DMAs over a dim county base
     (function () {
@@ -1033,7 +1039,7 @@
     caption(0); draw(1); schedule();
     var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () {
       H = setup(hero); draw(1);
-      Array.prototype.forEach.call(document.querySelectorAll("canvas[data-cat]"), function (cv) { var s = setup(cv); paintMap(s.ctx, s.scale, classOf(cv.getAttribute("data-cat")), { stateLine: 0.9 }); });
+      Array.prototype.forEach.call(document.querySelectorAll("canvas[data-cat]"), function (cv) { window.__paintCat(cv); });
     }, 150); });
   }).catch(function () {
     document.getElementById("hero-now").textContent = "The maps couldn't be loaded. Reload the page to try again.";
