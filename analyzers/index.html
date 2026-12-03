@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=5"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261203t";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261203u";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adtaxi Market Analyzers</title>
 <meta name="robots" content="noindex">
@@ -409,10 +409,9 @@
       // Pace: two separate bars on one shared scale, so each bar's length is its own number
       function stack(box, label) {
         box.innerHTML = '<div class="vp-h"></div>' +
-          '<div class="vstack"><span class="lab">New visitors today</span><span class="track"><span class="u"></span></span><span class="val vu"></span></div>' +
           '<div class="vstack"><span class="lab">Page views now</span><span class="track"><span class="v"></span></span><span class="val vv"></span></div>';
         box.querySelector(".vp-h").textContent = label;
-        return { u: box.querySelector(".u"), v: box.querySelector(".v"), vu: box.querySelector(".vu"), vv: box.querySelector(".vv") };
+        return { v: box.querySelector(".v"), vv: box.querySelector(".vv") };
       }
       var sNow = stack(nowBox, "Traffic");
       // Audience mix: today's uniques split by gender and $100K+ household income (Comscore's monthly mix; the counts grow with the day)
@@ -468,11 +467,6 @@
         };
         requestAnimationFrame(drift);
       }
-      // New visitors: a rolling total since 5 a.m. Eastern; the bar fills toward the full day's expected uniques
-      function paintTotal(s, u) {
-        s.u.style.width = Math.min(100, u / uDay * 100).toFixed(2) + "%";
-        s.vu.innerHTML = "<b>" + NF.format(u) + "</b> since 5 a.m. ET";
-      }
       // Page views: the pace right now, per minute; the bar's scale is about the day's busiest pace
       var maxRate = (vDay || uDay) / 86400 * 1.6;
       function paint(s, u, v) {
@@ -498,7 +492,7 @@
       function frame(t) {
         var k = Math.min(1, (t - t0) / DUR), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
         shownU = fromU + (toU - fromU) * e; shownV = fromV + (toV - fromV) * e; shownM = fromM + (toM - fromM) * e;
-        elU.textContent = NF.format(shownU); paintTotal(sNow, shownU); if (vDay) elV.textContent = NF.format(shownV); if (mDay) elM.textContent = NF.format(shownM);
+        elU.textContent = NF.format(shownU); if (vDay) elV.textContent = NF.format(shownV); if (mDay) elM.textContent = NF.format(shownM);
 
         requestAnimationFrame(frame);
       }
