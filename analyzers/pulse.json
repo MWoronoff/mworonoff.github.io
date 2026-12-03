@@ -1,0 +1,21 @@
+{
+ "asOf": "December 2026",
+ "ecommerce": {
+  "total": 335700000000,
+  "days": 92,
+  "period": "Q3 2026",
+  "source": "E-commerce: U.S. Census Bureau, Quarterly Retail E-Commerce Sales, Q3 2026 ($335.7B, not seasonally adjusted)"
+ },
+ "adSpend": {
+  "total": 417720000000,
+  "days": 365,
+  "period": "2026",
+  "source": "Digital ad spend: eMarketer forecast, 2026 ($417.7B)"
+ },
+ "digitalHours": {
+  "perAdult": 9.4,
+  "adults": 267000000,
+  "source": "Digital hours: eMarketer, US adults' time with media 2026 (13:26 a day, about 70% digital) × about 267M U.S. adults",
+  "note": "perAdult is estimated: eMarketer's 13 hours 26 minutes of daily media time (H2 2026 update) times digital's share (more than 70%). Replace with eMarketer's digital time-spent figure when available."
+ }
+}
