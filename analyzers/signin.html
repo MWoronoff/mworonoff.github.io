@@ -48,6 +48,9 @@
   button { width: 100%; font: inherit; font-weight: 600; font-size: 15px; padding: 12px; border: 0; border-radius: 999px; background: #fff; color: var(--navy-3); cursor: pointer; }
   button:hover { background: var(--mint); }
   button:focus-visible { outline: 3px solid var(--mint-2); outline-offset: 3px; }
+  a.go { display: block; text-align: center; font-weight: 600; font-size: 15px; padding: 12px; border-radius: 999px; background: #fff; color: var(--navy-3); text-decoration: none; margin-top: 8px; }
+  a.go:hover { background: var(--mint); }
+  .note a { color: var(--mint); }
   .note { margin: 12px 0 0; color: var(--dim); font-size: 12px; line-height: 1.5; }
   footer { color: rgba(255,255,255,.6); font-size: 12.5px; text-align: center; padding: 14px 20px 20px; }
   @media (max-width: 900px) {
@@ -84,6 +87,12 @@
         <button type="submit">Continue</button>
         <p class="note">You'll stay signed in on this device for 30 days. Visits are recorded to help us improve the site.</p>
       </form>
+      <div class="card" id="back" hidden>
+        <h2>Welcome back<span id="back-name"></span></h2>
+        <p class="sub">You're signed in on this device.</p>
+        <a class="go" id="back-go" href="/analyzers/">Go to the analyzers</a>
+        <p class="note">Not you? <a href="#" id="back-out">Sign out</a></p>
+      </div>
     </div>
   </div>
 </main>
@@ -114,6 +123,20 @@
     document.cookie = "az-signin3=" + encodeURIComponent(rec) + "; path=/; max-age=" + (DAYS * 86400) + "; samesite=lax" + (location.protocol === "https:" ? "; secure" : "");
     location.replace(nextUrl());
   });
+  // Already signed in (within 30 days): offer to go straight in instead of asking again
+  try {
+    var cur = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (cur && cur.name && cur.email && Date.now() - (cur.t || 0) < DAYS * 86400000) {
+      f.hidden = true; document.getElementById("back").hidden = false;
+      document.getElementById("back-name").textContent = ", " + cur.name.split(" ")[0];
+      document.getElementById("back-go").href = nextUrl();
+      document.getElementById("back-out").addEventListener("click", function (e) {
+        e.preventDefault(); try { localStorage.removeItem(KEY); } catch (x) {}
+        document.cookie = "az-signin3=; path=/; max-age=0";
+        document.getElementById("back").hidden = true; f.hidden = false; nm.focus();
+      });
+    }
+  } catch (x) {}
   [nm, co, inp].forEach(function (el) { el.addEventListener("input", function () { err.textContent = ""; el.removeAttribute("aria-invalid"); }); });
 })();
 

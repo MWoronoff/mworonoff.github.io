@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=5"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261203f";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261203g";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adtaxi Market Analyzers</title>
 <meta name="robots" content="noindex">
@@ -82,6 +82,7 @@
 
   /* ---------- sections ---------- */
   section.block { padding: 72px 0 8px; }
+  #categories { padding-top: 36px; }
   .block-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: end; margin-bottom: 30px; }
   .block-head h2 { font-family: var(--display); font-stretch: 118%; font-weight: 720; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.08;
                    letter-spacing: -.01em; margin: 0; color: var(--navy); }
@@ -314,26 +315,6 @@
       <button type="button" data-view="print" aria-pressed="false" title="Add newspaper coverage for the trade area"><span aria-hidden="true">&#128240;</span>Digital &amp; Print</button>
     </div>
   </div>
-  <div class="wrap hero-grid">
-    <div>
-      <h1><span>Every market, county and ZIP</span> <span class="m">scored for the business</span> <span class="m">in front of you</span></h1>
-      <p class="hero-lead">Find where a client's likely customers live, size the audience around any location, and compare a client's customers with the market's potential.</p>
-      <div class="hero-cta">
-        <a class="btn btn-mint" href="#categories">Choose a category</a>
-        <a class="btn btn-line" href="#tools">Explore planning tools</a>
-      </div>
-    </div>
-    <figure class="map-stage" style="margin:0">
-      <canvas id="hero-map" width="975" height="613" role="img" aria-label="Map of U.S. counties shaded by market potential for the category named below the map"></canvas>
-      <figcaption>
-        <div class="map-caption">
-          <div class="now" id="hero-now" aria-live="polite"></div>
-          <div class="scale" aria-hidden="true">Lower potential <i style="background:var(--r0)"></i><i style="background:var(--r1)"></i><i style="background:var(--r2)"></i><i style="background:var(--r3)"></i><i style="background:var(--r4)"></i> Higher</div>
-        </div>
-        <div class="chips" id="hero-chips" role="group" aria-label="Show a category on the map"></div>
-      </figcaption>
-    </figure>
-  </div>
 </header>
 <div class="printband" id="printband" role="note" hidden><div class="wrap"><b>Digital &amp; Print view.</b> Once you define a trade area, the analyzers and the Trade Area Tool show newspaper coverage for the whole area.</div></div>
 <script>
@@ -491,6 +472,17 @@
 </script>
 
 <main>
+
+  <section class="block" id="categories" aria-labelledby="cat-title">
+    <div class="wrap">
+      <div class="block-head">
+        <h2 id="cat-title">Category analyzers</h2>
+        <p>Each analyzer ranks DMAs, metros, counties and ZIPs by Market Potential Score for one category and shows why an area scores well. It also sizes the audience in any trade area and builds the plan and proposal.</p>
+      </div>
+      <div class="cats" id="cats"></div>
+    </div>
+  </section>
+
   <section id="visits" aria-labelledby="vis-title" hidden>
     <div class="wrap">
       <div class="econ vis-shell">
@@ -527,16 +519,6 @@
       </div>
       <p class="econ-foot vis-foot" id="vis-foot"></p>
       </div>
-    </div>
-  </section>
-
-  <section class="block" id="categories" aria-labelledby="cat-title">
-    <div class="wrap">
-      <div class="block-head">
-        <h2 id="cat-title">Category analyzers</h2>
-        <p>Each analyzer ranks DMAs, metros, counties and ZIPs by Market Potential Score for one category and shows why an area scores well. It also sizes the audience in any trade area and builds the plan and proposal.</p>
-      </div>
-      <div class="cats" id="cats"></div>
     </div>
   </section>
 
@@ -1000,7 +982,9 @@
     })();
 
     // hero: one map that sweeps west to east from one category's potential to the next
-    var hero = document.getElementById("hero-map"), H = setup(hero), now = document.getElementById("hero-now");
+    var hero = document.getElementById("hero-map");
+    if (hero) {   // the sign-in page now carries the big map; this block only runs if a page still has it
+    var H = setup(hero), now = document.getElementById("hero-now");
     var chipBox = document.getElementById("hero-chips"), cur = 0, prev = 0, sweep = null, timer = null, paused = reduce;
     function caption(i) { now.innerHTML = ""; now.appendChild(el("b", { text: CATS[i].shown })); now.appendChild(document.createTextNode(" potential by county, from the " + CATS[i].name + " analyzer")); }
     function draw(t) {
@@ -1039,12 +1023,13 @@
       go(+b.getAttribute("data-i")); schedule();   // a chosen category stays while the pointer or focus is on the map, then rotation resumes
     });
     caption(0); draw(1); schedule();
+    }
     var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () {
-      H = setup(hero); draw(1);
+      if (hero) { H = setup(hero); draw(1); }
       Array.prototype.forEach.call(document.querySelectorAll("canvas[data-cat]"), function (cv) { window.__paintCat(cv); });
     }, 150); });
   }).catch(function () {
-    document.getElementById("hero-now").textContent = "The maps couldn't be loaded. Reload the page to try again.";
+    var n = document.getElementById("hero-now"); if (n) n.textContent = "The maps couldn't be loaded. Reload the page to try again.";
   });
 })();
 </script>
