@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=5"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261203x";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261203y";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adtaxi Market Analyzers</title>
 <meta name="robots" content="noindex">
@@ -342,9 +342,9 @@
       <span class="k">Uniques today<b id="vs-u">–</b></span><span class="k v">Views<b id="vs-v">–</b></span><span class="k m">Minutes<b id="vs-m">–</b></span>
       <button type="button" id="vs-btn" aria-expanded="false" aria-controls="vpanel">Audience mix &#9662;</button>
     </div>
-    <div class="vstrip pstrip" id="pstrip" aria-label="U.S. Online Today: national e-commerce sales, digital ad spend and hours on digital media so far today">
+    <div class="vstrip pstrip" id="pstrip" aria-label="U.S. Online Today: hours on digital media, digital ad spend and e-commerce sales so far today">
       <span class="lbl"><span class="dot" aria-hidden="true"></span>U.S. Online Today</span>
-      <span class="k">E-commerce<b id="ps-e">–</b></span><span class="k">Digital ad spend<b id="ps-a">–</b></span><span class="k m">Digital hours<b id="ps-h">–</b></span>
+      <span class="k">Digital hours<b id="ps-h">–</b></span><span class="k">Digital ad spend<b id="ps-a">–</b></span><span class="k m">E-commerce<b id="ps-e">–</b></span>
     </div>
     <div class="viewswitch" role="group" aria-label="Site view">
       <button type="button" data-view="digital" aria-pressed="true" title="Digital media only"><span aria-hidden="true">&#9634;</span>Digital</button>
@@ -510,7 +510,7 @@
       var NF = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
       var eDay = j.ecommerce.total / j.ecommerce.days, aDay = j.adSpend.total / j.adSpend.days, hDay = j.digitalHours.perAdult * j.digitalHours.adults;
       var strip = document.getElementById("pstrip"), eE = document.getElementById("ps-e"), eA = document.getElementById("ps-a"), eH = document.getElementById("ps-h");
-      strip.title = "Paced to an average day from 5 a.m. ET. " + j.ecommerce.source + "; " + j.adSpend.source + "; " + j.digitalHours.source + ".";
+      strip.title = "Paced to an average day from 5 a.m. ET. " + j.digitalHours.source + "; " + j.adSpend.source + "; " + j.ecommerce.source + ".";
       var lastT = 0;
       function tick(now) {
         if (now - lastT > 90) {   // about 11 updates a second: the dollar figures visibly run
