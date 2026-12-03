@@ -2,9 +2,9 @@
 <html lang="en" data-depth="hub">
 <head>
 <meta charset="utf-8">
-<script src="/shared/gate.js?v=5"></script>
+<script src="/shared/gate.js?v=6"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261203y";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261203z";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adtaxi Market Analyzers</title>
 <meta name="robots" content="noindex">
@@ -434,12 +434,12 @@
         rowsFor(D.income, document.getElementById("vis-income"), "inc");
         if (D.income) document.getElementById("vis-groups").hidden = false;
       }
-      // The audience mix drifts continuously, up to about 4 points either side of Comscore's monthly mix,
+      // The audience mix drifts slowly (waves of roughly 25 to 90 seconds), up to about 2.4 points either side of Comscore's monthly mix,
       // so the box reads as live. Each bar follows two slow sine waves with random phases; shares always total 100%.
       function valHtml(share, us) { return "<b>" + (share * 100).toFixed(1) + "%</b> of uniques <small>(index " + NF.format(share / us * 100) + ")</small>"; }
       function wave() {
-        var p1 = Math.random() * 6.283, p2 = Math.random() * 6.283, w1 = 6.283 / (7 + Math.random() * 5), w2 = 6.283 / (3 + Math.random() * 3);
-        return function (t) { return (2.6 * Math.sin(w1 * t + p1) + 1.4 * Math.sin(w2 * t + p2)) / 100; };
+        var p1 = Math.random() * 6.283, p2 = Math.random() * 6.283, w1 = 6.283 / (60 + Math.random() * 30), w2 = 6.283 / (25 + Math.random() * 15);
+        return function (t) { return (1.6 * Math.sin(w1 * t + p1) + 0.8 * Math.sin(w2 * t + p2)) / 100; };
       }
       if (D) {
         var dm = demoBox.querySelector(".dm"), df = demoBox.querySelector(".df"), gW = wave();

@@ -167,7 +167,7 @@ def page(cfg, title, depth):
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="/shared/gate.js?v=5"></script>
+<script src="/shared/gate.js?v=6"></script>
 {vcheck}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="robots" content="noindex">
