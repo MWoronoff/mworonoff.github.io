@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=5"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261201h";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261203a";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adtaxi Market Analyzers</title>
 <meta name="robots" content="noindex">
@@ -98,6 +98,34 @@
   .cat-actions a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .cat-actions .go { color: var(--navy); }
 
+
+  /* category picker: grouped list on the left, one large preview on the right; the list becomes a dropdown on phones */
+  .picker { display: grid; grid-template-columns: 280px minmax(0, 1fr); background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .pk-list { border-right: 1px solid var(--line); padding: 14px 0; background: #fbfcfd; }
+  .pk-group { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 14px 22px 6px; }
+  .pk-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; border: 0; background: none; text-align: left; padding: 10px 22px 10px 19px; font: inherit; font-weight: 600; font-size: 16px; color: var(--navy); cursor: pointer; border-left: 3px solid transparent; }
+  .pk-item span { font-size: 12.5px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .pk-item:hover { background: #eef4f8; }
+  .pk-item:focus-visible { outline: 2px solid #1f7f7a; outline-offset: -2px; }
+  .pk-item[aria-selected="true"] { background: #e6f3f0; border-left-color: #1f7f7a; }
+  .pk-select { display: none; }
+  .pk-view { padding: 26px 30px; display: flex; flex-direction: column; min-width: 0; }
+  .pk-view h3 { font-family: var(--display); font-stretch: 112%; font-weight: 700; font-size: 30px; margin: 18px 0 6px; color: var(--navy); }
+  .pk-view p { margin: 0 0 12px; color: var(--ink); font-size: 17px; max-width: 70ch; }
+  .pk-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 20px; }
+  .pk-chips span { font-size: 13.5px; padding: 5px 11px; border-radius: 999px; background: #eef3f7; color: #3c5268; }
+  .pk-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .pk-actions a { font-weight: 600; font-size: 15px; text-decoration: none; padding: 11px 18px; border-radius: 8px; border: 1px solid #c9d6e2; color: var(--navy); }
+  .pk-actions a:hover { border-color: var(--navy); }
+  .pk-actions a.go { background: var(--navy); color: #fff; border-color: var(--navy); }
+  @media (max-width: 820px) {
+    .picker { grid-template-columns: minmax(0, 1fr); }
+    .pk-list { display: none; }
+    .pk-select { display: block; width: 100%; margin: 0 0 14px; font: inherit; font-weight: 600; font-size: 16px; color: var(--navy); padding: 10px 12px; border: 1px solid #c9d6e2; border-radius: 8px; background: #fff; }
+    .pk-view { padding: 16px 18px 22px; }
+    .pk-view h3 { font-size: 24px; }
+    .pk-view p { font-size: 16px; }
+  }
   /* tools that work with any category */
   .tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   /* Research Library: five narrower panels in one row */
@@ -818,24 +846,63 @@
     return e;
   }
 
-  // category tiles and the radius picker are plain HTML, so they work before (or without) the map data
+  // category picker: a grouped list and one large preview (plain HTML, so it works before or without the map data)
   var catBox = document.getElementById("cats");
-  CATS.forEach(function (c) {
-    catBox.appendChild(el("article", { class: "cat" }, [
-      el("div", { class: "cat-map" }, [
-        el("canvas", { width: 975, height: 613, "data-cat": c.key, role: "img", "aria-label": c.name + ": market potential by county for " + c.shown.toLowerCase().replace(/\bsuvs\b/g, "SUVs") }),
-        el("small", { text: "Market potential by county: " + c.shown.toLowerCase().replace(/\bsuvs\b/g, "SUVs") })
-      ]),
-      el("h3", { text: c.name }),
-      el("p", { text: c.desc }),
-      el("div", { class: "lines", text: c.lines }),
-      el("div", { class: "cat-actions" }, [
-        el("a", { class: "go", href: c.path, text: "Open analyzer" }),
-        el("a", { href: c.path + "#level=radius", text: "Trade area" }),
-        c.crm === false ? null : el("a", { href: "/crm-analyzer/?category=" + c.key + "&from=" + encodeURIComponent(c.name), text: "Your CRM footprint" })
-      ])
-    ]));
+  catBox.className = "picker";
+  var GROUPS = [["Retail and consumer", ["apartments", "auto", "ecommerce", "furniture", "restaurants", "travel"]],
+                ["Services", ["healthcare", "higher-ed", "home-services", "legal"]],
+                ["Finance and growth", ["financial", "franchise"]]];
+  var byKey = {}; CATS.forEach(function (c) { byKey[c.key] = c; });
+  // any category not placed in a group above still shows, in an "Other" group
+  var placed = {}; GROUPS.forEach(function (g) { g[1].forEach(function (k) { placed[k] = 1; }); });
+  var rest = CATS.filter(function (c) { return !placed[c.key]; }).map(function (c) { return c.key; });
+  if (rest.length) GROUPS.push(["Other", rest]);
+  var pkList = el("div", { class: "pk-list", role: "tablist", "aria-label": "Categories", "aria-orientation": "vertical" });
+  var pkSel = el("select", { class: "pk-select", "aria-label": "Category" });
+  var pkView = el("div", { class: "pk-view", role: "tabpanel", "aria-live": "polite" });
+  var pkCanvas = el("canvas", { width: 975, height: 613, "data-cat": "restaurants", role: "img" }), pkCap = el("small", {});
+  var pkH = el("h3", {}), pkP = el("p", {}), pkChips = el("div", { class: "pk-chips" }), pkActs = el("div", { class: "pk-actions" });
+  pkView.appendChild(el("div", { class: "cat-map" }, [pkCanvas, pkCap]));
+  [pkH, pkP, pkChips, pkActs].forEach(function (n) { pkView.appendChild(n); });
+  var pkBtns = [];
+  function lineList(c) { return c.lines.split(/,\s*/).map(function (t) { return t.charAt(0).toUpperCase() + t.slice(1); }); }
+  function showCat(c, focus) {
+    pkBtns.forEach(function (b) { var on = b.getAttribute("data-k") === c.key; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    pkSel.value = c.key;
+    var shown = c.shown.toLowerCase().replace(/\bsuvs\b/g, "SUVs").replace(/\bqsr\b/g, "QSR");
+    pkCanvas.setAttribute("data-cat", c.key); pkCanvas.setAttribute("aria-label", c.name + ": market potential by county for " + shown);
+    pkCap.textContent = "Market potential by county: " + shown;
+    pkH.textContent = c.name; pkP.textContent = c.desc;
+    pkChips.innerHTML = ""; lineList(c).forEach(function (t) { pkChips.appendChild(el("span", { text: t })); });
+    pkActs.innerHTML = "";
+    pkActs.appendChild(el("a", { class: "go", href: c.path, text: "Open analyzer" }));
+    pkActs.appendChild(el("a", { href: c.path + "#level=radius", text: "Trade area" }));
+    if (c.crm !== false) pkActs.appendChild(el("a", { href: "/crm-analyzer/?category=" + c.key + "&from=" + encodeURIComponent(c.name), text: "Your CRM footprint" }));
+    if (window.__paintCat) window.__paintCat(pkCanvas);
+    try { localStorage.setItem("az-cat", c.key); } catch (e) {}
+  }
+  GROUPS.forEach(function (g) {
+    pkList.appendChild(el("div", { class: "pk-group", text: g[0] }));
+    var og = el("optgroup", { label: g[0] });
+    g[1].forEach(function (k) {
+      var c = byKey[k]; if (!c) return;
+      var n = lineList(c).length;
+      var b = el("button", { class: "pk-item", role: "tab", type: "button", "data-k": k }, [document.createTextNode(c.name), el("span", { text: n + (n === 1 ? " line" : " lines") })]);
+      b.addEventListener("click", function () { showCat(c); });
+      pkBtns.push(b); pkList.appendChild(b);
+      og.appendChild(el("option", { value: k, text: c.name }));
+    });
+    pkSel.appendChild(og);
   });
+  pkList.addEventListener("keydown", function (e) {   // arrow keys move through the list
+    var i = pkBtns.indexOf(document.activeElement); if (i < 0) return;
+    var j = e.key === "ArrowDown" ? i + 1 : e.key === "ArrowUp" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? pkBtns.length - 1 : -2;
+    if (j === -2) return; e.preventDefault(); j = (j + pkBtns.length) % pkBtns.length; showCat(byKey[pkBtns[j].getAttribute("data-k")], true);
+  });
+  pkSel.addEventListener("change", function () { showCat(byKey[pkSel.value]); });
+  catBox.appendChild(pkList); pkView.insertBefore(pkSel, pkView.firstChild); catBox.appendChild(pkView);
+  var startKey = "restaurants"; try { var last = localStorage.getItem("az-cat"); if (byKey[last]) startKey = last; } catch (e) {}
+  showCat(byKey[startKey] || CATS[0]);
 
   // Customer Analysis (CRM) art: the sample business's customer rate by distance band against the expected curve
   (function () {
@@ -887,7 +954,8 @@
     }
     function classOf(key) { var s = M.cats[key] || ""; return function (i) { var ch = s.charAt(i); return ch === "x" || ch === "" ? -1 : +ch; }; }
 
-    // tiles: each category's own map
+    window.__paintCat = function (cv) { var t = setup(cv); paintMap(t.ctx, t.scale, classOf(cv.getAttribute("data-cat")), { stateLine: 0.9 }); };
+    // the category picker's map
     Array.prototype.forEach.call(document.querySelectorAll("canvas[data-cat]"), function (cv) {
       var s = setup(cv); paintMap(s.ctx, s.scale, classOf(cv.getAttribute("data-cat")), { stateLine: 0.9 });
     });
