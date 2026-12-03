@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=5"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261203c";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261203d";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adtaxi Market Analyzers</title>
 <meta name="robots" content="noindex">
@@ -295,11 +295,11 @@
   <div class="wrap bar">
     <a class="brand" href="/analyzers/"><img src="/shared/adtaxi-logo.svg" alt=""><span>Adtaxi Market Analyzers</span></a>
     <nav aria-label="Sections">
-      <a href="#economy" id="nav-economy" hidden>Economy</a>
       <a href="#categories">Categories</a>
       <a href="#tools">Planning tools</a>
       <a href="#library">Research library</a>
       <a href="#emarketer" id="nav-emarketer">EMARKETER</a>
+      <a href="#economy" id="nav-economy" hidden>Economy</a>
       <a href="#data">Data sources</a>
       <a href="/analyzers/guide.html">Sales guide</a>
       <a href="https://www.adtaxi.com/" target="_blank" rel="noopener">Visit Adtaxi</a>
@@ -526,18 +526,6 @@
       </div>
     </div>
   </section>
-  <section id="economy" aria-labelledby="econ-title" hidden>
-    <div class="wrap">
-      <div class="econ" id="econ">
-        <div class="econ-head">
-          <h2 id="econ-title">Economic snapshot<span class="upd" id="econ-upd"></span></h2>
-          <div class="econ-pills" id="econ-pills" role="group" aria-label="Choose an indicator"></div>
-        </div>
-        <div class="econ-stage" id="econ-stage" aria-live="polite"></div>
-        <p class="econ-foot"><b>What it means for local advertisers:</b> <span id="econ-take"></span></p>
-      </div>
-    </div>
-  </section>
 
   <section class="block" id="categories" aria-labelledby="cat-title">
     <div class="wrap">
@@ -752,6 +740,19 @@
         </article>
       </div>
       <p class="emk-note">Source: EMARKETER, November 2026.</p>
+    </div>
+  </section>
+
+  <section id="economy" aria-labelledby="econ-title" hidden>
+    <div class="wrap">
+      <div class="econ" id="econ">
+        <div class="econ-head">
+          <h2 id="econ-title">Economic snapshot<span class="upd" id="econ-upd"></span></h2>
+          <div class="econ-pills" id="econ-pills" role="group" aria-label="Choose an indicator"></div>
+        </div>
+        <div class="econ-stage" id="econ-stage" aria-live="polite"></div>
+        <p class="econ-foot"><b>What it means for local advertisers:</b> <span id="econ-take"></span></p>
+      </div>
     </div>
   </section>
 
