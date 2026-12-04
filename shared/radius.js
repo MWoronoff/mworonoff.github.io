@@ -1538,7 +1538,7 @@
     if (window.AdtaxiPlan) { done(); return; }
     if (loadPlan.waiting) { loadPlan.waiting.push(done); return; }
     loadPlan.waiting = [done];
-    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261204e";
+    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261204f";
     sc.onload = function () { var w = loadPlan.waiting; loadPlan.waiting = null; w.forEach(function (f) { f(); }); };
     sc.onerror = function () { loadPlan.waiting = null; };
     document.head.appendChild(sc);
@@ -1652,8 +1652,21 @@
   Radius.prototype.stratFor = function (id) {
     var P = window.AdtaxiPlan; if (!P || !id) return null;
     var s = P.STRATEGIES.filter(function (x) { return x.id === id; })[0];
-    return s && P.tune ? P.tune(s, this.resultsCat()) : s;
+    s = s && P.tune ? P.tune(s, this.resultsCat()) : s;
+    // Lines the rep removed from or added to the plan (they stay through budget and strategy changes until reset)
+    var b = this.budget || {};
+    if (s && ((b.drop && b.drop.length) || (b.add && b.add.length))) { s = Object.assign({}, s, { drop: (b.drop || []).slice(), force: (b.add || []).slice() }); }
+    return s;
   };
+  Radius.prototype.editLine = function (id, on) {
+    var b = this.budget; b.drop = b.drop || []; b.add = b.add || [];
+    var out = function (a) { var i = a.indexOf(id); if (i >= 0) a.splice(i, 1); };
+    out(b.drop); out(b.add);
+    if (on) b.add.push(id); else b.drop.push(id);
+    // an added line the plan would include anyway, or a removal the plan no longer has, needs no edit
+    this.renderBudget();
+  };
+  Radius.prototype.resetLines = function () { this.budget.drop = []; this.budget.add = []; this.renderBudget(); };
   Radius.prototype.applyHand = function () {
     var h = this.hand, P = window.AdtaxiPlan, b = this.budget;
     if (!h || !P || !P.CHANNELS[h.id]) return;
@@ -1958,7 +1971,8 @@
     this.cWrap.hidden = !A.strat;
     if (A.strat) {
       this.cHead.innerHTML = ""; this.cBody.innerHTML = "";
-      this.cHead.appendChild(el("tr", null, [["Channel", 1], ["Role", 1], ["Share"], ["Monthly cost"]].map(function (h) {
+      var canEdit = true;   // the edit controls are hidden in print and the leave-behind
+      this.cHead.appendChild(el("tr", null, [["Channel", 1], ["Role", 1], ["Share"], ["Monthly cost"]].concat(canEdit ? [["", 1]] : []).map(function (h) {
         return el("th", { scope: "col", class: h[1] ? "rz-l" : null, text: h[0] }); })));
       // Shares follow the costs shown (they differ from the media split only when the budget doesn't include fees)
       var sharePct = {};
@@ -1973,11 +1987,24 @@
         if (sharePct[c.id] != null) c.pct = sharePct[c.id];
         self.cBody.appendChild(el("tr", null, [el("td", { class: "rz-l" }, [el("span", { class: "rz-swatch", style: "background:" + c.ch.color }), c.ch.label].concat(c.fixed ? [el("span", { class: "rz-held", text: "From TV + Video" })] : [])),
           el("td", { class: "rz-l", text: c.ch.role.charAt(0).toUpperCase() + c.ch.role.slice(1) }),
-          el("td", { class: "num", text: c.pct + "%" }), el("td", { class: "num rz-alloc-strong", text: A.withDollars && cost != null ? money(cost) : "\u2014" })]));
+          el("td", { class: "num", text: c.pct + "%" }), el("td", { class: "num rz-alloc-strong", text: A.withDollars && cost != null ? money(cost) : "\u2014" })]
+          .concat(canEdit ? [el("td", { class: "rz-l rz-lineact" }, c.fixed || A.channels.length < 2 ? [] : [el("button", { type: "button", class: "rz-linex", title: "Remove " + c.ch.label + " from the plan", "aria-label": "Remove " + c.ch.label + " from the plan", text: "\u00d7", onclick: function () { self.editLine(c.id, false); } })])] : [])));
       });
       if (A.withDollars && A.plan.tier && A.channels.length) {
         self.cBody.appendChild(el("tr", { class: "rz-alloc-total" }, [el("td", { class: "rz-l", text: "Total" }), el("td"), el("td", { class: "num", text: "100%" }),
-          el("td", { class: "num", text: money(planTotal) })]));
+          el("td", { class: "num", text: money(planTotal) })].concat(canEdit ? [el("td")] : [])));
+      }
+      // Add a line / undo edits: any Adtaxi channel not in the plan; the budget is re-split across the new set of lines
+      if (canEdit) {
+        var inPlan = A.channels.map(function (c) { return c.id; });
+        var opts = Object.keys(P.CHANNELS).filter(function (k) { return inPlan.indexOf(k) < 0; });
+        var addSel = el("select", { class: "rz-lineadd", "aria-label": "Add a line to the plan", onchange: function () { if (this.value) self.editLine(this.value, true); } },
+          [el("option", { value: "", text: "+ Add a line\u2026" })].concat(opts.map(function (k) { return el("option", { value: k, text: P.CHANNELS[k].label }); })));
+        var edits = (b.drop || []).length + (b.add || []).length;
+        var bar = el("tr", { class: "rz-linebar" }, [el("td", { class: "rz-l", colspan: "5" }, [opts.length ? addSel : null,
+          edits ? el("button", { type: "button", class: "rz-reset", text: "Reset to recommended lines", onclick: function () { self.resetLines(); } }) : null,
+          edits ? el("span", { class: "rz-lineedits", text: [(b.drop || []).length ? "Removed: " + b.drop.map(function (k) { return P.CHANNELS[k].label; }).join(", ") : "", (b.add || []).length ? "Added: " + b.add.map(function (k) { return P.CHANNELS[k].label; }).join(", ") : ""].filter(Boolean).join(" \u00b7 ") }) : null].filter(Boolean))]);
+        self.cBody.appendChild(bar);
       }
       var notes = [];
       if (A.plan.tier) {

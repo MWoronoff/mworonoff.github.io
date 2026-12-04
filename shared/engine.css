@@ -874,3 +874,11 @@ details.az-sources.az-fold > summary { font-size: 14px; font-weight: 700; }
   .az-header .az-viewswitch { max-width: 100%; }
 }
 
+/* Plan lines the rep can remove or add (Recommended allocation, By channel) */
+.rz-lineact { width: 2.2rem; text-align: right; }
+.rz-linex { width: 26px; height: 26px; border: 1px solid var(--line, #d5dde5); border-radius: 50%; background: #fff; color: #6b7c8d; font: inherit; font-size: 16px; line-height: 1; cursor: pointer; }
+.rz-linex:hover, .rz-linex:focus-visible { color: #b3261e; border-color: #b3261e; }
+.rz-linebar td { padding-top: 10px; }
+.rz-lineadd { font: inherit; font-size: 14px; padding: 5px 10px; border: 1px solid var(--line, #d5dde5); border-radius: 999px; background: #fff; color: var(--navy, #0f2742); cursor: pointer; }
+.rz-lineedits { margin-left: 10px; font-size: 13px; color: #6b7c8d; }
+@media print { .rz-lineact, .rz-linebar, .rz-alloc-ch th:last-child:empty { display: none !important; } }

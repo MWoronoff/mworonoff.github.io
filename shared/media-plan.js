@@ -197,24 +197,40 @@
      from the media budget (fees on, tierOn "gross"). Defaults to the media budget. */
   /* fixed (optional): { id, dollars, label, job } a line set elsewhere (the TV + Video tool's Digital Video amount). It keeps
      its dollars; the rest of the budget is split across the strategy's other channels as usual. */
+  /* Lines the rep removed (s.drop) or added (s.force) on the plan. Removed lines leave the plan and their money goes to
+     the lines that remain (the plan doesn't pull in a replacement); added lines join the plan on top of the tier's
+     channel count, weighted like the smallest line in the strategy, and the budget is re-split across all of them. */
+  function edited(s) { return (s.drop && s.drop.length) || (s.force && s.force.length); }
+  function plain(s) { var c = {}; for (var k in s) if (k !== "drop" && k !== "force") c[k] = s[k]; return c; }
   function buildPlan(s, budget, tierBudget, fixed) {
     var tb = tierBudget || budget;
     if (fixed && CHANNELS[fixed.id] && fixed.dollars > 0 && budget && budget >= MIN_BUDGET && tb >= MIN_BUDGET) return buildFixed(s, budget, tb, fixed);
-    var list = Object.keys(s.weights).map(function (k) { return { id: k, w: s.weights[k] }; }).sort(function (a, b) { return b.w - a.w; });
+    var drop = s.drop || [], force = (s.force || []).filter(function (k) { return CHANNELS[k] && drop.indexOf(k) < 0; });
+    var wmin = Math.min.apply(null, Object.keys(s.weights).map(function (k) { return s.weights[k]; }).filter(function (w) { return w > 0; }).concat([1]));
+    var W = {}; Object.keys(s.weights).forEach(function (k) { if (drop.indexOf(k) < 0) W[k] = s.weights[k]; });
+    force.forEach(function (k) { if (!(W[k] > 0)) W[k] = wmin; });
+    var list = Object.keys(W).map(function (k) { return { id: k, w: W[k], added: force.indexOf(k) >= 0 }; })
+      .sort(function (a, b) { return (b.added - a.added) || (b.w - a.w); });   // added lines are taken first
+    var limitShift = 0;
+    if (edited(s) && budget && budget >= MIN_BUDGET && tb >= MIN_BUDGET) {
+      var base = buildPlan(plain(s), budget, tierBudget).items.map(function (r) { return r.id; });
+      limitShift = force.filter(function (k) { return base.indexOf(k) < 0; }).length - drop.filter(function (k) { return base.indexOf(k) >= 0; }).length;
+    }
     var tier = null, st = null, skipped = [], unavailable = [], raised = [], mins = {};
     if (budget && budget >= MIN_BUDGET && tb >= MIN_BUDGET) {
       tier = TIERS.filter(function (t) { return tb < t.max; })[0];
       st = serviceTier(tb);
       // Take channels in weight order: skip ones not offered at this tier or whose minimum won't fit
       var chosen = [], result = null;
+      var limit = Math.max(1, tier.channels + limitShift);
       list.forEach(function (r) {
-        if (chosen.length >= tier.channels) return;
+        if (chosen.length >= limit) return;
         if (st.available.indexOf(r.id) < 0) { unavailable.push(r); return; }
         var trial = fit(chosen.concat([r]), budget, st);
         if (trial) { chosen.push(r); result = trial; }
         else skipped.push({ r: r, min: minFor(r.id, chosen.concat([r]), st) });
       });
-      list = chosen;
+      list = chosen.slice().sort(function (a, b) { return (b.w - a.w) || (a.added - b.added); });   // shown in strategy order; added lines go last among equals
       if (!list.length) return { items: [], tier: tier, service: st, skipped: skipped, unavailable: unavailable, raised: raised, mins: mins };
       // Dollars to the nearest $50, adding any rounding difference to the largest channel
       list.forEach(function (r) { r.dollars = Math.round(result.dollars[r.id] / 50) * 50; mins[r.id] = result.mins[r.id]; if (result.raised[r.id]) raised.push(r); });
@@ -222,6 +238,10 @@
       list.slice().sort(function (a, b) { return b.dollars - a.dollars; })[0].dollars += diff;
       list.forEach(function (r) { r.share = r.dollars / budget; });
     } else {
+      if (edited(s)) {   // shares only (no budget yet): the strategy's usual lines, less removals, plus additions
+        var keep = buildPlan(plain(s), null, null).items.map(function (r) { return r.id; });
+        list = list.filter(function (r) { return r.added || keep.indexOf(r.id) >= 0; });
+      }
       var sum = list.reduce(function (a, r) { return a + r.w; }, 0);
       list.forEach(function (r) { r.share = r.w / sum; });
     }
@@ -241,8 +261,10 @@
     var tier = TIERS.filter(function (t) { return tb < t.max; })[0], st = serviceTier(tb);
     var F = Math.min(Math.round(fixed.dollars), Math.round(budget)), rest = Math.round(budget) - F;
     var skipped = [], unavailable = [], raised = [], mins = {}, leftover = 0;
-    var others = Object.keys(s.weights).filter(function (k) { return k !== fixed.id; }).map(function (k) { return { id: k, w: s.weights[k] }; }).sort(function (a, b) { return b.w - a.w; });
-    var slots = rest > 0 ? Math.max(1, tier.channels - 1) : 0, chosen = [], result = null;
+    var dropF = s.drop || [], forceF = (s.force || []).filter(function (k) { return CHANNELS[k] && dropF.indexOf(k) < 0 && k !== fixed.id; });
+    var others = Object.keys(s.weights).filter(function (k) { return k !== fixed.id && dropF.indexOf(k) < 0 && forceF.indexOf(k) < 0; }).map(function (k) { return { id: k, w: s.weights[k] }; }).sort(function (a, b) { return b.w - a.w; });
+    others = forceF.map(function (k) { return { id: k, w: s.weights[k] || 1 }; }).concat(others);
+    var slots = rest > 0 ? Math.max(1, tier.channels - 1) + forceF.length : 0, chosen = [], result = null;
     others.forEach(function (r) {
       if (chosen.length >= slots) return;
       if (st.available.indexOf(r.id) < 0) { unavailable.push(r); return; }
