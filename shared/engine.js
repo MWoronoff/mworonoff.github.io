@@ -562,7 +562,12 @@
       var cm = self.cmCache = r[0] || {}, zx = self.zxCache = r[1] || {};
       if (self.inBasket(level, id)) return;
       var holder = self.basket.filter(function (b) { return containsArea(b, item, cm, zx); })[0];
-      if (holder) { self.basketMsg = item.name + " is already inside " + holder.name + ", so it wasn't added twice."; self.afterBasket(); return; }
+      // Ticking an area inside a bigger one already picked narrows the trade area: the bigger area makes way for this one
+      if (holder) {
+        self.basket = self.basket.filter(function (b) { return b !== holder; }).concat([item]);
+        self.basketMsg = item.name + " replaced " + holder.name + " in the trade area. Tick more to add them, or remove " + item.name + " to start over.";
+        self.afterBasket(); return;
+      }
       var inner = self.basket.filter(function (b) { return containsArea(item, b, cm, zx); });
       self.basket = self.basket.filter(function (b) { return inner.indexOf(b) < 0; }).concat([item]);
       self.basketMsg = inner.length ? item.name + " already includes " + (inner.length === 1 ? inner[0].name : NF0.format(inner.length) + " areas you had picked") + ", so " + (inner.length === 1 ? "it was" : "they were") + " folded in." : "";
@@ -1250,7 +1255,7 @@
     }
     if (window.AdtaxiRadius) go();
     else {
-      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261203zc";   // version tag: browsers fetch the new file after an update
+      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261204a";   // version tag: browsers fetch the new file after an update
       sc.onload = go; sc.onerror = function () { self.showError("The radius tool didn't load. Refresh the page and try again."); };
       document.head.appendChild(sc);
     }
