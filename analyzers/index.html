@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=6"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261204d";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261204e";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adtaxi Market Analyzers</title>
 <meta name="robots" content="noindex">
@@ -142,7 +142,8 @@
   .pk-stage { position: relative; }
   .pk-montage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
   /* map drawn at 90%, anchored lower left, leaving open space in the upper right for the title */
-  .pk-stage > canvas, .pk-montage { transform: scale(.9); transform-origin: 0 100%; }   /* the category photo map shown before a pick */
+  .pk-montage { transform: scale(.9); transform-origin: 0 100%; }
+  .pk-stage > canvas { transform: translate(.6%, -1.6%) scale(.875); transform-origin: 0 100%; }   /* sized to match the photo map */   /* the category photo map shown before a pick */
   .pk-montage[hidden], .pk-scale[hidden] { display: none; }
   .pk-title { position: absolute; top: 3%; right: 12%; text-align: right; pointer-events: none; text-shadow: 0 0 6px #fff, 0 0 3px #fff; }
   .pk-title b { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
