@@ -1538,7 +1538,7 @@
     if (window.AdtaxiPlan) { done(); return; }
     if (loadPlan.waiting) { loadPlan.waiting.push(done); return; }
     loadPlan.waiting = [done];
-    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261204g";
+    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261204h";
     sc.onload = function () { var w = loadPlan.waiting; loadPlan.waiting = null; w.forEach(function (f) { f(); }); };
     sc.onerror = function () { loadPlan.waiting = null; };
     document.head.appendChild(sc);
@@ -2072,7 +2072,8 @@
       var p1 = pt(R, a0), p2 = pt(R, a1), p3 = pt(r, a1), p4 = pt(r, a0);
       var seg = mk("path", { d: "M" + p1 + "A" + R + "," + R + " 0 " + big + " 1 " + p2 + "L" + p3 + "A" + r + "," + r + " 0 " + big + " 0 " + p4 + "Z", fill: c.ch.color, stroke: "#fff", "stroke-width": 2 });
       var tip = document.createElementNS(NS, "title"); tip.textContent = c.ch.label + ": " + money(c.cost != null ? c.cost : c.dollars) + " (" + c.pct + "%)"; seg.appendChild(tip);
-      if (v >= 0.07) { var m = pt((R + r) / 2, (a0 + a1) / 2); var t = mk("text", { x: m[0], y: m[1] + 4, "text-anchor": "middle", class: "rz-pie-pct" }); t.textContent = c.pct + "%"; }
+      if (v >= 0.07) { var m = pt((R + r) / 2, (a0 + a1) / 2); var hx = c.ch.color.replace("#", ""), lum = (0.299 * parseInt(hx.substr(0, 2), 16) + 0.587 * parseInt(hx.substr(2, 2), 16) + 0.114 * parseInt(hx.substr(4, 2), 16)) / 255;
+        var t = mk("text", { x: m[0], y: m[1] + 4, "text-anchor": "middle", class: "rz-pie-pct", fill: lum > 0.62 ? "#0f2742" : "#fff" }); t.textContent = c.pct + "%"; }
       a0 = a1;
     });
     var t1 = mk("text", { x: C, y: C - 2, "text-anchor": "middle", class: "rz-pie-total" }); t1.textContent = money(total);

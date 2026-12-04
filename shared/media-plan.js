@@ -20,15 +20,15 @@
 (function () {
   var CHANNELS = {
     ctv:      { label: "CTV / streaming TV",     short: "CTV",              role: "awareness",     prog: true,  color: "#0b5d53", job: "Reaches new households on the big screen, targeted by audience and ZIP instead of whole TV markets." },
-    youtube:  { label: "YouTube",                short: "YouTube",          role: "awareness",     prog: false, color: "#1f8f81", job: "Video reach at scale, on TVs and phones, with targeting by interest and intent." },
-    dooh:     { label: "Digital out-of-home",    short: "DOOH",             role: "awareness",     prog: true,  color: "#5fb8ac", job: "Screens near where people shop and commute, bought by location and daypart." },
+    youtube:  { label: "YouTube",                short: "YouTube",          role: "awareness",     prog: false, color: "#c4564a", job: "Video reach at scale, on TVs and phones, with targeting by interest and intent." },
+    dooh:     { label: "Digital out-of-home",    short: "DOOH",             role: "awareness",     prog: true,  color: "#9fd8cc", job: "Screens near where people shop and commute, bought by location and daypart." },
     social:   { label: "Social (Meta)",          short: "Social",           role: "consideration", prog: false, term: 3, color: "#13a196", job: "Builds familiarity and drives action with targeted image and video ads on Facebook and Instagram." },
     display:  { label: "Programmatic display",   short: "Display",          role: "consideration", prog: true,  color: "#3f7fb5", job: "Keeps the brand in front of the target audience across websites and apps, geo-targeted to the trade area." },
     audio:    { label: "Digital audio",          short: "Audio",            role: "consideration", prog: true,  color: "#7aa6cf", job: "Streaming audio and podcast ads that reinforce the message, targeted by audience and location." },
     search:   { label: "Google Search",          short: "Search",           role: "conversion",    prog: false, term: 3, color: "#0f2742", job: "Captures people actively searching for what you offer, at the moment they're ready to act." },
-    shopping: { label: "Shopping / product ads", short: "Shopping",         role: "conversion",    prog: false, color: "#173c63", job: "Puts products and prices in front of shoppers who are ready to buy." },
-    tiktok:   { label: "TikTok",                 short: "TikTok",           role: "awareness",     prog: false, term: 3, color: "#2f9e8f", job: "Short-form video that reaches new audiences with engaging, sound-on creative." },
-    snapchat: { label: "Snapchat",               short: "Snapchat",         role: "awareness",     prog: false, term: 3, color: "#8fcfc6", job: "Full-screen mobile ads that reach younger audiences close to home." },
+    shopping: { label: "Shopping / product ads", short: "Shopping",         role: "conversion",    prog: false, color: "#8c5a9e", job: "Puts products and prices in front of shoppers who are ready to buy." },
+    tiktok:   { label: "TikTok",                 short: "TikTok",           role: "awareness",     prog: false, term: 3, color: "#e8a33d", job: "Short-form video that reaches new audiences with engaging, sound-on creative." },
+    snapchat: { label: "Snapchat",               short: "Snapchat",         role: "awareness",     prog: false, term: 3, color: "#f3cf7a", job: "Full-screen mobile ads that reach younger audiences close to home." },
     retarget: { label: "Retargeting",            short: "Retargeting",      role: "conversion",    prog: true,  color: "#5f7286", job: "Brings back people who visited or engaged but didn't act yet." }
   };
   var ROLES = [ ["awareness", "Awareness: reach new audiences"], ["consideration", "Consideration: build familiarity"], ["conversion", "Conversion: capture demand"] ];
