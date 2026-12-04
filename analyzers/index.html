@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=6"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261204k";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261204m";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adtaxi Market Analyzers</title>
 <meta name="robots" content="noindex">
@@ -388,28 +388,51 @@
   document.body.classList.toggle("print-view", print);
   if (print) startVisits(); else startPulse();
 
-  /* Day curve shared by both counters: a typical online-activity curve, counted from 5 a.m. Eastern */
-    // Share of a day's visitors by local hour (0-23), relative to an average hour (1.0)
-    var W = [0.45, 0.3, 0.22, 0.2, 0.25, 0.5, 0.95, 1.35, 1.5, 1.45, 1.35, 1.3, 1.35, 1.3, 1.2, 1.15, 1.15, 1.15, 1.2, 1.3, 1.35, 1.25, 1.0, 0.7];
-    var tot = W.reduce(function (a, b) { return a + b; }, 0); W = W.map(function (w) { return w * 24 / tot; });
-    function rateAt(h) { var i = Math.floor(((h % 24) + 24) % 24), f = h - Math.floor(h), j = (i + 1) % 24; return W[i] + (W[j] - W[i]) * f; }   // smooth between hours
-    function blended(hEt) { return (rateAt(hEt) + rateAt(hEt - 3)) / 2; }   // Eastern and Pacific readers
-    // Fraction of the day's visitors reached by hour hEt (Eastern), integrated in one-minute steps
-    var CUM = [0]; for (var m = 1; m <= 1440; m++) CUM[m] = CUM[m - 1] + blended((m - 0.5) / 60) / 1440;
-    function etNow() {
-      var p = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(new Date());
-      var g = function (t) { return +p.filter(function (x) { return x.type === t; })[0].value; };
-      return (g("hour") % 24) + g("minute") / 60 + (g("second") + new Date().getMilliseconds() / 1000) / 3600;
-    }
-    function cumAt(h) { var mm = h * 60, i = Math.min(1439, Math.floor(mm)); return CUM[i] + blended(h) / 1440 * (mm - i); }
+  /* Day curves for the counters, each counted 5 a.m. to 5 a.m. Eastern and blended across Eastern and Pacific readers.
+     News sites (Site Activity): lowest overnight, a sharp climb from 6 a.m. to the day's peak at 8-10 a.m., a lunch bump
+     around noon-1 p.m., a moderate afternoon, a steady decline after 6 p.m. and a small bedtime check-in around 10 p.m.
+     Weekends start later (peak 9-11 a.m.) and run lighter overall. The U.S. Online Today strip keeps a general
+     online-activity curve, which holds up later into the evening. */
+    var NEWS_WEEKDAY = [0.35, 0.22, 0.16, 0.14, 0.18, 0.40, 0.90, 1.40, 1.75, 1.80, 1.55, 1.45, 1.55, 1.50, 1.25, 1.20, 1.15, 1.05, 0.95, 0.85, 0.78, 0.75, 0.80, 0.55];
+    var NEWS_WEEKEND = [0.40, 0.26, 0.18, 0.15, 0.16, 0.25, 0.45, 0.75, 1.05, 1.30, 1.40, 1.35, 1.25, 1.15, 1.05, 1.00, 0.95, 0.90, 0.85, 0.80, 0.75, 0.72, 0.70, 0.50];
+    var WEEKEND_VOLUME = 0.85;   // a weekend day's traffic vs. a weekday's
+    var ONLINE = [0.45, 0.3, 0.22, 0.2, 0.25, 0.5, 0.95, 1.35, 1.5, 1.45, 1.35, 1.3, 1.35, 1.3, 1.2, 1.15, 1.15, 1.15, 1.2, 1.3, 1.35, 1.25, 1.0, 0.7];
     var START = 5;   // the counting day runs 5 a.m. to 5 a.m. Eastern
-    // Share of the day's total reached at hour h: 0 at 5 a.m. Eastern, building to 1 (the day's full count) at the next 5 a.m., never above
-    var CUMEND = CUM[1440];
-    function fraction(h) { var a = cumAt(START), c = cumAt(h), f = (h >= START ? c - a : CUMEND - a + c) / CUMEND; return Math.max(0, Math.min(1, f)); }
+    function etParts() {
+      var p = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour12: false, weekday: "short", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(new Date());
+      var g = function (t) { return p.filter(function (x) { return x.type === t; })[0].value; };
+      return { h: (+g("hour") % 24) + +g("minute") / 60 + (+g("second") + new Date().getMilliseconds() / 1000) / 3600, wd: g("weekday") };
+    }
+    function etNow() { return etParts().h; }
+    // Is the current counting day (it starts at 5 a.m. Eastern) a Saturday or Sunday?
+    function weekendNow() {
+      var e = etParts(), days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], d = days.indexOf(e.wd);
+      if (e.h < START) d = (d + 6) % 7;
+      return d === 0 || d === 6;
+    }
+    function makeCurve(weights) {
+      var tot = weights.reduce(function (a, b) { return a + b; }, 0), W = weights.map(function (w) { return w * 24 / tot; });
+      function rateAt(h) { var i = Math.floor(((h % 24) + 24) % 24), f = h - Math.floor(h), j = (i + 1) % 24; return W[i] + (W[j] - W[i]) * f; }   // smooth between hours
+      function blended(hEt) { return (rateAt(hEt) + rateAt(hEt - 3)) / 2; }   // Eastern and Pacific readers
+      var CUM = [0]; for (var m = 1; m <= 1440; m++) CUM[m] = CUM[m - 1] + blended((m - 0.5) / 60) / 1440;   // one-minute steps
+      function cumAt(h) { var mm = h * 60, i = Math.min(1439, Math.floor(mm)); return CUM[i] + blended(h) / 1440 * (mm - i); }
+      var END = CUM[1440];
+      // Share of the day's total reached at hour h: 0 at 5 a.m. Eastern, building to 1 at the next 5 a.m., never above
+      function fraction(h) { var a = cumAt(START), c = cumAt(h), f = (h >= START ? c - a : END - a + c) / END; return Math.max(0, Math.min(1, f)); }
+      return { fraction: fraction, blended: blended };
+    }
+    var NEWS = { weekday: makeCurve(NEWS_WEEKDAY), weekend: makeCurve(NEWS_WEEKEND) };
+    // Today's curve and volume: weekdays and weekends keep the monthly average (5 weekdays + 2 lighter weekend days)
+    function newsToday() {
+      var we = weekendNow(), wd = 7 / (5 + 2 * WEEKEND_VOLUME);
+      return { curve: we ? NEWS.weekend : NEWS.weekday, scale: we ? wd * WEEKEND_VOLUME : wd };
+    }
+    var GENERAL = makeCurve(ONLINE);
+    function fraction(h) { return GENERAL.fraction(h); }   // U.S. Online Today
 
   /* Newspaper-site visitor counter (Digital & Print view). An approximation from each group's Comscore monthly unique
-     visitors: monthly / 30 = a day; the day is paced by a typical news-site curve (quiet overnight, a morning surge, a
-     midday bump and an evening peak), blended across Eastern and Pacific time and counted from midnight Eastern, so
+     visitors: monthly / 30 = a day (a bit more on weekdays, less on weekends); the day is paced by the news-site curve above,
+     blended across Eastern and Pacific time and counted from 5 a.m. Eastern, so
      everyone sees the same number at the same moment. */
   function startVisits() {
     var NF = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }), NF1 = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
@@ -487,7 +510,7 @@
       // Animate: every 3 seconds, work out the new totals and count up to them smoothly
       var shownU = 0, shownV = 0, shownM = 0, fromU = 0, fromV = 0, fromM = 0, toU = 0, toV = 0, toM = 0, t0 = 0, DUR = 2800;
       function target() {
-        var h = etNow(), f = fraction(h), r = blended(h);
+        var T = newsToday(), f = T.curve.fraction(etNow()) * T.scale;   // news-site curve, weekday or weekend
         toU = uDay * f; toV = vDay * f; toM = mDay * f;
         if (toU < shownU) { shownU = toU; shownV = toV; shownM = toM; }   // 5 a.m. Eastern: back to zero at once, no count-down
         fromU = shownU; fromV = shownV; fromM = shownM; t0 = performance.now();
@@ -500,7 +523,7 @@
         requestAnimationFrame(frame);
       }
       // First view: start a little below the current total so the count visibly runs up to it
-      var h0 = etNow(), f0 = fraction(h0); shownU = uDay * f0 * 0.985; shownV = vDay * f0 * 0.985; shownM = mDay * f0 * 0.985;
+      var T0 = newsToday(), f0 = T0.curve.fraction(etNow()) * T0.scale; shownU = uDay * f0 * 0.985; shownV = vDay * f0 * 0.985; shownM = mDay * f0 * 0.985;
       target(); requestAnimationFrame(frame); setInterval(target, 3000);
       if (!vDay) document.querySelector(".vis-side").hidden = true;
       if (!mDay) document.querySelector(".vis-min").hidden = true;

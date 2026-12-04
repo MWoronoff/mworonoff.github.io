@@ -891,3 +891,6 @@ details.az-sources.az-fold > summary { font-size: 14px; font-weight: 700; }
 .rz-pie-pct { font: 600 12.5px Inter, system-ui, sans-serif; }
 .rz-pie-total { font: 700 21px Poppins, Inter, sans-serif; fill: var(--navy, #0f2742); }
 .rz-pie-sub { font: 500 12px Inter, system-ui, sans-serif; fill: #6b7c8d; }
+/* Local ad spend: a full-width row under the trade-area stats */
+.rz-stat-ads { grid-column: 1 / -1; flex-direction: row; align-items: baseline; gap: 12px; background: #f3faf8; cursor: help; }
+.rz-stat-ads span { font-size: 13px; }
