@@ -1538,7 +1538,7 @@
     if (window.AdtaxiPlan) { done(); return; }
     if (loadPlan.waiting) { loadPlan.waiting.push(done); return; }
     loadPlan.waiting = [done];
-    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261204i";
+    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261204j";
     sc.onload = function () { var w = loadPlan.waiting; loadPlan.waiting = null; w.forEach(function (f) { f(); }); };
     sc.onerror = function () { loadPlan.waiting = null; };
     document.head.appendChild(sc);
@@ -2059,7 +2059,7 @@
     var box = this.cChart, NS = "http://www.w3.org/2000/svg";
     box.innerHTML = "";
     var items = A.withDollars && A.plan && A.plan.tier ? A.channels.filter(function (c) { return (c.cost != null ? c.cost : c.dollars) > 0; }) : [];
-    box.hidden = items.length < 2 || !total;
+    box.hidden = !items.length || !total;
     if (box.hidden) return;
     var R = 96, r = 62, C = 110, svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 220 220"); svg.setAttribute("role", "img");
@@ -2070,7 +2070,11 @@
     items.forEach(function (c) {
       var v = (c.cost != null ? c.cost : c.dollars) / total, a1 = a0 + v * 2 * Math.PI, big = a1 - a0 > Math.PI ? 1 : 0;
       var p1 = pt(R, a0), p2 = pt(R, a1), p3 = pt(r, a1), p4 = pt(r, a0);
-      var seg = mk("path", { d: "M" + p1 + "A" + R + "," + R + " 0 " + big + " 1 " + p2 + "L" + p3 + "A" + r + "," + r + " 0 " + big + " 0 " + p4 + "Z", fill: c.ch.color, stroke: "#fff", "stroke-width": 2 });
+      // one line: a whole ring (an arc can't start and end at the same point, so it's two half rings)
+      var d = items.length === 1 ? "M" + C + "," + (C - R) + "A" + R + "," + R + " 0 1 1 " + C + "," + (C + R) + "A" + R + "," + R + " 0 1 1 " + C + "," + (C - R) +
+        "M" + C + "," + (C - r) + "A" + r + "," + r + " 0 1 0 " + C + "," + (C + r) + "A" + r + "," + r + " 0 1 0 " + C + "," + (C - r) + "Z"
+        : "M" + p1 + "A" + R + "," + R + " 0 " + big + " 1 " + p2 + "L" + p3 + "A" + r + "," + r + " 0 " + big + " 0 " + p4 + "Z";
+      var seg = mk("path", { d: d, fill: c.ch.color, stroke: items.length === 1 ? "none" : "#fff", "stroke-width": 2, "fill-rule": "evenodd" });
       var tip = document.createElementNS(NS, "title"); tip.textContent = c.ch.label + ": " + money(c.cost != null ? c.cost : c.dollars) + " (" + c.pct + "%)"; seg.appendChild(tip);
       if (v >= 0.07) { var m = pt((R + r) / 2, (a0 + a1) / 2); var hx = c.ch.color.replace("#", ""), lum = (0.299 * parseInt(hx.substr(0, 2), 16) + 0.587 * parseInt(hx.substr(2, 2), 16) + 0.114 * parseInt(hx.substr(4, 2), 16)) / 255;
         var t = mk("text", { x: m[0], y: m[1] + 4, "text-anchor": "middle", class: "rz-pie-pct", fill: lum > 0.62 ? "#0f2742" : "#fff" }); t.textContent = c.pct + "%"; }
