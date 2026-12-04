@@ -883,11 +883,11 @@ details.az-sources.az-fold > summary { font-size: 14px; font-weight: 700; }
 .rz-lineedits { margin-left: 10px; font-size: 13px; color: #6b7c8d; }
 @media print { .rz-lineact, .rz-linebar, .rz-alloc-ch th:last-child:empty { display: none !important; } }
 /* Spend donut beside the By channel table */
-.rz-alloc-chrow { display: flex; align-items: center; gap: 36px; flex-wrap: wrap; }
-.rz-alloc-chrow > .rz-alloc-chwrap { flex: 0 1 640px; min-width: 0; }
-.rz-alloc-pie { flex: 1 1 230px; display: flex; justify-content: center; }   /* centered in the space beside the table */
+.rz-alloc-chrow { display: flex; align-items: stretch; gap: 36px; flex-wrap: wrap; }
+.rz-alloc-chrow > .rz-alloc-chwrap { flex: 0 1 640px; min-width: 0; align-self: flex-start; }
+.rz-alloc-pie { flex: 1 1 260px; align-self: stretch; display: flex; align-items: center; justify-content: center; padding: 6px 0; }   /* centered, both ways, in the space beside the table */
 .rz-alloc-pie[hidden] { display: none; }
-.rz-alloc-pie svg { display: block; width: 230px; max-width: 100%; height: auto; }
+.rz-alloc-pie svg { display: block; width: 300px; max-width: 100%; height: auto; }
 .rz-pie-pct { font: 600 12.5px Inter, system-ui, sans-serif; }
 .rz-pie-total { font: 700 21px Poppins, Inter, sans-serif; fill: var(--navy, #0f2742); }
 .rz-pie-sub { font: 500 12px Inter, system-ui, sans-serif; fill: #6b7c8d; }
