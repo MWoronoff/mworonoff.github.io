@@ -1538,7 +1538,7 @@
     if (window.AdtaxiPlan) { done(); return; }
     if (loadPlan.waiting) { loadPlan.waiting.push(done); return; }
     loadPlan.waiting = [done];
-    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261204o";
+    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261204n";
     sc.onload = function () { var w = loadPlan.waiting; loadPlan.waiting = null; w.forEach(function (f) { f(); }); };
     sc.onerror = function () { loadPlan.waiting = null; };
     document.head.appendChild(sc);
@@ -1578,19 +1578,14 @@
     this.bRates = el("div", { class: "rz-rates" });
     this.pClient = el("input", { type: "text", placeholder: "e.g. Bright Smile Dental", "aria-label": "Client or business name", oninput: function () { self.guideNext(); } });
     this.pComp = el("textarea", { rows: "3", placeholder: "One per line (optional)", "aria-label": "Local competitors" });
-    this.pRep = el("input", { type: "text", placeholder: "e.g. Jordan Lee (optional)", "aria-label": "Your name", value: (function () { try { return JSON.parse(localStorage.getItem("az-signin3") || "{}").name || ""; } catch (e) { return ""; } })() });
     this.pStatus = el("span", { class: "rz-pstatus", role: "status" });
     this.pBox = el("div", { class: "rz-proposal", hidden: true }, [
       GUIDE ? el("p", { class: "rz-pstep" }, [el("span", { class: "az-step", text: this.stepNo(4) }), "Proposal"]) : null,
-      el("p", { class: "rz-ptitle", text: "Full presentation (PowerPoint, about 12–15 slides): cover, the category, how to reach the audience, when they buy, your trade area, the plan and why each platform, platform guides, benchmarks, case studies and next steps. Or a 2-slide proposal: the trade area and the package summary. Investment includes Adtaxi management. Both files are editable." }),
+      el("p", { class: "rz-ptitle", text: "Proposal (PowerPoint, 2 slides): your trade area, then a package summary (investment, targeted impressions, reach and frequency, average CPM, clicks and leads) and the recommended platforms with why each one. Investment includes Adtaxi management. The file is editable." }),
       el("div", { class: "rz-pfields" }, [
         el("label", { class: "az-field" }, [el("span", { text: "Client or business name" }), this.pClient]),
-        el("label", { class: "az-field" }, [el("span", { text: "Your name (for the cover)" }), this.pRep]),
         el("label", { class: "az-field rz-pcomp" }, [el("span", { text: "Local competitors" }), this.pComp]),
-        el("div", { class: "rz-pact" }, [
-          el("button", { type: "button", class: "az-btn primary", text: "Full presentation", title: "A complete, editable widescreen deck: cover, the category, how to reach the audience, when they buy, the trade area, the plan and why, platform guides, benchmarks, proof and next steps",
-            onclick: function () { self.buildPresentation().catch(function () {}); } }),
-          el("button", { type: "button", class: "az-btn", text: "2-slide proposal", onclick: function () { self.buildProposal().catch(function () {}); } }), this.pStatus])])]);
+        el("div", { class: "rz-pact" }, [el("button", { type: "button", class: "az-btn primary", text: "Download PowerPoint", onclick: function () { self.buildProposal().catch(function () {}); } }), this.pStatus])])]);
     // Results shows only when this category has case studies of its own
     // Hidden only when the case-study file has loaded and says this category has none of its own
     loadResults(this.cfg.resultsScript, function () { if (window.AdtaxiResults && AdtaxiResults.has && !AdtaxiResults.has(self.resultsCat())) self.resultsBtn.hidden = true; });
@@ -2290,67 +2285,10 @@
     if (!b.amount || !A.strat || !A.withDollars || !A.plan || !A.plan.tier || !A.channels.length) { st.textContent = "Enter a monthly budget and choose a media strategy first."; return Promise.resolve(null); }
     st.textContent = "Building…";
     var base = this.proposalBase();
-    return Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261204o"), this.benchmarks(), this.logoImage()])
+    return Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261119a"), this.benchmarks(), this.logoImage()])
       .then(function (res) { return window.AdtaxiProposal.build(self.proposalContext(res[2], res[3]), opt); })
       .then(function (out) { st.textContent = "Downloaded. Open it in PowerPoint or Google Slides to edit."; return out; })
       .catch(function (e) { st.textContent = "The proposal couldn't be built (" + e.message + "). Try again in a minute."; throw e; });
-  };
-  /* Full Presentation (shared/presentation.js): the proposal context plus the category research the analyzer holds */
-  Radius.prototype.buildPresentation = function () {
-    var self = this, b = this.budget, A = this.allocation(), st = this.pStatus;
-    if (!b.amount || !A.strat || !A.withDollars || !A.plan || !A.plan.tier || !A.channels.length) { st.textContent = "Enter a monthly budget and choose a media strategy first."; return Promise.resolve(null); }
-    st.textContent = "Building the presentation…";
-    var base = this.proposalBase();
-    return Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261204o"),
-                        loadScriptOnce(base + "presentation.js?v=20261204o"), this.benchmarks(), this.logoImage(), new Promise(function (ok) { loadResults(self.cfg.resultsScript, ok); })])
-      .then(function (res) { return window.AdtaxiPresentation.build(self.presentationContext(res[3], res[4])); })
-      .then(function (out) { st.textContent = "Downloaded. Open it in PowerPoint or Google Slides to edit."; return out; })
-      .catch(function (e) { st.textContent = "The presentation couldn't be built (" + e.message + "). Try again in a minute."; throw e; });
-  };
-  Radius.prototype.presentationContext = function (bench, logo) {
-    var ctx = this.proposalContext(bench, logo), s = this.state, P = window.AdtaxiPlan, A = this.allocation();
-    var ctx0 = this.cfg.context ? this.cfg.context() : {}, prof = s.profile && this.profiles[s.profile], cat = this.resultsCat();
-    var ad = ctx0.ad, adSub = ad && ad.subs ? (ad.subs[s.profile] || ad.subs[ctx0.sub]) : null;
-    var title = String(ctx0.title || this.cfg.printTitle || this.cfg.title || "").replace(/^Zip Code Radius Tool\s*-\s*/i, "").replace(/\s*Market Analyzer.*$/i, "").replace(/\s*Analyzer.*$/i, "").trim();
-    ctx.cat = cat; ctx.catName = title || "category"; ctx.catNoun = title ? title.toLowerCase() : "";
-    ctx.lineLabel = prof ? prof.label : ctx0.subLabel || title;
-    ctx.rep = (this.pRep.value || "").trim();
-    ctx.dateLabel = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
-    // A custom area made of one or two named places (a DMA, a metro, a county) reads by their names
-    var items = s.mode === "area" && s.area ? s.area.items.filter(function (x) { return x.kind !== "zip"; }) : [];
-    var named = items.length && items.length <= 2 ? items.map(function (x) { return x.label; }).join(" and ") : "";
-    ctx.areaName = s.mode === "area" ? (named ? "the " + named : this.areaPhrase()) : s.r + " miles of " + ctx.placeShort;
-    if (!ctx.placeShort && named) ctx.placeShort = named;
-    ctx.printView = (function () { try { return sessionStorage.getItem("az-view") === "print"; } catch (e) { return false; } })();
-    ctx.adRows = adSub && adSub.rows ? adSub.rows.slice().sort(function (a, z) { return z[1] - a[1]; }) : null;
-    ctx.adNoun = adSub && (adSub.noun || adSub.audience) ? adSub.noun || adSub.audience : ctx.audienceNoun;
-    ctx.adNounCap = ctx.adNoun.charAt(0).toUpperCase() + ctx.adNoun.slice(1);
-    var st = ctx.stats, idx = st.idx, cap = function (x) { return x.charAt(0).toUpperCase() + x.slice(1); };
-    ctx.headline = NF0.format(Math.round(st.aud)) + " " + ctx.audienceNoun + " in your trade area" + (idx >= 105 ? ", " + Math.round(idx - 100) + "% above the U.S. average" : "");
-    ctx.areaHeadline = idx >= 105 ? cap(ctx.audienceNoun) + " are " + Math.round(idx - 100) + "% more concentrated here than across the U.S." : "Where your " + ctx.audienceNoun + " live in the trade area";
-    var first = prof && prof.note ? prof.note.split(/\.\s/)[0].replace(/\s*\([^)]*\)/g, "") : "";
-    ctx.profileLine = first ? (first.length > 72 ? first.slice(0, first.lastIndexOf(" ", 70)) + "…" : first + ".") : "";
-    ctx.planZips = A.pick.length < st.zips ? A.pick.length : null;
-    ctx.concLine = ctx.planZips && st.aud ? "Holding " + Math.round(st.planAud / st.aud * 100) + "% of the audience" : "Every ZIP in the trade area";
-    ctx.plan.forEach(function (p) { var c = P.CHANNELS[p.id]; p.color = c && c.color ? c.color.replace("#", "") : "0B7E71"; });
-    ctx.termNote = P.termNote(A.channels) || "";
-    ctx.goal = ctx.strategy && ctx.strategy.success;
-    ctx.bench = bench; ctx.benchSource = "WordStream by LocaliQ 2026 Google Ads and Facebook Ads benchmarks, U.S. medians";
-    // Timing: the category's monthly series (Census sales or Comscore web visits)
-    var Tm = ctx0.timing, tcat = cat === "apartment" ? "apartments" : cat.replace(/-analyzer$/, "");
-    if (Tm && Tm.map && Tm.map[tcat]) {
-      var ids = Tm.map[tcat][s.profile] || Tm.map[tcat][ctx0.sub] || Tm.map[tcat]._default || [], ser = ids.map(function (k) { return Tm.series[k]; }).filter(Boolean)[0];
-      if (ser) ctx.timing = { label: ser.label, index: ser.index, kind: ser.kind === "sales" ? "sales" : "web", source: (Tm.sources[ser.source] || {}).label || "", note: (Tm.proxyNote && Tm.proxyNote[tcat]) || "" };
-    }
-    // Case studies: this category's own first, then related ones, then the closest match on the plan's platforms
-    var R = window.AdtaxiResults;
-    if (R && R.match) {
-      var M = R.match(cat, A.channels.map(function (c) { return c.id; })), list = (M.inCat || []).concat(M.related || [], M.byChannel || []), seen = {};
-      ctx.cases = list.map(function (x) { return x.item || x; }).filter(function (x) { if (!x || !x.client || seen[x.client]) return false; seen[x.client] = 1; return true; }).slice(0, 3)
-        .map(function (x) { return { client: x.client, headline: x.headline, channels: (x.channels || []).map(function (id) { return P.CHANNELS[id] ? P.CHANNELS[id].short : id; }).join(", ") }; });
-    }
-    ctx.fileName = ctx.fileName.replace(/^Adtaxi proposal/, "Adtaxi presentation");
-    return ctx;
   };
   Radius.prototype.openPersona = function () {
     if (!this.personaBox || this.personaBox.hidden) { this.showError("Choose a center and radius (or map a custom area) with at least one qualifying household first, then open the persona."); return; }

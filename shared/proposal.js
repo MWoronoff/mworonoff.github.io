@@ -175,5 +175,5 @@
     if (opt && opt.output) return pres.write({ outputType: opt.output });   // for testing
     return pres.writeFile({ fileName: ctx.fileName });
   }
-  window.AdtaxiProposal = { build: build, totals: totals, reachFreq: reachFreq };   // the full Presentation (presentation.js) reuses the package math
+  window.AdtaxiProposal = { build: build };
 })();
