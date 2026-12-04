@@ -1002,40 +1002,10 @@
     else { this.summary.appendChild(shareStat); this.summary.appendChild(idxStat); }
     this.summary.appendChild(stat(NF0.format(rows.length), "ZIPs"));
     this.summary.appendChild(stat(NF0.format(pop), "Population"));
-    var ads = this.adSpendFor(rows);
-    if (ads) {
-      var adStat = stat(ads.text, "Est. yearly ad spend by " + ads.label.toLowerCase() + " here (" + NF0.format(ads.est) + " businesses)");
-      adStat.classList.add("rz-stat-ads"); adStat.title = ads.note; this.summary.appendChild(adStat);
-    }
     if (cfg.summaryNote) this.summary.appendChild(el("p", { class: "rz-summary-note", text: cfg.summaryNote }));
     this.newsLoad();
     this.renderNewsSummary(rows);
     this.renderPersona(rows, A, share, idx);
-  };
-
-  /* ---------- Local ad spend (cfg.adSpend: shared/adspend/<category>.json, built by data-build/build_adspend.py) ----------
-     What businesses in this line spend on advertising a year in the trade area: the line's U.S. ad spend spread over
-     its establishments (Census CBP), times the establishments in the area's ZIPs. Loaded once, then the summary redraws. */
-  Radius.prototype.adSpendFor = function (rows) {
-    var self = this, cfg = this.cfg;
-    if (!cfg.adSpend) return null;
-    if (!this.adData) {
-      if (!this.adLoading) {
-        this.adLoading = true;
-        fetch(cfg.adSpend).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { self.adData = j; if (self.rows) self.renderSummary(); } }).catch(function () {});
-      }
-      return null;
-    }
-    var D = this.adData, ids = D.meta.ids, p = this.state.profile;
-    var id = D.lines[p] ? p : D.lines["*"] ? "*" : D.lines.any ? "any" : null;
-    if (!id) return null;
-    var k = ids.indexOf(id), L = D.lines[id], n = 0;
-    rows.forEach(function (r) { var v = D.zips[r.zip]; if (v != null) n += Array.isArray(v) ? v[k] : v; });
-    if (!n) return null;
-    var $ = n * L.perEst, text = $ >= 1e6 ? "$" + ($ / 1e6).toFixed($ >= 1e7 ? 0 : 1) + "M" : "$" + NF0.format(Math.round($ / 1e3)) + "K";
-    return { text: text, dollars: $, est: n, label: L.label,
-      note: "Estimate: " + L.label.toLowerCase() + " in these ZIPs (Census County Business Patterns 2023) \u00d7 about $" + NF0.format(Math.round(L.perEst / 100) * 100) +
-        " a year each, their U.S. ad spend spread over all of them (U.S. sales from the 2022 Economic Census \u00d7 the share of sales spent on advertising; " + L.source + "). For sizing the opportunity, not a client's actual budget." };
   };
 
   /* ---------- Persona (cfg.persona) ----------
@@ -1568,7 +1538,7 @@
     if (window.AdtaxiPlan) { done(); return; }
     if (loadPlan.waiting) { loadPlan.waiting.push(done); return; }
     loadPlan.waiting = [done];
-    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261204m";
+    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261204n";
     sc.onload = function () { var w = loadPlan.waiting; loadPlan.waiting = null; w.forEach(function (f) { f(); }); };
     sc.onerror = function () { loadPlan.waiting = null; };
     document.head.appendChild(sc);

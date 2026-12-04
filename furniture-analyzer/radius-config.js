@@ -1,6 +1,5 @@
 /* Zip Code Radius Tool settings for this analyzer (opened from Geography > Radius on the analyzer page). */
 window.ADTAXI_RADIUS = {
-  adSpend: "../shared/adspend/furniture.json",   // local ad spend by businesses in this line (data-build/build_adspend.py)
   title: "Zip Code Radius Tool - Furniture",
   subtitle: "Pick a center ZIP or town and a radius, then choose the buyers you want to reach to see how many live there and which ZIPs over-index.",
   logo: "../shared/adtaxi-logo.svg",
