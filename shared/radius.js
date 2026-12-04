@@ -1538,7 +1538,7 @@
     if (window.AdtaxiPlan) { done(); return; }
     if (loadPlan.waiting) { loadPlan.waiting.push(done); return; }
     loadPlan.waiting = [done];
-    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261204f";
+    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261204g";
     sc.onload = function () { var w = loadPlan.waiting; loadPlan.waiting = null; w.forEach(function (f) { f(); }); };
     sc.onerror = function () { loadPlan.waiting = null; };
     document.head.appendChild(sc);
@@ -1568,8 +1568,10 @@
     this.bWarn = el("p", { class: "rz-alloc-warn", hidden: true });
     this.bHand = el("p", { class: "rz-hand", hidden: true });
     this.cHead = el("thead"); this.cBody = el("tbody");
+    this.cChart = el("div", { class: "rz-alloc-pie", hidden: true });
     this.cWrap = el("div", { class: "rz-alloc-block", hidden: true }, [el("h3", { text: "By channel" }),
-      el("div", { class: "az-tablewrap rz-alloc-chwrap" }, [el("table", { class: "az-table rz-alloc-ch" }, [this.cHead, this.cBody])]), this.cNote = el("p", { class: "rz-note" })]);
+      el("div", { class: "rz-alloc-chrow" }, [el("div", { class: "az-tablewrap rz-alloc-chwrap" }, [el("table", { class: "az-table rz-alloc-ch" }, [this.cHead, this.cBody])]), this.cChart]),
+      this.cNote = el("p", { class: "rz-note" })]);
     this.bHead = el("thead"); this.bBody = el("tbody"); this.bNote = el("p", { class: "rz-note" });
     this.bDeliver = el("div", { class: "rz-deliver", hidden: true });
     this.bFee = el("p", { class: "rz-note rz-alloc-fee" });
@@ -2006,6 +2008,7 @@
           edits ? el("span", { class: "rz-lineedits", text: [(b.drop || []).length ? "Removed: " + b.drop.map(function (k) { return P.CHANNELS[k].label; }).join(", ") : "", (b.add || []).length ? "Added: " + b.add.map(function (k) { return P.CHANNELS[k].label; }).join(", ") : ""].filter(Boolean).join(" \u00b7 ") }) : null].filter(Boolean))]);
         self.cBody.appendChild(bar);
       }
+      this.renderPie(A, planTotal);
       var notes = [];
       if (A.plan.tier) {
         notes.push(P.whyLine ? P.whyLine(A.plan.tier, A.money.tierBudget) : A.plan.tier.label + ".");
@@ -2049,6 +2052,32 @@
       (chans.length ? "Channel minimums apply to each channel's monthly total, not to each ZIP. " : "") +
       "A planning recommendation; final targeting is set by platform.";
     this.bFee.hidden = true;   // fees are never described to the client; each amount shown is the channel's total monthly cost
+  };
+  /* Donut beside the By channel table: each line's share of the monthly spend, in the line's swatch color, with the
+     monthly total in the middle. Shown once the plan has dollars and more than one line. */
+  Radius.prototype.renderPie = function (A, total) {
+    var box = this.cChart, NS = "http://www.w3.org/2000/svg";
+    box.innerHTML = "";
+    var items = A.withDollars && A.plan && A.plan.tier ? A.channels.filter(function (c) { return (c.cost != null ? c.cost : c.dollars) > 0; }) : [];
+    box.hidden = items.length < 2 || !total;
+    if (box.hidden) return;
+    var R = 96, r = 62, C = 110, svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 220 220"); svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "Monthly spend by channel: " + items.map(function (c) { return c.ch.label + " " + c.pct + "%"; }).join(", "));
+    var mk = function (tag, at) { var n = document.createElementNS(NS, tag); for (var k in at) n.setAttribute(k, at[k]); svg.appendChild(n); return n; };
+    var pt = function (rad, a) { return [C + rad * Math.sin(a), C - rad * Math.cos(a)]; };
+    var a0 = 0;
+    items.forEach(function (c) {
+      var v = (c.cost != null ? c.cost : c.dollars) / total, a1 = a0 + v * 2 * Math.PI, big = a1 - a0 > Math.PI ? 1 : 0;
+      var p1 = pt(R, a0), p2 = pt(R, a1), p3 = pt(r, a1), p4 = pt(r, a0);
+      var seg = mk("path", { d: "M" + p1 + "A" + R + "," + R + " 0 " + big + " 1 " + p2 + "L" + p3 + "A" + r + "," + r + " 0 " + big + " 0 " + p4 + "Z", fill: c.ch.color, stroke: "#fff", "stroke-width": 2 });
+      var tip = document.createElementNS(NS, "title"); tip.textContent = c.ch.label + ": " + money(c.cost != null ? c.cost : c.dollars) + " (" + c.pct + "%)"; seg.appendChild(tip);
+      if (v >= 0.07) { var m = pt((R + r) / 2, (a0 + a1) / 2); var t = mk("text", { x: m[0], y: m[1] + 4, "text-anchor": "middle", class: "rz-pie-pct" }); t.textContent = c.pct + "%"; }
+      a0 = a1;
+    });
+    var t1 = mk("text", { x: C, y: C - 2, "text-anchor": "middle", class: "rz-pie-total" }); t1.textContent = money(total);
+    var t2 = mk("text", { x: C, y: C + 17, "text-anchor": "middle", class: "rz-pie-sub" }); t2.textContent = "a month";
+    box.appendChild(svg);
   };
   Radius.prototype.exportBudget = function () {
     var b = this.budget, A = this.allocation(), pick = A.pick;
