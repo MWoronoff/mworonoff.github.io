@@ -1237,7 +1237,7 @@
         if (opt.carry) self.lastCarry = opt.carry.key;
         rc.onState = function () { self.writeHash(); };
         rc.onView = function (v) { self.syncRadiusTabs(v); self.writeHash(); };
-        rc.context = function () { return { ad: cfg.adResponse, sub: self.state.sub,
+        rc.context = function () { return { ad: cfg.adResponse, sub: self.state.sub, timing: self.timing, title: cfg.title,
           subLabel: self.subSel && self.subSel.selectedIndex >= 0 ? self.subSel.options[self.subSel.selectedIndex].text : "" }; };   // the proposal's ad-response reasons
         rc.onUpdate = function (ready) { self.radiusReady = ready; self.renderAd(); self.syncRadiusTabs(); };
         self.radius = window.AdtaxiRadius.start(rc, self.radiusBox);
@@ -1255,7 +1255,7 @@
     }
     if (window.AdtaxiRadius) go();
     else {
-      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261204n";   // version tag: browsers fetch the new file after an update
+      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261204o";   // version tag: browsers fetch the new file after an update
       sc.onload = go; sc.onerror = function () { self.showError("The radius tool didn't load. Refresh the page and try again."); };
       document.head.appendChild(sc);
     }
