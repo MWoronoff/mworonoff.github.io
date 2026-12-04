@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=6"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261204b";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261204c";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adtaxi Market Analyzers</title>
 <meta name="robots" content="noindex">
@@ -927,7 +927,7 @@
   var pkH = el("h3", { class: "pk-name" }), pkP = el("p", {}), pkChips = el("div", { class: "pk-chips" }), pkActs = el("div", { class: "pk-actions" });
   var pkScale = el("span", { class: "pk-scale", "aria-hidden": "true" }, [document.createTextNode("Lower ")].concat(LIGHT_MAP.ramp.map(function (c) { return el("i", { style: "background:" + c }); })).concat([document.createTextNode(" Higher")]));
   var pkCapText = el("span", {}); pkCap.appendChild(pkCapText); pkCap.appendChild(pkScale);
-  var pkMontage = el("img", { class: "pk-montage", src: "img/category-montage.jpg", alt: "U.S. map made of photos of the business categories" });
+  var pkMontage = el("img", { class: "pk-montage", src: "img/category-montage.jpg?v=2", alt: "U.S. map made of photos of the business categories" });
   var pkTitle = el("div", { class: "pk-title", "aria-hidden": "true" }), pkOpen = el("a", { class: "pk-open", href: "#", text: "Open analyzer" });
   pkView.appendChild(el("div", { class: "cat-map light" }, [el("div", { class: "pk-stage" }, [pkCanvas, pkMontage, pkTitle, pkOpen]), pkCap]));
   [pkH, pkP, pkChips].forEach(function (n) { pkView.appendChild(n); });
