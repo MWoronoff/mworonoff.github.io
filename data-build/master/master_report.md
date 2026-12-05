@@ -1,6 +1,6 @@
 # Master ZIP data report
 
-Built 2026-11-05 in 8 minutes.
+Built 2026-12-05 in 15 minutes.
 
 | Source | Status | Release | ZIPs in file | Residential ZIPs covered | Share of population covered |
 | --- | --- | --- | --- | --- | --- |
