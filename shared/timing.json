@@ -1,5 +1,5 @@
 {
- "updated": "October 2026",
+ "updated": "December 2026",
  "years": "2022–2025",
  "note": "National patterns; local timing can differ with weather, school calendars and local events.",
  "series": {
@@ -22,10 +22,10 @@
    ],
    "latest": {
     "year": 2026,
-    "month": 8,
-    "sales": 5602,
+    "month": 9,
+    "sales": 6087,
     "prelim": true,
-    "yoy": -5.9
+    "yoy": 11.0
    },
    "source": "census",
    "kind": "sales"
@@ -49,10 +49,10 @@
    ],
    "latest": {
     "year": 2026,
-    "month": 8,
-    "sales": 109722,
+    "month": 9,
+    "sales": 102736,
     "prelim": true,
-    "yoy": 0.9
+    "yoy": 1.1
    },
    "source": "census",
    "kind": "sales"
@@ -76,10 +76,10 @@
    ],
    "latest": {
     "year": 2026,
-    "month": 8,
-    "sales": 14750,
+    "month": 9,
+    "sales": 14200,
     "prelim": true,
-    "yoy": 5.8
+    "yoy": 2.2
    },
    "source": "census",
    "kind": "sales"
@@ -103,13 +103,67 @@
    ],
    "latest": {
     "year": 2026,
-    "month": 8,
-    "sales": 39663,
+    "month": 9,
+    "sales": 38710,
     "prelim": true,
-    "yoy": 5.7
+    "yoy": 4.4
    },
    "source": "census",
    "kind": "sales"
+  },
+  "722": {
+   "label": "Restaurants and bars (food services and drinking places)",
+   "naics": "722",
+   "index": [
+    88.5,
+    89.6,
+    102.4,
+    100.6,
+    106.0,
+    102.5,
+    103.2,
+    104.5,
+    99.8,
+    102.8,
+    97.4,
+    102.7
+   ],
+   "source": "census",
+   "kind": "sales",
+   "latest": {
+    "year": 2026,
+    "month": 9,
+    "sales": 91767,
+    "prelim": true,
+    "yoy": 7.7
+   }
+  },
+  "4541": {
+   "label": "Online retailers (electronic shopping and mail-order houses)",
+   "naics": "4541",
+   "index": [
+    91.8,
+    86.3,
+    95.7,
+    95.3,
+    99.6,
+    94.9,
+    99.3,
+    98.3,
+    94.6,
+    102.3,
+    114.4,
+    127.7
+   ],
+   "source": "census",
+   "kind": "sales",
+   "latest": {
+    "year": 2026,
+    "month": 9,
+    "sales": 113238,
+    "prelim": true,
+    "yoy": 10.0
+   }
   },
   "cs-auto": {
    "label": "Automotive websites",
@@ -337,10 +391,23 @@
    "_default": [
     "cs-realestate"
    ]
+  },
+  "restaurants": {
+   "_default": [
+    "722"
+   ]
+  },
+  "ecommerce": {
+   "_default": [
+    "4541",
+    "cs-retail"
+   ]
   }
  },
  "proxyNote": {
-  "home-services": "Building materials dealers' sales stand in for home improvement demand."
+  "home-services": "Building materials dealers' sales stand in for home improvement demand.",
+  "restaurants": "Includes full-service and limited-service restaurants, cafeterias, caterers and bars.",
+  "ecommerce": "Online and mail-order retailers only; online sales by stores that also have physical locations aren't included."
  },
  "sources": {
   "census": {

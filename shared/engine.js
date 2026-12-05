@@ -2286,7 +2286,7 @@
         .catch(function () { /* no tab without data */ });
     }
     if (cfg.benchmarks !== false) load(cfg.benchmarksData || "../shared/benchmarks.json?v=20261119a", "bench", "bench");
-    if (cfg.timing !== false) load(cfg.timingData || "../shared/timing.json?v=20261119a", "timing", "timing");
+    if (cfg.timing !== false) load(cfg.timingData || "../shared/timing.json?v=20261205t", "timing", "timing");
   };
   Analyzer.prototype.setTab = function (tab) {
     var self = this, prev = this.tab;
@@ -2364,7 +2364,7 @@
     var head = function (S) { var l = S.label.replace(/\s*\(.*\)$/, "").toLowerCase(); return S.kind === "online" ? "When people visit " + l : "When sales peak at " + l.replace(/^building mat\./, "building materials"); };
     var desc = function (S) { return "U.S. " + (S.kind === "online" ? "visits to " : "") + S.label.toLowerCase() + ", typical month = 100. " + (S.kind === "sales" ? ((T.proxyNote || {})[cfg.exportName] || "") : ""); };
     var P = T.series[codes[0]], panel = el("section", { class: "az-panel az-bench-panel" }, [
-      el("h2", { text: head(P) + (sub ? ": " + sub : "") }), el("p", { class: "az-bench-ind", text: desc(P) + (industry ? (P.kind === "sales" ? "" : " ") + "An industry-wide pattern: it applies to every " + ((cfg.subcategoryLabel || "category").toLowerCase()) + " in this analyzer." : "") }), stripFor(P), legend]);
+      el("h2", { text: head(P) + (sub ? ": " + sub : "") }), el("p", { class: "az-bench-ind", text: desc(P).trim() + (industry ? " An industry-wide pattern: it applies to every " + ((cfg.subcategoryLabel || "category").toLowerCase()) + " in this analyzer." : "") }), stripFor(P), legend]);
     codes.slice(1).forEach(function (c) {
       var S = T.series[c];
       panel.appendChild(el("h3", { class: "az-tm-h3", text: head(S) }));
@@ -2392,7 +2392,7 @@
     box.appendChild(el("p", { class: "az-bench-note", text: Object.keys(used).map(function (k) { return T.sources[k].note; }).concat([T.note]).join(" ") }));
     box.appendChild(el("section", { class: "az-panel az-sources" }, [el("h2", { text: "Sources" }),
       el("p", null, Object.keys(used).map(function (k, i) { var X = T.sources[k];
-        return el("span", null, [i ? " \u00b7 " : "", X.url ? el("a", { href: X.url, target: "_blank", rel: "noopener", text: X.label }) : X.label]); }).concat([" Updated " + T.updated + "."]))]));
+        return el("span", null, [i ? " \u00b7 " : "", X.url ? el("a", { href: X.url, target: "_blank", rel: "noopener", text: X.label }) : X.label]); }).concat([". Updated " + T.updated + "."]))]));
   };
 
   Analyzer.prototype.benchFor = function (sub) {
