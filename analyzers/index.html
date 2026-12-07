@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=6"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261207d";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261207e";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adtaxi Market Analyzers</title>
 <meta name="robots" content="noindex">
@@ -107,6 +107,7 @@
   .block-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: end; margin-bottom: 30px; }
   .block-head h2 { font-family: var(--display); font-stretch: 118%; font-weight: 720; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.08;
                    letter-spacing: -.01em; margin: 0; color: var(--navy); }
+  .block-head h2 { text-wrap: balance; }
   .block-head p { margin: 0; color: var(--muted); max-width: 62ch; }
 
   /* category tiles: the map is the face of each tile */
@@ -226,7 +227,10 @@
   .sources { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 15px; }
   .sources th, .sources td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
   .sources th { font-size: 13px; color: var(--muted); font-weight: 600; background: #eef3f7; }
-  .sources td:first-child { font-weight: 600; color: var(--navy); white-space: nowrap; }
+  .sources { table-layout: fixed; }
+  .sources th:nth-child(1) { width: 26%; } .sources th:nth-child(2) { width: 46%; } .sources th:nth-child(3) { width: 28%; }
+  .sources td:first-child { font-weight: 600; color: var(--navy); }
+  @media (max-width: 680px) { .sources { min-width: 640px; } }
   .sources tr:last-child td { border-bottom: 0; }
   .table-scroll { overflow-x: auto; }
 
