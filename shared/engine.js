@@ -2436,6 +2436,17 @@
         el("tr", null, [el("th", { scope: "row" }, ["How the category spends nationally", el("small", { text: "Share of ad dollars by medium" })]),
           el("td", null, G.split ? G.split.map(function (x, i) { return el("span", null, [i ? " \u00b7 " : "", x[0] + " ", el("b", { class: "num", text: x[1] + "%" })]); }) : [el("span", { class: "az-bench-na", text: "Not published for this category" })])])])])]),
       el("p", { class: "az-bench-note", text: cfg.budgets.note || "" })]));
+    // Optional (cfg.research): published research on how the category's customers plan and buy; rows with subs show only for those types
+    var RS = cfg.research;
+    if (RS) (RS.groups || []).forEach(function (g, gi, all) {
+      var rows = g.rows.filter(function (r) { return !r.subs || r.subs.indexOf(s.sub) >= 0; });
+      if (!rows.length) return;
+      var last = !all.slice(gi + 1).some(function (h) { return h.rows.some(function (r) { return !r.subs || r.subs.indexOf(s.sub) >= 0; }); });
+      box.appendChild(el("section", { class: "az-panel az-tm-drivers" }, [el("h2", { text: g.title }),
+        el("table", { class: "az-table az-tm-dtable" }, [el("thead", null, [el("tr", null, [el("th", { scope: "col", class: "rz-l", text: "Applies to" }), el("th", { scope: "col", class: "rz-l", text: "Finding" }), el("th", { scope: "col", class: "rz-l", text: "Source" })])]),
+          el("tbody", null, rows.map(function (x) { return el("tr", null, [el("td", { class: "rz-l", text: x.applies }), el("td", { class: "rz-l", text: x.text }), el("td", { class: "rz-l", text: x.src })]); }))]),
+        last && RS.note ? el("p", { class: "az-bench-note", text: RS.note }) : null]));
+    });
     box.appendChild(el("section", { class: "az-panel az-sources" }, [el("h2", { text: "Sources" }),
       el("p", null, B.sources.map(function (x, i) { return el("span", null, [i ? " \u00b7 " : "", el("a", { href: x.url, target: "_blank", rel: "noopener", text: x.label })]); }))]));
   };
