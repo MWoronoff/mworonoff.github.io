@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=6"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261207b";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261207c";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adtaxi Market Analyzers</title>
 <meta name="robots" content="noindex">
@@ -668,7 +668,7 @@
         <h2 id="library-title">From the Research Library</h2>
         <p>Reports, slides, ad response data and client case studies to share before or after a call, no analyzer needed. Pick a category once and every card opens straight to it, or leave it on All categories to browse the whole collection.</p>
       </div>
-      <div class="lib-bar"><label for="libCat">Show research for</label><select id="libCat"></select><span>Sets all five cards. Digital Slides and Case Studies also have a platform menu.</span></div>
+      <div class="lib-bar"><label for="libCat">Show research for</label><select id="libCat"></select><span>Sets all five cards. Digital Slides and Case Studies also have their own menu.</span></div>
       <div class="tools tools-2">
         <article class="tool">
           <div class="tool-art"><svg viewBox="0 0 640 400" role="img" aria-label="A category slide with market size and a table of how buyers use media">
@@ -772,18 +772,18 @@
   var CATS = [["apartments", "Apartments"], ["auto", "Auto"], ["ecommerce", "Ecommerce"], ["financial", "Financial"], ["furniture", "Furniture"], ["healthcare", "Healthcare"],
               ["higher-ed", "Higher Education"], ["home-services", "Home Services"], ["legal", "Legal"], ["restaurants", "Restaurants"], ["travel", "Travel"]];
   var PF = [["streaming-tv", "Streaming TV"], ["ctv", "Connected TV"], ["social", "Social"], ["search", "Search"], ["streaming-audio", "Streaming audio"], ["ecommerce", "Ecommerce"]];
-  // One category menu (#libCat) sets every category card; Digital Slides picks a platform, Case Studies can switch to a platform
+  // One category menu (#libCat) sets every category card; Digital Slides picks a platform, Case Studies can switch to a platform or Other industries
   var cat = document.getElementById("libCat"), CS = document.querySelector('.lib-pick[data-view="results"]');
   cat.appendChild(new Option("All categories", ""));
   CATS.forEach(function (x) { cat.appendChild(new Option(x[1], x[0])); });
-  cat.appendChild(new Option("Other industries", "other"));
   var link = function (v, hash, extra) { var go = document.querySelector('[data-go="' + v + '"]'); go.href = "/analyzers/library.html?view=" + v + (extra || "") + (hash ? "#" + hash : ""); };
   var setCats = function () {
-    var c = cat.value, known = c && c !== "other" ? c : "";
-    ["activity", "reports", "response"].forEach(function (v) { link(v, known); });
-    if (CS.value) link("results", CS.value, "&by=platform"); else link("results", c);
+    var c = cat.value;
+    ["activity", "reports", "response"].forEach(function (v) { link(v, c); });
+    if (CS.value === "other") link("results", "other"); else if (CS.value) link("results", CS.value, "&by=platform"); else link("results", c);
   };
   CS.appendChild(new Option("All platforms", ""));
+  CS.appendChild(new Option("Other industries", "other"));
   [["display", "Programmatic display"], ["social", "Social (Meta)"], ["search", "Google Search"], ["retarget", "Retargeting"], ["ctv", "CTV / streaming TV"],
    ["youtube", "YouTube"], ["tiktok-snapchat", "TikTok and Snapchat"], ["shopping", "Shopping ads"], ["audio-dooh", "Digital audio and DOOH"]]
     .forEach(function (x) { CS.appendChild(new Option(x[1], "ch-" + x[0])); });
