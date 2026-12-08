@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=6"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261207e";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261208a";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adtaxi Market Analyzers</title>
 <meta name="robots" content="noindex">
@@ -957,8 +957,7 @@
   // category picker: a grouped list and one large preview (plain HTML, so it works before or without the map data)
   var catBox = document.getElementById("cats");
   catBox.className = "picker";
-  var GROUPS = [["Select", ["apartments", "auto", "ecommerce", "furniture", "restaurants", "travel",
-                           "healthcare", "higher-ed", "home-services", "legal", "financial", "franchise"]]];
+  var GROUPS = [["Select", CATS.map(function (c) { return c.key; })]];   // A–Z, from the sorted CATS list
   var byKey = {}; CATS.forEach(function (c) { byKey[c.key] = c; });
   // any category not placed in a group above still shows, in an "Other" group
   var placed = {}; GROUPS.forEach(function (g) { g[1].forEach(function (k) { placed[k] = 1; }); });
