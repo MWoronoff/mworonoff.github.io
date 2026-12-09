@@ -41,9 +41,9 @@ PALM_SPRINGS, RIVERSIDE_METRO = "804", "40140"
 #   Pizza Pick-Up or Delivery: children 2-17 +40-47%, ages 25-54 +18-31%, urban +20%; income and owning about average
 #   Party Hosts / Attendees: income $150K+ +39%, $75-150K +16%, homeowners +13%, children 6-17 +24-32%, suburban +8%
 SUBCATS = [
-    {"id": "qsr", "label": "Quick-service (QSR)", "naics": ["722513", "722515"], "easi": ["fast_food"],
+    {"id": "qsr", "label": "Quick-service / fast food (QSR)", "naics": ["722513", "722515"], "easi": ["fast_food"],
      "demand": {"kids_share": 2, "hh_kids": 1, "a35_54": 1, "density": 1}},
-    {"id": "fastcasual", "label": "Fast casual", "naics": ["722513"], "easi": ["fast_food"],
+    {"id": "fastcasual", "label": "Fast casual (upscale counter service)", "naics": ["722513"], "easi": ["fast_food"],
      "demand": {"inc150_share": 2, "own_share": 1, "kids_share": 1, "sfd_share": 0.5}},
     {"id": "pizza", "label": "Pizza and delivery", "naics": ["722513"], "easi": ["fast_food"],
      "demand": {"kids_share": 2, "hh_kids": 1, "a25_54": 1, "density": 1.5}},

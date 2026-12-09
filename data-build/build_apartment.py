@@ -40,11 +40,11 @@ ZIP_PARTS = ("demand", "spend")       # ZIPs: no EASI spending by ZIP, and ZIP b
 SUBCATS = [
     # All: Scarborough renters who moved in the past year skew 18-34 (index 191-249) and under $50K (123-194), so no Spending Power
     {"id": "all", "label": "All apartments", "demand": ["renters", "renter_share", "moved_share", "apt_share", "r_u35_share"], "spend": None},
-    {"id": "luxury", "label": "Luxury / Class A", "demand": ["rinc100", "r25_44_share", "apt_share"], "spend": "rinc100_share"},
-    {"id": "mid", "label": "Mid-market / workforce", "demand": ["rinc_mid", "rinc_mid_share", "apt_share"], "spend": "rinc50_share"},
-    {"id": "affordable", "label": "Affordable housing", "demand": ["rinc_lt35", "rinc_lt35_share", "burden_share"], "spend": None},
-    {"id": "student", "label": "Student housing", "demand": ["college", "college_share", "r_u25"], "spend": None},
-    {"id": "senior", "label": "Active adult / 55+", "demand": ["r55p", "r55_share"], "spend": "rinc50_share"},
+    {"id": "luxury", "label": "Luxury (renters earning $100K+)", "demand": ["rinc100", "r25_44_share", "apt_share"], "spend": "rinc100_share"},
+    {"id": "mid", "label": "Mid-market (renters earning $35K–$99K)", "demand": ["rinc_mid", "rinc_mid_share", "apt_share"], "spend": "rinc50_share"},
+    {"id": "affordable", "label": "Income-restricted (renters earning under $50K)", "demand": ["rinc_lt35", "rinc_lt35_share", "burden_share"], "spend": None},
+    {"id": "student", "label": "Student housing (college renters 18–24)", "demand": ["college", "college_share", "r_u25"], "spend": None},
+    {"id": "senior", "label": "55+ active adult (independent living)", "demand": ["r55p", "r55_share"], "spend": "rinc50_share"},
 ]
 DEMAND_LABELS = {"renters": "Renter households", "renter_share": "Share of households renting", "moved_share": "Renters who moved in 2020 or later",
                  "apt_share": "Renters in buildings with 5+ units", "rinc100": "Renters earning $100K+", "r25_44_share": "Renter householders 25–44",

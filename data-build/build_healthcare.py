@@ -61,12 +61,12 @@ SUBCATS = [
      "demand": ["a45p", "a45s", "diabetes"]},
     {"id": "chiro", "label": "Chiropractic and physical therapy", "naics": ["621310", "621340"],
      "demand": ["a35p", "arthritis", "obesity"]},          # Scarborough: chiropractic and PT patients skew 35+
-    {"id": "behavioral", "label": "Behavioral health", "naics": ["621330", "621420"],
+    {"id": "behavioral", "label": "Behavioral and mental health", "naics": ["621330", "621420"],
      "demand": ["a18_44", "depression", "mhlth"]},         # Scarborough: mental healthcare users skew 18-44
     {"id": "medspa", "label": "Med spa and aesthetics", "naics": ["621111"], "counts": False, "easi": "pcs", "catw": 0.10,
      "demand": ["a30_64", "a30_64s", "inc150_share"],
      "note": "No Competition part: Census has no med spa industry and counts aesthetics practices with all physician offices."},
-    {"id": "senior", "label": "Senior and home care", "naics": ["621610", "623312"],
+    {"id": "senior", "label": "Assisted living and home care", "naics": ["621610", "623312"],
      "demand": ["a65p", "a75p", "indeplive"]},
 ]
 OLD_NAICS = {"446110": "456110", "446130": "456130", "446199": "456199"}   # 2017 codes used before the 2022 NAICS

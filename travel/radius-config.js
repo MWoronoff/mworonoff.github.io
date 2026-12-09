@@ -32,7 +32,7 @@ window.ADTAXI_RADIUS = {
     { id: "tours", filters: ["gender", "age", "income", "kids", "home"], label: "Tour operators",
       note: "Adults 55 and older with household income of $100K or more: escorted tour planners over-index most at 65+ (index 162) and $250K+ (183; Scarborough). Customers typically travel up to about 300 miles (AdMall).",
       sel: { age: ["55p"], income: ["100_150", "150_200", "200p"] } },
-    { id: "cvb", filters: ["gender", "age", "income", "kids", "home"], label: "Visitors bureaus",
+    { id: "cvb", filters: ["gender", "age", "income", "kids", "home"], label: "Visitors bureaus (tourism marketing)",
       note: "Adults 25–54 with household income of $75K or more: weekend and family vacation planners over-index at ages 25–54, $75K+ and among parents (Scarborough). Visitors typically come from within about 150 miles (AdMall).",
       sel: { age: ["25_34", "35_44", "45_54"], income: ["75_100", "100_150", "150_200", "200p"] } }
   ],

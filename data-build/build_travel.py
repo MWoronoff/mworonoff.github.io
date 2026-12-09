@@ -53,7 +53,7 @@ SUBCATS = [
     {"id": "cruises", "label": "Cruises", "easi": "public_transport", "demand": ["inc75", "a45p_share", "inc75_share"]},
     {"id": "casinos", "label": "Casinos", "easi": "gambling", "demand": ["inc75", "a35_64_share", "inc75_share"]},
     {"id": "tours", "label": "Tour operators", "easi": "public_transport", "demand": ["inc100", "inc100_share", "a55p_share"]},
-    {"id": "cvb", "label": "Visitors bureaus", "easi": "lodging_trips", "demand": ["inc75", "inc75_share", "a25_54_share", "kids_share"]},
+    {"id": "cvb", "label": "Visitors bureaus (tourism marketing)", "easi": "lodging_trips", "demand": ["inc75", "inc75_share", "a25_54_share", "kids_share"]},
 ]
 DEMAND_LABELS = {"inc100": "Households earning $100K+", "inc75": "Households earning $75K+",
                  "inc100_share": "Share of households earning $100K+", "inc75_share": "Share of households earning $75K+",

@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 V = "20261203s"   # version tag for the shared engine files on these pages (keep in step with the other analyzers)
 
-SUBS = [{"id": "exec", "label": "Master franchise candidates"}, {"id": "owner", "label": "First-time franchise buyers"}]
+SUBS = [{"id": "exec", "label": "Multi-unit and master franchise candidates"}, {"id": "owner", "label": "First-time franchise buyers"}]
 # AudienceSCAN 2026, Small Business Owners (4.5% of U.S. adults): saw or heard an ad of each type that led them to take
 # action in the past 30 days, vs. all U.S. adults. The closest AudienceSCAN group to franchise candidates.
 SBO_ROWS = [
@@ -221,7 +221,7 @@ def radius_cfg(title, export, depth, links):
         "audienceNoun": "Qualified households", "audienceFit": "fit the {profile} profile by householder age and household income", "leadWithIndex": True,
         "summaryNote": "A planning pool, not a buyer count: only a small fraction of qualified households buy a franchise in any year. The index shows where candidates are most concentrated, so use it to decide where to spend.",
         "profiles": [
-            {"id": "exec", "label": "Master franchise candidates", "note": "Households headed by someone 45–64 earning $125K+, counted directly by Census, including first-time franchise buyers (add 25–44 to widen). ZIP-wide signals feed the Score in two equal groups: affluence ($200K+ income, capital gains) and background (bachelor's degrees, managers). Self-employment and $500K+ homes show for context.",
+            {"id": "exec", "label": "Multi-unit and master franchise candidates", "note": "Households headed by someone 45–64 earning $125K+, counted directly by Census, including first-time franchise buyers (add 25–44 to widen). ZIP-wide signals feed the Score in two equal groups: affluence ($200K+ income, capital gains) and background (bachelor's degrees, managers). Self-employment and $500K+ homes show for context.",
              "sel": {"age": ["4564"], "income8": ["125_150", "150_200", "200p"]}, "context": ["hi200", "cg", "selfemp", "ba", "mgmt", "val500"],
              "scoreGroups": [["hi200", "cg"], ["ba", "mgmt"]]},
             {"id": "owner", "label": "First-time franchise buyers", "note": "Households headed by someone 25–64 earning $100K+, counted directly by Census: small business owners over-index at 35–64, $100K+ and with a bachelor's degree or more (Scarborough). ZIP-wide signals feed the Score in two equal groups: affluence ($200K+ income) and background (bachelor's degrees); self-employment and $500K+ homes show for context.",

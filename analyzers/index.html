@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=6"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261209a";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261209b";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adtaxi Market Analyzers</title>
 <meta name="robots" content="noindex">
@@ -918,9 +918,9 @@
     { key: "furniture", name: "Furniture", path: "/furniture-analyzer/", shown: "Any furniture",
       desc: "Furniture buyers by recent moves, homeownership, family stage and furniture spending.",
       lines: "Living room, bedroom, mattresses, kitchen and dining, outdoor, baby and nursery" },
-    { key: "apartments", name: "Apartments", path: "/apartment-analyzer/", shown: "Student housing",
+    { key: "apartments", name: "Apartments", path: "/apartment-analyzer/", shown: "Student housing (college renters 18–24)",
       desc: "Renter households by income, age, building type and recent moves, plus rents and new supply.",
-      lines: "Luxury, mid-market, affordable, student housing, active adult 55+" },
+      lines: "Luxury, mid-market, income-restricted, student housing, 55+ active adult" },
     { key: "financial", name: "Financial", path: "/financial/", shown: "Wealth management",
       desc: "Likely customers by tax filing, investment and retirement income, mortgage activity, homeownership, savings and second-home buying.",
       lines: "Tax preparation, wealth management, retirement planning, home purchase mortgage, refinance and home equity, banks, credit unions, second and investment home buyers" },
@@ -933,10 +933,10 @@
     { key: "ecommerce", name: "Ecommerce", path: "/ecommerce/", shown: "Online-first shoppers",
       desc: "Online shoppers by age, family stage, city living, income, home broadband and spending on top online categories.",
       lines: "Online-first shoppers (any category), apparel and shoes, home and furniture, pet supplies, sporting goods, electronics, beauty" },
-    { key: "restaurants", name: "Restaurants", path: "/restaurants/", shown: "Quick-service (QSR)",
+    { key: "restaurants", name: "Restaurants", path: "/restaurants/", shown: "Quick-service / fast food (QSR)",
       desc: "Diners by family stage, age, income, homeownership, density and spending on eating out.",
       lines: "Quick-service (QSR), fast casual, pizza and delivery, full-service, catering" },
-    { key: "franchise", name: "Franchise Development", chip: "Franchise", path: "/franchise/", shown: "Master franchise candidates", crm: false,
+    { key: "franchise", name: "Franchise Development", chip: "Franchise", path: "/franchise/", shown: "Multi-unit and master franchise candidates", crm: false,
       desc: "Potential franchise owners by age, household income, management background, tax-return wealth signals and local businesses.",
       lines: "Master and multi-unit candidates, first-time franchise buyers" }
   ];

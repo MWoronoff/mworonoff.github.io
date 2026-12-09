@@ -162,10 +162,10 @@
 
 // The map: county market potential that sweeps west to east from one category to the next (no clicks; it's a preview)
 (function () {
-  var CATS = [["apartments", "Student housing", "Apartments"], ["auto", "New trucks and SUVs", "Auto"], ["ecommerce", "Online-first shoppers", "Ecommerce"],
-              ["financial", "Wealth management", "Financial"], ["franchise", "Master franchise candidates", "Franchise Development"], ["furniture", "Any furniture", "Furniture"], ["healthcare", "Hearing and audiology", "Healthcare"],
+  var CATS = [["apartments", "Student housing (college renters 18–24)", "Apartments"], ["auto", "New trucks and SUVs", "Auto"], ["ecommerce", "Online-first shoppers", "Ecommerce"],
+              ["financial", "Wealth management", "Financial"], ["franchise", "Multi-unit and master franchise candidates", "Franchise Development"], ["furniture", "Any furniture", "Furniture"], ["healthcare", "Hearing and audiology", "Healthcare"],
               ["higher-ed", "Four-year colleges", "Higher Education"], ["home-services", "Any home service", "Home Services"], ["legal", "Estate planning and elder law", "Legal"],
-              ["restaurants", "Quick-service (QSR)", "Restaurants"], ["travel", "Resorts", "Travel"]];
+              ["restaurants", "Quick-service / fast food (QSR)", "Restaurants"], ["travel", "Resorts", "Travel"]];
   var css = getComputedStyle(document.documentElement);
   var RAMP = ["--r0", "--r1", "--r2", "--r3", "--r4"].map(function (v) { return css.getPropertyValue(v).trim(); }), NODATA = css.getPropertyValue("--rx").trim();
   var cv = document.getElementById("map"), now = document.getElementById("now");

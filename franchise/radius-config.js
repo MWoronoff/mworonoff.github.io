@@ -33,7 +33,7 @@ window.ADTAXI_RADIUS = {
   }
  ],
  "zipGeo": "../shared/geo/zip/{level}/{id}.json",
- "planScript": "../shared/media-plan.js?v=20261209a",
+ "planScript": "../shared/media-plan.js?v=20261209b",
  "mediaMixUrl": "../media-mix/",
  "planCategory": "none",
  "customArea": true,
@@ -279,7 +279,7 @@ window.ADTAXI_RADIUS = {
  "profiles": [
   {
    "id": "exec",
-   "label": "Master franchise candidates",
+   "label": "Multi-unit and master franchise candidates",
    "note": "Households headed by someone 45–64 earning $125K+, counted directly by Census, including first-time franchise buyers (add 25–44 to widen). ZIP-wide signals feed the Score in two equal groups: affluence ($200K+ income, capital gains) and background (bachelor's degrees, managers). Self-employment and $500K+ homes show for context.",
    "sel": {
     "age": [
