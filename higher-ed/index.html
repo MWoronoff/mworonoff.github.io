@@ -87,9 +87,10 @@ AdtaxiAnalyzer.start({
    },
    "privatehs": {
     "demand": [
-     "age15_17",
-     "age15_17_share",
-     "a35_54_share",
+     "priv912_share",
+     "kids10_17",
+     "kids10_17_share",
+     "baplus_share",
      "inc150_share"
     ],
     "spend": "inc75_share"
@@ -370,28 +371,47 @@ AdtaxiAnalyzer.start({
    ]
   },
   {
-   "key": "age15_17",
-   "label": "Teens 15–17",
+   "key": "priv912_share",
+   "label": "Share of high school students in private school",
+   "format": "pct",
+   "subs": [
+    "privatehs"
+   ],
+   "help": "Census ACS: students in grades 9–12 enrolled in private school, as a share of all grade 9–12 students who live there."
+  },
+  {
+   "key": "priv912",
+   "label": "High school students in private school",
    "format": "int",
    "subs": [
     "privatehs"
    ]
   },
   {
-   "key": "age15_17_share",
-   "label": "Share of residents 15–17",
+   "key": "kids10_17",
+   "label": "Kids 10–17",
+   "format": "int",
+   "subs": [
+    "privatehs"
+   ],
+   "help": "Census ACS ages 10–14 and 15–17: current high schoolers plus the middle schoolers whose families are choosing a high school now."
+  },
+  {
+   "key": "kids10_17_share",
+   "label": "Share of residents 10–17",
    "format": "pct",
    "subs": [
     "privatehs"
    ]
   },
   {
-   "key": "a35_54_share",
-   "label": "Share of adults 35–54 (parents of teens)",
+   "key": "baplus_share",
+   "label": "Adults 25+ with a bachelor's degree or higher",
    "format": "pct",
    "subs": [
     "privatehs"
-   ]
+   ],
+   "help": "Census ACS. About two-thirds of private school students have a parent with a bachelor's degree or higher (NCES)."
   },
   {
    "key": "inc150_share",
@@ -537,7 +557,7 @@ AdtaxiAnalyzer.start({
  "rankBy": [
   "score",
   "easi_total",
-  "a35_54_share",
+  "priv912_share",
   "inc150_share",
   "easi_k12_total",
   "a18_34_share",
@@ -582,10 +602,12 @@ AdtaxiAnalyzer.start({
   "easi_k12_hh",
   "easi_k12_idx",
   "easi_k12_total",
-  "age15_17",
-  "age15_17_share",
-  "a35_54_share",
-  "inc150_share"
+  "inc150_share",
+  "priv912_share",
+  "priv912",
+  "kids10_17",
+  "kids10_17_share",
+  "baplus_share"
  ],
  "tableColumns": [
   "score",
@@ -611,7 +633,7 @@ AdtaxiAnalyzer.start({
     "Graduate's age and income inputs follow two Nielsen Scarborough USA+ 2026 pulls. First, adults with a bachelor's degree who are going back to school for another degree or certificate: they over-index at ages 18–34 (index 205–249; 45+ only 7–50) and household income of $50K–$249K (121–128), and skew women (111), employed full time (142) and never married (190). A second, larger pull (about 9 million adults 25+ with a bachelor's degree who are going back to school or taking online classes) over-indexes at ages 25–44 (137–208; 55+ only 45–84), household income of $75K+ (112–146; under $50K only 30–56), employed full time (150) and parents (127). Together they set Graduate's starting profile at ages 18–44 and $75K+.",
     "Four-year and Trade follow Nielsen Scarborough USA+ 2026 too: households with teens 12–17 over-index at $100K+ (110–121; $75K–$99K is 96), so Four-year starts at $100K+; 18–24s who have attended a trade, technical or vocational school over-index among high school graduates (178), under $35K (142), renters (132) and part-time workers (205), so Trade adds household income under $75K. 18–24s with some college credits (all school types) skew under $35K (124) and part-time work (274); Community colleges keeps its under-$75K profile, since that pull doesn't separate community college students.",
     "Adult and online's age input follows Nielsen Scarborough USA+ 2026 adults 25+ with some college or an associate degree who are going back to school and taking online classes: they over-index at ages 25–44 (index 174–268; 45–54 is 114, 55+ only 8–25), and skew women (132), parents (196), renters (166) and part-time workers (133). Income is mixed (under $50K 140–141, $75K–$99K 119, $100K+ 78), so it isn't used. It's a small group (about 1.2 million adults), so treat the indexes as a guide.",
-    "Private high schools: the audience is the students' parents. Teens 15–17 (count and share of residents), the share of adults who are 35–54 (Scarborough USA+ 2026: adults in households with children 12–17 are 35–54, index 180–200, 61% of them) and households earning $150K+ (AudienceSCAN 2026 private school tuition payers: 37.5% earn $150K+, 56% above average)."
+    "Private high schools: the audience is the students' parents. The share of high school students who already attend private school (Census ACS), kids 10–17 (count and share: current high schoolers plus the middle schoolers whose families are choosing now), adults 25+ with a bachelor's degree or higher (NCES: about two-thirds of private school students have such a parent) and households earning $150K+ (AudienceSCAN 2026 private school tuition payers: 37.5% earn $150K+, 56% above average). Each input counts equally."
    ]
   },
   {

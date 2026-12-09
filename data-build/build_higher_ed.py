@@ -39,11 +39,13 @@ SUBCATS = [
     # Graduate: Scarborough degree holders going back for another degree or certificate skew 18-34 (index 205-249) and $50K-$249K (121-128)
     {"id": "graduate", "label": "Graduate and professional programs", "demand": ["ba_only", "ba_share", "a18_34_share", "inc50_share"]},
     {"id": "adult", "label": "Adult and online degree completion", "demand": ["somecol25_64", "somecol_share"]},
-    # Private high schools: the audience is the students' parents. Scarborough USA+ 2026 R1 adults in households with
-    # children 12-17 are 35-54 (61%, index 180-200); AudienceSCAN 2026 private school tuition payers skew $150K+
-    # (37.5%, +56%) and live in metro areas (89%). Competitors: private elementary and secondary schools (Census
+    # Private high schools: the audience is the students' parents. Demand = where families already choose private
+    # high school (Census ACS B14002: share of grade 9-12 students in private school), kids 10-17 (current high
+    # schoolers plus the middle schoolers whose families are choosing now), adults with a bachelor's or higher (NCES:
+    # about two-thirds of private school students have such a parent) and households earning $150K+ (AudienceSCAN
+    # 2026 tuition payers: 37.5%, +56%). Competitors: private elementary and secondary schools (Census
     # Business Patterns NAICS 611110; public schools aren't counted). Category Spending: EASI K-12 tuition.
-    {"id": "privatehs", "label": "Private high schools", "demand": ["age15_17", "age15_17_share", "a35_54_share", "inc150_share"], "easi": "k12", "cbp": "611110"},
+    {"id": "privatehs", "label": "Private high schools", "demand": ["priv912_share", "kids10_17", "kids10_17_share", "baplus_share", "inc150_share"], "easi": "k12", "cbp": "611110"},
 ]
 DEMAND_LABELS = {"age15_24": "Ages 15-24", "age15_24_share": "Share ages 15-24", "inc100_share": "Households earning $100K+",
                  "age18_24": "Ages 18-24", "hs_only": "Adults whose highest education is high school", "hs_share": "Share whose highest is high school",
@@ -53,18 +55,20 @@ DEMAND_LABELS = {"age15_24": "Ages 15-24", "age15_24_share": "Share ages 15-24",
                  "somecol_share": "Share of 25-64s with some college, no degree",
                  "a18_34_share": "Share of adults 18-34", "inc50_share": "Households earning $50K+",
                  "age15_17": "Teens 15-17", "age15_17_share": "Share of residents 15-17", "a35_54_share": "Share of adults 35-54",
-                 "inc150_share": "Households earning $150K+"}
-COUNTS = ["population", "households", "age15_24", "age18_24", "hs_only", "nodeg18_34", "ba_only", "somecol25_64", "enr_college", "age15_17"]
+                 "inc150_share": "Households earning $150K+", "kids10_17": "Kids 10-17", "kids10_17_share": "Share of residents 10-17",
+                 "priv912_share": "Share of high school students in private school", "baplus_share": "Adults 25+ with a bachelor's degree or higher"}
+COUNTS = ["population", "households", "age15_24", "age18_24", "hs_only", "nodeg18_34", "ba_only", "somecol25_64", "enr_college", "age15_17", "kids10_17", "hs912", "priv912"]
 # numerator, denominator for each rate (summed over ZIPs, so markets get true rates)
 RATE_PARTS = {"age15_24_share": ("age15_24", "acs_pop"), "hs_share": ("hs_only", "adults25"), "nodeg_share": ("nodeg18_34", "pop18_34"),
               "ba_share": ("ba_only", "adults25"), "somecol_share": ("somecol25_64", "pop25_64"), "unemp_rate": ("unemployed", "labor_civ"),
               "inc75_share": ("inc75", "inc_tot"), "inc100_share": ("inc100", "inc_tot"), "hisp_share": ("hispanic", "hisp_tot"),
               "a18_34_share": ("pop18_34", "adults18"), "inc50_share": ("inc50", "inc_tot"),
-              "age15_17_share": ("age15_17", "acs_pop"), "a35_54_share": ("a35_54", "adults18"), "inc150_share": ("inc150", "inc_tot")}
+              "age15_17_share": ("age15_17", "acs_pop"), "kids10_17_share": ("kids10_17", "acs_pop"),
+              "priv912_share": ("priv912", "hs912"), "baplus_share": ("baplus", "adults25"), "a35_54_share": ("a35_54", "adults18"), "inc150_share": ("inc150", "inc_tot")}
 RATES = list(RATE_PARTS)
 ACS_COLS = ["acs_pop", "m15_17", "m18_24", "f15_17", "f18_24", "inc_tot", "inc_75_100", "inc_100_150", "inc_150_200", "inc_200p",
             "adults25", "hs_only", "ba_only", "pop18_34", "nodeg18_34", "pop25_64", "somecol25_64", "labor_civ", "unemployed",
-            "hispanic", "hisp_tot", "enr_college", "adults18", "inc_lt35", "inc_35_50", "m35_44", "m45_54", "f35_44", "f45_54"]
+            "hispanic", "hisp_tot", "enr_college", "adults18", "inc_lt35", "inc_35_50", "m35_44", "m45_54", "f35_44", "f45_54", "grad_deg"]
 # Expected counts of active schools of each type nationwide (IPEDS has about 5,800-6,300 Title IV schools in all)
 BENCH = {"privatehs": (8000, 30000), "all": (5000, 7500), "fouryear": (1800, 3100), "community": (750, 1350), "trade": (1700, 3900), "graduate": (1400, 2600), "adult": (3000, 4600)}
 SUB_DEF = {"fouryear": "public and private schools whose highest award is a bachelor's or higher, excluding mainly two-year colleges",
@@ -132,6 +136,35 @@ def load_ipeds(cache, rep):
     sys.exit("No IPEDS institution directory (HD file) could be downloaded from nces.ed.gov.")
 
 
+ACS_BULK = "https://www2.census.gov/programs-surveys/acs/summary_file/{y}/table-based-SF/data/5YRData/acsdt5y{y}-{t}.dat"
+
+
+def private_hs(years, cache, rep):
+    """Census ACS 5-year B14002 (school enrollment by level and type) by ZIP: students in grades 9-12, and those in
+    private school (male lines 16 and 18, female 40 and 42). Same release as the rest of the ACS data."""
+    y = int(re.findall(r"\d{4}", str(years))[-1])
+    name = f"acsdt5y{y}-b14002.dat"
+    try:
+        if cache and os.path.exists(os.path.join(cache, name)): lines = open(os.path.join(cache, name), encoding="utf-8", errors="replace")
+        else: lines = io.StringIO(get(ACS_BULK.format(y=y, t="b14002"), tries=3, timeout=900).decode("utf-8", "replace"))
+        hdr = next(lines).rstrip("\r\n").split("|")
+        ix = {c: hdr.index(c) for c in ("GEO_ID", "B14002_E016", "B14002_E018", "B14002_E040", "B14002_E042")}
+        out = []
+        for line in lines:
+            if not line.startswith("860Z200US"): continue
+            f = line.rstrip("\r\n").split("|")
+            v = lambda c: pd.to_numeric(f[ix[c]], errors="coerce")
+            out.append((f[ix["GEO_ID"]][9:14], v("B14002_E016") + v("B14002_E040"), v("B14002_E018") + v("B14002_E042")))
+        d = pd.DataFrame(out, columns=["zip", "hs912", "priv912"])
+        share = d.priv912.sum() / d.hs912.sum()
+        rep.append(("Census private high school enrollment (ACS B14002)", "PASS" if 0.04 <= share <= 0.14 else "FAIL",
+                    f"{len(d):,} ZIPs; {share:.1%} of U.S. high school students in private school (expected 4–14%)"))
+        return d
+    except Exception as e:
+        rep.append(("Census private high school enrollment (ACS B14002)", "INFO", f"not available ({type(e).__name__}: {str(e)[:120]}); scored without it"))
+        return pd.DataFrame({"zip": pd.Series(dtype=str), "hs912": pd.Series(dtype=float), "priv912": pd.Series(dtype=float)})
+
+
 def main():
     ap_ = argparse.ArgumentParser(); ap_.add_argument("--cache"); a = ap_.parse_args()
     rep = [("Formula tests", "PASS", self_test())]
@@ -159,6 +192,11 @@ def main():
     acs["age15_17"] = acs[["m15_17", "f15_17"]].sum(axis=1, min_count=2)
     acs["a35_54"] = acs[["m35_44", "m45_54", "f35_44", "f45_54"]].sum(axis=1, min_count=4)
     acs["inc150"] = acs[["inc_150_200", "inc_200p"]].sum(axis=1, min_count=2)
+    acs["baplus"] = acs.ba_only + acs.grad_deg
+    m = pd.read_csv(os.path.join(HERE, "master", "zip_acs.csv.gz"), dtype={"zip": str}, usecols=["zip", "B01001_E005", "B01001_E029"])
+    acs = acs.merge(m, on="zip", how="left")
+    acs["kids10_17"] = acs.B01001_E005 + acs.B01001_E029 + acs.age15_17      # Census age groups 10-14 and 15-17
+    acs = acs.merge(private_hs(aud["meta"]["acsYears"], a.cache, rep), on="zip", how="left")
     z = z.merge(acs, on="zip", how="left")
     z["land"] = z.zip.map(zcta_land(a.cache, rep))          # square miles, for households per square mile
 
