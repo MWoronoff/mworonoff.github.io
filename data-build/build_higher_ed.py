@@ -17,7 +17,7 @@ Geography comes from data-build/geo (ZIP -> metro, DMA).
 import argparse, datetime, io, json, os, re, sys, zipfile
 import numpy as np
 import pandas as pd
-from build_healthcare import get, pct, combine, zcta_land
+from build_healthcare import get, pct, combine, zcta_land, cbp_years, zbp
 from county_level import county_frame, county_mask, county_checks, county_flag, county_names, mark_unranked, COUNTY_PARTS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -39,6 +39,11 @@ SUBCATS = [
     # Graduate: Scarborough degree holders going back for another degree or certificate skew 18-34 (index 205-249) and $50K-$249K (121-128)
     {"id": "graduate", "label": "Graduate and professional programs", "demand": ["ba_only", "ba_share", "a18_34_share", "inc50_share"]},
     {"id": "adult", "label": "Adult and online degree completion", "demand": ["somecol25_64", "somecol_share"]},
+    # Private high schools: the audience is the students' parents. Scarborough USA+ 2026 R1 adults in households with
+    # children 12-17 are 35-54 (61%, index 180-200); AudienceSCAN 2026 private school tuition payers skew $150K+
+    # (37.5%, +56%) and live in metro areas (89%). Competitors: private elementary and secondary schools (Census
+    # Business Patterns NAICS 611110; public schools aren't counted). Category Spending: EASI K-12 tuition.
+    {"id": "privatehs", "label": "Private high schools", "demand": ["age15_17", "age15_17_share", "a35_54_share", "inc150_share"], "easi": "k12", "cbp": "611110"},
 ]
 DEMAND_LABELS = {"age15_24": "Ages 15-24", "age15_24_share": "Share ages 15-24", "inc100_share": "Households earning $100K+",
                  "age18_24": "Ages 18-24", "hs_only": "Adults whose highest education is high school", "hs_share": "Share whose highest is high school",
@@ -46,19 +51,22 @@ DEMAND_LABELS = {"age15_24": "Ages 15-24", "age15_24_share": "Share ages 15-24",
                  "unemp_rate": "Unemployment rate", "ba_only": "Adults whose highest degree is a bachelor's",
                  "ba_share": "Share whose highest is a bachelor's", "somecol25_64": "Adults 25-64 with some college, no degree",
                  "somecol_share": "Share of 25-64s with some college, no degree",
-                 "a18_34_share": "Share of adults 18-34", "inc50_share": "Households earning $50K+"}
-COUNTS = ["population", "households", "age15_24", "age18_24", "hs_only", "nodeg18_34", "ba_only", "somecol25_64", "enr_college"]
+                 "a18_34_share": "Share of adults 18-34", "inc50_share": "Households earning $50K+",
+                 "age15_17": "Teens 15-17", "age15_17_share": "Share of residents 15-17", "a35_54_share": "Share of adults 35-54",
+                 "inc150_share": "Households earning $150K+"}
+COUNTS = ["population", "households", "age15_24", "age18_24", "hs_only", "nodeg18_34", "ba_only", "somecol25_64", "enr_college", "age15_17"]
 # numerator, denominator for each rate (summed over ZIPs, so markets get true rates)
 RATE_PARTS = {"age15_24_share": ("age15_24", "acs_pop"), "hs_share": ("hs_only", "adults25"), "nodeg_share": ("nodeg18_34", "pop18_34"),
               "ba_share": ("ba_only", "adults25"), "somecol_share": ("somecol25_64", "pop25_64"), "unemp_rate": ("unemployed", "labor_civ"),
               "inc75_share": ("inc75", "inc_tot"), "inc100_share": ("inc100", "inc_tot"), "hisp_share": ("hispanic", "hisp_tot"),
-              "a18_34_share": ("pop18_34", "adults18"), "inc50_share": ("inc50", "inc_tot")}
+              "a18_34_share": ("pop18_34", "adults18"), "inc50_share": ("inc50", "inc_tot"),
+              "age15_17_share": ("age15_17", "acs_pop"), "a35_54_share": ("a35_54", "adults18"), "inc150_share": ("inc150", "inc_tot")}
 RATES = list(RATE_PARTS)
 ACS_COLS = ["acs_pop", "m15_17", "m18_24", "f15_17", "f18_24", "inc_tot", "inc_75_100", "inc_100_150", "inc_150_200", "inc_200p",
             "adults25", "hs_only", "ba_only", "pop18_34", "nodeg18_34", "pop25_64", "somecol25_64", "labor_civ", "unemployed",
-            "hispanic", "hisp_tot", "enr_college", "adults18", "inc_lt35", "inc_35_50"]
+            "hispanic", "hisp_tot", "enr_college", "adults18", "inc_lt35", "inc_35_50", "m35_44", "m45_54", "f35_44", "f45_54"]
 # Expected counts of active schools of each type nationwide (IPEDS has about 5,800-6,300 Title IV schools in all)
-BENCH = {"all": (5000, 7500), "fouryear": (1800, 3100), "community": (750, 1350), "trade": (1700, 3900), "graduate": (1400, 2600), "adult": (3000, 4600)}
+BENCH = {"privatehs": (8000, 30000), "all": (5000, 7500), "fouryear": (1800, 3100), "community": (750, 1350), "trade": (1700, 3900), "graduate": (1400, 2600), "adult": (3000, 4600)}
 SUB_DEF = {"fouryear": "public and private schools whose highest award is a bachelor's or higher, excluding mainly two-year colleges",
            "community": "public two-year colleges, plus public colleges that are mainly two-year but offer a few bachelor's degrees",
            "trade": "private two-year schools and all schools whose programs run under two years (technical, nursing, cosmetology, CDL and others)",
@@ -148,6 +156,9 @@ def main():
     acs["inc100"] = acs[["inc_100_150", "inc_150_200", "inc_200p"]].sum(axis=1, min_count=3)
     acs["inc75"] = acs.inc100 + acs.inc_75_100
     acs["inc50"] = acs.inc_tot - acs.inc_lt35 - acs.inc_35_50
+    acs["age15_17"] = acs[["m15_17", "f15_17"]].sum(axis=1, min_count=2)
+    acs["a35_54"] = acs[["m35_44", "m45_54", "f35_44", "f45_54"]].sum(axis=1, min_count=4)
+    acs["inc150"] = acs[["inc_150_200", "inc_200p"]].sum(axis=1, min_count=2)
     z = z.merge(acs, on="zip", how="left")
     z["land"] = z.zip.map(zcta_land(a.cache, rep))          # square miles, for households per square mile
 
@@ -188,9 +199,22 @@ def main():
     lo, hi = BENCH["all"]
     rep.append(("Published benchmark: active Title IV schools", "PASS" if lo <= len(d) <= hi else "FAIL", f"{len(d):,} (expected {lo:,}–{hi:,})"))
     for s in SUBCATS:
+        if s.get("cbp"): continue          # counted from Census Business Patterns below
         n = int(d[s["id"]].sum()); lo, hi = BENCH[s["id"]]
         rep.append((f"Schools: {s['label'].lower()}", "PASS" if lo <= n <= hi else "FAIL", f"{n:,} (expected {lo:,}–{hi:,})"))
         z[f"est@{s['id']}"] = z.zip.map(d[d[s["id"]]].groupby("zip").size()).fillna(0)
+
+    # Census ZIP Business Patterns: private schools (public schools are government, outside Business Patterns)
+    cbp_subs = [s for s in SUBCATS if s.get("cbp")]
+    if cbp_subs:
+        cy = cbp_years(a.cache)
+        zb = zbp(cy, a.cache)
+        rep.append(("Business Patterns year (private schools)", "INFO", str(cy)))
+        for s in cbp_subs:
+            hit_ = zb[zb.naics == s["cbp"]]
+            z[f"est@{s['id']}"] = z.zip.map(hit_.groupby("zip").est.sum()).fillna(0)
+            n = int(hit_.est.sum()); lo, hi = BENCH[s["id"]]
+            rep.append((f"Schools: {s['label'].lower()} (NAICS {s['cbp']}, all private K-12)", "PASS" if lo <= n <= hi else "FAIL", f"{n:,} (expected {lo:,}–{hi:,})"))
 
     # ---------------- Aggregate ----------------
     EST = [f"est@{s['id']}" for s in SUBCATS]
@@ -213,13 +237,14 @@ def main():
         P = lambda s: pct(s.where(mask))
         spend = P(df.inc75_share)
         cat = combine([P(df.easi_hh), P(df.easi_total)], [0.5, 0.5]) if "category" in parts and "easi_hh" in df.columns else pd.Series(np.nan, index=df.index)
+        cat_k12 = combine([P(df.easi_k12_hh), P(df.easi_k12_total)], [0.5, 0.5]) if "category" in parts and "easi_k12_hh" in df.columns else pd.Series(np.nan, index=df.index)
         dem_pct = {k: P(df[k]) for k in DEMAND_LABELS if k in df.columns}
         for s in SUBCATS:
             i = s["id"]
             df[f"per100k@{i}"] = (df[f"est@{i}"] / df.population * 1e5).where(df.population > 0)
             ins = [dem_pct[k] for k in s["demand"] if k in dem_pct and df[k].notna().any()]
             df[f"demand@{i}"] = combine(ins, [1] * len(ins)) if ins else np.nan
-            df[f"category@{i}"], df[f"spend@{i}"] = cat, spend
+            df[f"category@{i}"], df[f"spend@{i}"] = (cat_k12 if s.get("easi") == "k12" else cat), spend
             df[f"comp@{i}"] = P(-df[f"per100k@{i}"]) if "comp" in parts else np.nan
             cols = [df[f"{c}@{i}"] for c in parts]
             full = pd.concat(cols, axis=1).notna().all(axis=1)
@@ -249,6 +274,24 @@ def main():
         rep.append(("EASI college tuition: Palm Springs", "INFO", "EASI includes Palm Springs in Los Angeles; the provisional Palm Springs DMA uses the Riverside–San Bernardino metro's per-household spending"))
     rep.append(("EASI U.S. college tuition per household", "INFO", f"${us_hh:,.2f}"))
 
+    # EASI elementary and high school tuition (private schools), for Private high schools
+    kd = pd.read_csv(os.path.join(src, "easi_k12_tuition_dma.csv")).merge(xw[["easi_market", "dma_code"]], left_on="market", right_on="easi_market", how="left")
+    if kd.dma_code.isna().any(): sys.exit("easi_dma_crosswalk.csv is missing EASI DMAs: " + ", ".join(kd[kd.dma_code.isna()].market))
+    km = pd.read_csv(os.path.join(src, "easi_k12_tuition_metro.csv"))
+    km["cbsa_code"] = km.market.map(key).map(dict(zip(em.metro.map(key), em.cbsa_code)))
+    k_us = kd.k12_tuition_total.sum() / kd.households.sum()
+    k_dma = kd.set_index("dma_code").k12_tuition_per_hh
+    k_met = km.dropna(subset=["cbsa_code"]).set_index("cbsa_code").k12_tuition_per_hh
+    if PALM_SPRINGS not in k_dma.index and RIVERSIDE_METRO in k_met.index: k_dma.loc[PALM_SPRINGS] = k_met.loc[RIVERSIDE_METRO]
+    rep.append(("EASI U.S. elementary and high school tuition per household", "INFO", f"${k_us:,.2f}"))
+
+    def add_k12(df, per_hh, label):
+        df["easi_k12_hh"] = df.index.map(per_hh).astype(float)
+        df["easi_k12_total"] = df.easi_k12_hh * df.households
+        df["easi_k12_idx"] = (df.easi_k12_hh / k_us * 100).round(0)
+        miss = int(df.easi_k12_hh.isna().sum())
+        rep.append((f"EASI K-12 tuition matched to {label}", "PASS" if miss <= (2 if label == "metros" else 0) else "FAIL", f"{len(df) - miss} of {len(df)}"))
+
     def add_easi(df, per_hh, label):
         df["easi_hh"] = df.index.map(per_hh).astype(float)
         df["easi_total"] = df.easi_hh * df.households
@@ -257,13 +300,14 @@ def main():
         rep.append((f"EASI college tuition matched to {label}", "PASS" if not miss else "FAIL", f"{len(df) - len(miss)} of {len(df)}" + (f"; missing {miss[:8]}" if miss else "")))
 
     zd = z[z.dma_code != "0"]
-    dma = frame(zd.groupby("dma_code")); add_easi(dma, hh_dma, "DMAs"); dma = score(dma)
+    dma = frame(zd.groupby("dma_code")); add_easi(dma, hh_dma, "DMAs"); add_k12(dma, k_dma, "DMAs"); dma = score(dma)
     zm = z[z.cbsa_code.isin(metros)]
-    met = frame(zm.groupby("cbsa_code")); add_easi(met, hh_met, "metros"); met = score(met)
+    met = frame(zm.groupby("cbsa_code")); add_easi(met, hh_met, "metros"); add_k12(met, k_met, "metros"); met = score(met)
     cty = county_frame(z, frame); cty = score(cty, parts=COUNTY_PARTS, mask=county_mask(cty))
     us = frame([("us", z)])
     for s in SUBCATS: us[f"per100k@{s['id']}"] = us[f"est@{s['id']}"] / us.population * 1e5
     us["easi_hh"], us["easi_total"], us["easi_idx"] = us_hh, us_hh * us.households, 100.0
+    us["easi_k12_hh"], us["easi_k12_total"], us["easi_k12_idx"] = k_us, k_us * us.households, 100.0
     r_ = dma.easi_total.sum() / sd.college_tuition_total.sum()
     rep.append(("EASI college tuition total, DMAs vs. EASI's own total", "PASS" if 0.95 <= r_ <= 1.05 else "FAIL", f"{r_:.1%} of EASI's ${sd.college_tuition_total.sum() / 1e9:,.1f}B"))
 
@@ -291,10 +335,10 @@ def main():
     if failed: sys.exit("A check failed; the Higher Education data was not updated. See higher-ed/data/higher_ed_report.md.")
 
     # ---------------- Write ----------------
-    keep = COUNTS + RATES + ["density", "easi_hh", "easi_total", "easi_idx"]
+    keep = COUNTS + RATES + ["density", "easi_hh", "easi_total", "easi_idx", "easi_k12_hh", "easi_k12_total", "easi_k12_idx"]
     per_sub = ["score", "demand", "category", "spend", "comp", "under", "est", "per100k"]
     SCORE_KEYS = ("score", "demand", "category", "spend", "comp", "est")
-    INTS = COUNTS + ["easi_total"]
+    INTS = COUNTS + ["easi_total", "easi_k12_total"]
 
     def clean(v):
         if v is None: return None

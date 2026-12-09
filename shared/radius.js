@@ -1733,7 +1733,7 @@
     "healthcare:eye": "likely eye care patients", "healthcare:chiro": "likely chiropractic and physical therapy patients", "healthcare:behavioral": "likely behavioral health patients",
     "healthcare:medspa": "likely med spa clients", "healthcare:senior": "likely senior and home care clients",
     "higher-ed:fouryear": "likely four-year college students", "higher-ed:community": "likely community college students", "higher-ed:trade": "likely trade school students",
-    "higher-ed:graduate": "likely graduate students", "higher-ed:adult": "likely adult degree students",
+    "higher-ed:graduate": "likely graduate students", "higher-ed:adult": "likely adult degree students", "higher-ed:privatehs": "likely private school parents",
     "home-services:any": "likely home services customers", "home-services:hvac": "likely HVAC customers", "home-services:roof": "likely roofing customers",
     "home-services:plumb": "likely plumbing customers", "home-services:elec": "likely electrical customers", "home-services:paint": "likely painting customers", "home-services:floor": "likely flooring customers",
     "legal:pi": "likely personal injury clients", "legal:family": "likely family law clients", "legal:estate": "likely estate planning clients",

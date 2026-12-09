@@ -33,7 +33,7 @@
   var CATEGORY_BASE = {
     healthcare: { "": "pop", urgent: "pop", pharmacy: "pop", dental: "pop", hearing: "age65", eye: "pop", chiro: "a35_64", behavioral: "adults", medspa: "a35_64", senior: "age65" },
     legal: { "": "adults", pi: "adults", family: "married", estate: "a55p", bankruptcy: "inclt50", employment: "adults" },
-    "higher-ed": { "": "a18_34", fouryear: "a18_34", community: "a18_34", trade: "a18_34", graduate: "bach", adult: "somecol" },
+    "higher-ed": { "": "a18_34", fouryear: "a18_34", community: "a18_34", trade: "a18_34", graduate: "bach", adult: "somecol", privatehs: "hh" },
     "home-services": { "": "own" },
     furniture: { "": "hh", outdoor: "own", baby: "kids5" },
     apartments: { "": "rent", senior: "a55p" },
