@@ -109,7 +109,7 @@
     return { inCat: inCat, related: related, byChannel: byChannel };
   }
 
-  var CATS = { healthcare: "Healthcare", legal: "Legal", "higher-ed": "Higher Education", "home-services": "Home Services",
+  var CATS = { healthcare: "Healthcare", legal: "Legal", "higher-ed": "Education", "home-services": "Home Services",
     apartment: "Apartments", apartments: "Apartments", auto: "Auto", financial: "Financial", furniture: "Furniture", franchise: "Franchise", travel: "Travel" };
   var BASE = "../shared/results/";
 

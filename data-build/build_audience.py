@@ -61,7 +61,7 @@ REQUESTS = {
     "B18102": [v("B18102", n) for n in range(1, 40)],                 # hearing difficulty by sex by age
     "B18103": [v("B18103", n) for n in range(1, 40)],                 # vision difficulty by sex by age
     "B09021": [v("B09021", n) for n in range(1, 29)],                 # living arrangements of adults by age
-    # Higher Education analyzer: sex by age by educational attainment, 18+ (all 83 lines, so every age group can be checked)
+    # Education analyzer: sex by age by educational attainment, 18+ (all 83 lines, so every age group can be checked)
     "B15001": [v("B15001", n) for n in range(1, 84)],
     # Home Services analyzer: owner homes by year built, units in structure and year moved in (all lines, so they can be added up)
     "B25036": [v("B25036", n) for n in range(1, 24)],                 # tenure by year structure built
@@ -377,7 +377,7 @@ def main():
         out[f"unins_{b}"] = sum(acs[v("B27001", INS_GROUPS[g] + off + 2)] for g in groups for off in (0, 28))
     for b, line in LIV_GROUPS.items():
         out[f"liv_{b}"], out[f"alone_{b}"] = acs[v("B09021", line)], acs[v("B09021", line + 1)]
-    # Higher Education analyzer
+    # Education analyzer
     out["hs_only"] = acs[v("B15003", 17)] + acs[v("B15003", 18)]           # 25+, highest is a high school diploma or GED
     out["assoc"] = acs[v("B15003", 21)]
     out["ba_only"] = acs[v("B15003", 22)]                                   # 25+, highest is a bachelor's degree
@@ -477,7 +477,7 @@ def main():
     rep.append(("Education by age group: levels add up (Trade Area Tool)", "PASS" if n == 0 else "FAIL", f"{n} ZIP-groups off"))
     n = int(((out.mar_never + out.mar_married + out.mar_other - out.marital_tot).abs() > 1).sum())
     rep.append(("Marital status: never married + married + divorced/separated/widowed = total", "PASS" if n == 0 else "FAIL", f"{n} ZIPs off"))
-    # Higher Education tables: every B15001 age group adds up, and the 25+ figures agree with B15003 (catches wrong line numbers)
+    # Education tables: every B15001 age group adds up, and the 25+ figures agree with B15003 (catches wrong line numbers)
     bad = 0
     for g, (ml, fl) in B15001_GROUPS.items():
         for base in (ml, fl):
@@ -582,7 +582,7 @@ def main():
              ("car, truck or van share of workers", tot("car_commute") / max(tot("workers"), 1) * 100, 65, 90, "{:.1f}%"),
              ("homes worth $300K+", tot("val300") / max(tot("val_tot"), 1) * 100, 30, 65, "{:.1f}%"),
              ("limited-English households", tot("lep_hh") / max(tot("lang_hh"), 1) * 100, 2, 7, "{:.1f}%"),
-             # Higher Education: high school as highest ~26% of 25+; bachelor's as highest ~21%; some college, no degree ~19% of 25-64;
+             # Education: high school as highest ~26% of 25+; bachelor's as highest ~21%; some college, no degree ~19% of 25-64;
              # 18-34 without a college degree ~60%
              ("high school as highest education, 25+", tot("hs_only") / max(tot("adults25"), 1) * 100, 20, 32, "{:.1f}%"),
              ("bachelor's as highest degree, 25+", tot("ba_only") / max(tot("adults25"), 1) * 100, 17, 26, "{:.1f}%"),

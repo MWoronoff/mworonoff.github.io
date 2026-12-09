@@ -955,7 +955,7 @@
      "Build a plan from these ZIPs" opens the category analyzer's Plan with the advertiser's over-performing ZIPs plus the
      best untapped look-alikes (up to 25, most similar first) as a custom trade area, keeping the category and subcategory
      it was opened with. Opened without a category, the rep picks one first. */
-  var PLAN_SITES = [["healthcare", "Healthcare"], ["legal", "Legal"], ["higher-ed", "Higher Education"], ["home-services", "Home Services"],
+  var PLAN_SITES = [["healthcare", "Healthcare"], ["legal", "Legal"], ["higher-ed", "Education"], ["home-services", "Home Services"],
     ["apartment-analyzer", "Apartments"], ["furniture-analyzer", "Furniture"], ["financial", "Financial Services"], ["auto", "Automotive"], ["travel", "Travel"], ["franchise", "Franchise Development"]];
   var SITE_ALIAS = { apartments: "apartment-analyzer", furniture: "furniture-analyzer" };
   function planSite() {
