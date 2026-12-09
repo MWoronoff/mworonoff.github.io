@@ -1,6 +1,6 @@
-# Higher Education data check report
+# Education data check report
 
-Built 2026-11-12. Result: **PASSED**
+Built 2026-12-09. Result: **PASSED**
 
 | Check | Result | Detail |
 | --- | --- | --- |
@@ -16,13 +16,18 @@ Built 2026-11-12. Result: **PASSED**
 | Schools: trade and career schools | PASS | 2,288 (expected 1,700–3,900) |
 | Schools: graduate and professional programs | PASS | 2,067 (expected 1,400–2,600) |
 | Schools: adult and online degree completion | PASS | 3,986 (expected 3,000–4,600) |
+| Business Patterns year (private schools) | INFO | 2023 |
+| Schools: private high schools (NAICS 611110, all private K-12) | PASS | 14,483 (expected 8,000–30,000) |
 | EASI college tuition: Palm Springs | INFO | EASI includes Palm Springs in Los Angeles; the provisional Palm Springs DMA uses the Riverside–San Bernardino metro's per-household spending |
 | EASI U.S. college tuition per household | INFO | $758.85 |
+| EASI U.S. elementary and high school tuition per household | INFO | $327.07 |
 | EASI college tuition matched to DMAs | PASS | 210 of 210 |
+| EASI K-12 tuition matched to DMAs | PASS | 210 of 210 |
 | EASI college tuition matched to metros | PASS | 387 of 387 |
+| EASI K-12 tuition matched to metros | PASS | 387 of 387 |
 | EASI college tuition total, DMAs vs. EASI's own total | PASS | 98.7% of EASI's $99.3B |
-| DMA scores within 0–100 | PASS | 0 out of range; 1,050 scores computed, 0 not computed (missing input) |
-| Metro scores within 0–100 | PASS | 0 out of range; 1,935 scores computed, 0 not computed (missing input) |
+| DMA scores within 0–100 | PASS | 0 out of range; 1,260 scores computed, 0 not computed (missing input) |
+| Metro scores within 0–100 | PASS | 0 out of range; 2,322 scores computed, 0 not computed (missing input) |
 | DMA roll-up matches school list | PASS | DMAs 2,537 vs schools 2,537 (schools outside any DMA: 4) |
 | U.S. share ages 15-24 | PASS | 13.1% (expected 11%–16%) |
 | U.S. share whose highest is high school | PASS | 26.0% (expected 20%–32%) |
@@ -30,4 +35,4 @@ Built 2026-11-12. Result: **PASSED**
 | U.S. share of 25-64s with some college, no degree | PASS | 18.9% (expected 14%–25%) |
 | U.S. unemployment rate | PASS | 5.2% (expected 3%–8%) |
 | Counties built from ZIPs | PASS | 3,144 counties (2,400 with 10,000+ residents are ranked) |
-| County scores within 0–100 | PASS | 0 out of range; 12,000 scores computed |
+| County scores within 0–100 | PASS | 0 out of range; 14,400 scores computed |

@@ -3,20 +3,38 @@ IPEDS 2025: not available -> HTTP 404 for https://nces.ed.gov/ipeds/datacenter/d
 Business Patterns 2025: not available -> HTTP Error 404: Not Found
 Business Patterns 2024: available
 Downloading https://www2.census.gov/programs-surveys/cbp/datasets/2024/zbp24detail.zip
-Traceback (most recent call last):
-  File "/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_higher_ed.py", line 419, in <module>
-    main()
-  File "/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_higher_ed.py", line 211, in main
-    zb = zbp(cy, a.cache)
-         ^^^^^^^^^^^^^^^^
-  File "/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_healthcare.py", line 179, in zbp
-    df = read_zip_table(fetch(f"zbp{year % 100:02d}detail.zip", CBP.format(y=year, f=f"zbp{year % 100:02d}detail.zip"), cache),
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_healthcare.py", line 147, in read_zip_table
-    z = zipfile.ZipFile(io.BytesIO(blob))
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/zipfile/__init__.py", line 1396, in __init__
-    self._RealGetContents()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/zipfile/__init__.py", line 1463, in _RealGetContents
-    raise BadZipFile("File is not a zip file")
-zipfile.BadZipFile: File is not a zip file
+ZIP Business Patterns 2024: not usable -> File is not a zip file
+Downloading https://www2.census.gov/programs-surveys/cbp/datasets/2023/zbp23detail.zip
+[PASS] Formula tests: percentile, weighted-average and school-type hand checks reproduce exactly
+[INFO] Land area source: Census 2026 Gazetteer ZCTA file (33,791 ZIPs)
+[INFO] IPEDS institution directory: 2024 (HD2024.csv, 6,072 records)
+[INFO] IPEDS schools kept (active, postsecondary, sectors 1-9): 5,893 of 6,072 records
+[INFO] Carnegie classification used to separate two-year from four-year public colleges: C21BASIC
+[PASS] IPEDS schools placed in a ZIP: 5,759 by their own ZIP, 134 by nearest ZIP center, 0 not placed
+[PASS] Published benchmark: active Title IV schools: 5,893 (expected 5,000–7,500)
+[PASS] Schools: four-year colleges and universities: 2,541 (expected 1,800–3,100)
+[PASS] Schools: community colleges: 996 (expected 750–1,350)
+[PASS] Schools: trade and career schools: 2,288 (expected 1,700–3,900)
+[PASS] Schools: graduate and professional programs: 2,067 (expected 1,400–2,600)
+[PASS] Schools: adult and online degree completion: 3,986 (expected 3,000–4,600)
+[INFO] Business Patterns year (private schools): 2023
+[PASS] Schools: private high schools (NAICS 611110, all private K-12): 14,483 (expected 8,000–30,000)
+[INFO] EASI college tuition: Palm Springs: EASI includes Palm Springs in Los Angeles; the provisional Palm Springs DMA uses the Riverside–San Bernardino metro's per-household spending
+[INFO] EASI U.S. college tuition per household: $758.85
+[INFO] EASI U.S. elementary and high school tuition per household: $327.07
+[PASS] EASI college tuition matched to DMAs: 210 of 210
+[PASS] EASI K-12 tuition matched to DMAs: 210 of 210
+[PASS] EASI college tuition matched to metros: 387 of 387
+[PASS] EASI K-12 tuition matched to metros: 387 of 387
+[PASS] EASI college tuition total, DMAs vs. EASI's own total: 98.7% of EASI's $99.3B
+[PASS] DMA scores within 0–100: 0 out of range; 1,260 scores computed, 0 not computed (missing input)
+[PASS] Metro scores within 0–100: 0 out of range; 2,322 scores computed, 0 not computed (missing input)
+[PASS] DMA roll-up matches school list: DMAs 2,537 vs schools 2,537 (schools outside any DMA: 4)
+[PASS] U.S. share ages 15-24: 13.1% (expected 11%–16%)
+[PASS] U.S. share whose highest is high school: 26.0% (expected 20%–32%)
+[PASS] U.S. share whose highest is a bachelor's: 21.6% (expected 17%–26%)
+[PASS] U.S. share of 25-64s with some college, no degree: 18.9% (expected 14%–25%)
+[PASS] U.S. unemployment rate: 5.2% (expected 3%–8%)
+[PASS] Counties built from ZIPs: 3,144 counties (2,400 with 10,000+ residents are ranked)
+[PASS] County scores within 0–100: 0 out of range; 14,400 scores computed
+Wrote 210 DMAs, 387 metros and 3741 ZIP files to /home/runner/work/mworonoff.github.io/mworonoff.github.io/higher-ed/data
