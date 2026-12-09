@@ -15,7 +15,7 @@ window.ADTAXI_RADIUS = {
   filters: ["age", "income5", "home", "employ", "car", "divsep", "lep"],
   profileLabel: "Target audience",
   profiles: [
-    { id: "pi", filters: ["age", "employ", "car", "lep"], label: "Personal injury", note: "Employed adults 45 and older who commute by car: personal injury attorney clients over-index at 45–64 (index 117–147; Scarborough).", sel: { age: ["45_54", "55p"], employ: ["emp"], car: true } },
+    { id: "pi", filters: ["age", "employ", "car", "lep"], label: "Personal injury", note: "Employed adults 25 and older who commute by car: personal injury attorney clients over-index at 45–64 (index 117–147; Scarborough), but younger drivers are still a large share of clients.", sel: { age: ["25_34", "35_44", "45_54", "55p"], employ: ["emp"], car: true } },
     { id: "family", filters: ["age", "divsep", "income5"], label: "Family law and divorce", note: "Adults 25–54 who are divorced or separated.", sel: { age: ["25_34", "35_44", "45_54"], divsep: true } },
     { id: "estate", filters: ["age", "home", "income5"], label: "Estate planning and elder law", note: "Homeowners 55 and older with household income of $100K or more: estate planning clients over-index at 55+ (index 140–177), $100K+ (145–318), homeowners (143) and married (139; Scarborough).", sel: { age: ["55p"], home: ["ownlt200", "own200_400", "own400_750", "own750p"], income5: ["100_150", "150p"] } },
     { id: "bankruptcy", filters: ["age", "income5", "home", "employ"], label: "Bankruptcy and debt relief", note: "Adults 25–54 with household income under $50K. Bankruptcy attorney clients over-index among separated (index 223) and divorced (141) adults and under $35K (144; Scarborough).", sel: { age: ["25_34", "35_44", "45_54"], income5: ["lt50"] } },
