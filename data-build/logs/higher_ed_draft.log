@@ -1,0 +1,22 @@
+IPEDS 2026: not available -> HTTP 404 for https://nces.ed.gov/ipeds/datacenter/data/HD2026.zip
+IPEDS 2025: not available -> HTTP 404 for https://nces.ed.gov/ipeds/datacenter/data/HD2025.zip
+Business Patterns 2025: not available -> HTTP Error 404: Not Found
+Business Patterns 2024: available
+Downloading https://www2.census.gov/programs-surveys/cbp/datasets/2024/zbp24detail.zip
+Traceback (most recent call last):
+  File "/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_higher_ed.py", line 419, in <module>
+    main()
+  File "/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_higher_ed.py", line 211, in main
+    zb = zbp(cy, a.cache)
+         ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_healthcare.py", line 179, in zbp
+    df = read_zip_table(fetch(f"zbp{year % 100:02d}detail.zip", CBP.format(y=year, f=f"zbp{year % 100:02d}detail.zip"), cache),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_healthcare.py", line 147, in read_zip_table
+    z = zipfile.ZipFile(io.BytesIO(blob))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/zipfile/__init__.py", line 1396, in __init__
+    self._RealGetContents()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/zipfile/__init__.py", line 1463, in _RealGetContents
+    raise BadZipFile("File is not a zip file")
+zipfile.BadZipFile: File is not a zip file
