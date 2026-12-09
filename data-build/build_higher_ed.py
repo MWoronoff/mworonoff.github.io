@@ -207,8 +207,11 @@ def main():
     # Census ZIP Business Patterns: private schools (public schools are government, outside Business Patterns)
     cbp_subs = [s for s in SUBCATS if s.get("cbp")]
     if cbp_subs:
-        cy = cbp_years(a.cache)
-        zb = zbp(cy, a.cache)
+        cy, zb = cbp_years(a.cache), None
+        for y_ in (cy, cy - 1, cy - 2):       # a newly posted year can still be a placeholder, not a zip file
+            try: zb = zbp(y_, a.cache); cy = y_; break
+            except Exception as e: log(f"ZIP Business Patterns {y_}: not usable -> {e}")
+        if zb is None: sys.exit("No ZIP Business Patterns file could be read for private schools.")
         rep.append(("Business Patterns year (private schools)", "INFO", str(cy)))
         for s in cbp_subs:
             hit_ = zb[zb.naics == s["cbp"]]
