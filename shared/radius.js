@@ -1,5 +1,5 @@
 /*
- * Adtaxi ZIP radius audience tool. Shared by the Healthcare, Legal, Higher Education, Home Services and Apartment analyzers.
+ * Adtaxi ZIP radius audience tool. Shared by the Healthcare, Legal, Education, Home Services and Apartment analyzers.
  * A site page loads Leaflet, topojson-client, engine.css, this file and its own config, then calls
  * AdtaxiRadius.start(config, document.getElementById("app")).
  *
@@ -7,7 +7,7 @@
  * within a ZIP. Gender x age is one Census table, so that part is exact; anything combined with it is an estimate.
  * Traits Census publishes by age (insurance, hearing, vision, living alone, home ownership, health conditions for adults)
  * are applied within each age group, so "hearing difficulty" among people 75+ uses the 75+ rate, not the all-ages rate.
- * A site picks its age groups with cfg.ageSet: "default" (15+, Higher Education), "health" (all ages), "adult" (18+) or "adult65" (18+, 55+ split at 65; franchise tools).
+ * A site picks its age groups with cfg.ageSet: "default" (15+, Education), "health" (all ages), "adult" (18+) or "adult65" (18+, 55+ split at 65; franchise tools).
  * Target audience profiles (cfg.profiles; optional filters: [...] lists the filter groups shown for that audience): a category's starting audience. A profile's "either" list adds an or-condition
  * (e.g. 65+ OR diabetes), combined within each sex x age group as 1 - (1 - a)(1 - b), treating the two as independent.
  */
@@ -1538,7 +1538,7 @@
     if (window.AdtaxiPlan) { done(); return; }
     if (loadPlan.waiting) { loadPlan.waiting.push(done); return; }
     loadPlan.waiting = [done];
-    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261209c";
+    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261209d";
     sc.onload = function () { var w = loadPlan.waiting; loadPlan.waiting = null; w.forEach(function (f) { f(); }); };
     sc.onerror = function () { loadPlan.waiting = null; };
     document.head.appendChild(sc);

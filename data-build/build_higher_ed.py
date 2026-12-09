@@ -1,4 +1,4 @@
-"""Builds the Higher Education Market Analyzer data (Market Potential Scores) into higher-ed/data/.
+"""Builds the Education Market Analyzer data (Market Potential Scores) into higher-ed/data/.
 
 The analyzer shows colleges and schools where their potential students are and how to focus ad dollars geographically.
 
@@ -141,7 +141,7 @@ def main():
     aud = json.load(open(os.path.join(ROOT, "shared", "audience", "zip_audience.json")))
     acs = pd.DataFrame(aud["cols"])
     miss = [c for c in ACS_COLS if c not in acs.columns]
-    if miss: sys.exit(f"shared/audience/zip_audience.json has no Higher Education columns ({miss[:4]}...); the audience step must run first with the new build_audience.py.")
+    if miss: sys.exit(f"shared/audience/zip_audience.json has no Education columns ({miss[:4]}...); the audience step must run first with the new build_audience.py.")
     acs = acs[["zip"] + ACS_COLS].copy()
     acs["age15_24"] = acs[["m15_17", "m18_24", "f15_17", "f18_24"]].sum(axis=1, min_count=4)
     acs["age18_24"] = acs[["m18_24", "f18_24"]].sum(axis=1, min_count=2)
@@ -285,10 +285,10 @@ def main():
     failed = [r for r in rep if r[1] == "FAIL"]
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "higher_ed_report.md"), "w") as f:
-        f.write(f"# Higher Education data check report\n\nBuilt {built}. Result: **{'FAILED' if failed else 'PASSED'}**\n\n| Check | Result | Detail |\n| --- | --- | --- |\n")
+        f.write(f"# Education data check report\n\nBuilt {built}. Result: **{'FAILED' if failed else 'PASSED'}**\n\n| Check | Result | Detail |\n| --- | --- | --- |\n")
         for r in rep: f.write(f"| {r[0]} | {r[1]} | {r[2]} |\n")
     for r in rep: log(f"[{r[1]}] {r[0]}: {r[2]}")
-    if failed: sys.exit("A check failed; the Higher Education data was not updated. See higher-ed/data/higher_ed_report.md.")
+    if failed: sys.exit("A check failed; the Education data was not updated. See higher-ed/data/higher_ed_report.md.")
 
     # ---------------- Write ----------------
     keep = COUNTS + RATES + ["density", "easi_hh", "easi_total", "easi_idx"]

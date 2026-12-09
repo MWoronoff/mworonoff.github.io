@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=6"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261209c";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261209d";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adtaxi Market Analyzers</title>
 <meta name="robots" content="noindex">
@@ -773,8 +773,8 @@
   </section>
 <script>
 (function () {
-  var CATS = [["apartments", "Apartments"], ["auto", "Auto"], ["ecommerce", "Ecommerce"], ["financial", "Financial"], ["furniture", "Furniture"], ["healthcare", "Healthcare"],
-              ["higher-ed", "Higher Education"], ["home-services", "Home Services"], ["legal", "Legal"], ["restaurants", "Restaurants"], ["travel", "Travel"]];
+  var CATS = [["apartments", "Apartments"], ["auto", "Auto"], ["ecommerce", "Ecommerce"], ["higher-ed", "Education"], ["financial", "Financial"], ["furniture", "Furniture"],
+              ["healthcare", "Healthcare"], ["home-services", "Home Services"], ["legal", "Legal"], ["restaurants", "Restaurants"], ["travel", "Travel"]];
   var PF = [["streaming-tv", "Streaming TV"], ["ctv", "Connected TV"], ["social", "Social"], ["search", "Search"], ["streaming-audio", "Streaming audio"], ["ecommerce", "Ecommerce"]];
   // One category menu (#libCat) sets every category card; Digital Slides picks a platform, Case Studies can switch to a platform or Other industries
   var cat = document.getElementById("libCat"), CS = document.querySelector('.lib-pick[data-view="results"]');
@@ -909,7 +909,7 @@
     { key: "legal", name: "Legal", path: "/legal/", shown: "Estate planning and elder law",
       desc: "Potential clients by life event, homeownership, employment and spending on legal fees.",
       lines: "Personal injury, family law, estate planning, bankruptcy, employment law" },
-    { key: "higher-ed", name: "Higher Education", chip: "Higher Ed", path: "/higher-ed/", shown: "Four-year colleges",
+    { key: "higher-ed", name: "Education", chip: "Education", path: "/higher-ed/", shown: "Four-year colleges",
       desc: "Potential students by age, education, family background and spending on tuition.",
       lines: "Four-year colleges, community colleges, trade schools, graduate programs, adult degree completion" },
     { key: "home-services", name: "Home Services", path: "/home-services/", shown: "Any home service",
