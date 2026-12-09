@@ -11,7 +11,7 @@ window.ADTAXI_RADIUS = {
   customArea: true, countiesFirst: true, blendScore: true,   // Geography > Custom area: a list or file of ZIPs, counties, towns or locations
   radii: [5, 10, 15, 25, 50, 100, 200, 300],
   radiusLabel: "Up to {r} miles",
-  filters: ["age", "income5", "parented", "enrolled", "somecollege", "veterans", "hispanic"],
+  filters: ["age", "income5", "kids", "parented", "enrolled", "somecollege", "veterans", "hispanic"],
   profileLabel: "Target audience",
   profiles: [
     { id: "fouryear", filters: ["age", "income5", "parented", "hispanic"], label: "Four-year colleges and universities", note: "Ages 15–24 in households with income of $50K or more (the $100K+ lean is mild, and many students' families earn less): parents of teens 12–17, who help choose and pay for a four-year school, over-index at $100K+ (index 110–121; $75K–$99K is 96) and are mostly 35–54 (180–200; Scarborough).", sel: { age: ["15_17", "18_24"], income5: ["50_75", "75_100", "100_150", "150p"] } },
