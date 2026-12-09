@@ -2,7 +2,7 @@
 columns in shared/audience/zip_audience_auto.json.
 
 The analyzer shows auto dealers where their likely customers are and how to focus ad dollars geographically, for four
-lines: new cars, new trucks and SUVs, used cars, and used trucks and SUVs.
+lines: new cars, new trucks and SUVs, used cars, used trucks and SUVs, hybrid vehicles and electric vehicles.
 
 Sources (public with no key, already in the repo, plus Adtaxi's EASI files in data-build/sources):
   - data-build/master/zip_acs.csv.gz: Census ACS 5-year vehicles available by tenure (B25044)
@@ -41,6 +41,12 @@ SUBCATS = [   # buyer profiles follow Nielsen Scarborough USA+ 2026 R1 (vehicle 
     {"id": "newtruck", "label": "New trucks and SUVs", "naics": "new", "demand": ["vehicles", "veh3p_share", "rural_share", "a45p_share", "inc100_share"]},
     {"id": "usedcar", "label": "Used cars", "naics": "used", "spend": False, "demand": ["vehicles", "a18_44_share", "inclt50_share", "car_share"]},
     {"id": "usedtruck", "label": "Used trucks and SUVs", "naics": "used", "spend": False, "demand": ["vehicles", "veh3p_share", "rural_share", "a25_54_share", "inclt75_share"]},
+    # Hybrid and electric (Scarborough USA+ 2026 R1, households planning to buy new in 12 months; AudienceSCAN 2026 shoppers):
+    # hybrid planners skew 35+ (65+ index 115) and $75K+; EV planners skew 25-54 and $100K+ ($250K+ index 225) and live in
+    # cities (AudienceSCAN: 62%, rural 6%); both lean homeowner and college-educated (postgraduate index 168-176).
+    # Competitors: new car dealers.
+    {"id": "hybrid", "label": "Hybrid vehicles", "naics": "new", "demand": ["vehicles", "a35p_share", "inc75_share", "owner_share", "ba_share"]},
+    {"id": "ev", "label": "Electric vehicles", "naics": "new", "demand": ["vehicles", "a25_54_share", "inc100_share", "owner_share", "ba_share", "urban_share"]},
 ]
 DEMAND_LABELS = {"vehicles": "Household vehicles", "inc100_share": "Households earning $100K+", "car_share": "Share of workers commuting by car",
                  "veh3p_share": "Households with 3+ vehicles", "rural_share": "Share of residents in small-town and rural ZIPs",
@@ -48,18 +54,21 @@ DEMAND_LABELS = {"vehicles": "Household vehicles", "inc100_share": "Households e
                  "inc35p_share": "Households earning $35K+", "inclt50_share": "Households earning under $50K",
                  "inclt75_share": "Households earning under $75K", "a18_54_share": "Adults 18–54 (share of adults)",
                  "a18_44_share": "Adults 18–44 (share of adults)", "a25_54_share": "Adults 25–54 (share of adults)",
-                 "a45p_share": "Adults 45+ (share of adults)"}
+                 "a45p_share": "Adults 45+ (share of adults)", "a35p_share": "Adults 35+ (share of adults)",
+                 "inc75_share": "Households earning $75K+", "owner_share": "Homeowner households",
+                 "ba_share": "Adults 25+ with a bachelor's degree or higher", "urban_share": "Share of residents in metro (non-rural) ZIPs"}
 COUNTS = ["population", "households", "adults", "vehicles", "veh_hh", "veh3p", "car_commute"]
 RATE_PARTS = {"inc35p_share": ("inc35p", "inc_tot"), "inclt50_share": ("inclt50", "inc_tot"), "inclt75_share": ("inclt75", "inc_tot"),
               "a18_54_share": ("a18_54", "adults18"), "a18_44_share": ("a18_44", "adults18"), "a25_54_share": ("a25_54", "adults18"),
-              "a45p_share": ("a45p", "adults18"), "inc100_share": ("inc100", "inc_tot"), "inc35_100_share": ("inc35_100", "inc_tot"), "inc75_share": ("inc75", "inc_tot"),
+              "a45p_share": ("a45p", "adults18"), "a35p_share": ("a35p", "adults18"), "owner_share": ("owners", "hhed_tot"),
+              "ba_share": ("ba_plus", "adults25"), "urban_share": ("urban_pop", "acs_pop"), "inc100_share": ("inc100", "inc_tot"), "inc35_100_share": ("inc35_100", "inc_tot"), "inc75_share": ("inc75", "inc_tot"),
               "car_share": ("car_commute", "workers"), "veh3p_share": ("veh3p", "veh_tot"), "noveh_share": ("veh0", "veh_tot"),
               "rural_share": ("rural_pop", "acs_pop"), "kids_share": ("hh_kids", "hh_tot"), "own_share": ("veh_own", "veh_tot")}
 PER = {"veh_per_hh": ("vehicles", "veh_tot")}
 RATES = list(RATE_PARTS) + list(PER)
 SUMS = ["population", "households", "adults18", "acs_pop", "vehicles", "veh_hh", "veh0", "veh3p", "veh_tot", "veh_own", "car_commute",
         "workers", "inc100", "inc35_100", "inc75", "inc_tot", "rural_pop", "hh_kids", "hh_tot",
-        "inc35p", "inclt50", "inclt75", "a18_54", "a18_44", "a25_54", "a45p"]
+        "inc35p", "inclt50", "inclt75", "a18_54", "a18_44", "a25_54", "a45p", "a35p", "owners", "hhed_tot", "ba_plus", "adults25", "urban_pop"]
 
 
 def log(*a): print(*a, flush=True)
@@ -80,7 +89,7 @@ def load_inputs(rep):
     aud = json.load(open(os.path.join(AUD, "zip_audience.json")))
     a = pd.DataFrame(aud["cols"])
     need = ["acs_pop", "adults18", "a25_64", "a45p", "a65p", "m55p", "f55p", "m18_24", "m25_34", "m35_44", "f18_24", "f25_34", "f35_44", "inc_lt35", "inc_tot", "inc_35_50", "inc_50_75", "inc_75_100", "inc_100_150", "inc_150_200", "inc_200p",
-            "car_commute", "workers", "hh_kids", "hh_tot"]
+            "car_commute", "workers", "hh_kids", "hh_tot", "owners", "hhed_tot", "adults25", "ba_only", "grad_deg", "m25_34", "f25_34"]
     miss = [c for c in need if c not in a.columns]
     if miss: sys.exit(f"shared/audience/zip_audience.json lacks {miss}; the audience step must run first.")
     a["inc100"] = a[["inc_100_150", "inc_150_200", "inc_200p"]].sum(axis=1, min_count=3)
@@ -93,8 +102,10 @@ def load_inputs(rep):
     a["a18_54"] = a.adults18 - a.a55p
     a["a18_44"] = a[["m18_24", "m25_34", "m35_44", "f18_24", "f25_34", "f35_44"]].sum(axis=1, min_count=6)
     a["a25_54"] = a.a25_64 - (a.a55p - a.a65p)
+    a["a35p"] = a.adults18 - a[["m18_24", "f18_24", "m25_34", "f25_34"]].sum(axis=1, min_count=4)
+    a["ba_plus"] = a.ba_only + a.grad_deg
     z = z.merge(a[["zip", "acs_pop", "adults18", "inc100", "inc75", "inc35_100", "inc_tot", "car_commute", "workers", "hh_kids", "hh_tot",
-                   "inc35p", "inclt50", "inclt75", "a18_54", "a18_44", "a25_54", "a45p"]], on="zip", how="left")
+                   "inc35p", "inclt50", "inclt75", "a18_54", "a18_44", "a25_54", "a45p", "a35p", "owners", "hhed_tot", "ba_plus", "adults25"]], on="zip", how="left")
     v = pd.read_csv(os.path.join(MASTER, "zip_acs.csv.gz"), dtype={"zip": str}, usecols=["zip"] + [f"B25044_E{n:03d}" for n in range(1, 16)])
     m = pd.DataFrame({"zip": v.zip})
     for k, (o, r) in {"0": (3, 10), "1": (4, 11), "2": (5, 12), "3": (6, 13), "4": (7, 14), "5": (8, 15)}.items():
@@ -111,6 +122,7 @@ def load_inputs(rep):
     # Small-town and rural: RUCA primary code 4-10 (micropolitan, small town and rural areas)
     z["rural_pop"] = np.where(pd.to_numeric(z.ruca_primary, errors="coerce") >= 4, z.acs_pop, np.where(z.ruca_primary.notna(), 0, np.nan))
     z.loc[z.acs_pop.isna(), "rural_pop"] = np.nan
+    z["urban_pop"] = z.acs_pop - z.rural_pop
     return z, aud
 
 

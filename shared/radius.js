@@ -1723,7 +1723,7 @@
   var AUD_NOUNS = {
     "apartment:all": "likely renters", "apartment:luxury": "likely luxury renters", "apartment:mid": "likely workforce renters",
     "apartment:affordable": "likely affordable housing renters", "apartment:student": "likely student renters", "apartment:senior": "likely active adult (55+) renters",
-    "auto:newcar": "likely new car buyers", "auto:newtruck": "likely new truck and SUV buyers", "auto:usedcar": "likely used car buyers", "auto:usedtruck": "likely used truck and SUV buyers",
+    "auto:newcar": "likely new car buyers", "auto:newtruck": "likely new truck and SUV buyers", "auto:usedcar": "likely used car buyers", "auto:usedtruck": "likely used truck and SUV buyers", "auto:hybrid": "likely hybrid vehicle buyers", "auto:ev": "likely electric vehicle buyers",
     "financial:tax": "likely tax preparation clients", "financial:wealth": "likely wealth management clients", "financial:retire": "likely retirement planning clients",
     "financial:purchase": "likely home buyers", "financial:refi": "likely refinance and home equity borrowers", "financial:bank": "likely bank customers", "financial:cu": "likely credit union members",
     "furniture:any": "likely furniture shoppers", "furniture:living": "likely living room furniture shoppers", "furniture:bedroom": "likely bedroom furniture shoppers",

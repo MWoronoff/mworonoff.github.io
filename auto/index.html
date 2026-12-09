@@ -82,6 +82,27 @@ AdtaxiAnalyzer.start({
      "inclt75_share"
     ],
     "spend": null
+   },
+   "hybrid": {
+    "demand": [
+     "vehicles",
+     "a35p_share",
+     "inc75_share",
+     "owner_share",
+     "ba_share"
+    ],
+    "spend": "inc75_share"
+   },
+   "ev": {
+    "demand": [
+     "vehicles",
+     "a25_54_share",
+     "inc100_share",
+     "owner_share",
+     "ba_share",
+     "urban_share"
+    ],
+    "spend": "inc75_share"
    }
   }
  },
@@ -138,6 +159,14 @@ AdtaxiAnalyzer.start({
   {
    "id": "usedtruck",
    "label": "Used trucks and SUVs"
+  },
+  {
+   "id": "hybrid",
+   "label": "Hybrid vehicles"
+  },
+  {
+   "id": "ev",
+   "label": "Electric vehicles"
   }
  ],
  "measures": [
@@ -187,7 +216,9 @@ AdtaxiAnalyzer.start({
    "format": "score",
    "short": "Spend",
    "subs": [
-    "newtruck"
+    "newtruck",
+    "hybrid",
+    "ev"
    ],
    "help": "Percentile of the share of households earning $75K or more.",
    "perSub": true,
@@ -308,7 +339,8 @@ AdtaxiAnalyzer.start({
    "label": "Adults 25–54 (share of adults)",
    "format": "pct",
    "subs": [
-    "usedtruck"
+    "usedtruck",
+    "ev"
    ]
   },
   {
@@ -324,8 +356,46 @@ AdtaxiAnalyzer.start({
    "label": "Households earning $100K+",
    "format": "pct",
    "subs": [
-    "newtruck"
+    "newtruck",
+    "ev"
    ]
+  },
+  {
+   "key": "a35p_share",
+   "label": "Adults 35+ (share of adults)",
+   "format": "pct",
+   "subs": [
+    "hybrid"
+   ]
+  },
+  {
+   "key": "owner_share",
+   "label": "Homeowner households (share of households)",
+   "format": "pct",
+   "subs": [
+    "hybrid",
+    "ev"
+   ],
+   "help": "Owner-occupied households (Census ACS). Hybrid and EV buyers lean homeowner, and owners can charge at home."
+  },
+  {
+   "key": "ba_share",
+   "label": "Adults 25+ with a bachelor's degree or higher",
+   "format": "pct",
+   "subs": [
+    "hybrid",
+    "ev"
+   ],
+   "help": "Census ACS. Hybrid and EV planners over-index on college and postgraduate degrees (postgraduate index 168–176)."
+  },
+  {
+   "key": "urban_share",
+   "label": "Share of residents in metro (non-rural) ZIPs",
+   "format": "pct",
+   "subs": [
+    "ev"
+   ],
+   "help": "Residents of ZIPs in metro cores and their commuting areas (USDA rural-urban commuting area codes 1–3). 62% of EV shoppers live in cities and only 6% in rural areas (AudienceSCAN 2026)."
   },
   {
    "key": "inc35_100_share",
@@ -412,7 +482,10 @@ AdtaxiAnalyzer.start({
   {
    "key": "inc75_share",
    "label": "Households earning $75K+",
-   "format": "pct"
+   "format": "pct",
+   "subs": [
+    "hybrid"
+   ]
   },
   {
    "key": "easi_new_cars_hh",
@@ -617,6 +690,10 @@ AdtaxiAnalyzer.start({
   "inc35p_share",
   "a45p_share",
   "inc100_share",
+  "urban_share",
+  "ba_share",
+  "owner_share",
+  "a35p_share",
   "a18_44_share",
   "inclt50_share",
   "a25_54_share",
@@ -669,6 +746,10 @@ AdtaxiAnalyzer.start({
   "a25_54_share",
   "inclt75_share",
   "inc100_share",
+  "urban_share",
+  "ba_share",
+  "owner_share",
+  "a35p_share",
   "inc35_100_share",
   "car_commute",
   "car_share",
@@ -688,7 +769,8 @@ AdtaxiAnalyzer.start({
    "body": [
     "Where are an auto dealer's likely customers, and which geographies deserve the most ad dollars?",
     "Score = 40% Consumer Demand + 25% Category Spending + 15% Spending Power + 20% Competition. Each part is a percentile (0–100) against markets at the same level. The total is then scaled so the strongest market at each level scores 100 and the weakest 0 (a market’s ZIPs: its best ZIP is 100); rankings don’t change. No score is shown when a part has no data.",
-    "New cars and the used lines leave out Spending Power: Scarborough shows new car buyers spread evenly across incomes from $35K up, and used buyers concentrated under $75K. Remaining parts keep their relative weights."
+    "New cars and the used lines leave out Spending Power: Scarborough shows new car buyers spread evenly across incomes from $35K up, and used buyers concentrated under $75K. Remaining parts keep their relative weights.",
+    "Hybrid and electric vehicles leave out Category Spending: EASI doesn't estimate spending by powertrain, so their scores use Consumer Demand, Spending Power and Competition (new car dealers), keeping their relative weights."
    ]
   },
   {
@@ -696,6 +778,7 @@ AdtaxiAnalyzer.start({
    "body": [
     "Every line starts with household vehicles (Census ACS: cars, vans and trucks kept at home), then adds the buyer profile from Nielsen Scarborough USA+ 2026 (households planning to buy in the next 12 months; index 100 = average).",
     "New cars (compact, midsize and full-size): adults 18–54 (index 115–118; 55+ only 75), households earning $35K+ (no lift above $100K), share commuting by car. New trucks and SUVs (pickups, SUVs and vans): adults 45+ (45–64 index 120–130), households earning $100K+ (127–158), households with 3+ vehicles, share living in small-town and rural ZIPs. Used cars: adults 18–44 (116–187), households earning under $50K (130–146), share commuting by car. Used trucks and SUVs: adults 25–54 (110–131), households earning under $75K (107–117), households with 3+ vehicles, rural share.",
+    "Hybrid vehicles: adults 35+ (65+ index 115; 18–24 only 68), households earning $75K+ ($100K–$249K index 133), homeowner households (115) and adults with a bachelor's degree or higher (postgraduate 168). Electric vehicles: adults 25–54 (35–54 index 136–141; 65+ only 51), households earning $100K+ ($250K+ index 225), homeowners, college graduates (postgraduate 176) and the share living in metro ZIPs (AudienceSCAN 2026: 62% of EV shoppers live in cities, 6% in rural areas). Both from Scarborough households planning to buy a new hybrid or electric vehicle in the next 12 months. About a third of each group is considering both.",
     "Registrations by model aren't published free, so Census vehicles stand in for vehicles on the road. Rural ZIPs: USDA rural-urban commuting codes 4–10."
    ]
   },
@@ -705,7 +788,7 @@ AdtaxiAnalyzer.start({
   },
   {
    "title": "Spending Power",
-   "body": "Share of households earning $75K+ (Census ACS). New trucks and SUVs only."
+   "body": "Share of households earning $75K+ (Census ACS). New trucks and SUVs, hybrid vehicles and electric vehicles."
   },
   {
    "title": "Competition",
@@ -750,6 +833,9 @@ AdtaxiAnalyzer.start({
   },
   {
    "label": "Nielsen Scarborough USA+ 2026 Release 1 (buyer profiles: vehicle plans to buy in the next 12 months)"
+  },
+  {
+   "label": "AudienceSCAN 2026 (SalesFuel): Hybrid Vehicle Shoppers and Electric Vehicle Shoppers profiles"
   },
   {
    "label": "USDA rural-urban commuting area codes",
@@ -1176,6 +1262,188 @@ AdtaxiAnalyzer.start({
      [
       "Magazine (print, online, mobile or on tablet)",
       24.4,
+      21.5
+     ]
+    ]
+   },
+   "hybrid": {
+    "short": "Hybrid vehicle shoppers",
+    "audience": "hybrid vehicle shoppers",
+    "rows": [
+     [
+      "Streaming TV advertising (such as Hulu, Pluto TV or YouTube TV)",
+      55.1,
+      36.7
+     ],
+     [
+      "Ad on a social network",
+      53.7,
+      35.9
+     ],
+     [
+      "Television (traditional, including cable or satellite subscription)",
+      52.0,
+      34.7
+     ],
+     [
+      "Ad on search results pages (like on Google, Yahoo or Bing)",
+      51.6,
+      35.8
+     ],
+     [
+      "Mobile phone app or text message",
+      51.2,
+      36.6
+     ],
+     [
+      "Ad that plays before or during the video you want to watch",
+      48.2,
+      31.1
+     ],
+     [
+      "Online display ads (banners and pop-up ads)",
+      47.3,
+      30.0
+     ],
+     [
+      "Emailed ad or newsletter",
+      43.5,
+      28.6
+     ],
+     [
+      "Text link ad on a website",
+      42.0,
+      27.3
+     ],
+     [
+      "Advertising circulars in your mailbox or inserted in the newspaper",
+      40.2,
+      27.2
+     ],
+     [
+      "Ads/Coupons in your mailbox",
+      40.0,
+      29.9
+     ],
+     [
+      "Ad on a podcast",
+      39.7,
+      22.7
+     ],
+     [
+      "Radio (over-the-air, online, mobile or tablet)",
+      39.6,
+      25.5
+     ],
+     [
+      "Newspaper (print, online, mobile or tablet)",
+      39.1,
+      23.5
+     ],
+     [
+      "Outdoor ad/sign/billboard/transit",
+      38.7,
+      23.6
+     ],
+     [
+      "Ads at movie theater",
+      37.6,
+      21.5
+     ],
+     [
+      "Magazine (print, online, mobile or on tablet)",
+      35.9,
+      21.5
+     ]
+    ]
+   },
+   "ev": {
+    "short": "Electric vehicle shoppers",
+    "audience": "electric vehicle shoppers",
+    "rows": [
+     [
+      "Streaming TV advertising (such as Hulu, Pluto TV or YouTube TV)",
+      62.3,
+      36.7
+     ],
+     [
+      "Ad on a social network",
+      61.2,
+      35.9
+     ],
+     [
+      "Ad on search results pages (like on Google, Yahoo or Bing)",
+      57.8,
+      35.8
+     ],
+     [
+      "Mobile phone app or text message",
+      56.5,
+      36.6
+     ],
+     [
+      "Television (traditional, including cable or satellite subscription)",
+      56.0,
+      34.7
+     ],
+     [
+      "Ad that plays before or during the video you want to watch",
+      51.8,
+      31.1
+     ],
+     [
+      "Online display ads (banners and pop-up ads)",
+      50.4,
+      30.0
+     ],
+     [
+      "Ad on a podcast",
+      47.8,
+      22.7
+     ],
+     [
+      "Emailed ad or newsletter",
+      47.8,
+      28.6
+     ],
+     [
+      "Text link ad on a website",
+      47.4,
+      27.3
+     ],
+     [
+      "Ads at movie theater",
+      44.9,
+      21.5
+     ],
+     [
+      "Newspaper (print, online, mobile or tablet)",
+      43.9,
+      23.5
+     ],
+     [
+      "Ads/Coupons in your mailbox",
+      43.9,
+      29.9
+     ],
+     [
+      "Advertising circulars in your mailbox or inserted in the newspaper",
+      43.4,
+      27.2
+     ],
+     [
+      "Outdoor ad/sign/billboard/transit",
+      43.3,
+      23.6
+     ],
+     [
+      "Radio (over-the-air, online, mobile or tablet)",
+      43.0,
+      25.5
+     ],
+     [
+      "Magazine (print, online, mobile or on tablet)",
+      41.1,
       21.5
      ]
     ]

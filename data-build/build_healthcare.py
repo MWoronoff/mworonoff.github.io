@@ -515,6 +515,7 @@ def zcta_land(cache, rep):
 REVIEWED = {
     "New cars": "dealers cluster in regional hubs and small towns and buyers travel to them; every score part, including EASI new-vehicle spending, runs against dealer density",
     "New trucks and SUVs": "same as new cars", "Used cars": "same as new cars", "Used trucks and SUVs": "same as new cars",
+    "Hybrid vehicles": "same as new cars", "Electric vehicles": "same as new cars",
     "furniture retailers": "stores cluster in regional hubs and showroom centers and buyers travel to them",
     "Tax preparation": "offices follow market size; the score uses IRS counts of returns filed through paid preparers, the direct measure of customers",
     "Eye care": "need (age 45+, diabetes, vision difficulty) runs highest where providers are scarcer; the DMA check passes",

@@ -154,7 +154,7 @@
     "ecommerce-retailers": ["E-commerce Retailers", "Albany-Schenectady-Troy TV market"]
   };
   var CATEGORY_REPORTS = {
-    "auto": { newcar: ["auto-dealerships"], newtruck: ["auto-dealerships"], usedcar: ["used-car-dealers"], usedtruck: ["used-car-dealers"] },
+    "auto": { newcar: ["auto-dealerships"], newtruck: ["auto-dealerships"], hybrid: ["auto-dealerships"], ev: ["auto-dealerships"], usedcar: ["used-car-dealers"], usedtruck: ["used-car-dealers"] },
     "financial": { tax: ["tax-preparation", "accounting-services"], wealth: ["financial-advisory"], retire: ["financial-advisory"],
       purchase: ["mortgage-companies"], refi: ["mortgage-companies"], bank: ["banks-community", "banks-regional-national"], cu: ["credit-unions"] },
     "home-services": { any: ["general-contractors"], hvac: ["hvac-dealers"], roof: ["roofing-siding"], plumb: ["plumbing-contractors"],
@@ -186,7 +186,7 @@
     }).join(" ");
   }
   // Button wording where the category name reads better singular ("New Car report", not "New Cars report").
-  var REPORT_LABELS = { auto: { newcar: "New Car", newtruck: "New Truck and SUV", usedcar: "Used Car", usedtruck: "Used Truck and SUV" },
+  var REPORT_LABELS = { auto: { newcar: "New Car", newtruck: "New Truck and SUV", usedcar: "Used Car", usedtruck: "Used Truck and SUV", hybrid: "New Car", ev: "New Car" },
     ecommerce: { any: "E-commerce Retailers", apparel: "E-commerce Retailers", home: "E-commerce Retailers", pets: "E-commerce Retailers",
       sports: "E-commerce Retailers", electronics: "E-commerce Retailers", beauty: "E-commerce Retailers" },
     travel: { hotels: "Hotels & Lodging", resorts: "Resorts", cruises: "Cruise Ships", casinos: "Casinos", tours: "Tour Operators", cvb: "Convention & Visitors Bureaus" } };

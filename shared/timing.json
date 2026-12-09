@@ -364,6 +364,14 @@
    "usedtruck": [
     "44112",
     "cs-auto"
+   ],
+   "hybrid": [
+    "44111",
+    "cs-auto"
+   ],
+   "ev": [
+    "44111",
+    "cs-auto"
    ]
   },
   "home-services": {
