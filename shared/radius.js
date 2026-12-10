@@ -1552,7 +1552,7 @@
     if (window.AdtaxiPlan) { done(); return; }
     if (loadPlan.waiting) { loadPlan.waiting.push(done); return; }
     loadPlan.waiting = [done];
-    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261210f";
+    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261210g";
     sc.onload = function () { var w = loadPlan.waiting; loadPlan.waiting = null; w.forEach(function (f) { f(); }); };
     sc.onerror = function () { loadPlan.waiting = null; };
     document.head.appendChild(sc);
@@ -2038,7 +2038,7 @@
         var cost = c.cost != null ? c.cost : c.dollars;
         if (sharePct[c.id] != null) c.pct = sharePct[c.id];
         self.cBody.appendChild(el("tr", null, [el("td", { class: "rz-l" }, [el("span", { class: "rz-swatch", style: "background:" + c.ch.color }), c.ch.label].concat(c.fixed ? [el("span", { class: "rz-held", text: "From TV + Video" })] : [])
-            .concat(c.pkg && c.pkg.text && A.withDollars ? [el("span", { class: "rz-pkg", text: c.pkg.text + (c.pkg.extra ? "; " + money(c.pkg.extra) + " left for more" : "") })] : [])),
+            .concat(c.pkg && c.pkg.text && A.withDollars ? [el("span", { class: "rz-pkg", style: "display:block;margin:2px 0 0 18px;font-size:12px;font-weight:400;color:#6b5200;white-space:normal", text: c.pkg.text + (c.pkg.extra ? "; " + money(c.pkg.extra) + " left for more" : "") })] : [])),
           el("td", { class: "rz-l", text: c.ch.role.charAt(0).toUpperCase() + c.ch.role.slice(1) }),
           el("td", { class: "num", text: c.pct + "%" }), el("td", { class: "num rz-alloc-strong", text: A.withDollars && cost != null ? money(cost) : "\u2014" })]
           .concat(canEdit ? [el("td", { class: "rz-l rz-lineact" }, c.fixed || A.channels.length < 2 ? [] : [el("button", { type: "button", class: "rz-linex", title: "Remove " + c.ch.label + " from the plan", "aria-label": "Remove " + c.ch.label + " from the plan", text: "\u00d7", onclick: function () { self.editLine(c.id, false); } })])] : [])));
@@ -2345,7 +2345,7 @@
     if (!b.amount || !A.strat || !A.withDollars || !A.plan || !A.plan.tier || !A.channels.length) { st.textContent = "Enter a monthly budget and choose a media strategy first."; return Promise.resolve(null); }
     st.textContent = "Building…";
     var base = this.proposalBase();
-    return Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261210f"), this.benchmarks(), this.logoImage()])
+    return Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261210g"), this.benchmarks(), this.logoImage()])
       .then(function (res) { return window.AdtaxiProposal.build(self.proposalContext(res[2], res[3]), opt); })
       .then(function (out) { st.textContent = "Downloaded. Open it in PowerPoint or Google Slides to edit."; return out; })
       .catch(function (e) { st.textContent = "The proposal couldn't be built (" + e.message + "). Try again in a minute."; throw e; });
