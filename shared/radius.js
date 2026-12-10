@@ -1552,7 +1552,7 @@
     if (window.AdtaxiPlan) { done(); return; }
     if (loadPlan.waiting) { loadPlan.waiting.push(done); return; }
     loadPlan.waiting = [done];
-    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261210e";
+    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261210f";
     sc.onload = function () { var w = loadPlan.waiting; loadPlan.waiting = null; w.forEach(function (f) { f(); }); };
     sc.onerror = function () { loadPlan.waiting = null; };
     document.head.appendChild(sc);
@@ -1617,6 +1617,8 @@
         el("div", { class: "rz-budget-controls" }, [
           el("label", { class: "az-field" }, [el("span", { text: "Media strategy" }), this.bStrat]),
           el("label", { class: "az-field" }, [el("span", null, ["Monthly budget", this.bSugTag = el("span", { class: "rz-sugtag", text: "Suggested", hidden: true })]), this.bAmount]),
+          this.bNewsF = el("label", { class: "az-field", hidden: true }, [el("span", { text: "Newspaper share" }), this.bNews = el("select", { "aria-label": "Newspaper share of the budget",
+            onchange: function () { self.budget.newsShare = this.value === "" ? null : +this.value; self.renderBudget(); } })]),
           el("label", { class: "az-field" }, [el("span", { text: "Spread by" }), bySel]),
           el("label", { class: "az-field" }, [el("span", { text: "Include" }), nSel]),
           el("div", { class: "rz-budget-actions" }, [
@@ -1671,11 +1673,23 @@
     s = s && P.tune ? P.tune(s, this.resultsCat()) : s;
     // Digital & Print view: the trade area's paper with a rate card (most copies first) adds its newspaper lines
     var nw = this.newsPlan();
-    if (s && nw && nw.weights[s.id]) { var w = Object.assign({}, s.weights, nw.weights[s.id]); s = Object.assign({}, s, { weights: w, news: nw.card }); }
+    if (s && nw && nw.weights[s.id]) s = Object.assign({}, s, { newsW: nw.weights[s.id], news: nw.card, newsShare: this.budget && this.budget.newsShare != null ? this.budget.newsShare : null });
     // Lines the rep removed from or added to the plan (they stay through budget and strategy changes until reset)
     var b = this.budget || {};
     if (s && ((b.drop && b.drop.length) || (b.add && b.add.length))) { s = Object.assign({}, s, { drop: (b.drop || []).slice(), force: (b.add || []).slice() }); }
     return s;
+  };
+  // "Newspaper share" (Digital & Print, when the trade area's paper has a rate card): Recommended (the strategy's default) or a set share
+  Radius.prototype.renderNewsShare = function (A) {
+    var P = window.AdtaxiPlan, f = this.bNewsF, sel = this.bNews, card = A.strat && A.strat.news;
+    if (!f) return;
+    f.hidden = !(card && A.strat.newsW);
+    if (f.hidden) return;
+    var def = P.NEWS_SHARE[A.strat.id] || 0.2, cur = this.budget.newsShare;
+    sel.innerHTML = "";
+    sel.appendChild(el("option", { value: "", text: "Recommended (" + Math.round(def * 100) + "%)", selected: cur == null ? "selected" : null }));
+    [0, 0.1, 0.2, 0.3, 0.4, 0.5].forEach(function (v) { sel.appendChild(el("option", { value: String(v), text: v ? Math.round(v * 100) + "% " + card.short : "None", selected: cur === v ? "selected" : null })); });
+    f.title = card.short + " lines are priced from its rate card. Print starts at a 1/4 page every Sunday; a share too small for print goes to its website, e-edition or email.";
   };
   // The paper whose rate card prices the plan's newspaper lines: the one with the most copies in the trade area (Digital & Print only)
   Radius.prototype.newsPlan = function () {
@@ -1987,6 +2001,7 @@
     if (this.budgetBox.hidden) { this.guideNext(); return; }
     if (GUIDE && !this.autoOpened) { this.autoOpened = true; this.budgetBox.open = true; }
     this.renderHand(A);
+    this.renderNewsShare(A);
     this.guideNext();
     if (this.handScroll) { this.handScroll = false; var bx = this.budgetBox; setTimeout(function () { bx.scrollIntoView({ behavior: "smooth", block: "start" }); }, 300); }
     var est = this.isEstimate(), chans = A.withDollars && A.plan && A.plan.tier && A.channels.length > 1 ? A.channels : [];
@@ -2330,7 +2345,7 @@
     if (!b.amount || !A.strat || !A.withDollars || !A.plan || !A.plan.tier || !A.channels.length) { st.textContent = "Enter a monthly budget and choose a media strategy first."; return Promise.resolve(null); }
     st.textContent = "Building…";
     var base = this.proposalBase();
-    return Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261210e"), this.benchmarks(), this.logoImage()])
+    return Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261210f"), this.benchmarks(), this.logoImage()])
       .then(function (res) { return window.AdtaxiProposal.build(self.proposalContext(res[2], res[3]), opt); })
       .then(function (out) { st.textContent = "Downloaded. Open it in PowerPoint or Google Slides to edit."; return out; })
       .catch(function (e) { st.textContent = "The proposal couldn't be built (" + e.message + "). Try again in a minute."; throw e; });

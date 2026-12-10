@@ -218,6 +218,7 @@
   function plain(s) { var c = {}; for (var k in s) if (k !== "drop" && k !== "force") c[k] = s[k]; return c; }
   function buildPlan(s, budget, tierBudget, fixed) {
     var tb = tierBudget || budget;
+    if (s && s.newsW && budget && budget >= MIN_BUDGET && tb >= MIN_BUDGET && !(fixed && fixed.dollars > 0)) return buildNews(s, budget, tb);
     if (fixed && CHANNELS[fixed.id] && fixed.dollars > 0 && budget && budget >= MIN_BUDGET && tb >= MIN_BUDGET) return buildFixed(s, budget, tb, fixed);
     var drop = s.drop || [], force = (s.force || []).filter(function (k) { return CHANNELS[k] && drop.indexOf(k) < 0; });
     var wmin = Math.min.apply(null, Object.keys(s.weights).map(function (k) { return s.weights[k]; }).filter(function (w) { return w > 0; }).concat([1]));
@@ -273,6 +274,48 @@
     return { items: list, tier: tier, service: st, skipped: skipped, unavailable: unavailable, raised: raised, mins: mins };
   }
 
+
+  /* Plan with newspaper lines (Digital & Print view). The newspaper share of the budget (s.newsShare, else the strategy's
+     default in NEWS_SHARE) goes to the paper's lines, weighted by NEWS_W, each set to a real schedule and kept only if
+     its minimum fits (print's minimum is a 1/4 page every Sunday, so the plan never recommends a tiny ad); what the
+     newspaper lines don't use goes back to digital. Digital is planned as usual on the rest, with the tier set by the
+     whole budget. Lines the rep removed (s.drop) or added (s.force) apply to both. */
+  var NEWS_SHARE = { awareness: 0.30, offline: 0.25, growth: 0.20, leads: 0.15, online: 0.10 };
+  function buildNews(s, budget, tb) {
+    var share = s.newsShare != null ? s.newsShare : NEWS_SHARE[s.id] || 0.2;
+    var drop = s.drop || [], force = (s.force || []).filter(function (k) { return CHANNELS[k] && CHANNELS[k].news && drop.indexOf(k) < 0; });
+    var W = {}; Object.keys(s.newsW).forEach(function (k) { if (CHANNELS[k] && drop.indexOf(k) < 0) W[k] = s.newsW[k]; });
+    force.forEach(function (k) { if (!(W[k] > 0)) W[k] = 1; });
+    var tier = TIERS.filter(function (t) { return tb < t.max; })[0], st = serviceTier(tb), cap = (NEWS_SLOTS[tier.channels] || 1) + force.filter(function (k) { return !(s.newsW[k] > 0); }).length;
+    var nb = Math.round(budget * share / 50) * 50, chosen = [], result = null, skipped = [];
+    Object.keys(W).map(function (k) { return { id: k, w: W[k], added: force.indexOf(k) >= 0 }; }).sort(function (a, b) { return (b.added - a.added) || (b.w - a.w); }).forEach(function (r) {
+      if (chosen.length >= cap || nb <= 0) return;
+      var trial = fit(chosen.concat([r]), nb, st);
+      if (trial) { chosen.push(r); result = trial; } else if (r.added || share > 0) skipped.push({ r: r, min: minFor(r.id, chosen.concat([r]), st) });
+    });
+    var spent = 0;
+    chosen.forEach(function (r) {
+      r.dollars = result.dollars[r.id]; r.ch = CHANNELS[r.id];
+      var k = r.ch.pkg ? r.ch.pkg(r.dollars) : null; r.pkg = k;
+      if (k && k.cost != null && k.cost <= r.dollars) r.dollars = k.cost; else r.dollars = Math.round(r.dollars / 50) * 50;
+      spent += r.dollars;
+    });
+    var ds = {}; for (var key in s) if (key !== "newsW") ds[key] = s[key];
+    ds.drop = drop.filter(function (k) { return !(CHANNELS[k] && CHANNELS[k].news); });
+    ds.force = (s.force || []).filter(function (k) { return !(CHANNELS[k] && CHANNELS[k].news); });
+    var dp = buildPlan(ds, budget - spent, tb);
+    if (!dp.items.length && chosen.length) {   // no digital line fits what's left: it stays with the newspaper lines
+      chosen.slice().sort(function (a, b) { return b.dollars - a.dollars; })[0].dollars += budget - spent; spent = budget;
+    }
+    var list = dp.items.concat(chosen.sort(function (a, b) { return b.dollars - a.dollars; }));
+    var mins = dp.mins || {}; chosen.forEach(function (r) { mins[r.id] = MINIMUMS[r.id] || 0; });
+    list.forEach(function (r) { r.ch = CHANNELS[r.id]; r.share = r.dollars / budget; r.pct = Math.floor(r.share * 100); });
+    var left = 100 - list.reduce(function (a, r) { return a + r.pct; }, 0);
+    list.slice().sort(function (a, b) { return (b.share * 100 - b.pct) - (a.share * 100 - a.pct); }).slice(0, left).forEach(function (r) { r.pct++; });
+    list.forEach(function (r) { r.share = r.pct / 100; });
+    return { items: list, tier: tier, service: st, skipped: dp.skipped.concat(skipped), unavailable: dp.unavailable, raised: dp.raised, mins: mins,
+             news: { share: share, budget: nb, spent: spent } };
+  }
   /* Plan with one line held at a set amount. The tier still comes from the total; the held line counts as one of the
      tier's channels, and when money is left over at least one other channel is added so the rest is spent. */
   function buildFixed(s, budget, tb, fixed) {
@@ -613,7 +656,8 @@
   // Sunday first, then Wednesday, then daily; with room for more, the same size Sunday and Wednesday each week
   // (2x weekly discount). Returns { cost, text, insertions, day, impr }.
   function printPkg(P, copies, dollars) {
-    var best = null, dayIx = { Daily: 1, Wed: 2, Sun: 3 };
+    var best = null, dayIx = { Daily: 1, Wed: 2, Sun: 3 }, fi = P.sizes.map(function (z) { return z[0]; }).indexOf(P.floor || "1/4 page");
+    if (fi >= 0) P = Object.assign({}, P, { sizes: P.sizes.slice(0, fi + 1) });   // nothing smaller than the floor size
     function cand(size, days, disc, n) {
       var each = days.reduce(function (t, d) { return t + size[dayIx[d]]; }, 0) * (1 - disc), cost = Math.round(each * n);
       return cost <= dollars ? { cost: cost, size: size[0], days: days, n: n, disc: disc } : null;
@@ -635,7 +679,9 @@
     if (!card) return null;
     var nm = card.short, copies = (ctx && ctx.copies) || {}, P = card.print, ch = {};
     if (P) {
-      var cheapest = Math.min.apply(null, P.sizes.map(function (z) { return Math.min(z[1], z[2], z[3]); })) * 4 * (1 - P.weeks4);
+      // Minimum: a 1/4 page every Sunday for 4 weeks (P.floor names the size), so the plan never recommends a tiny ad
+      var fl = P.sizes.filter(function (z) { return z[0] === (P.floor || "1/4 page"); })[0] || P.sizes[P.sizes.length - 1];
+      var cheapest = fl[3] * 4 * (1 - P.weeks4);
       ch.np_print = { label: nm + " print", short: nm + " print", role: "awareness", news: true, color: "#8f540a", min: Math.ceil(cheapest / 50) * 50,
         job: "Print ROP display in the " + nm + ", delivered to homes across the trade area, read in print and in its e-edition.",
         pkg: function (d) { return printPkg(P, copies, d); },
@@ -670,7 +716,7 @@
     serviceTier: serviceTier, minFor: minFor, buildPlan: buildPlan, fixedBudget: fixedBudget, applyFees: applyFees, termNote: termNote,
     MGMT: MGMT, channelFee: channelFee, feeSummary: feeSummary, feeLine: feeLine, channelCost: channelCost, feesIncluded: feesIncluded,
     RETAIL_CPM: RETAIL_CPM, BENCH_CPM: BENCH_CPM, EST: EST, estimate: estimate, RF: RF, reachFreq: reachFreq, imprForGoal: imprForGoal,
-    setNews: setNews, NEWS_IDS: NEWS_IDS,
+    setNews: setNews, NEWS_IDS: NEWS_IDS, NEWS_SHARE: NEWS_SHARE,
     rateEditor: rateEditor, setRates: setRates, resetRates: resetRates, customRates: customRates, CUSTOM_NOTE: CUSTOM_NOTE
   };
 })();
