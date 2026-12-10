@@ -200,6 +200,20 @@
   /* Lines the rep removed (s.drop) or added (s.force) on the plan. Removed lines leave the plan and their money goes to
      the lines that remain (the plan doesn't pull in a replacement); added lines join the plan on top of the tier's
      channel count, weighted like the smallest line in the strategy, and the budget is re-split across all of them. */
+  var NEWS_SLOTS = { 1: 1, 2: 1, 3: 1, 4: 2 };   // newspaper lines allowed by the tier's digital channel count
+  /* Newspaper lines are bought in units (insertions, sends, days), so each one is set to what its schedule actually costs;
+     the difference goes to the largest digital line. With no digital line to take it, the line keeps its amount and the
+     schedule notes what's left over. */
+  function snapPackages(list) {
+    var absorb = list.filter(function (r) { return !(CHANNELS[r.id] && CHANNELS[r.id].pkg); }).sort(function (a, b) { return b.dollars - a.dollars; })[0];
+    list.forEach(function (r) {
+      var ch = CHANNELS[r.id]; if (!ch || !ch.pkg) return;
+      var k = ch.pkg(r.dollars); r.pkg = k;
+      if (!k || k.cost == null) return;
+      if (absorb && k.cost < r.dollars) { absorb.dollars += r.dollars - k.cost; r.dollars = k.cost; }
+      else if (k.cost < r.dollars) k.extra = r.dollars - k.cost;
+    });
+  }
   function edited(s) { return (s.drop && s.drop.length) || (s.force && s.force.length); }
   function plain(s) { var c = {}; for (var k in s) if (k !== "drop" && k !== "force") c[k] = s[k]; return c; }
   function buildPlan(s, budget, tierBudget, fixed) {
@@ -222,9 +236,12 @@
       st = serviceTier(tb);
       // Take channels in weight order: skip ones not offered at this tier or whose minimum won't fit
       var chosen = [], result = null;
-      var limit = Math.max(1, tier.channels + limitShift);
+      var limit = Math.max(1, tier.channels + limitShift), newsCap = NEWS_SLOTS[tier.channels] || 1;
+      var isNews = function (r) { return CHANNELS[r.id] && CHANNELS[r.id].news; };
       list.forEach(function (r) {
-        if (chosen.length >= limit) return;
+        // Newspaper lines (Digital & Print view) have their own slots, so they don't push digital channels out of the plan
+        var n = chosen.filter(isNews).length;
+        if (isNews(r) ? n >= newsCap : chosen.length - n >= limit) return;
         if (st.available.indexOf(r.id) < 0) { unavailable.push(r); return; }
         var trial = fit(chosen.concat([r]), budget, st);
         if (trial) { chosen.push(r); result = trial; }
@@ -236,6 +253,7 @@
       list.forEach(function (r) { r.dollars = Math.round(result.dollars[r.id] / 50) * 50; mins[r.id] = result.mins[r.id]; if (result.raised[r.id]) raised.push(r); });
       var diff = Math.round(budget) - list.reduce(function (a, r) { return a + r.dollars; }, 0);
       list.slice().sort(function (a, b) { return b.dollars - a.dollars; })[0].dollars += diff;
+      snapPackages(list);
       list.forEach(function (r) { r.share = r.dollars / budget; });
     } else {
       if (edited(s)) {   // shares only (no budget yet): the strategy's usual lines, less removals, plus additions
@@ -353,6 +371,7 @@
   function estimate(id, amount, bench) {
     var out = { impr: null, clicks: null, leads: null, views: null, basis: "none" };
     if (!amount || !CHANNELS[id]) return out;
+    if (CHANNELS[id].est) return CHANNELS[id].est(amount) || out;   // newspaper lines: from the paper's rate card and trade-area copies
     if (RETAIL_CPM[id]) {
       out.impr = amount / RETAIL_CPM[id] * 1000; out.basis = "cpm"; out.cpm = RETAIL_CPM[id];
       if (id === "display" || id === "retarget") out.clicks = out.impr * EST.ctr;
@@ -487,7 +506,8 @@
         var ch = CHANNELS[id], minDef = DEFAULTS.min[id];
         var minCell = id in R.min ? ["$", input(R.min[id], false, minDef, function (v) { var o = currentRates(); o.min[id] = num(v, 0, 1e7) != null ? num(v, 0, 1e7) : minDef; setRates(o); })] : ["—"];
         var feeCell;
-        if (ch.prog) feeCell = ["Fee in CPM"];
+        if (ch.news) feeCell = ["Newspaper rate card"];
+        else if (ch.prog) feeCell = ["Fee in CPM"];
         else if (id === "search") feeCell = MGMT.search.map(function (t, i) {
           return E("span", null, [i ? " / " : "", input(R.search[i], true, DEFAULTS.search[i], function (v) { var o = currentRates(), x = num(v, 0, 90); o.search[i] = x != null ? x / 100 : DEFAULTS.search[i]; setRates(o); }), "%"]);
         });
@@ -574,6 +594,74 @@
     return Object.assign({}, s, { weights: w, tunedFor: CAT_ALIAS[cat] || cat });
   }
 
+
+  /* ---------- Newspaper lines (Digital & Print view) ----------
+     setNews(card, ctx) turns a paper's rate card (shared/media/ratecards.json) into plan lines: print ROP, the paper's
+     website, a homepage takeover, the e-edition and email. ctx: { copies: { Sun, Wed, Daily } print copies in the trade
+     area (NMS) }. Returns the weights each strategy adds, or null to clear the lines. Rates are the paper's; there is no
+     separate management fee. */
+  var NEWS_W = {
+    awareness: { np_print: 20, np_take: 8, np_web: 6, np_eed: 4 },
+    leads:     { np_email: 10, np_web: 6, np_print: 6 },
+    online:    { np_email: 8, np_web: 5 },
+    offline:   { np_print: 18, np_web: 8, np_email: 6, np_eed: 4 },
+    growth:    { np_print: 14, np_web: 8, np_take: 5, np_email: 4 }
+  };
+  var NEWS_IDS = ["np_print", "np_web", "np_take", "np_eed", "np_email"];
+  function n0(x) { return Math.round(x).toLocaleString("en-US"); }
+  // The best print schedule for a month's amount: the largest modular size four weeks running (4-week package discount),
+  // Sunday first, then Wednesday, then daily; with room for more, the same size Sunday and Wednesday each week
+  // (2x weekly discount). Returns { cost, text, insertions, day, impr }.
+  function printPkg(P, copies, dollars) {
+    var best = null, dayIx = { Daily: 1, Wed: 2, Sun: 3 };
+    function cand(size, days, disc, n) {
+      var each = days.reduce(function (t, d) { return t + size[dayIx[d]]; }, 0) * (1 - disc), cost = Math.round(each * n);
+      return cost <= dollars ? { cost: cost, size: size[0], days: days, n: n, disc: disc } : null;
+    }
+    for (var i = 0; i < P.sizes.length && !best; i++) best = cand(P.sizes[i], ["Sun"], P.weeks4, 4);
+    if (best) {   // a bigger buy: two days a week at the 2x weekly discount, largest size that fits
+      for (var j = 0; j < P.sizes.length; j++) { var two = cand(P.sizes[j], ["Sun", "Wed"], P.weekly2, 4); if (two && two.cost > best.cost && j <= P.sizes.map(function (z) { return z[0]; }).indexOf(best.size)) { best = two; break; } }
+    } else {
+      ["Wed", "Daily"].forEach(function (d) { for (var k = 0; k < P.sizes.length && !best; k++) best = cand(P.sizes[k], [d], P.weeks4, 4); });
+    }
+    if (!best) return null;
+    var dayName = function (d) { return P.days[d]; }, perWeek = best.days.length;
+    var impr = best.days.reduce(function (t, d) { return t + (copies[d] || copies.Daily || 0); }, 0) * best.n;
+    return { cost: best.cost, impr: impr, insertions: perWeek * best.n,
+      text: best.size + ", " + best.days.map(dayName).join(" + ") + ", " + (perWeek > 1 ? perWeek + "x a week for 4 weeks (" : "4 weeks (") + Math.round(best.disc * 100) + "% frequency discount)" };
+  }
+  function setNews(card, ctx) {
+    NEWS_IDS.forEach(function (k) { delete CHANNELS[k]; delete MINIMUMS[k]; delete DEFAULTS.min[k]; SERVICE_TIERS.forEach(function (t) { var i = t.available.indexOf(k); if (i >= 0) t.available.splice(i, 1); }); });
+    if (!card) return null;
+    var nm = card.short, copies = (ctx && ctx.copies) || {}, P = card.print, ch = {};
+    if (P) {
+      var cheapest = Math.min.apply(null, P.sizes.map(function (z) { return Math.min(z[1], z[2], z[3]); })) * 4 * (1 - P.weeks4);
+      ch.np_print = { label: nm + " print", short: nm + " print", role: "awareness", news: true, color: "#8f540a", min: Math.ceil(cheapest / 50) * 50,
+        job: "Print ROP display in the " + nm + ", delivered to homes across the trade area, read in print and in its e-edition.",
+        pkg: function (d) { return printPkg(P, copies, d); },
+        est: function (d) { var k = printPkg(P, copies, d); return k ? { impr: k.impr, basis: "print", results: k.insertions + " insertions, ~" + n0(k.impr / k.insertions) + " copies each in the trade area" } : null; } };
+    }
+    if (card.web) ch.np_web = { label: card.site + " display", short: card.site, role: "consideration", news: true, color: "#c97f17", min: card.web.min || 0,
+      job: "Display ads on " + card.site + " (" + card.web.label + "), next to local news readers trust.",
+      pkg: function (d) { return { cost: d, text: card.web.label + " at $" + card.web.cpm.toFixed(2) + " CPM: ~" + n0(d / card.web.cpm * 1000) + " impressions" }; },
+      est: function (d) { return { impr: d / card.web.cpm * 1000, basis: "cpm", cpm: card.web.cpm }; } };
+    function units(o, what) {
+      return { pkg: function (d) { var n = Math.max(1, Math.min(o.maxPerMonth || 31, Math.floor(d / o.rate))); return { cost: n * o.rate, n: n, text: n + " " + what + (n === 1 ? "" : "s") + " x $" + n0(o.rate) }; },
+               est: function (d) { var n = Math.max(1, Math.min(o.maxPerMonth || 31, Math.floor(d / o.rate))); return { impr: n * (o.impr || o.sends || 0), basis: "flat", results: o.sends ? "~" + n0(n * o.sends) + " emails sent" : null }; } };
+    }
+    if (card.takeover) ch.np_take = Object.assign({ label: card.site + " " + card.takeover.label.replace(/ \(.*\)/, ""), short: nm + " homepage", role: "awareness", news: true, color: "#eaa944", min: card.takeover.rate,
+      job: "100% share of voice on the " + card.site + " homepage for a day: every top unit, desktop and mobile." }, units(card.takeover, "weekday takeover"));
+    if (card.eedition) ch.np_eed = Object.assign({ label: nm + " e-edition", short: nm + " e-edition", role: "consideration", news: true, color: "#f6cf86", min: card.eedition.rate,
+      job: "A daily roadblock on the first pages of the " + nm + " e-edition, read by its print and digital subscribers." }, units(card.eedition, "daily roadblock"));
+    if (card.email) ch.np_email = Object.assign({ label: nm + " email", short: nm + " email", role: "conversion", news: true, color: "#5b3a08", min: card.email.rate,
+      job: "A dedicated email to the " + nm + "'s opted-in list (" + card.email.label + ", about " + n0(card.email.sends) + " addresses)." }, units(card.email, "email send"));
+    Object.keys(ch).forEach(function (k) {
+      CHANNELS[k] = ch[k]; MINIMUMS[k] = DEFAULTS.min[k] = ch[k].min;
+      SERVICE_TIERS.forEach(function (t) { if (t.available.indexOf(k) < 0) t.available.push(k); });
+    });
+    var W = {}; Object.keys(NEWS_W).forEach(function (sid) { W[sid] = {}; Object.keys(NEWS_W[sid]).forEach(function (k) { if (ch[k]) W[sid][k] = NEWS_W[sid][k]; }); });
+    return W;
+  }
   window.AdtaxiPlan = {
     CAT_TUNE: CAT_TUNE, tune: tune,
     extend: extend, whyLine: whyLine,
@@ -582,6 +670,7 @@
     serviceTier: serviceTier, minFor: minFor, buildPlan: buildPlan, fixedBudget: fixedBudget, applyFees: applyFees, termNote: termNote,
     MGMT: MGMT, channelFee: channelFee, feeSummary: feeSummary, feeLine: feeLine, channelCost: channelCost, feesIncluded: feesIncluded,
     RETAIL_CPM: RETAIL_CPM, BENCH_CPM: BENCH_CPM, EST: EST, estimate: estimate, RF: RF, reachFreq: reachFreq, imprForGoal: imprForGoal,
+    setNews: setNews, NEWS_IDS: NEWS_IDS,
     rateEditor: rateEditor, setRates: setRates, resetRates: resetRates, customRates: customRates, CUSTOM_NOTE: CUSTOM_NOTE
   };
 })();

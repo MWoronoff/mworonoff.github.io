@@ -891,3 +891,6 @@ details.az-sources.az-fold > summary { font-size: 14px; font-weight: 700; }
 .rz-pie-pct { font: 600 12.5px Inter, system-ui, sans-serif; }
 .rz-pie-total { font: 700 21px Poppins, Inter, sans-serif; fill: var(--navy, #0f2742); }
 .rz-pie-sub { font: 500 12px Inter, system-ui, sans-serif; fill: #6b7c8d; }
+
+/* Newspaper lines in the plan: the schedule the amount buys */
+.rz-pkg { display: block; margin: 2px 0 0 18px; font-size: 12px; font-weight: 400; color: #6b5200; }

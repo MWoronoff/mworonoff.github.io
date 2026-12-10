@@ -111,7 +111,8 @@
     var s = pres.addSlide();
     frame(pres, s, ctx, 2);
     s.addText("Recommended Monthly Investment & Targeted Impressions", { x: 0.4, y: 0.98, w: 9.2, h: 0.45, fontFace: FONT, fontSize: 19, bold: true, color: C.ink, margin: 0, isTextBox: true });
-    s.addText(ctx.strategy.label + " · " + money(ctx.total) + " a month · investment includes " + (ctx.brand ? "" : "Adtaxi ") + "management", { x: 0.4, y: 1.42, w: 9.2, h: 0.3, fontFace: FONT, fontSize: 11, color: C.muted, margin: 0, isTextBox: true });
+    var crowd = ctx.plan.length > 4;
+    s.addText(ctx.strategy.label + " · " + money(ctx.total) + " a month · investment includes " + (ctx.brand ? "" : "Adtaxi ") + "management" + (crowd ? " · Goal: " + ctx.strategy.success : ""), { x: 0.4, y: 1.42, w: 9.2, h: 0.3, fontFace: FONT, fontSize: 11, color: C.muted, margin: 0, isTextBox: true });
 
     // Package summary: one row of tiles
     var T = totals(ctx.plan), partial = T.nImpr && T.nImpr < T.n;
@@ -141,21 +142,22 @@
     var H = { bold: true, color: C.white, fill: { color: C.orange }, fontSize: 9.5, valign: "middle" };
     var rows = [[{ text: "Platform", options: H }, { text: "Monthly investment", options: Object.assign({ align: "right" }, H) }, { text: "Why this platform", options: H },
                  { text: "Targeted impressions", options: Object.assign({ align: "right" }, H) }, { text: "Est. results", options: Object.assign({ align: "right" }, H) }]];
-    var many = ctx.plan.length > 2, rFont = many ? 7.5 : 8.5, rowsH = 0.42;
+    var many = ctx.plan.length > 2, rFont = crowd ? 7 : many ? 7.5 : 8.5, rowsH = 0.42;
     ctx.plan.forEach(function (p) {
       var e = p.est, cl = [];
       if (e.clicks != null) cl.push(approx(e.clicks) + " clicks");
       if (e.leads != null) cl.push(approx(e.leads) + " leads");
       if (e.views != null) cl.push(approx(e.views) + " completed views");
-      var why = (many ? p.reasons.slice(0, 2) : p.reasons).join(" ");
+      if (e.results) cl.push(e.results);
+      var why = (crowd ? p.reasons.slice(0, 1) : many ? p.reasons.slice(0, 2) : p.reasons).join(" ");   // 5+ platforms (newspaper lines): one reason each
       // PowerPoint sizes rows to their text; estimate the height so the Goal row sits just under the table
-      rowsH += Math.max(0.5, Math.ceil(why.length / (rFont > 8 ? 62 : 70)) * (rFont / 72 * 1.2) + 0.1);
+      rowsH += Math.max(crowd ? 0.42 : 0.5, Math.ceil(why.length / (rFont > 8 ? 62 : rFont > 7.2 ? 70 : 76)) * (rFont / 72 * 1.2) + 0.1);
       rows.push([
-        { text: [{ text: p.label, options: { bold: true, breakLine: true } }, { text: p.role, options: { fontSize: 8, color: C.muted } }] },
+        { text: [{ text: p.label, options: { bold: true, breakLine: true, fontSize: crowd ? 8 : 9 } }, { text: p.role, options: { fontSize: crowd ? 7 : 8, color: C.muted } }] },
         { text: [{ text: money(p.amount), options: { bold: true, breakLine: true } }, { text: p.pct + "% of plan", options: { fontSize: 8, color: C.muted } }], options: { align: "right" } },
         { text: why, options: { fontSize: rFont } },
         { text: e.impr != null ? approx(e.impr) : "Estimate on request", options: { align: "right", bold: e.impr != null, color: e.impr != null ? C.ink : C.muted, fontSize: e.impr != null ? 10 : 8.5 } },
-        { text: cl.length ? cl.join("\n") : "—", options: { align: "right", fontSize: 8.5, color: cl.length ? C.ink : C.muted } }
+        { text: cl.length ? cl.join("\n") : "—", options: { align: "right", fontSize: crowd ? 7 : 8.5, color: cl.length ? C.ink : C.muted } }
       ]);
     });
     var tableY = ty + th + 0.2;
@@ -164,11 +166,13 @@
 
     // Goal, just under the table
     var y = Math.min(5.7, tableY + rowsH + 0.25), gh = 0.6;
-    s.addShape(pres.shapes.RECTANGLE, { x: 0.4, y: y, w: 9.2, h: gh, fill: { color: C.mint }, line: { color: C.mint } });
-    s.addText([{ text: "Goal: ", options: { bold: true, fontSize: 13 } }, { text: ctx.strategy.success, options: { fontSize: 12 } }],
-      { x: 0.55, y: y, w: 8.9, h: gh, fontFace: FONT, color: C.ink, align: "center", valign: "middle", margin: 0, isTextBox: true });
+    if (!crowd) {   // 5+ platforms (newspaper lines) need the room: the goal moves up beside the strategy instead
+      s.addShape(pres.shapes.RECTANGLE, { x: 0.4, y: y, w: 9.2, h: gh, fill: { color: C.mint }, line: { color: C.mint } });
+      s.addText([{ text: "Goal: ", options: { bold: true, fontSize: 13 } }, { text: ctx.strategy.success, options: { fontSize: 12 } }],
+        { x: 0.55, y: y, w: 8.9, h: gh, fontFace: FONT, color: C.ink, align: "center", valign: "middle", margin: 0, isTextBox: true });
+    }
     var foot = ctx.brand ? String(ctx.footnote || "").replace(/(and )?Adtaxi estimates/g, function (m, a) { return (a || "") + "our estimates"; }).replace(/Adtaxi('s)? /g, "") : ctx.footnote;
-    s.addText(foot, { x: 0.4, y: 6.4, w: 9.2, h: 0.58, fontFace: FONT, fontSize: 6.5, color: C.muted, margin: 0, valign: "top", isTextBox: true });
+    s.addText(foot, { x: 0.4, y: crowd ? 6.3 : 6.4, w: 9.2, h: crowd ? 0.68 : 0.58, fontFace: FONT, fontSize: foot.length > 1100 ? 5.6 : 6.5, color: C.muted, margin: 0, valign: "top", isTextBox: true });
   }
 
   function build(ctx, opt) {

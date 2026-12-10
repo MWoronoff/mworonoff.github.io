@@ -1,0 +1,193 @@
+{
+ "note": "Newspaper rate cards used to price newspaper lines in the Digital & Print view's plan. Keyed by the paper's name in newspapers.json. Rates confirmed current by Adtaxi (Dec. 2026).",
+ "papers": {
+  "South Florida Sun-Sentinel": {
+   "short": "Sun Sentinel",
+   "site": "sunsentinel.com",
+   "source": "Sun Sentinel ROP display rates and Florida O&O digital rates (confirmed current Dec. 2026)",
+   "print": {
+    "days": {
+     "Sun": "Sunday",
+     "Wed": "Wednesday",
+     "Daily": "Daily"
+    },
+    "sizes": [
+     [
+      "Full page",
+      4250,
+      5000,
+      6500
+     ],
+     [
+      "3/4 page",
+      3750,
+      4500,
+      5750
+     ],
+     [
+      "1/2 page",
+      2700,
+      3250,
+      4000
+     ],
+     [
+      "1/3 page",
+      1800,
+      2100,
+      2700
+     ],
+     [
+      "1/4 page",
+      1500,
+      1800,
+      2300
+     ],
+     [
+      "Banner",
+      1000,
+      1100,
+      1450
+     ],
+     [
+      "1/8 page",
+      850,
+      1000,
+      1300
+     ],
+     [
+      "1/9 page",
+      750,
+      900,
+      1100
+     ],
+     [
+      "1/12 page",
+      575,
+      700,
+      900
+     ]
+    ],
+    "weeks4": 0.25,
+    "weekly2": 0.4,
+    "weeks13": 0.55,
+    "terms": "Modular units, color included. Non-modular units +15%; premium positions +20%."
+   },
+   "web": {
+    "label": "geo-targeted display",
+    "cpm": 6.0,
+    "min": 1000,
+    "units": "320x50, 300x250, 300x600, 728x90"
+   },
+   "takeover": {
+    "label": "homepage domination (weekday)",
+    "rate": 3000,
+    "impr": 100000
+   },
+   "eedition": {
+    "label": "e-edition daily roadblock",
+    "rate": 1750,
+    "impr": 70000
+   },
+   "email": {
+    "label": "Admail (opted-in list)",
+    "rate": 1750,
+    "sends": 80000,
+    "maxPerMonth": 4
+   }
+  },
+  "Orlando Sentinel": {
+   "short": "Orlando Sentinel",
+   "site": "orlandosentinel.com",
+   "source": "Orlando Sentinel: print rates same as the Sun Sentinel ROP card (per Adtaxi, Dec. 2026); Florida O&O digital rates",
+   "print": {
+    "days": {
+     "Sun": "Sunday",
+     "Wed": "Wednesday",
+     "Daily": "Daily"
+    },
+    "sizes": [
+     [
+      "Full page",
+      4250,
+      5000,
+      6500
+     ],
+     [
+      "3/4 page",
+      3750,
+      4500,
+      5750
+     ],
+     [
+      "1/2 page",
+      2700,
+      3250,
+      4000
+     ],
+     [
+      "1/3 page",
+      1800,
+      2100,
+      2700
+     ],
+     [
+      "1/4 page",
+      1500,
+      1800,
+      2300
+     ],
+     [
+      "Banner",
+      1000,
+      1100,
+      1450
+     ],
+     [
+      "1/8 page",
+      850,
+      1000,
+      1300
+     ],
+     [
+      "1/9 page",
+      750,
+      900,
+      1100
+     ],
+     [
+      "1/12 page",
+      575,
+      700,
+      900
+     ]
+    ],
+    "weeks4": 0.25,
+    "weekly2": 0.4,
+    "weeks13": 0.55,
+    "terms": "Modular units, color included. Non-modular units +15%; premium positions +20%."
+   },
+   "web": {
+    "label": "geo-targeted display",
+    "cpm": 6.0,
+    "min": 1000,
+    "units": "320x50, 300x250, 300x600, 728x90"
+   },
+   "takeover": {
+    "label": "homepage domination (weekday)",
+    "rate": 2250,
+    "impr": 75000
+   },
+   "eedition": {
+    "label": "e-edition daily roadblock",
+    "rate": 1625,
+    "impr": 65000
+   },
+   "email": {
+    "label": "Admail (opted-in list)",
+    "rate": 1750,
+    "sends": 90000,
+    "maxPerMonth": 4
+   }
+  }
+ }
+}

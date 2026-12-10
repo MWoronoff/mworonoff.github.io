@@ -1382,6 +1382,9 @@
     if (!this.cfg.newspapers || this.newsP) return;
     this.newsP = fetch(this.cfg.newspapers, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { self.news = d; if (d && self.rows) { self.renderSummary(); self.renderTable(); self.renderMapMode(); } }, function () { return null; });
+    // Newspaper rate cards (shared/media/ratecards.json): papers with one get priced lines in the plan
+    fetch(this.cfg.newspapers.replace(/newspapers\.json/, "ratecards.json"), { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { self.rateCards = d && d.papers; if (d && window.AdtaxiPlan && self.budget && self.budget.strat) self.renderBudget(); }, function () {});
   };
   // Papers with copies in these ZIPs, biggest first, with the households of all ZIPs in the area
   Radius.prototype.newsTotals = function (rows) {
@@ -1549,7 +1552,7 @@
     if (window.AdtaxiPlan) { done(); return; }
     if (loadPlan.waiting) { loadPlan.waiting.push(done); return; }
     loadPlan.waiting = [done];
-    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261210d";
+    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261210e";
     sc.onload = function () { var w = loadPlan.waiting; loadPlan.waiting = null; w.forEach(function (f) { f(); }); };
     sc.onerror = function () { loadPlan.waiting = null; };
     document.head.appendChild(sc);
@@ -1666,10 +1669,31 @@
     var P = window.AdtaxiPlan; if (!P || !id) return null;
     var s = P.STRATEGIES.filter(function (x) { return x.id === id; })[0];
     s = s && P.tune ? P.tune(s, this.resultsCat()) : s;
+    // Digital & Print view: the trade area's paper with a rate card (most copies first) adds its newspaper lines
+    var nw = this.newsPlan();
+    if (s && nw && nw.weights[s.id]) { var w = Object.assign({}, s.weights, nw.weights[s.id]); s = Object.assign({}, s, { weights: w, news: nw.card }); }
     // Lines the rep removed from or added to the plan (they stay through budget and strategy changes until reset)
     var b = this.budget || {};
     if (s && ((b.drop && b.drop.length) || (b.add && b.add.length))) { s = Object.assign({}, s, { drop: (b.drop || []).slice(), force: (b.add || []).slice() }); }
     return s;
+  };
+  // The paper whose rate card prices the plan's newspaper lines: the one with the most copies in the trade area (Digital & Print only)
+  Radius.prototype.newsPlan = function () {
+    var P = window.AdtaxiPlan, C = this.rateCards;
+    if (!P || !P.setNews) return null;
+    var T = (this.print || !!this.cfg.newspapers) && C && this.news && this.rows ? this.newsTotals(this.visible()) : null, hit = null;
+    (T ? T.list : []).forEach(function (x) { if (!hit && C[x.p.name] && Math.max.apply(null, x.vals) > 0) hit = x; });
+    var key = hit ? hit.p.name + "|" + hit.vals.join(",") : "";
+    if (key !== this.newsKey) {
+      this.newsKey = key;
+      if (!hit) { P.setNews(null); this.newsW = null; }
+      else {
+        var at = function (d) { var i = hit.p.days.indexOf(d); return i >= 0 ? hit.vals[i] : 0; };
+        var wk = at(hit.p.wk) || 0, copies = { Sun: at("Sun") || wk, Wed: at("Wed") || wk, Daily: wk };
+        this.newsW = { card: Object.assign({ paper: hit.p.name }, C[hit.p.name]), weights: P.setNews(C[hit.p.name], { copies: copies }) };
+      }
+    }
+    return this.newsW;
   };
   Radius.prototype.editLine = function (id, on) {
     var b = this.budget; b.drop = b.drop || []; b.add = b.add || [];
@@ -1998,7 +2022,8 @@
       A.channels.forEach(function (c) {
         var cost = c.cost != null ? c.cost : c.dollars;
         if (sharePct[c.id] != null) c.pct = sharePct[c.id];
-        self.cBody.appendChild(el("tr", null, [el("td", { class: "rz-l" }, [el("span", { class: "rz-swatch", style: "background:" + c.ch.color }), c.ch.label].concat(c.fixed ? [el("span", { class: "rz-held", text: "From TV + Video" })] : [])),
+        self.cBody.appendChild(el("tr", null, [el("td", { class: "rz-l" }, [el("span", { class: "rz-swatch", style: "background:" + c.ch.color }), c.ch.label].concat(c.fixed ? [el("span", { class: "rz-held", text: "From TV + Video" })] : [])
+            .concat(c.pkg && c.pkg.text && A.withDollars ? [el("span", { class: "rz-pkg", text: c.pkg.text + (c.pkg.extra ? "; " + money(c.pkg.extra) + " left for more" : "") })] : [])),
           el("td", { class: "rz-l", text: c.ch.role.charAt(0).toUpperCase() + c.ch.role.slice(1) }),
           el("td", { class: "num", text: c.pct + "%" }), el("td", { class: "num rz-alloc-strong", text: A.withDollars && cost != null ? money(cost) : "\u2014" })]
           .concat(canEdit ? [el("td", { class: "rz-l rz-lineact" }, c.fixed || A.channels.length < 2 ? [] : [el("button", { type: "button", class: "rz-linex", title: "Remove " + c.ch.label + " from the plan", "aria-label": "Remove " + c.ch.label + " from the plan", text: "\u00d7", onclick: function () { self.editLine(c.id, false); } })])] : [])));
@@ -2260,7 +2285,8 @@
       // The geo-targeting line goes on the first awareness/consideration platform; the others say what the platform does
       var intent = ch.id === "search" || ch.id === "shopping" || ch.id === "retarget";
       var job = (PC.jobs && PC.jobs[ch.id]) || ch.ch.job;
-      reasons.push(intent || usedConc ? job : conc); if (!intent) usedConc = true;
+      if (ch.pkg && ch.pkg.text) reasons.push("Schedule: " + ch.pkg.text + ".");   // newspaper lines: what the amount buys
+      reasons.push(intent || usedConc || ch.ch.news ? job : conc); if (!intent && !ch.ch.news) usedConc = true;
       if (reasons.length < 2) reasons.push(job);
       return { id: ch.id, label: ch.id === "social" ? "Meta (Facebook & Instagram)" : ch.ch.label, role: ch.ch.role.charAt(0).toUpperCase() + ch.ch.role.slice(1),
                amount: amount, reasons: reasons,
@@ -2277,7 +2303,8 @@
     var placeShort = s.mode === "area" ? "" : c.city[ci] + ", " + c.state[ci];
     var term = P.termNote(A.channels);
     var has = function (ids) { return A.channels.some(function (c) { return ids.indexOf(c.id) >= 0; }); };
-    var foot = "Investment includes Adtaxi management." + (term ? " " + term : "") +
+    var newsCard = A.strat && A.strat.news, hasNews = A.channels.some(function (c) { return c.ch && c.ch.news; });
+    var foot = (hasNews ? "Digital investment includes Adtaxi management; " + newsCard.short + " lines are priced from the " + newsCard.short + " rate card (no separate fee). Print impressions are copies delivered in the trade area's ZIPs (NMS circulation) times insertions; homepage, e-edition and email use the paper's estimated impressions and sends." : "Investment includes Adtaxi management.") + (term ? " " + term : "") +
       " Targeted impressions are planning estimates, not guarantees: programmatic at Adtaxi suggested retail CPMs" +
       (has(["display", "retarget"]) ? ", with display clicks at a " + +(P.EST.ctr * 100).toFixed(2) + "% click-through rate (open-exchange benchmark)" : "") +
       (has(["ctv"]) ? " and CTV completed views at a " + Math.round(P.EST.vcr * 1000) / 10 + "% completion rate (Innovid)" : "") +
@@ -2303,7 +2330,7 @@
     if (!b.amount || !A.strat || !A.withDollars || !A.plan || !A.plan.tier || !A.channels.length) { st.textContent = "Enter a monthly budget and choose a media strategy first."; return Promise.resolve(null); }
     st.textContent = "Building…";
     var base = this.proposalBase();
-    return Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261210d"), this.benchmarks(), this.logoImage()])
+    return Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261210e"), this.benchmarks(), this.logoImage()])
       .then(function (res) { return window.AdtaxiProposal.build(self.proposalContext(res[2], res[3]), opt); })
       .then(function (out) { st.textContent = "Downloaded. Open it in PowerPoint or Google Slides to edit."; return out; })
       .catch(function (e) { st.textContent = "The proposal couldn't be built (" + e.message + "). Try again in a minute."; throw e; });
