@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sign in | Adtaxi Market Analyzers</title>
+<title>Sign in | Market Analyzers</title>
 <script src="/shared/gate.js?v=9"></script>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/shared/adtaxi-logo.svg" type="image/svg+xml">
@@ -63,6 +63,9 @@
   .note a { color: var(--mint); }
   .note { margin: 12px 0 0; color: var(--dim); font-size: 12px; line-height: 1.5; }
   footer { color: rgba(255,255,255,.6); font-size: 12.5px; text-align: center; padding: 14px 20px 20px; }
+  .powered { display: inline-flex; align-items: center; gap: 10px; }
+  .powered img { width: 32px; height: 32px; }
+  .brand img[hidden] { display: none; }
   @media (max-width: 900px) {
     .grid { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 22px; }
     .signin { order: -1; }
@@ -72,7 +75,7 @@
 </style>
 </head>
 <body>
-<header class="wrap"><span class="brand"><img src="/shared/adtaxi-logo.svg" alt=""><span>Adtaxi Market Analyzers</span></span></header>
+<header class="wrap"><span class="brand"><img alt="" hidden><span>Market Analyzers</span></span></header>
 <main>
   <div class="wrap grid">
     <div>
@@ -115,7 +118,7 @@
     </div>
   </div>
 </main>
-<footer>Adtaxi Market Analyzers · For internal use</footer>
+<footer><span class="powered"><img src="/shared/adtaxi-logo.svg" alt="Adtaxi"><span>Market Analyzers powered by Adtaxi · For internal use</span></span></footer>
 <script>
 (function () {
   var KEY = "az-signin3", WHO = "az-who", SESSION_MIN = 30, HOME = "/analyzers/";
@@ -126,8 +129,8 @@
   var hImg = document.querySelector("header .brand img"), hTxt = document.querySelector("header .brand > span"), bNote = document.getElementById("brandnote");
   function brandPreview() {
     var B = window.AZ_BRAND_FOR && window.AZ_BRAND_FOR(inp.value);
-    if (B) { hImg.onload = function () { if (window.AZ_BRAND_SIZE) window.AZ_BRAND_SIZE(hImg, 1.1); }; hImg.src = B.logo; hImg.alt = B.name; hImg.classList.add("az-brandlogo"); hTxt.textContent = "Market Analyzers"; hImg.closest("header").classList.add("branded"); bNote.textContent = "You'll see the site with " + B.name + " branding."; }
-    else { hImg.onload = null; hImg.style.removeProperty("width"); hImg.style.removeProperty("height"); hImg.src = "/shared/adtaxi-logo.svg"; hImg.alt = ""; hImg.classList.remove("az-brandlogo"); hTxt.textContent = "Adtaxi Market Analyzers"; hImg.closest("header").classList.remove("branded"); bNote.textContent = ""; }
+    if (B) { hImg.onload = function () { if (window.AZ_BRAND_SIZE) window.AZ_BRAND_SIZE(hImg, 1.1); }; hImg.src = B.logo; hImg.hidden = false; hImg.alt = B.name; hImg.classList.add("az-brandlogo"); hTxt.textContent = "Market Analyzers"; hImg.closest("header").classList.add("branded"); bNote.textContent = "You'll see the site with " + B.name + " branding."; }
+    else { hImg.onload = null; hImg.style.removeProperty("width"); hImg.style.removeProperty("height"); hImg.removeAttribute("src"); hImg.hidden = true; hImg.alt = ""; hImg.classList.remove("az-brandlogo"); hTxt.textContent = "Market Analyzers"; hImg.closest("header").classList.remove("branded"); bNote.textContent = ""; }
   }
   inp.addEventListener("input", brandPreview);
 
