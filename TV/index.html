@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=6"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261210a";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261210b";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TV-to-Digital Analyzer</title>
 <meta name="robots" content="noindex">
@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../shared/vendor/leaflet-1.9.4/leaflet.css">
-<link rel="stylesheet" href="../shared/engine.css?v=20261210a">
+<link rel="stylesheet" href="../shared/engine.css?v=20261210b">
 <style>
   .tv-map { height: 440px; }
   .tv-side { max-height: 440px; }
@@ -625,9 +625,10 @@
   /* ---------- Hand-off to a category analyzer's Recommended allocation ---------- */
   var CATS = [["healthcare", "Healthcare"], ["legal", "Legal"], ["higher-ed", "Education"], ["home-services", "Home Services"], ["apartment-analyzer", "Apartments"],
               ["furniture-analyzer", "Furniture"], ["financial", "Financial Services"], ["auto", "Automotive"], ["travel", "Travel"], ["franchise", "Franchise Development"]];
-  // Digital Video product -> allocation line and its monthly minimum (Adtaxi rate card, Nov 2025)
-  var LINES = [{ product: "CTV / Advanced TV", id: "ctv", line: "CTV", min: 3000 }, { product: "Dynamic Video", id: "youtube", line: "online video", min: 750 },
-               { product: "Pre-roll", id: "youtube", line: "online video", min: 750 }];
+  // Digital Video product -> allocation line and its monthly minimum (Adtaxi rate card, Nov 2025; corrected Dec 2026:
+  // Pre-roll $3,000, dynamic video creative $6,000 — the old card listed $750 for both)
+  var LINES = [{ product: "CTV / Advanced TV", id: "ctv", line: "CTV", min: 3000 }, { product: "Dynamic Video", id: "youtube", line: "online video", min: 6000 },
+               { product: "Pre-roll", id: "youtube", line: "online video", min: 3000 }];
   CATS.forEach(function (c) { $("handCat").add(new Option(c[1], c[0])); });
   var handUrl = null;
   function renderHand() {
@@ -639,7 +640,7 @@
     if (!M || !(budget > 0)) msg = "Choose a market and enter the monthly campaign budget first.";
     else if (!(pctIn > 0)) msg = "Enter the share of the budget the client wants to move to Digital Video.";
     else if (pctIn > 100) { msg = "The share can't be more than 100%."; warn = true; }
-    else if (amt < L.min) { msg = money0(amt) + " is below the " + money0(L.min) + " monthly minimum for " + L.product + ". Raise the share to at least " + Math.ceil(L.min / budget * 100) + "%" + (L.id === "ctv" ? " or choose Pre-roll or Dynamic Video" : "") + "."; warn = true; }
+    else if (amt < L.min) { msg = money0(amt) + " is below the " + money0(L.min) + " monthly minimum for " + L.product + ". Raise the share to at least " + Math.ceil(L.min / budget * 100) + "%" + (L.min > 3000 ? " or choose CTV / Advanced TV or Pre-roll ($3,000 minimum)" : "") + "."; warn = true; }
     else if (!cat) msg = "Choose the client's business category.";
     else {
       handUrl = "../" + cat + "/#level=area&ca=d" + encodeURIComponent(M.dma_code) + "&tvv=" + amt + "&tvl=" + L.id + "&tvp=" + encodeURIComponent(L.product) + "&tvc=" + (num("dcpm") || "") + "&tvm=" + encodeURIComponent(M.name) +
