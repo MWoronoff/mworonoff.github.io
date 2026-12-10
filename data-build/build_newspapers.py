@@ -5,12 +5,17 @@ Usage: python3 data-build/build_newspapers.py
 Inputs:
   data-build/sources/newspapers/nms_circulation_by_zip.xlsx   sheet "By ZIP" (NMS export, one row per paper/day/ZIP)
   data-build/sources/newspapers/web/*.csv                     optional: columns paper, zip, uniques (monthly unique visitors)
+  data-build/sources/newspapers/replica/digital_only_subscribers_by_zip.xlsx
+                                                              Metabase pull: paid digital-only subscribers by ZIP, one tab per
+                                                              cluster (BANG, DENVER ... CHICAGO, NYDN). Digital-only subscriptions
+                                                              include the e-edition, so the site reports them as Replica.
   shared/geo/zip_market.json                                  ZIP -> [county, metro, DMA]
 Output (one file, read by shared/engine.js and shared/radius.js):
   papers: list of {id, name, city, st, asOf, days, wk, free, home, off, webAsOf}
      days = reported days in display order (Sun, the main weekday, other days; "Web" when web uniques are loaded)
      off  = copies per day not assigned to a ZIP (e-edition "Digital Replica" and "all other" lines)
   zip / county / metro / dma: {areaId: {paperIndex: [value per entry in that paper's days]}}
+  replica: {asOf, clusters, zip/county/metro/dma: {areaId: subscribers}}  (all clusters added up; dailies only)
 Penetration is worked out on the page against each analyzer's own household counts.
 """
 import csv, glob, json, os, re, sys, collections, datetime
@@ -150,12 +155,45 @@ def main():
                     for j, v in enumerate(vals):
                         cur[j] += v
 
+    replica = build_replica(zx)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     meta = {"built": datetime.date.today().isoformat(), "source": "NMS circulation by ZIP", "papers": len(out_papers)}
-    json.dump({"meta": meta, "papers": out_papers, **tables}, open(OUT, "w"), separators=(",", ":"))
+    json.dump({"meta": meta, "papers": out_papers, **tables, **({"replica": replica} if replica else {})}, open(OUT, "w"), separators=(",", ":"))
     print("papers", len(out_papers), "zips", len(tables["zip"]), "size", os.path.getsize(OUT))
     for name, c in unmatched.most_common(10):
         print("  copies in ZIPs with no market match:", name, c)
+
+
+def build_replica(zx):
+    """Replica (e-edition) subscribers by ZIP: the cluster tabs' ZIP counts added up (the Summary tab is skipped).
+    Foreign postal codes and short or malformed ZIPs are dropped."""
+    f = os.path.join(SRC, "replica", "digital_only_subscribers_by_zip.xlsx")
+    if not os.path.exists(f):
+        return None
+    wb = openpyxl.load_workbook(f, read_only=True, data_only=True)
+    asof, clusters, z = None, [], collections.Counter()
+    for r in wb["Summary"].iter_rows(values_only=True):
+        m = r and r[0] and re.search(r"week ending (\d{4}-\d{2}-\d{2})", str(r[0]))
+        if m:
+            asof = m.group(1)
+    dropped = 0
+    for ws in wb.worksheets[1:]:
+        clusters.append(ws.title)
+        for i, r in enumerate(ws.iter_rows(values_only=True)):
+            if i == 0 or not r or r[0] is None:
+                continue
+            k, n = str(r[0]).strip(), int(r[1] or 0)
+            if re.fullmatch(r"\d{5}", k) and k in zx:
+                z[k] += n
+            else:
+                dropped += n
+    out = {"asOf": asof, "clusters": clusters, "zip": dict(z), "county": {}, "metro": {}, "dma": {}}
+    for k, n in z.items():
+        for lv, i in (("county", 0), ("metro", 1), ("dma", 2)):
+            if zx[k][i]:
+                out[lv][zx[k][i]] = out[lv].get(zx[k][i], 0) + n
+    print("replica: clusters", len(clusters), "subscribers", sum(z.values()), "zips", len(z), "dropped (foreign/bad ZIP or no market)", dropped)
+    return out
 
 
 if __name__ == "__main__":
