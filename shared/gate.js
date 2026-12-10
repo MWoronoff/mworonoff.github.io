@@ -16,6 +16,20 @@
   var DOMAINS = ["21st-centurymedia.com", "adtaxi.com", "advocate-news.com", "aldenglobal.com", "bayareanewsgroup.com", "bostonherald.com", "broomfieldenterprise.com", "canoncitydailyrecord.com", "chicagomag.com", "chicagotribune.com", "chicoer.com", "chroniclet.com", "citizensvoice.com", "coloradohometownweekly.com", "courant.com", "dailybreeze.com", "dailybulletin.com", "dailycamera.com", "dailydemocrat.com", "dailyfreeman.com", "dailylocal.com", "dailynews.com", "dailypress.com", "dailytribune.com", "delcotimes.com", "denverpost.com", "digitalfirstmedia.com", "eastbaytimes.com", "eptrail.com", "fortmorgantimes.com", "greeleytribune.com", "journal-advocate.com", "lajollalight.com", "lamarledger.com", "lowellsun.com", "macombdaily.com", "marinij.com", "mcall.com", "medianewsgroup.com", "medina-gazette.com", "mercurynews.com", "milocalmedia.com", "montereyherald.com", "montgomerynews.com", "morningjournal.com", "morningsun.net", "nashobavalleyvoice.com", "news-herald.com", "nydailynews.com", "ocregister.com", "oneidadispatch.com", "orlandosentinel.com", "orovillemr.com", "paradisepost.com", "parkrecord.com", "pasadenastarnews.com", "pe.com", "petaluma360.com", "pilotonline.com", "pioneerpress.com", "pottsmerc.com", "prairiemountainmedia.com", "pressdemocrat.com", "presstelegram.com", "readingeagle.com", "record-bee.com", "redbluffdailynews.com", "redlandsdailyfacts.com", "reporterherald.com", "republicanherald.com", "sandiegouniontribune.com", "santacruzsentinel.com", "saratogian.com", "sbsun.com", "scng.com", "sduniontribune.com", "sentinelandenterprise.com", "sgvtribune.com", "sonomanews.com", "standardspeaker.com", "sunsentinel.com", "thenewsherald.com", "theoaklandpress.com", "thereporter.com", "thereporteronline.com", "thetimes-tribune.com", "times-standard.com", "timescall.com", "timesherald.com", "timesheraldonline.com", "timesshamrock.com", "trentonian.com", "tribpub.com", "tribunecontentagency.com", "troyrecord.com", "twincities.com", "ukiahdailyjournal.com", "vagazette.com", "voicenews.com", "whittierdailynews.com", "willitsnews.com"];
   window.AZ_DOMAINS = DOMAINS;
   window.AZ_ALLOWED = function (email) { var m = /^[^\s@]+@([^\s@]+)$/.exec(String(email || "").trim().toLowerCase()); return !!m && DOMAINS.indexOf(m[1]) >= 0; };
+  // Newspaper branding: people signed in with a newspaper's email address see that paper's logo in place of Adtaxi's
+  // (group and corporate addresses see their group's logo; adtaxi.com keeps Adtaxi). Logos: /shared/brand/logos/.
+  var BRANDS = {"21st-centurymedia.com":["mng","MediaNews Group"],"advocate-news.com":["advocate-news","Julesburg Advocate"],"aldenglobal.com":["mng","MediaNews Group"],"bayareanewsgroup.com":["mng","MediaNews Group"],"bostonherald.com":["bostonherald","Boston Herald"],"broomfieldenterprise.com":["broomfieldenterprise","Broomfield Enterprise"],"canoncitydailyrecord.com":["canoncitydailyrecord","Cañon City Daily Record"],"chicagomag.com":["tribpub","Tribune Publishing"],"chicagotribune.com":["chicagotribune","Chicago Tribune"],"chicoer.com":["chicoer","Chico Enterprise-Record"],"chroniclet.com":["mng","MediaNews Group"],"citizensvoice.com":["mng","MediaNews Group"],"coloradohometownweekly.com":["coloradohometownweekly","Colorado Hometown Weekly"],"courant.com":["courant","Hartford Courant"],"dailybreeze.com":["dailybreeze","Daily Breeze"],"dailybulletin.com":["dailybulletin","Inland Valley Daily Bulletin"],"dailycamera.com":["dailycamera","Daily Camera"],"dailydemocrat.com":["dailydemocrat","Daily Democrat"],"dailyfreeman.com":["dailyfreeman","Daily Freeman"],"dailylocal.com":["dailylocal","Daily Local News"],"dailynews.com":["dailynews","Los Angeles Daily News"],"dailypress.com":["dailypress","Daily Press"],"dailytribune.com":["dailytribune","Daily Tribune"],"delcotimes.com":["delcotimes","Delaware County Daily Times"],"denverpost.com":["denverpost","The Denver Post"],"digitalfirstmedia.com":["mng","MediaNews Group"],"eastbaytimes.com":["eastbaytimes","East Bay Times"],"eptrail.com":["eptrail","Estes Park Trail-Gazette"],"fortmorgantimes.com":["fortmorgantimes","Fort Morgan Times"],"greeleytribune.com":["greeleytribune","Greeley Tribune"],"journal-advocate.com":["journal-advocate","Journal-Advocate"],"lajollalight.com":["sdut","The San Diego Union-Tribune"],"lamarledger.com":["lamarledger","Lamar Ledger"],"lowellsun.com":["lowellsun","The Sun (Lowell)"],"macombdaily.com":["macombdaily","The Macomb Daily"],"marinij.com":["marinij","Marin Independent Journal"],"mcall.com":["mcall","The Morning Call"],"medianewsgroup.com":["mng","MediaNews Group"],"medina-gazette.com":["mng","MediaNews Group"],"mercurynews.com":["mercurynews","The Mercury News"],"milocalmedia.com":["mng","MediaNews Group"],"montereyherald.com":["montereyherald","Monterey Herald"],"montgomerynews.com":["montgomerynews","Montgomery Media"],"morningjournal.com":["morningjournal","The Morning Journal"],"morningsun.net":["morningsun","Morning Sun"],"nashobavalleyvoice.com":["nashobavalleyvoice","Nashoba Valley Voice"],"news-herald.com":["news-herald","The News-Herald"],"nydailynews.com":["nydailynews","New York Daily News"],"ocregister.com":["ocregister","The Orange County Register"],"oneidadispatch.com":["oneidadispatch","Oneida Daily Dispatch"],"orlandosentinel.com":["orlandosentinel","Orlando Sentinel"],"orovillemr.com":["orovillemr","Oroville Mercury-Register"],"paradisepost.com":["paradisepost","Paradise Post"],"parkrecord.com":["mng","MediaNews Group"],"pasadenastarnews.com":["pasadenastarnews","Pasadena Star-News"],"pe.com":["pe","The Press-Enterprise"],"petaluma360.com":["mng","MediaNews Group"],"pilotonline.com":["pilotonline","The Virginian-Pilot"],"pioneerpress.com":["pioneerpress","Pioneer Press"],"pottsmerc.com":["pottsmerc","The Mercury"],"prairiemountainmedia.com":["prairiemountainmedia","Prairie Mountain Media"],"pressdemocrat.com":["mng","MediaNews Group"],"presstelegram.com":["presstelegram","Press-Telegram"],"readingeagle.com":["mng","MediaNews Group"],"record-bee.com":["record-bee","Lake County Record-Bee"],"redbluffdailynews.com":["redbluffdailynews","Red Bluff Daily News"],"redlandsdailyfacts.com":["redlandsdailyfacts","Redlands Daily Facts"],"reporterherald.com":["reporterherald","Loveland Reporter-Herald"],"republicanherald.com":["mng","MediaNews Group"],"sandiegouniontribune.com":["sdut","The San Diego Union-Tribune"],"santacruzsentinel.com":["santacruzsentinel","Santa Cruz Sentinel"],"saratogian.com":["saratogian","The Saratogian"],"sbsun.com":["sbsun","The Sun (San Bernardino)"],"scng.com":["mng","MediaNews Group"],"sduniontribune.com":["sdut","The San Diego Union-Tribune"],"sentinelandenterprise.com":["sentinelandenterprise","Sentinel & Enterprise"],"sgvtribune.com":["sgvtribune","San Gabriel Valley Tribune"],"sonomanews.com":["mng","MediaNews Group"],"standardspeaker.com":["mng","MediaNews Group"],"sunsentinel.com":["sunsentinel","South Florida Sun Sentinel"],"thenewsherald.com":["mng","MediaNews Group"],"theoaklandpress.com":["theoaklandpress","The Oakland Press"],"thereporter.com":["thereporter","The Reporter (Vacaville)"],"thereporteronline.com":["thereporteronline","The Reporter (Lansdale)"],"thetimes-tribune.com":["mng","MediaNews Group"],"times-standard.com":["times-standard","Times-Standard"],"timescall.com":["timescall","Times-Call"],"timesherald.com":["timesherald","The Times Herald"],"timesheraldonline.com":["timesheraldonline","Times-Herald (Vallejo)"],"timesshamrock.com":["mng","MediaNews Group"],"trentonian.com":["trentonian","The Trentonian"],"tribpub.com":["tribpub","Tribune Publishing"],"tribunecontentagency.com":["tribpub","Tribune Publishing"],"troyrecord.com":["troyrecord","The Record"],"twincities.com":["pioneerpress","Pioneer Press"],"ukiahdailyjournal.com":["ukiahdailyjournal","Ukiah Daily Journal"],"vagazette.com":["vagazette","The Virginia Gazette"],"voicenews.com":["mng","MediaNews Group"],"whittierdailynews.com":["whittierdailynews","Whittier Daily News"],"willitsnews.com":["norcal","NorCal Community Media"]};
+  window.AZ_BRAND_FOR = function (email) {
+    var m = /@([^\s@]+)$/.exec(String(email || "").trim().toLowerCase()), b = m && BRANDS[m[1]];
+    return b ? { key: b[0], name: b[1], logo: "/shared/brand/logos/" + b[0] + ".png?v=1" } : null;
+  };
+  // Every paper's logo gets about the same visual weight: wide wordmarks are shorter, compact ones taller (inside the white badge)
+  window.AZ_BRAND_SIZE = function (im, scale) {
+    var a = im.naturalWidth / im.naturalHeight; if (!a || !isFinite(a)) return;
+    scale = scale || (im.closest && im.closest(".az-print-head, .rz-persona-print") ? 1.2 : 1);
+    var h = Math.max(20, Math.min(46, Math.sqrt(9600 / a))), w = Math.min(330, h * a); h = w / a;
+    im.style.setProperty("height", Math.round(h * scale) + "px", "important"); im.style.setProperty("width", Math.round(w * scale) + "px", "important");
+  };
   // Admins: the Admin button shows only when one of these people is signed in
   var ADMIN_USERS = ["mworonoff", "jflanagan"];
   if (location.pathname === SIGNIN) return;   // the sign-in page loads this file only for the domain list
@@ -36,12 +50,23 @@
     location.href = SIGNIN;
   };
 
-  var s = read();
-  if (!(s && s.t && s.name && Date.now() - s.t < DAYS * 864e5 && window.AZ_ALLOWED(s.email))) {
+  // Sign-in lasts for one visit: it ends when the browser closes or after SESSION_MIN minutes away from the site
+  var SESSION_MIN = 30, s = read();
+  if (!(s && s.t && s.name && Date.now() - (s.last || s.t) < SESSION_MIN * 60000 && window.AZ_ALLOWED(s.email))) {
     document.documentElement.style.visibility = "hidden";
     location.replace(SIGNIN + "?next=" + encodeURIComponent(location.pathname + location.search + location.hash));
     return;
   }
+  // Keep the visit's sign-in alive while the site is in use (saved at most once a minute)
+  var touched = 0;
+  function touch() {
+    var now = Date.now(); if (now - touched < 60000) return; touched = now; s.last = now;
+    var rec = JSON.stringify(s);
+    try { localStorage.setItem(KEY, rec); } catch (e) {}
+    document.cookie = "az-signin3=" + encodeURIComponent(rec) + "; path=/; samesite=lax" + (location.protocol === "https:" ? "; secure" : "");   // no max-age: ends with the browser
+  }
+  touch();
+  ["pointerdown", "keydown", "scroll", "visibilitychange"].forEach(function (ev) { window.addEventListener(ev, touch, { passive: true }); });
 
   // ---------- Visit log ----------
   // A visit is one stretch of use; a new one starts after 30 minutes without activity (kept per browser)
@@ -79,8 +104,38 @@
     window.addEventListener("pagehide", function () { flush(true); });
   }
 
-  // ---------- Admin button (admins only) ----------
   var em = String(s.email || "").trim().toLowerCase();
+  // ---------- Newspaper branding ----------
+  // A newspaper email swaps every Adtaxi logo (headers, print leave-behinds, proposals) for the paper's logo on a white
+  // badge, drops "Adtaxi" from the site name and reads "Prepared by <paper>". adtaxi.com addresses keep Adtaxi.
+  var B = window.AZ_BRAND_FOR(em);
+  if (B) {
+    window.AZ_BRAND = B;
+    var css = document.createElement("style");
+    css.textContent = 'img[src*="adtaxi-logo.svg"]{visibility:hidden}' +
+      "img.az-brandlogo{visibility:visible;width:auto;height:40px;max-width:none!important;max-height:none!important;object-fit:contain;background:#fff;border-radius:8px;padding:7px 11px;box-sizing:content-box;flex:none}" +
+      ".az-print-head img.az-brandlogo,.rz-persona-print img.az-brandlogo{padding:0;background:none}";
+    (document.head || document.documentElement).appendChild(css);
+    var brandText = function (t) {
+      return t.replace(/Adtaxi Market Analyzer/g, "Market Analyzer").replace(/Prepared by Adtaxi/g, "Prepared by " + B.name);
+    };
+    var brand = function () {
+      document.querySelectorAll('img[src*="adtaxi-logo.svg"]').forEach(function (im) {
+        im.src = B.logo; im.alt = B.name; im.classList.add("az-brandlogo"); im.removeAttribute("width"); im.removeAttribute("height");
+        if (im.complete && im.naturalWidth) window.AZ_BRAND_SIZE(im); else im.addEventListener("load", function () { window.AZ_BRAND_SIZE(im); }, { once: true });
+      });
+      if (!document.body) return;
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return /Adtaxi Market Analyzer|Prepared by Adtaxi/.test(n.nodeValue) ? 1 : 3; } }), n, list = [];
+      while ((n = w.nextNode())) list.push(n);
+      list.forEach(function (x) { var v = brandText(x.nodeValue); if (v !== x.nodeValue) x.nodeValue = v; });
+      if (/Adtaxi/.test(document.title)) document.title = document.title.replace(/Adtaxi Market Analyzers?/g, B.name + " Market Analyzers").replace(/\bAdtaxi\b/g, B.name);
+    };
+    var bp = 0, bsoon = function () { if (!bp) bp = setTimeout(function () { bp = 0; brand(); }, 60); };
+    var bstart = function () { brand(); try { new MutationObserver(bsoon).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {} };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bstart); else bstart();
+  }
+
+  // ---------- Admin button (admins only) ----------
   var isAdmin = window.AZ_ALLOWED(em) && ADMIN_USERS.indexOf(em.split("@")[0]) >= 0;
   function addAdmin(sw) {
     if (sw.querySelector(".az-admin-btn")) return;

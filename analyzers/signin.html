@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sign in | Adtaxi Market Analyzers</title>
-<script src="/shared/gate.js?v=6"></script>
+<script src="/shared/gate.js?v=9"></script>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/shared/adtaxi-logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,6 +48,10 @@
   select[aria-invalid="true"] { border-color: var(--red); }
   select option { color: #182432; background: #fff; }
   label[hidden] { display: none; }
+  .brand { min-height: 84px; }
+  header.wrap.branded { padding-top: 20px; }
+  .brand img.az-brandlogo { width: auto; height: 40px; object-fit: contain; background: #fff; border-radius: 8px; padding: 7px 11px; box-sizing: content-box; flex: none; }
+  .brandnote { margin: -4px 0 12px; font-size: 13px; color: var(--soft); min-height: 18px; }
   input:focus { outline: 3px solid rgba(63,211,180,.4); border-color: var(--mint-2); }
   input[aria-invalid="true"] { border-color: var(--red); }
   .err { min-height: 20px; margin: 0 0 6px; color: var(--red); font-size: 13.5px; }
@@ -97,9 +101,10 @@
         </select></label>
 
         <label for="email">Email<input id="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="name@company.com" aria-describedby="err" required></label>
+        <p class="brandnote" id="brandnote" aria-live="polite"></p>
         <p class="err" id="err" role="alert"></p>
         <button type="submit">Continue</button>
-        <p class="note">You'll stay signed in on this device for 30 days. Visits are recorded to help us improve the site.</p>
+        <p class="note">You'll sign in on each visit; a visit ends when you close the browser or after 30 minutes away. Visits are recorded to help us improve the site.</p>
       </form>
       <div class="card" id="back" hidden>
         <h2>Welcome back<span id="back-name"></span></h2>
@@ -113,10 +118,18 @@
 <footer>Adtaxi Market Analyzers · For internal use</footer>
 <script>
 (function () {
-  var KEY = "az-signin3", DAYS = 30, HOME = "/analyzers/";
+  var KEY = "az-signin3", WHO = "az-who", SESSION_MIN = 30, HOME = "/analyzers/";
   var pick = document.getElementById("company-pick");
   pick.addEventListener("change", function () { err.textContent = ""; pick.removeAttribute("aria-invalid"); });
   var f = document.getElementById("f"), inp = document.getElementById("email"), nm = document.getElementById("name"), err = document.getElementById("err");
+  // Newspaper branding preview: a newspaper email shows that paper's logo in the header as it's typed
+  var hImg = document.querySelector("header .brand img"), hTxt = document.querySelector("header .brand > span"), bNote = document.getElementById("brandnote");
+  function brandPreview() {
+    var B = window.AZ_BRAND_FOR && window.AZ_BRAND_FOR(inp.value);
+    if (B) { hImg.onload = function () { if (window.AZ_BRAND_SIZE) window.AZ_BRAND_SIZE(hImg, 1.1); }; hImg.src = B.logo; hImg.alt = B.name; hImg.classList.add("az-brandlogo"); hTxt.textContent = "Market Analyzers"; hImg.closest("header").classList.add("branded"); bNote.textContent = "You'll see the site with " + B.name + " branding."; }
+    else { hImg.onload = null; hImg.style.removeProperty("width"); hImg.style.removeProperty("height"); hImg.src = "/shared/adtaxi-logo.svg"; hImg.alt = ""; hImg.classList.remove("az-brandlogo"); hTxt.textContent = "Adtaxi Market Analyzers"; hImg.closest("header").classList.remove("branded"); bNote.textContent = ""; }
+  }
+  inp.addEventListener("input", brandPreview);
 
   // Only follow a "next" address on this site (a path starting with a single "/")
   function nextUrl() {
@@ -138,22 +151,33 @@
     if (!pick.value) return bad(pick, "Please choose your company.");
     if (!ok(email)) return bad(inp, email ? "Please check your email address." : "Please enter your email.");
     if (!allowed(email)) return bad(inp, "Please use your company email address (for example, name@adtaxi.com or your newspaper's domain).");
-    var rec = JSON.stringify({ name: name, company: company, email: email.toLowerCase(), t: Date.now() });
-    try { localStorage.setItem(KEY, rec); } catch (x) {}
-    document.cookie = "az-signin3=" + encodeURIComponent(rec) + "; path=/; max-age=" + (DAYS * 86400) + "; samesite=lax" + (location.protocol === "https:" ? "; secure" : "");
+    var now = Date.now(), rec = JSON.stringify({ name: name, company: company, email: email.toLowerCase(), t: now, last: now });
+    try { localStorage.setItem(KEY, rec); localStorage.setItem(WHO, JSON.stringify({ name: name, company: company, email: email.toLowerCase() })); } catch (x) {}
+    document.cookie = "az-signin3=" + encodeURIComponent(rec) + "; path=/; samesite=lax" + (location.protocol === "https:" ? "; secure" : "");   // no max-age: ends with the browser
     location.replace(nextUrl());
   });
-  // Already signed in (within 30 days): offer to go straight in instead of asking again
+  // Sign-in is asked on every visit. The last name, company and email used on this device are filled in, so it's one click.
+  try {
+    var who = JSON.parse(localStorage.getItem(WHO) || "null");
+    if (who && who.email) {
+      nm.value = who.name || ""; inp.value = who.email;
+      if (who.company && [].some.call(pick.options, function (o) { return (o.value || o.text) === who.company; })) pick.value = who.company;
+      brandPreview();
+    }
+  } catch (x) {}
+  // Still inside this visit (signed in less than 30 minutes ago and active since): offer to go straight back in
   try {
     var cur = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (cur && cur.name && cur.email && allowed(cur.email) && Date.now() - (cur.t || 0) < DAYS * 86400000) {
+    var live = /(?:^|; )az-signin3=/.test(document.cookie);
+    if (live && cur && cur.name && cur.email && allowed(cur.email) && Date.now() - (cur.last || cur.t || 0) < SESSION_MIN * 60000) {
       f.hidden = true; document.getElementById("back").hidden = false;
       document.getElementById("back-name").textContent = ", " + cur.name.split(" ")[0];
+      inp.value = cur.email; brandPreview(); bNote.textContent = "";
       document.getElementById("back-go").href = nextUrl();
       document.getElementById("back-out").addEventListener("click", function (e) {
-        e.preventDefault(); try { localStorage.removeItem(KEY); } catch (x) {}
+        e.preventDefault(); try { localStorage.removeItem(KEY); localStorage.removeItem(WHO); } catch (x) {}
         document.cookie = "az-signin3=; path=/; max-age=0";
-        document.getElementById("back").hidden = true; f.hidden = false; nm.focus();
+        document.getElementById("back").hidden = true; f.hidden = false; nm.value = ""; inp.value = ""; pick.value = ""; brandPreview(); nm.focus();
       });
     }
   } catch (x) {}

@@ -22,12 +22,16 @@
     slide.background = { color: C.white };
     slide.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0.18, w: 10, h: 0.62, fill: { color: C.black }, line: { color: C.black } });
     slide.addShape(pres.shapes.RECTANGLE, { x: 0.35, y: 0.31, w: 0.08, h: 0.36, fill: { color: C.teal }, line: { color: C.teal } });
-    slide.addText(ctx.client + (ctx.placeShort ? ": " + ctx.placeShort : ""), { x: 0.58, y: 0.18, w: 7.6, h: 0.62, fontFace: FONT, fontSize: 16, color: C.white, valign: "middle", margin: 0, isTextBox: true });
-    if (ctx.logoPng) slide.addImage({ data: ctx.logoPng, x: 9.05, y: 0.1, w: 0.78, h: 0.78 });
+    var lh0 = Math.max(0.24, Math.min(0.52, Math.sqrt(0.62 / (ctx.logoAspect || 1)))), wideLogo = ctx.logoPng && ctx.logoAspect > 1.2 ? Math.min(2.6, lh0 * ctx.logoAspect) : 0;
+    slide.addText(ctx.client + (ctx.placeShort ? ": " + ctx.placeShort : ""), { x: 0.58, y: 0.18, w: wideLogo ? 9.82 - wideLogo - 0.75 : 7.6, shrinkText: true, h: 0.62, fontFace: FONT, fontSize: 16, color: C.white, valign: "middle", margin: 0, isTextBox: true });
+    if (ctx.logoPng && ctx.logoAspect > 1.2) {   // newspaper branding: a wide logo on a white badge in the top band
+      var lw = wideLogo, lh = lw / ctx.logoAspect;
+      slide.addImage({ data: ctx.logoPng, x: 9.82 - lw, y: 0.49 - lh / 2, w: lw, h: lh });
+    } else if (ctx.logoPng) slide.addImage({ data: ctx.logoPng, x: 9.05, y: 0.1, w: 0.78, h: 0.78 });
     slide.addShape(pres.shapes.RECTANGLE, { x: 0, y: 7.02, w: 10, h: 0.38, fill: { color: C.light }, line: { color: C.light } });
     slide.addShape(pres.shapes.RECTANGLE, { x: 0.35, y: 7.06, w: 1.55, h: 0.3, fill: { color: "333333" }, line: { color: "333333" } });
     slide.addText("CONFIDENTIAL", { x: 0.35, y: 7.06, w: 1.55, h: 0.3, fontFace: FONT, fontSize: 11, bold: true, color: C.white, align: "center", valign: "middle", margin: 0, isTextBox: true });
-    slide.addText([{ text: "ADTAXI: ", options: { bold: true, color: C.teal } }, { text: "Solving your most complex marketing challenges", options: { color: C.ink } }],
+    slide.addText(ctx.brand ? [{ text: ctx.brand.toUpperCase(), options: { bold: true, color: C.teal } }] : [{ text: "ADTAXI: ", options: { bold: true, color: C.teal } }, { text: "Solving your most complex marketing challenges", options: { color: C.ink } }],
       { x: 2.05, y: 7.06, w: 6.5, h: 0.3, fontFace: FONT, fontSize: 9, valign: "middle", margin: 0, isTextBox: true });
     slide.addText(String(n), { x: 9.2, y: 7.06, w: 0.45, h: 0.3, fontFace: FONT, fontSize: 11, color: C.ink, align: "right", valign: "middle", margin: 0, isTextBox: true });
   }
@@ -107,7 +111,7 @@
     var s = pres.addSlide();
     frame(pres, s, ctx, 2);
     s.addText("Recommended Monthly Investment & Targeted Impressions", { x: 0.4, y: 0.98, w: 9.2, h: 0.45, fontFace: FONT, fontSize: 19, bold: true, color: C.ink, margin: 0, isTextBox: true });
-    s.addText(ctx.strategy.label + " · " + money(ctx.total) + " a month · investment includes Adtaxi management", { x: 0.4, y: 1.42, w: 9.2, h: 0.3, fontFace: FONT, fontSize: 11, color: C.muted, margin: 0, isTextBox: true });
+    s.addText(ctx.strategy.label + " · " + money(ctx.total) + " a month · investment includes " + (ctx.brand ? "" : "Adtaxi ") + "management", { x: 0.4, y: 1.42, w: 9.2, h: 0.3, fontFace: FONT, fontSize: 11, color: C.muted, margin: 0, isTextBox: true });
 
     // Package summary: one row of tiles
     var T = totals(ctx.plan), partial = T.nImpr && T.nImpr < T.n;
@@ -163,13 +167,14 @@
     s.addShape(pres.shapes.RECTANGLE, { x: 0.4, y: y, w: 9.2, h: gh, fill: { color: C.mint }, line: { color: C.mint } });
     s.addText([{ text: "Goal: ", options: { bold: true, fontSize: 13 } }, { text: ctx.strategy.success, options: { fontSize: 12 } }],
       { x: 0.55, y: y, w: 8.9, h: gh, fontFace: FONT, color: C.ink, align: "center", valign: "middle", margin: 0, isTextBox: true });
-    s.addText(ctx.footnote, { x: 0.4, y: 6.4, w: 9.2, h: 0.58, fontFace: FONT, fontSize: 6.5, color: C.muted, margin: 0, valign: "top", isTextBox: true });
+    var foot = ctx.brand ? String(ctx.footnote || "").replace(/(and )?Adtaxi estimates/g, function (m, a) { return (a || "") + "our estimates"; }).replace(/Adtaxi('s)? /g, "") : ctx.footnote;
+    s.addText(foot, { x: 0.4, y: 6.4, w: 9.2, h: 0.58, fontFace: FONT, fontSize: 6.5, color: C.muted, margin: 0, valign: "top", isTextBox: true });
   }
 
   function build(ctx, opt) {
     var pres = new window.PptxGenJS();
     pres.layout = "LAYOUT_4x3";
-    pres.author = "Adtaxi"; pres.company = "Adtaxi"; pres.title = "Proposal: " + ctx.client;
+    pres.author = ctx.brand || "Adtaxi"; pres.company = ctx.brand || "Adtaxi"; pres.title = "Proposal: " + ctx.client;
     slideMarket(pres, ctx);
     slideInvestment(pres, ctx);
     if (opt && opt.output) return pres.write({ outputType: opt.output });   // for testing

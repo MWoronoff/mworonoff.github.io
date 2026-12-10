@@ -1549,7 +1549,7 @@
     if (window.AdtaxiPlan) { done(); return; }
     if (loadPlan.waiting) { loadPlan.waiting.push(done); return; }
     loadPlan.waiting = [done];
-    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261210c";
+    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261210d";
     sc.onload = function () { var w = loadPlan.waiting; loadPlan.waiting = null; w.forEach(function (f) { f(); }); };
     sc.onerror = function () { loadPlan.waiting = null; };
     document.head.appendChild(sc);
@@ -2205,10 +2205,17 @@
     return cv.toDataURL("image/png");
   };
   Radius.prototype.logoImage = function () {
-    var src = this.cfg.logo || this.proposalBase() + "adtaxi-logo.svg";
+    var B = window.AZ_BRAND, src = B ? B.logo : this.cfg.logo || this.proposalBase() + "adtaxi-logo.svg", self = this;
     return new Promise(function (ok) {
       var im = new Image();
-      im.onload = function () { try { var cv = document.createElement("canvas"); cv.width = cv.height = 300; cv.getContext("2d").drawImage(im, 0, 0, 300, 300); ok(cv.toDataURL("image/png")); } catch (e) { ok(null); } };
+      im.onload = function () { try {
+        var cv = document.createElement("canvas"), g = cv.getContext("2d");
+        if (B) {   // newspaper branding: the paper's (wide) logo on a white badge, aspect kept
+          var h = 120, w = Math.round(im.naturalWidth * h / im.naturalHeight), p = 18;
+          cv.width = w + 2 * p; cv.height = h + 2 * p; g.fillStyle = "#ffffff"; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(im, p, p, w, h);
+          self.logoAspect = cv.width / cv.height;
+        } else { cv.width = cv.height = 300; g.drawImage(im, 0, 0, 300, 300); self.logoAspect = 1; }
+        ok(cv.toDataURL("image/png")); } catch (e) { ok(null); } };
       im.onerror = function () { ok(null); };
       im.src = src;
     });
@@ -2283,8 +2290,8 @@
     var comps = (this.pComp.value || "").split(/\n/).map(function (x) { return x.trim(); }).filter(Boolean);
     var d = new Date();
     return {
-      client: client, place: place, placeShort: placeShort, logoPng: logo, mapPng: this.mapImage(),
-      mapCaption: "ZIPs shaded by concentration of " + audienceNoun + " (index vs. U.S.; darker is higher)." + (s.mode === "area" ? "" : " Dashed ring: " + s.r + "-mile radius.") + " Prepared by Adtaxi, " + d.toLocaleDateString("en-US", { month: "long", year: "numeric" }) + ".",
+      client: client, place: place, placeShort: placeShort, logoPng: logo, logoAspect: this.logoAspect || 1, brand: window.AZ_BRAND ? window.AZ_BRAND.name : null, mapPng: this.mapImage(),
+      mapCaption: "ZIPs shaded by concentration of " + audienceNoun + " (index vs. U.S.; darker is higher)." + (s.mode === "area" ? "" : " Dashed ring: " + s.r + "-mile radius.") + " " + "Prepared by " + (window.AZ_BRAND ? window.AZ_BRAND.name : "Adtaxi") + ", " + d.toLocaleDateString("en-US", { month: "long", year: "numeric" }) + ".",
       audienceNoun: audienceNoun, stats: { aud: aud, idx: idx, zips: rows.length, pop: pop, planAud: pAud }, topZips: top, competitors: comps, audCol: PC.audCol || null,
       topTitle: big ? "Largest above-average ZIPs" : "Highest-concentration ZIPs", topTown: oneTown ? top[0].town : null,
       strategy: PC.goals && PC.goals[A.strat.id] ? Object.assign({}, A.strat, { success: PC.goals[A.strat.id] }) : A.strat, plan: plan, total: total, footnote: foot,
@@ -2296,7 +2303,7 @@
     if (!b.amount || !A.strat || !A.withDollars || !A.plan || !A.plan.tier || !A.channels.length) { st.textContent = "Enter a monthly budget and choose a media strategy first."; return Promise.resolve(null); }
     st.textContent = "Building…";
     var base = this.proposalBase();
-    return Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261119a"), this.benchmarks(), this.logoImage()])
+    return Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261210d"), this.benchmarks(), this.logoImage()])
       .then(function (res) { return window.AdtaxiProposal.build(self.proposalContext(res[2], res[3]), opt); })
       .then(function (out) { st.textContent = "Downloaded. Open it in PowerPoint or Google Slides to edit."; return out; })
       .catch(function (e) { st.textContent = "The proposal couldn't be built (" + e.message + "). Try again in a minute."; throw e; });
@@ -2322,7 +2329,7 @@
     this.errorBox.hidden = true;
     var s = this.state, c = this.c, ci = this.byZip[s.zip];
     var where = s.mode === "area" ? "Custom area: " + this.areaPhrase() : "Within " + s.r + " miles of " + s.zip + " " + c.city[ci] + ", " + c.state[ci];
-    printLeaveBehind(this.cfg.logo, [this.cfg.printTitle || this.cfg.title, where, "Audience: " + this.describe(), "Prepared by Adtaxi \u00b7 " +
+    printLeaveBehind(this.cfg.logo, [this.cfg.printTitle || this.cfg.title, where, "Audience: " + this.describe(), "Prepared by " + (window.AZ_BRAND ? window.AZ_BRAND.name : "Adtaxi") + " \u00b7 " +
       new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })], this.mapEl.style.display === "none" ? this.minis : [this.map]);
   };
 

@@ -1255,7 +1255,7 @@
     }
     if (window.AdtaxiRadius) go();
     else {
-      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261210c";   // version tag: browsers fetch the new file after an update
+      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261210d";   // version tag: browsers fetch the new file after an update
       sc.onload = go; sc.onerror = function () { self.showError("The radius tool didn't load. Refresh the page and try again."); };
       document.head.appendChild(sc);
     }
@@ -2469,13 +2469,13 @@
     if (this.tab !== "markets") {
       var sub = this.subLabel ? this.subLabel() : "";
       return printLeaveBehind(this.cfg.logo, [this.cfg.title, (this.tab === "timing" ? "Sales timing through the year" : "Performance benchmarks") + (sub ? " \u00b7 " + (this.cfg.subcategoryLabel || "Category") + ": " + sub : ""),
-        "Prepared by Adtaxi \u00b7 " + today()], []);
+        "Prepared by " + (window.AZ_BRAND ? window.AZ_BRAND.name : "Adtaxi") + " \u00b7 " + today()], []);
     }
     var cfg = this.cfg, opt = this.rankSel && this.rankSel.options[this.rankSel.selectedIndex];
     var sub = this.subLabel ? this.subLabel() : "";
     printLeaveBehind(cfg.logo, [cfg.title,
       [sub ? (cfg.subcategoryLabel || "Category") + ": " + sub : null, this.tableTitle.textContent || null, opt ? "Ranked by " + opt.text : null].filter(Boolean).join(" \u00b7 "),
-      "Prepared by Adtaxi \u00b7 " + today()], [this.map]);
+      "Prepared by " + (window.AZ_BRAND ? window.AZ_BRAND.name : "Adtaxi") + " \u00b7 " + today()], [this.map]);
   };
   Analyzer.prototype.exportCSV = function () {
     var self = this, s = this.state;
