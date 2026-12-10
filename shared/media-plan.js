@@ -57,9 +57,9 @@
                 { max: 20000, channels: 3, label: "$12K–$20K: two to three channels with distinct roles" },
                 { max: Infinity, channels: 4, label: "$20K+: a broader multi-channel strategy" } ];
   // Monthly minimums per channel (Adtaxi rate card, Nov 2025): each programmatic product (display, which includes
-  // retargeting, plus CTV and audio) $3K; DOOH $5K; Meta, TikTok and Snapchat $3K; Google Search $1.5K; YouTube $750.
+  // retargeting, plus CTV and audio) $3K; DOOH $5K; Meta, TikTok and Snapchat $3K; Google Search $1.5K; YouTube TrueView $1.5K (corrected Dec 2026; the Nov 2025 rate card listed $750).
   // Shopping isn't on the rate card: $3K per Adtaxi (Oct 2026), sometimes per platform; one channel here, so $3K.
-  var MINIMUMS = { display: 3000, retarget: 3000, ctv: 3000, audio: 3000, dooh: 5000, social: 3000, tiktok: 3000, snapchat: 3000, search: 1500, youtube: 750, shopping: 3000 };
+  var MINIMUMS = { display: 3000, retarget: 3000, ctv: 3000, audio: 3000, dooh: 5000, social: 3000, tiktok: 3000, snapchat: 3000, search: 1500, youtube: 1500, shopping: 3000 };
   // Tier 3 ($1,000-$3,000) was removed Nov 2026: budgets under the $3,000 minimum can't be planned. Its old channel
   // list is in the git history (commit before "Remove the unused Tier 3"); rebuild it from the current rate card if it returns.
   var SERVICE_TIERS = [
