@@ -165,7 +165,6 @@
     <p class="kicker" id="lib-kicker" hidden>From the Research Library</p>
     <h1 id="lib-title">From the Research Library</h1>
     <p class="hero-lead" id="lib-lead">Market reports and presentation slides for every business category, ready to share before or after a call. Open a slide full size, download it as a PDF, or open a category report in a new tab.</p>
-    <nav class="tabs" id="tabs" aria-label="Collections"></nav>
     <nav class="chips" id="jump" aria-label="Jump to"></nav>
   </div>
 </header>
@@ -311,15 +310,13 @@
   };
   var view = new URLSearchParams(location.search).get("view");
   if (!VIEWS[view]) view = null;
-  var lib = document.getElementById("lib"), jump = document.getElementById("jump"), tabs = document.getElementById("tabs");
+  var lib = document.getElementById("lib"), jump = document.getElementById("jump");
   if (view) {
     document.getElementById("lib-title").textContent = VIEWS[view].name;
     document.getElementById("lib-kicker").hidden = false;
     document.getElementById("lib-lead").textContent = VIEWS[view].lead;
     document.title = VIEWS[view].name + " · From the Research Library";
   }
-  tabs.appendChild(el("a", { href: "library.html", "aria-current": view ? null : "page", text: "Everything" }));
-  Object.keys(VIEWS).forEach(function (k) { tabs.appendChild(el("a", { href: "library.html?view=" + k, "aria-current": view === k ? "page" : null, text: VIEWS[k].name })); });
 
   function reportList(c) {
     return el("ul", { class: "reports" }, c.reports.map(function (k) {
