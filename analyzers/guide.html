@@ -34,6 +34,14 @@
   .g-say { border-top: 5px solid var(--teal); }
   .g-avoid { border-top: 5px solid #c8553d; }
   .g-back { display: inline-block; margin-bottom: 16px; }
+  .g-media { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 4px; }
+  .g-media a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none; border: 1.5px solid rgba(255,255,255,.75); color: #fff; }
+  .g-media a:hover, .g-media a:focus-visible { background: #fff; color: var(--navy); }
+  .g-media a.g-primary { background: var(--teal); border-color: var(--teal); }
+  .g-media a.g-primary:hover, .g-media a.g-primary:focus-visible { background: #fff; border-color: #fff; color: var(--navy); }
+  .g-media a[hidden] { display: none; }
+  .g-media svg { width: 16px; height: 16px; flex: none; }
+  @media print { .g-media { display: none; } }
   @media (max-width: 760px) { .g-cols { grid-template-columns: 1fr; } .g-wrap { padding: 18px 16px 30px; } .g-table td:first-child { white-space: normal; } }
   @media print { .az-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .g-back { display: none; } .g-sec { break-inside: avoid; } }
 </style>
@@ -46,6 +54,12 @@
       <h1>Sales Guide: Adtaxi Market Analyzers</h1>
       <p>A step-by-step walkthrough of the Adtaxi Market Analyzers and planning tools, from choosing a category to handing the client a proposal, and what the numbers do and don't mean.</p>
       <nav class="az-links" aria-label="Related tools"><a href="./">Home</a></nav>
+      <div class="g-media">
+        <a class="g-primary" id="g-video" href="walkthrough/sales-walkthrough.mp4" target="_blank" rel="noopener" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Watch the video walkthrough</a>
+        <a href="walkthrough/Site-Walkthrough.pptx" download="Market Analyzers Site Walkthrough.pptx"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download the walkthrough deck (PowerPoint)</a>
+      </div>
+      <script>/* show the video button once the video file is on the site */
+      (function(){var a=document.getElementById("g-video");try{fetch(a.getAttribute("href"),{method:"HEAD",cache:"no-store"}).then(function(r){if(r.ok)a.hidden=false;}).catch(function(){});}catch(e){}})();</script>
     </div>
     <img class="az-logo" src="../shared/adtaxi-logo.svg" alt="Adtaxi">
   </div>
