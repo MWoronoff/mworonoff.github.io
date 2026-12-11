@@ -169,7 +169,7 @@
 <p class="wrap" style="margin-top:28px"><a href="/analyzers/" style="font-weight:600;text-decoration:none">‹ Back to all analyzers and tools</a></p>
 
 <footer>
-  <div class="wrap"><p><a href="/analyzers/">All analyzers and tools</a> · Slides: Nielsen Scarborough USA+ Spring 2026, AdMall and U.S. Bureau of Economic Analysis. Category reports: AdMall Local Account Intelligence. National figures unless a report names its market.</p></div>
+  <div class="wrap"><p><a href="/analyzers/">All analyzers and tools</a> · Slides: Nielsen Scarborough USA+ Spring 2026, AdMall and U.S. Bureau of Economic Analysis. Category Outlooks: Adtaxi. Business Profiles: AdMall Local Account Intelligence. National figures unless a report names its market.</p></div>
 </footer>
 
 <script src="../shared/results.js?v=20261119a"></script>
@@ -178,6 +178,20 @@
   var SL = "../shared/slides/", RP = "../reports/";
   // Report files in /reports/ (same catalog as the analyzers' category report buttons in shared/engine.js)
   var R = {
+    // Adtaxi Category Outlooks (one per category, listed first; files reports/outlook-<category>.pdf)
+    "outlook-healthcare": ["Healthcare Category Outlook", "Adtaxi · Winter 2027 · U.S. national"],
+    "outlook-legal": ["Legal Services Category Outlook", "Adtaxi · Winter 2027 · U.S. national"],
+    "outlook-higher-ed": ["Higher Education Category Outlook", "Adtaxi · Winter 2027 · U.S. national"],
+    "outlook-home-services": ["Home Services Category Outlook", "Adtaxi · Winter 2027 · U.S. national"],
+    "outlook-furniture": ["Furniture Industry Category Outlook", "Adtaxi · Winter 2027 · U.S. national"],
+    "outlook-apartments": ["Apartments Category Outlook", "Adtaxi · Winter 2027 · U.S. national"],
+    "outlook-financial": ["Financial Services Category Outlook", "Adtaxi · Winter 2027 · U.S. national"],
+    "outlook-auto": ["Auto Dealerships Category Outlook", "Adtaxi · Winter 2027 · U.S. national"],
+    "outlook-travel": ["Travel Category Outlook", "Adtaxi · Winter 2027 · U.S. national"],
+    "outlook-restaurants": ["Restaurants Category Outlook", "Adtaxi · Winter 2027 · U.S. national"],
+    "outlook-ecommerce": ["Ecommerce Category Outlook", "Adtaxi · Winter 2027 · U.S. national"],
+    "outlook-franchise": ["Franchise Development Category Outlook", "Adtaxi · Winter 2027 · U.S. national"],
+    // AdMall Business Profiles (one per business type)
     "auto-dealerships": ["Auto Dealerships (All Makes)", "Boston TV market"],
     "used-car-dealers": ["Used Car Dealers", "New York TV market"],
     "tax-preparation": ["Tax Preparation Services", "Minnesota"],
@@ -232,27 +246,28 @@
   // Same order as the hub's category tiles. slides: file prefix in shared/slides; reports: files in /reports/
   var CATS = [
     { id: "healthcare", name: "Healthcare", path: "/healthcare/", slides: "healthcare", slideName: "Healthcare",
-      reports: ["medical-clinics", "urgent-care-centers", "drugstores-pharmacies", "dentists-orthodontists", "hearing-aid-centers", "optical-optometrists",
+      reports: ["outlook-healthcare", "medical-clinics", "urgent-care-centers", "drugstores-pharmacies", "dentists-orthodontists", "hearing-aid-centers", "optical-optometrists",
                 "chiropractors", "physical-occupational-therapists", "mental-health-professionals", "medical-spas", "senior-living-care"] },
     { id: "legal", name: "Legal", path: "/legal/", slides: "legal", slideName: "Legal",
-      reports: ["attorneys-personal-injury", "attorneys-wills-probate", "attorneys-bankruptcy", "attorneys-legal-services"] },
+      reports: ["outlook-legal", "attorneys-personal-injury", "attorneys-wills-probate", "attorneys-bankruptcy", "attorneys-legal-services"] },
     { id: "higher-ed", name: "Education", path: "/higher-ed/", slides: "education", slideName: "Education",
-      reports: ["colleges-universities", "community-colleges", "technical-trade-schools"] },
+      reports: ["outlook-higher-ed", "colleges-universities", "community-colleges", "technical-trade-schools"] },
     { id: "home-services", name: "Home Services", path: "/home-services/", slides: "home-improvement", slideName: "Home Improvement",
-      reports: ["general-contractors", "hvac-dealers", "roofing-siding", "plumbing-contractors", "electrical-contractors", "painting-services", "floor-covering-stores", "door-window-dealers"] },
+      reports: ["outlook-home-services", "general-contractors", "hvac-dealers", "roofing-siding", "plumbing-contractors", "electrical-contractors", "painting-services", "floor-covering-stores", "door-window-dealers"] },
     { id: "furniture", name: "Furniture", path: "/furniture-analyzer/", slides: "furniture", slideName: "Furniture and Mattress",
-      reports: ["furniture-stores", "bedding-mattress-stores"] },
+      reports: ["outlook-furniture", "furniture-stores", "bedding-mattress-stores"] },
     { id: "apartments", name: "Apartments", path: "/apartment-analyzer/", slides: null,
-      reports: ["apartment-rental-management", "senior-living-care"] },
+      reports: ["outlook-apartments", "apartment-rental-management", "senior-living-care"] },
     { id: "financial", name: "Financial", path: "/financial/", slides: "finance", slideName: "Finance",
-      reports: ["banks-community", "banks-regional-national", "credit-unions", "mortgage-companies", "financial-advisory", "tax-preparation", "accounting-services"] },
+      reports: ["outlook-financial", "banks-community", "banks-regional-national", "credit-unions", "mortgage-companies", "financial-advisory", "tax-preparation", "accounting-services"] },
     { id: "auto", name: "Auto", path: "/auto/", slides: "auto", slideName: "Automotive",
-      reports: ["auto-dealerships", "used-car-dealers"] },
+      reports: ["outlook-auto", "auto-dealerships", "used-car-dealers"] },
     { id: "travel", name: "Travel", path: "/travel/", slides: "travel", slideName: "Travel",
-      reports: ["hotels-lodging", "resorts", "cruise-ships", "casinos", "tour-operators", "convention-visitors-bureaus"] },
+      reports: ["outlook-travel", "hotels-lodging", "resorts", "cruise-ships", "casinos", "tour-operators", "convention-visitors-bureaus"] },
     { id: "restaurants", name: "Restaurants", path: "/restaurants/", slides: null,
-      reports: ["restaurants-quick-serve", "restaurants-fast-casual", "pizza-restaurants-delivery", "restaurants-full-service", "catering-chef-meal-prep"] },
-    { id: "ecommerce", name: "Ecommerce", path: "/ecommerce/", slides: null, reports: ["ecommerce-retailers"] }
+      reports: ["outlook-restaurants", "restaurants-quick-serve", "restaurants-fast-casual", "pizza-restaurants-delivery", "restaurants-full-service", "catering-chef-meal-prep"] },
+    { id: "ecommerce", name: "Ecommerce", path: "/ecommerce/", slides: null, reports: ["outlook-ecommerce", "ecommerce-retailers"] },
+    { id: "franchise", name: "Franchise Development", path: "/franchise/", slides: null, reports: ["outlook-franchise"] }
   ];
   var PLATFORMS = [
     { id: "streaming-tv", name: "Streaming TV", line: "Who streams TV and video, and how often" },
@@ -277,12 +292,14 @@
 
   // Alphabetical, categories and the reports inside each
   CATS.sort(function (a, b) { return a.name.localeCompare(b.name); });
-  CATS.forEach(function (c) { c.reports.sort(function (a, b) { return R[a][0].localeCompare(R[b][0]); }); });
+  // The Adtaxi Category Outlook leads each category; the AdMall Business Profiles follow, alphabetical
+  function isOutlook(k) { return k.indexOf("outlook-") === 0; }
+  CATS.forEach(function (c) { c.reports.sort(function (a, b) { return (isOutlook(b) - isOutlook(a)) || R[a][0].localeCompare(R[b][0]); }); });
 
   // Three collections, opened from the hub's Research Library panels: ?view=reports | activity | digital (no view: everything)
   var VIEWS = {
     activity: { name: "Category Activity", lead: "Each category's market size and buyers, and how those buyers use media. Open a slide full size or download it as a PDF." },
-    reports:  { name: "Category Reports", lead: "AdMall Local Account Intelligence reports for each business category. Select View to preview one and download it as a PDF." },
+    reports:  { name: "Category Reports", lead: "Each category starts with its Adtaxi Category Outlook, then the AdMall Business Profiles for each business type. Select View to preview one and download it as a PDF." },
     response: { name: "Ad Response", lead: "One-sheets ranking 17 media by how many of each category's buyers acted on an ad in the past 30 days, compared with all U.S. adults. Select View to preview one and download it as a PDF." },
     digital:  { name: "Digital Slides", lead: "Reach, growth and audience by demographic for six digital platforms. Open a slide full size or download it as a PDF." },
     results:  { name: "Case Studies", lead: "Adtaxi client results by business category or platform, with the numbers each campaign delivered. Select View to read a case study and download it as a PDF." }
@@ -303,7 +320,8 @@
     return el("ul", { class: "reports" }, c.reports.map(function (k) {
       var view = el("button", { type: "button", class: "view", text: "View", "aria-label": "View the " + R[k][0] + " report" });
       view.addEventListener("click", function () { showItem({ title: R[k][0], pdf: RP + k + ".pdf", file: k }); });
-      return el("li", { class: "pair" }, [el("div", { class: "ar" }, [el("b", { text: R[k][0] }), R[k][1] ? el("span", { class: "for", text: R[k][1] }) : null]),
+      return el("li", { class: "pair" }, [el("div", { class: "ar" }, [el("b", { text: R[k][0] }),
+        el("span", { class: "for", text: isOutlook(k) ? R[k][1] : "AdMall Business Profile" + (R[k][1] ? " · " + R[k][1] : "") })]),
         el("span", { class: "acts" }, [view])]);
     }));
   }
@@ -430,7 +448,7 @@
     lib.appendChild(el("div", { class: "rgrid" }, CATS.map(function (c) {
       return el("section", { class: "cat", id: c.id, "aria-labelledby": c.id + "-t" }, [head(c), reportList(c)]);
     })));
-    lib.appendChild(el("p", { class: "note", text: "AdMall Local Account Intelligence. Select View to preview a report and download it." }));
+    lib.appendChild(el("p", { class: "note", text: "Category Outlooks: Adtaxi, Winter 2027. Business Profiles: AdMall Local Account Intelligence. Select View to preview a report and download it." }));
   } else if (view === "activity") {
     CATS.forEach(function (c) {
       lib.appendChild(el("section", { class: "cat", id: c.id, "aria-labelledby": c.id + "-t" }, [head(c), activity(c)]));
@@ -443,7 +461,7 @@
         el("details", { class: "rep" }, [
           el("summary", null, [el("span", { text: "View " + c.reports.length + " report" + (c.reports.length === 1 ? "" : "s") })]),
           reportList(c),
-          el("p", { class: "note", text: "AdMall Local Account Intelligence. Select View to preview and download." })])]);
+          el("p", { class: "note", text: "Category Outlook: Adtaxi. Business Profiles: AdMall Local Account Intelligence. Select View to preview and download." })])]);
       lib.appendChild(el("section", { class: "cat", id: c.id, "aria-labelledby": c.id + "-t" }, [head(c), el("div", { class: "cat-grid" }, [left, right])]));
     });
   }

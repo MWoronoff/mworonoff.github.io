@@ -99,7 +99,7 @@
     return wrap;
   }
 
-  // Category reports: AdMall Local Account Intelligence PDFs in /reports/ (kept out of search engines by robots.txt).
+  // AdMall Business Profiles: AdMall Local Account Intelligence PDFs in /reports/ (kept out of search engines by robots.txt).
   // Keyed by analyzer folder, then category id. Some categories have two reports.
   var REPORT_INFO = {
     "auto-dealerships": ["Auto Dealerships (All Makes)", "Boston TV market"],
@@ -202,8 +202,8 @@
     function close() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
     function open(r) { window.open(r.file, "_blank", "noopener"); }
     menu = el("div", { class: "az-export-menu", role: "menu", hidden: true });
-    btn = el("button", { type: "button", class: "az-btn", "aria-haspopup": "menu", "aria-expanded": "false", text: "Category report",
-      title: "AdMall category report for the selected category (opens in a new tab)",
+    btn = el("button", { type: "button", class: "az-btn", "aria-haspopup": "menu", "aria-expanded": "false", text: "Business profile",
+      title: "AdMall Business Profile for the selected category (opens in a new tab)",
       onclick: function (e) {
         e.stopPropagation();
         var list = categoryReports(getSub());
@@ -213,7 +213,7 @@
         menu.innerHTML = "";
         list.forEach(function (r) {
           menu.appendChild(el("button", { type: "button", role: "menuitem", onclick: function () { close(); open(r); } },
-            [el("b", { text: r.title }), el("small", { text: "AdMall category report · " + r.market })]));
+            [el("b", { text: r.title }), el("small", { text: "AdMall Business Profile · " + r.market })]));
         });
         menu.hidden = false; btn.setAttribute("aria-expanded", "true"); menu.querySelector("button").focus();
       } });
@@ -222,7 +222,7 @@
     wrap.sync = function () {
       var list = categoryReports(getSub()), fixed = REPORT_LABELS[analyzerFolder()], label = (fixed && fixed[getSub()]) || getLabel();
       wrap.hidden = !list.length;
-      btn.textContent = (label ? titleCase(label) + " report" : "Category report") + (list.length > 1 ? " \u25be" : "");
+      btn.textContent = (label ? titleCase(label) + " profile" : "Business profile") + (list.length > 1 ? " \u25be" : "");
       if (!menu.hidden) close();
     };
     wrap.sync();
