@@ -1661,7 +1661,7 @@
     if (lab) lab.appendChild(tag); else if (next.tagName === "TEXTAREA" && next.parentNode) next.parentNode.insertBefore(tag, next);   // a button gets the ring only
   };
   /* ---------- Hand-off from the TV + Video tool ----------
-     The Digital Video amount the client chose there is held on its line (CTV, or YouTube for pre-roll and dynamic video),
+     The Digital Video amount the client chose there is held on its line (CTV, or YouTube for pre-roll),
      the strategy starts at Brand awareness and the monthly budget starts at the smallest total at which that strategy
      would put at least that much on the line. The rep can change the budget or strategy; the held line keeps its amount. */
   var HAND_JOB = { youtube: "Online video before and during web, app and streaming content, targeted by audience and location." };

@@ -256,7 +256,7 @@
       </div></details>
       
       <div class="tv-group">Digital Video</div>
-      <label class="az-field"><span>Digital Video product</span><select id="dprod"><option value="50">CTV / Advanced TV ($50 CPM)</option><option value="45">Dynamic Video ($45 CPM)</option><option value="24">Pre-roll ($24 CPM)</option></select><span class="tv-hint">Adtaxi rate card (Nov 2025). Picking a product fills in its CPM.</span></label>
+      <label class="az-field"><span>Digital Video product</span><select id="dprod"><option value="50">CTV / Advanced TV ($50 CPM)</option><option value="24">Pre-roll ($24 CPM)</option></select><span class="tv-hint">Adtaxi rate card (Nov 2025). Picking a product fills in its CPM.</span></label>
       <label class="az-field"><span>Digital Video CPM ($)<span class="tv-src" data-src="dcpm"></span></span><input id="dcpm" type="number" min="0" step="0.5" inputmode="decimal" value="50"><span class="tv-hint">Starts at the selected product's rate card CPM; edit to match the buy.</span></label>
       <label class="az-field"><span>Digital on-target (%)<span class="tv-src" data-src="dot"></span></span><input id="dot" type="number" min="1" max="100" step="1" inputmode="decimal" value="100"><span class="tv-hint">Share of Digital Video impressions that reach the target audience. Starts at 100%; lower it when a campaign's verified rate is known. <button type="button" class="tv-reset" id="dotReset" hidden>Reset to 100%</button></span></label>
       <label class="az-field"><span>Frequency cap, per month</span><input id="dfreq" type="number" min="1" step="0.1" inputmode="decimal"></label>
@@ -307,7 +307,7 @@
     <p><b>Smaller Broadcast schedules.</b> The frequency entered describes the full schedule. When part of the budget moves to Digital Video, the remaining schedule's reach is shown as a range: the low end holds frequency steady (reach falls with GRPs); the high end holds reach steady (frequency falls with GRPs). The actual result for a trimmed schedule falls between the two.</p>
     <p><b>Streaming in the market.</b> Scarborough USA+ 2026 Release 1 DMA profiles: the share of adults 18+, and of adults 55+, in the market who streamed video in the past 7 and past 30 days and who have any connected-TV device, with the U.S. figure for comparison.</p>
     <p><b>Digital Video.</b> Impressions = spend ÷ CPM × 1,000. Digital Video is targeted by gender, age and household income. Target impressions = impressions × the digital on-target rate, which starts at 100% and can be lowered to a campaign's verified rate; the rest are off-target impressions. Target reach = target impressions ÷ frequency cap, limited to the target population.</p>
-    <p><b>Into the media mix.</b> The share entered is applied to the monthly campaign budget. CTV / Advanced TV goes to the analyzer's CTV line; Dynamic Video and Pre-roll go to its online video (YouTube) line. That amount is held in the Recommended allocation at the Digital Video CPM entered here (rate card, management included, so no fee is added to it), which starts at Brand awareness with the smallest monthly budget at which that strategy would put at least that much on the line; the rep can change the budget and strategy.</p>
+    <p><b>Into the media mix.</b> The share entered is applied to the monthly campaign budget. CTV / Advanced TV goes to the analyzer's CTV line; Pre-roll goes to its online video (YouTube) line. That amount is held in the Recommended allocation at the Digital Video CPM entered here (rate card, management included, so no fee is added to it), which starts at Brand awareness with the smallest monthly budget at which that strategy would put at least that much on the line; the rep can change the budget and strategy.</p>
     <p><b>Combined campaign.</b> Spend, target and off-target impressions, target efficiency and effective target CPM are added across Broadcast and Digital Video. Combined reach and frequency are not shown because the overlap between the Broadcast and Digital Video audiences is not measured.</p>
     <p class="az-disclaimer">Estimates for planning. Scores and figures are modeled from public government and licensed third-party data.</p>
     <p class="az-version">Adtaxi Market Analyzers · Fall 2026</p>
@@ -626,8 +626,8 @@
   var CATS = [["healthcare", "Healthcare"], ["legal", "Legal"], ["higher-ed", "Education"], ["home-services", "Home Services"], ["apartment-analyzer", "Apartments"],
               ["furniture-analyzer", "Furniture"], ["financial", "Financial Services"], ["auto", "Automotive"], ["travel", "Travel"], ["franchise", "Franchise Development"]];
   // Digital Video product -> allocation line and its monthly minimum (Adtaxi rate card, Nov 2025; corrected Dec 2026:
-  // Pre-roll $3,000, dynamic video creative $6,000 — the old card listed $750 for both)
-  var LINES = [{ product: "CTV / Advanced TV", id: "ctv", line: "CTV", min: 3000 }, { product: "Dynamic Video", id: "youtube", line: "online video", min: 6000 },
+  // Pre-roll $3,000. Dynamic video was dropped Dec 11, 2026: it is a creative option on a video product, not a product of its own)
+  var LINES = [{ product: "CTV / Advanced TV", id: "ctv", line: "CTV", min: 3000 },
                { product: "Pre-roll", id: "youtube", line: "online video", min: 3000 }];
   CATS.forEach(function (c) { $("handCat").add(new Option(c[1], c[0])); });
   var handUrl = null;
