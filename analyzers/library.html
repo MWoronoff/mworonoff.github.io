@@ -73,6 +73,11 @@
   .viewer [hidden] { display: none !important; }
   .viewer img { display: block; width: 100%; height: auto; max-height: calc(100vh - 110px); object-fit: contain; background: var(--paper); }
   .reports .for { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+  /* Adtaxi Category Outlook: highlighted at the top of each category's list */
+  .reports li.pair.outlook { background: var(--navy); border-radius: 10px; padding: 2px 14px; margin: 6px 0 8px; border-bottom: 0; }
+  .reports li.pair.outlook b { color: #fff; }
+  .reports li.pair.outlook .for { color: var(--mint); }
+  .reports li.pair.outlook button.view { color: var(--mint); }
   .cat.hit { border-color: var(--teal-2); box-shadow: 0 0 0 2px rgba(19, 161, 150, .25); }
   .pf-item { scroll-margin-top: 16px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -320,7 +325,7 @@
     return el("ul", { class: "reports" }, c.reports.map(function (k) {
       var view = el("button", { type: "button", class: "view", text: "View", "aria-label": "View the " + R[k][0] + " report" });
       view.addEventListener("click", function () { showItem({ title: R[k][0], pdf: RP + k + ".pdf", file: k }); });
-      return el("li", { class: "pair" }, [el("div", { class: "ar" }, [el("b", { text: R[k][0] }),
+      return el("li", { class: isOutlook(k) ? "pair outlook" : "pair" }, [el("div", { class: "ar" }, [el("b", { text: R[k][0] }),
         el("span", { class: "for", text: isOutlook(k) ? R[k][1] : "AdMall Business Profile" + (R[k][1] ? " · " + R[k][1] : "") })]),
         el("span", { class: "acts" }, [view])]);
     }));
