@@ -161,7 +161,6 @@
     </nav>
   </div>
   <div class="wrap hero-body">
-    <a class="home" href="/analyzers/">‹ Back to all analyzers and tools</a>
     <p class="kicker" id="lib-kicker" hidden>From the Research Library</p>
     <h1 id="lib-title">From the Research Library</h1>
     <p class="hero-lead" id="lib-lead">Market reports and presentation slides for every business category, ready to share before or after a call. Open a slide full size, download it as a PDF, or open a category report in a new tab.</p>
@@ -170,10 +169,9 @@
 </header>
 
 <main class="wrap" id="lib"></main>
-<p class="wrap" style="margin-top:28px"><a href="/analyzers/" style="font-weight:600;text-decoration:none">‹ Back to all analyzers and tools</a></p>
 
 <footer>
-  <div class="wrap"><p><a href="/analyzers/">All analyzers and tools</a> · Slides: Nielsen Scarborough USA+ Spring 2026, AdMall and U.S. Bureau of Economic Analysis. Category Outlooks: Adtaxi. Business Profiles: AdMall Local Account Intelligence. National figures unless a report names its market.</p></div>
+  <div class="wrap"><p>Slides: Nielsen Scarborough USA+ Spring 2026, AdMall and U.S. Bureau of Economic Analysis. Category Outlooks: Adtaxi. Business Profiles: AdMall Local Account Intelligence. National figures unless a report names its market.</p></div>
 </footer>
 
 <script src="../shared/results.js?v=20261119a"></script>
@@ -487,6 +485,8 @@
       })),
       el("p", { class: "note", text: "Source: Nielsen Scarborough USA+ Spring 2026; ad spend from eMarketer. National figures." })]));
   }
+  // Single-collection views (?view=...) skip the row of category links under the title
+  if (view) jump.style.display = "none";
   // Built after load, so jump to the #category the hub linked to
   if (location.hash) { var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) { t.classList.add("hit"); t.scrollIntoView(); } }
 })();
