@@ -156,9 +156,11 @@ def main():
                         cur[j] += v
 
     replica = build_replica(zx)
+    webaud = build_web_audience(zx)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     meta = {"built": datetime.date.today().isoformat(), "source": "NMS circulation by ZIP", "papers": len(out_papers)}
-    json.dump({"meta": meta, "papers": out_papers, **tables, **({"replica": replica} if replica else {})}, open(OUT, "w"), separators=(",", ":"))
+    json.dump({"meta": meta, "papers": out_papers, **tables, **({"replica": replica} if replica else {}), **({"web": webaud} if webaud else {})},
+              open(OUT, "w"), separators=(",", ":"))
     print("papers", len(out_papers), "zips", len(tables["zip"]), "size", os.path.getsize(OUT))
     for name, c in unmatched.most_common(10):
         print("  copies in ZIPs with no market match:", name, c)
@@ -193,6 +195,32 @@ def build_replica(zx):
             if zx[k][i]:
                 out[lv][zx[k][i]] = out[lv].get(zx[k][i], 0) + n
     print("replica: clusters", len(clusters), "subscribers", sum(z.values()), "zips", len(z), "dropped (foreign/bad ZIP or no market)", dropped)
+    return out
+
+
+def build_web_audience(zx):
+    """Web: estimated reader households by ZIP for all our news sites combined (MNG and Tribune), from
+    data-build/sources/newspapers/web_audience/web_reader_households_by_zip.csv (zip, reader_households) and meta.json.
+    Built from GA4 users by city: bots removed, spread to ZIPs, scaled to each site's monthly total, turned into people
+    with each site's GA-to-comScore factor and into households at 2.07 adults per household. Readers of two sites count twice."""
+    d = os.path.join(SRC, "web_audience")
+    f = os.path.join(d, "web_reader_households_by_zip.csv")
+    if not os.path.exists(f):
+        return None
+    meta = json.load(open(os.path.join(d, "meta.json")))
+    z, dropped = collections.Counter(), 0
+    for row in csv.DictReader(open(f, newline="", encoding="utf-8-sig")):
+        k, n = row["zip"].strip().zfill(5), int(float(row["reader_households"] or 0))
+        if k in zx:
+            z[k] += n
+        else:
+            dropped += n
+    out = {"asOf": meta.get("asOf"), "label": meta.get("label"), "sites": meta.get("sites"), "zip": dict(z), "county": {}, "metro": {}, "dma": {}}
+    for k, n in z.items():
+        for lv, i in (("county", 0), ("metro", 1), ("dma", 2)):
+            if zx[k][i]:
+                out[lv][zx[k][i]] = out[lv].get(zx[k][i], 0) + n
+    print("web: sites", meta.get("sites"), "reader households", sum(z.values()), "zips", len(z), "dropped (no market)", dropped)
     return out
 
 

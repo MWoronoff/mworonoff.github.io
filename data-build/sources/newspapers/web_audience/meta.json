@@ -1,0 +1,10 @@
+{
+ "asOf": "2026-11",
+ "label": "November 2026",
+ "sites": 141,
+ "groups": [
+  "MNG",
+  "Tribune"
+ ],
+ "method": "GA4 total users by city (U.S.), bots and data-center cities removed, spread to ZIPs by households, scaled to each site's own monthly total, divided by each site's GA-users-per-person factor (GA vs comScore, capped at 2.5) and by 2.07 adults per household. Carrier-hub spikes smoothed. Each site is counted only in the DMAs that hold at least 5% of its U.S. reader households (its own markets); scattered out-of-market readers are left out."
+}

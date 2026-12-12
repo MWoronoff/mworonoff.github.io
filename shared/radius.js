@@ -1402,13 +1402,13 @@
   function newsKind(p) { return p.days.filter(function (d) { return d !== "Web"; }).length > 1 ? "daily" : "weekly"; }
   // Newspaper map (Digital & Print view): Map: Audience | Newspaper. Same fixed steps and amber shades as the analyzer maps.
   var NEWS_BREAKS = [0.02, 0.05, 0.10, 0.20], NEWS_RAMP = ["#fbecc9", "#f6cf86", "#eaa944", "#c97f17", "#8f540a"], NEWS_NONE = "#e6eaee", NEWS_MIN_HH = 100;
-  // Channels: Print (NMS copies), Replica (e-edition subscribers) and Gross (print + replica, web when it arrives). Web is shown but not selectable yet.
+  // Channels: Print (NMS copies), Replica (e-edition subscribers), Web (estimated reader households on our news sites) and Gross (all three added up)
   var NEWS_CHANNELS = [["print", "Print", "Print circulation (NMS), each paper's Sunday or main print day"], ["replica", "Replica", "E-edition subscribers (paid digital-only subscriptions, which include the e-edition)"],
-    ["web", "Web", null], ["gross", "Gross", "Print copies + Replica subscribers. Gross includes duplication."]];
-  var NEWS_CH = { print: ["Print", "copies"], replica: ["Replica", "subscribers"], gross: ["Gross", "copies + subscribers"] };
-  function newsChannelSeg(cur, hasRep, onPick) {
+    ["web", "Web", "Estimated households reading our news websites in a month (Google Analytics; each site counted in its own markets)"], ["gross", "Gross", "Print copies + Replica subscribers + Web reader households. Gross includes duplication."]];
+  var NEWS_CH = { print: ["Print", "copies"], replica: ["Replica", "subscribers"], web: ["Web", "reader households"], gross: ["Gross", "copies + subscribers + web households"] };
+  function newsChannelSeg(cur, has, onPick) {
     return el("div", { class: "az-seg az-news-ch", role: "group", "aria-label": "Newspaper channel" }, NEWS_CHANNELS.map(function (o) {
-      var ok = !!o[2] && (o[0] === "print" || hasRep);
+      var ok = !!o[2] && (o[0] === "print" || (o[0] === "gross" ? has.replica || has.web : has[o[0]]));
       return el("button", { type: "button", "aria-pressed": String(o[0] === cur), disabled: ok ? null : "disabled", title: ok ? o[2] : null,
         class: ok ? null : "az-soon", text: o[1], onclick: ok ? function () { if (o[0] !== cur) onPick(o[0]); } : null });
     }));
@@ -1444,24 +1444,25 @@
   }
   // Copies (each paper's main print day, chosen type) and households for a set of the area's ZIPs; whole counties skip the small-ZIP rule
   // Channel: Print, Replica (e-edition subscribers, dailies only) or Gross (both added up)
-  Radius.prototype.newsCh = function () { var ch = this.state.newsCh || "gross"; return this.news && this.news.replica ? ch : "print"; };
+  Radius.prototype.newsCh = function () { var N = this.news, ch = this.state.newsCh || "gross"; if (!N || !(N.replica || N.web)) return "print"; return (ch === "replica" && !N.replica) || (ch === "web" && !N.web) ? "gross" : ch; };
   Radius.prototype.newsPen = function (rows, noFew) {
-    var N = this.news, c = this.c, typ = this.state.newsType || "both", ch = this.newsCh(), n = 0, rp = 0, hh = 0, R = N && N.replica;
+    var N = this.news, c = this.c, typ = this.state.newsType || "both", ch = this.newsCh(), n = 0, rp = 0, wb = 0, hh = 0, R = N && N.replica, W = N && N.web;
     if (!N) return null;
     rows.forEach(function (r) {
       hh += (c.households && c.households[r.i]) || 0;
       if (R && typ !== "weekly") rp += R.zip[r.zip] || 0;
+      if (W && typ !== "weekly") wb += W.zip[r.zip] || 0;
       var t = N.zip[r.zip]; if (!t) return;
       Object.keys(t).forEach(function (i) { var p = N.papers[+i]; if (!p || !(typ === "both" || newsKind(p) === typ)) return; var L = newsLines(p, t[i], 0); n += (L[0] && L[0].n) || 0; });
     });
-    n = ch === "replica" ? rp : ch === "gross" ? n + rp : n;
+    n = ch === "replica" ? rp : ch === "web" ? wb : ch === "gross" ? n + rp + wb : n;
     return { n: n, hh: hh, pct: hh > 0 ? n / hh : 0, few: !noFew && hh < NEWS_MIN_HH, ch: ch };
   };
   Radius.prototype.newsMapOn = function () { return !!(this.cfg.newspapers && this.news && this.state.mapMode === "news" && this.newsHas); };
   Radius.prototype.renderMapMode = function () {
     var self = this, s = this.state, bar = this.mapModeBar;
     if (!bar) return;
-    this.newsHas = !!(this.cfg.newspapers && this.news && this.rows && this.rows.some(function (r) { return self.news.zip[r.zip] || (self.news.replica && self.news.replica.zip[r.zip]); }));
+    this.newsHas = !!(this.cfg.newspapers && this.news && this.rows && this.rows.some(function (r) { return self.news.zip[r.zip] || (self.news.replica && self.news.replica.zip[r.zip]) || (self.news.web && self.news.web.zip[r.zip]); }));
     bar.innerHTML = ""; bar.hidden = !this.newsHas;
     if (!this.newsHas) { s.mapMode = "score"; return; }
     var on = s.mapMode === "news";
@@ -1473,7 +1474,7 @@
         if (o[0] === "news") { try { sessionStorage.setItem("az-newsmap-seen", "1"); } catch (e) {} }
         if ((on ? "news" : "score") !== o[0]) { s.mapMode = o[0]; self.renderMap(); } } });
     })));
-    if (on) { bar.appendChild(newsChannelSeg(this.newsCh(), !!this.news.replica, function (v) { s.newsCh = v; self.renderMap(); })); bar.appendChild(newsTypeDrop(s.newsType || "both", function (v) { s.newsType = v; self.renderNewsSummary(self.visible()); self.renderMap(); })); }
+    if (on) { bar.appendChild(newsChannelSeg(this.newsCh(), { replica: !!this.news.replica, web: !!this.news.web }, function (v) { s.newsCh = v; self.renderMap(); })); bar.appendChild(newsTypeDrop(s.newsType || "both", function (v) { s.newsType = v; self.renderNewsSummary(self.visible()); self.renderMap(); })); }
   };
   // Newspaper coverage for the whole trade area (Digital & Print view): Gross HH Penetration across the papers, with Both / Dailies / Weeklies.
   // No per-county or per-ZIP newspaper columns.
@@ -1481,25 +1482,27 @@
     var self = this, s = this.state, bar = this.newsBar, T0 = this.newsTotals(rows), typ = s.newsType || "both";
     if (!bar) return;
     bar.innerHTML = ""; s.newsZip = null;
-    var R = this.news && this.news.replica, rp = 0;
+    var R = this.news && this.news.replica, rp = 0, W = this.news && this.news.web, wb = 0;
     if (R && typ !== "weekly") rows.forEach(function (r) { rp += R.zip[r.zip] || 0; });
-    if (!T0 || (!T0.list.length && !rp)) { bar.hidden = true; return; }
+    if (W && typ !== "weekly") rows.forEach(function (r) { wb += W.zip[r.zip] || 0; });
+    if (!T0 || (!T0.list.length && !rp && !wb)) { bar.hidden = true; return; }
     bar.hidden = false;
     bar.appendChild(el("h3", { class: "rz-newshead" }, [el("span", { "aria-hidden": "true", text: "\ud83d\udcf0 " }), "Newspapers in this trade area"]));
     bar.appendChild(newsTypeDrop(typ, function (v) { s.newsType = v; self.renderNewsSummary(self.visible()); if (self.newsMapOn()) self.renderMap(); }));
     var T = { hh: T0.hh, list: T0.list.filter(function (x) { return typ === "both" || newsKind(x.p) === typ; }) };
-    if (!T.list.length && !rp) { bar.appendChild(el("span", { class: "az-news-hint", text: "No " + (typ === "daily" ? "daily" : "weekly") + " papers report copies in this area." })); return; }
+    if (!T.list.length && !rp && !wb) { bar.appendChild(el("span", { class: "az-news-hint", text: "No " + (typ === "daily" ? "daily" : "weekly") + " papers report copies in this area." })); return; }
     var gn = 0; T.list.forEach(function (x) { var L = newsLines(x.p, x.vals, 0); gn += (L[0] && L[0].n) || 0; });
     var P = function (n) { return NF1.format((T.hh > 0 ? n / T.hh : 0) * 100) + "%"; }, soon = function (lab) { return el("tr", { class: "rz-ch-soon" }, [el("th", { scope: "row", text: lab }), el("td", { class: "num", text: "\u2013" }), el("td")]); };
     bar.appendChild(el("table", { class: "rz-ch" }, [el("tbody", null, [
       el("tr", null, [el("th", { scope: "row", text: "Print" }), el("td", { class: "num" }, [el("b", { text: P(gn) })]), el("td", { text: NF0.format(gn) + " copies · " + NF0.format(T.list.length) + (T.list.length === 1 ? " paper" : " papers") })]),
       R ? el("tr", null, [el("th", { scope: "row", text: "Replica" }), el("td", { class: "num" }, [el("b", { text: typ === "weekly" ? "\u2013" : P(rp) })]), el("td", { text: typ === "weekly" ? "E-editions are for the dailies." : NF0.format(rp) + " e-edition subscribers" })]) : soon("Replica"),
-      soon("Web"),
-      el("tr", { class: "rz-ch-gross" }, [el("th", { scope: "row", text: "Gross HH Penetration" }), el("td", { class: "num" }, [el("b", { text: P(gn + rp) })]), el("td", { text: NF0.format(gn + rp) + " copies + subscribers. Gross includes duplication." })])
+      W ? el("tr", null, [el("th", { scope: "row", text: "Web" }), el("td", { class: "num" }, [el("b", { text: typ === "weekly" ? "\u2013" : P(wb) })]), el("td", { text: typ === "weekly" ? "Web is counted with the dailies." : NF0.format(wb) + " est. reader households on our news sites" })]) : soon("Web"),
+      el("tr", { class: "rz-ch-gross" }, [el("th", { scope: "row", text: "Gross HH Penetration" }), el("td", { class: "num" }, [el("b", { text: P(gn + rp + wb) })]), el("td", { text: NF0.format(gn + rp + wb) + (wb ? " copies + subscribers + web households" : " copies + subscribers") + ". Gross includes duplication." })])
     ])]));
     var dates = {}; T.list.forEach(function (x) { dates[x.p.asOf] = 1; });
     bar.appendChild(el("span", { class: "az-news-hint", text: "Print: NMS circulation, " + Object.keys(dates).sort().map(newsDate).join(" and ") + "." +
-      (R ? " Replica: paid digital-only subscribers (they include the e-edition), week ending " + newsDate(R.asOf) + "." : "") + " % of the area's " + NF0.format(T.hh) + " households." }));
+      (R ? " Replica: paid digital-only subscribers (they include the e-edition), week ending " + newsDate(R.asOf) + "." : "") +
+      (W ? " Web: Google Analytics, " + W.label + ", converted to estimated reader households; each site is counted in its own markets." : "") + " % of the area's " + NF0.format(T.hh) + " households." }));
     return;
     var ids = T.list.map(function (x) { return x.i; });
     if (s.newsZip != null && ids.indexOf(s.newsZip) < 0) s.newsZip = null;
