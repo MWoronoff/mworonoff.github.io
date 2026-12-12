@@ -1446,12 +1446,12 @@
   // Channel: Print, Replica (e-edition subscribers, dailies only) or Gross (both added up)
   Radius.prototype.newsCh = function () { var N = this.news, ch = this.state.newsCh || "gross"; if (!N || !(N.replica || N.web)) return "print"; return (ch === "replica" && !N.replica) || (ch === "web" && !N.web) ? "gross" : ch; };
   Radius.prototype.newsPen = function (rows, noFew) {
-    var N = this.news, c = this.c, typ = this.state.newsType || "both", ch = this.newsCh(), n = 0, rp = 0, wb = 0, hh = 0, R = N && N.replica, W = N && N.web;
+    var self = this, N = this.news, c = this.c, typ = this.state.newsType || "both", ch = this.newsCh(), n = 0, rp = 0, wb = 0, hh = 0, R = N && N.replica, W = N && N.web;
     if (!N) return null;
     rows.forEach(function (r) {
       hh += (c.households && c.households[r.i]) || 0;
       if (R && typ !== "weekly") rp += R.zip[r.zip] || 0;
-      if (W && typ !== "weekly") wb += W.zip[r.zip] || 0;
+      if (W && typ !== "weekly") wb += ((self.state.webNet && W.net ? W.net : W).zip[r.zip]) || 0;
       var t = N.zip[r.zip]; if (!t) return;
       Object.keys(t).forEach(function (i) { var p = N.papers[+i]; if (!p || !(typ === "both" || newsKind(p) === typ)) return; var L = newsLines(p, t[i], 0); n += (L[0] && L[0].n) || 0; });
     });
@@ -1490,17 +1490,25 @@
     bar.hidden = false;
     bar.appendChild(el("h3", { class: "rz-newshead" }, [el("span", { "aria-hidden": "true", text: "\ud83d\udcf0 " }), "Newspapers in this trade area"]));
     bar.appendChild(newsTypeDrop(typ, function (v) { s.newsType = v; self.renderNewsSummary(self.visible()); if (self.newsMapOn()) self.renderMap(); }));
+    // Web: In-market (each site in its own markets; the default every visit) or Network (all our sites wherever their readers live). It decides which Web figure feeds Gross and the map.
+    var net = !!(s.webNet && W && W.net);
+    if (W && W.net) bar.appendChild(el("div", { class: "az-news-drop rz-webnet" }, [el("span", { text: "Web" }),
+      el("div", { class: "az-seg", role: "group", "aria-label": "Web audience" }, [["local", "In-market", "Each news site counted only in its own markets (the DMAs that hold at least 5% of its readers)"], ["net", "Network", "Every one of our news sites counted wherever its readers live, including out-of-market readers"]].map(function (o) {
+        return el("button", { type: "button", title: o[2], "aria-pressed": String((net ? "net" : "local") === o[0]), text: o[1], onclick: function () {
+          if ((net ? "net" : "local") === o[0]) return; s.webNet = o[0] === "net"; self.renderNewsSummary(self.visible()); if (self.newsMapOn()) self.renderMap(); } });
+      }))]));
     var T = { hh: T0.hh, list: T0.list.filter(function (x) { return typ === "both" || newsKind(x.p) === typ; }) };
     if (!T.list.length && !rp && !wb) { bar.appendChild(el("span", { class: "az-news-hint", text: "No " + (typ === "daily" ? "daily" : "weekly") + " papers report copies in this area." })); return; }
     var gn = 0; T.list.forEach(function (x) { var L = newsLines(x.p, x.vals, 0); gn += (L[0] && L[0].n) || 0; });
+    var wl = wb, wo = wn; if (net) { wb = wn; wo = wl; }
     var P = function (n) { return NF1.format((T.hh > 0 ? n / T.hh : 0) * 100) + "%"; }, soon = function (lab) { return el("tr", { class: "rz-ch-soon" }, [el("th", { scope: "row", text: lab }), el("td", { class: "num", text: "\u2013" }), el("td")]); };
     bar.appendChild(el("table", { class: "rz-ch" }, [el("tbody", null, [
       el("tr", null, [el("th", { scope: "row", text: "Print" }), el("td", { class: "num" }, [el("b", { text: P(gn) })]), el("td", { text: NF0.format(gn) + " copies · " + NF0.format(T.list.length) + (T.list.length === 1 ? " paper" : " papers") })]),
       R ? el("tr", null, [el("th", { scope: "row", text: "Replica" }), el("td", { class: "num" }, [el("b", { text: typ === "weekly" ? "\u2013" : P(rp) })]), el("td", { text: typ === "weekly" ? "E-editions are for the dailies." : NF0.format(rp) + " e-edition subscribers" })]) : soon("Replica"),
-      W ? el("tr", null, [el("th", { scope: "row", text: "Web" }), el("td", { class: "num" }, [el("b", { text: typ === "weekly" ? "\u2013" : P(wb) })]), el("td", { text: typ === "weekly" ? "Web is counted with the dailies." : NF0.format(wb) + " est. reader households on our news sites" })]) : soon("Web"),
-      el("tr", { class: "rz-ch-gross" }, [el("th", { scope: "row", text: "Gross HH Penetration" }), el("td", { class: "num" }, [el("b", { text: P(gn + rp + wb) })]), el("td", { text: NF0.format(gn + rp + wb) + (wb ? " copies + subscribers + web households" : " copies + subscribers") + ". Gross includes duplication." })]),
-      W && W.net && typ !== "weekly" ? el("tr", { class: "rz-ch-net", title: "Every one of our news sites counted wherever its readers live, including out-of-market readers (for example, Denver Post readers in Orlando). Not added into Gross." },
-        [el("th", { scope: "row", text: "Web network reach" }), el("td", { class: "num", text: P(wn) }), el("td", { text: NF0.format(wn) + " est. households reading any of our news sites \u00b7 not in Gross" })]) : null
+      W ? el("tr", null, [el("th", { scope: "row", text: net ? "Web (network)" : "Web" }), el("td", { class: "num" }, [el("b", { text: typ === "weekly" ? "\u2013" : P(wb) })]), el("td", { text: typ === "weekly" ? "Web is counted with the dailies." : NF0.format(wb) + (net ? " est. households reading any of our news sites" : " est. reader households on our news sites in their own markets") })]) : soon("Web"),
+      el("tr", { class: "rz-ch-gross" }, [el("th", { scope: "row", text: net ? "Gross HH Penetration (network)" : "Gross HH Penetration" }), el("td", { class: "num" }, [el("b", { text: P(gn + rp + wb) })]), el("td", { text: NF0.format(gn + rp + wb) + (wb ? " copies + subscribers + web households" : " copies + subscribers") + ". Gross includes duplication." })]),
+      W && W.net && typ !== "weekly" ? el("tr", { class: "rz-ch-net", title: net ? "Each news site counted only in its own markets. Shown for reference; not in Gross." : "Every one of our news sites counted wherever its readers live, including out-of-market readers (for example, Denver Post readers in Orlando). Shown for reference; not in Gross." },
+        [el("th", { scope: "row", text: net ? "Web in-market" : "Web network reach" }), el("td", { class: "num", text: P(wo) }), el("td", { text: NF0.format(wo) + (net ? " est. reader households, each site in its own markets" : " est. households reading any of our news sites") + " \u00b7 not in Gross" })]) : null
     ])]));
     var dates = {}; T.list.forEach(function (x) { dates[x.p.asOf] = 1; });
     bar.appendChild(el("span", { class: "az-news-hint", text: "Print: NMS circulation, " + Object.keys(dates).sort().map(newsDate).join(" and ") + "." +

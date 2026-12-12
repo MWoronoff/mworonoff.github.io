@@ -1487,6 +1487,7 @@
   // Web: estimated reader households on our news websites, all sites combined (dailies' sites; none for the weeklies view)
   Analyzer.prototype.newsWeb = function (level, id) {
     var W = this.news && this.news.web;
+    if (W && this.state.webNet && W.net) W = W.net;   // Network: every site wherever its readers live
     return W && NEWS_LEVELS[level] && W[level] && (this.state.newsType || "both") !== "weekly" ? W[level][id] || 0 : 0;
   };
   Analyzer.prototype.newsGross = function (level, row, ch) {
@@ -1596,7 +1597,14 @@
           if (o[0] === "news") { try { sessionStorage.setItem("az-newsmap-seen", "1"); } catch (e) {} }
           if ((on ? "news" : "score") !== o[0]) { s.mapMode = o[0]; self.renderMap(); } } });
       }))]);
-    if (on) { wrap.appendChild(newsChannelSeg(this.newsCh(), { replica: !!this.news.replica, web: !!this.news.web }, function (v) { s.newsCh = v; self.renderMap(); })); wrap.appendChild(newsTypeDrop(s.newsType || "both", function (v) { s.newsType = v; self.renderMap(); })); }
+    if (on) { wrap.appendChild(newsChannelSeg(this.newsCh(), { replica: !!this.news.replica, web: !!this.news.web }, function (v) { s.newsCh = v; self.renderMap(); })); wrap.appendChild(newsTypeDrop(s.newsType || "both", function (v) { s.newsType = v; self.renderMap(); }));
+      // Web: In-market (default every visit) or Network, for the Web and Gross maps
+      var ch = this.newsCh(), W = this.news.web;
+      if (W && W.net && (ch === "web" || ch === "gross")) wrap.appendChild(el("div", { class: "az-news-drop rz-webnet" }, [el("span", { text: "Web" }),
+        el("div", { class: "az-seg", role: "group", "aria-label": "Web audience" }, [["local", "In-market", "Each news site counted only in its own markets (the DMAs that hold at least 5% of its readers)"], ["net", "Network", "Every one of our news sites counted wherever its readers live, including out-of-market readers"]].map(function (o) {
+          var cur = s.webNet ? "net" : "local";
+          return el("button", { type: "button", title: o[2], "aria-pressed": String(cur === o[0]), text: o[1], onclick: function () { if (cur !== o[0]) { s.webNet = o[0] === "net"; self.renderMap(); } } });
+        }))])); }
     return wrap;
   };
   Analyzer.prototype.newsTypeSel = function () {
@@ -1945,7 +1953,7 @@
     if (newsMap) {
       this.legend.appendChild(el("div", { class: "az-legend-scale" }, [el("span", { text: "Highest" }),
         el("span", { class: "az-legend-ramp" }, colors.slice().reverse().map(function (cl) { return el("span", { style: "background:" + cl }); })), el("span", { text: "Lowest" })]));
-      this.legend.appendChild(el("p", { class: "az-legend-note", text: (lv === "zip" ? "ZIPs" : lv === "metro" ? "Metros" : "Counties") + " ranked against each other by " + NEWS_CH[this.newsCh()][0].toLowerCase() + " HH penetration. Point to one for its figures." + (this.newsCh() === "gross" ? " Gross includes duplication." : "") }));
+      this.legend.appendChild(el("p", { class: "az-legend-note", text: (lv === "zip" ? "ZIPs" : lv === "metro" ? "Metros" : "Counties") + " ranked against each other by " + NEWS_CH[this.newsCh()][0].toLowerCase() + " HH penetration. Point to one for its figures." + (this.newsCh() === "gross" ? " Gross includes duplication." : "") + (this.state.webNet && this.news.web && this.news.web.net && /^(web|gross)$/.test(this.newsCh()) ? " Web: network (all our sites, wherever their readers live)." : "") }));
       var nd = {}; (this.news.papers || []).forEach(function (q) { if (q.asOf) nd[q.asOf] = 1; });
       this.legend.appendChild(el("p", { class: "az-legend-note", text: "Print: NMS circulation, " + Object.keys(nd).sort().map(newsDate).join(" and ") + "." +
         (this.news.replica ? " Replica: e-edition subscribers, week ending " + newsDate(this.news.replica.asOf) + "." : "") +
