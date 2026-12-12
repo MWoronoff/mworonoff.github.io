@@ -1,32 +1,32 @@
 {
- "asOf": "September 2026",
- "source": "Comscore Multi-Platform, Total Unique Visitors (desktop and mobile), September 2026",
+ "asOf": "October 2026",
+ "source": "Comscore Multi-Platform, Total Unique Visitors (desktop and mobile), October 2026",
  "daysPerMonth": 30,
  "groups": [
   {
    "id": "mng",
    "name": "MediaNews Group",
-   "monthly": 10629021
+   "monthly": 10943088
   },
   {
    "id": "tribune",
    "name": "Tribune Publishing",
-   "monthly": 7280562
+   "monthly": 7574671
   },
   {
    "id": "sdut",
    "name": "The San Diego Union-Tribune",
-   "monthly": 662273
+   "monthly": 1131322
   }
  ],
- "unduplicated": 16050194,
- "unduplicatedSource": "Comscore Audience Duplication, September 2026 (MediaNews Group, Tribune Publishing and SanDiegoUnionTribune.com)",
- "views": 72348000,
- "viewsSource": "Comscore Audience Duplication, September 2026, Total Views",
- "minutes": 65719000,
- "minutesSource": "Comscore Audience Duplication, September 2026, Total Minutes",
+ "unduplicated": 16981155,
+ "unduplicatedSource": "Estimated for October 2026: the September 2026 Comscore Audience Duplication total (MediaNews Group, Tribune Publishing and SanDiegoUnionTribune.com) moved with the three groups' October unique visitors",
+ "views": 74446000,
+ "viewsSource": "Estimated for October 2026: September 2026 Comscore Audience Duplication Total Views moved with the three groups' October views (Comscore trend reports)",
+ "minutes": 75026000,
+ "minutesSource": "Estimated for October 2026: September 2026 Comscore Audience Duplication Total Minutes moved with the three groups' October minutes (Comscore trend reports)",
  "demo": {
-  "source": "Comscore Demographic Profile, September 2026 (the three groups' audiences combined)",
+  "source": "Comscore Demographic Profile, September 2026 (the three groups' audiences combined) (latest available; October profile not yet in hand)",
   "male": 0.5458,
   "female": 0.4542,
   "hhi100": 0.5761,
@@ -42,7 +42,7 @@
     "estimated": true
    },
    {
-    "label": "$50K\u201399K",
+    "label": "$50K–99K",
     "share": 0.2742,
     "us": 0.2698,
     "estimated": true
@@ -57,5 +57,5 @@
  },
  "visits": 45801382,
  "visitsPerDailyVisitor": 1.25,
- "uniquesPerDay": 1221370
+ "uniquesPerDay": 1329806
 }

@@ -31,7 +31,7 @@
     im.style.setProperty("height", Math.round(h * scale) + "px", "important"); im.style.setProperty("width", Math.round(w * scale) + "px", "important");
   };
   // Admins: the Admin button shows only when one of these people is signed in
-  var ADMIN_USERS = ["mworonoff", "jflanagan"];
+  var ADMIN_USERS = ["mworonoff@adtaxi.com", "jflanagan@adtaxi.com"];
   if (location.pathname === SIGNIN) return;   // the sign-in page loads this file only for the domain list
   var IDLE_MIN = 30, PING_S = 60;
 
@@ -50,7 +50,7 @@
     location.href = SIGNIN;
   };
 
-  // Sign-in lasts for one visit: it ends when the browser closes or after SESSION_MIN minutes away from the site
+  // Sign-in lasts for one visit: it ends after SESSION_MIN minutes away from the site (closing the browser alone doesn't end it)
   var SESSION_MIN = 30, s = read();
   if (!(s && s.t && s.name && Date.now() - (s.last || s.t) < SESSION_MIN * 60000 && window.AZ_ALLOWED(s.email))) {
     document.documentElement.style.visibility = "hidden";
@@ -136,7 +136,7 @@
   }
 
   // ---------- Admin button (admins only) ----------
-  var isAdmin = window.AZ_ALLOWED(em) && ADMIN_USERS.indexOf(em.split("@")[0]) >= 0;
+  var isAdmin = ADMIN_USERS.indexOf(String(em || "").trim().toLowerCase()) >= 0;   // adtaxi.com addresses only
   function addAdmin(sw) {
     if (sw.querySelector(".az-admin-btn")) return;
     var b = document.createElement("button");
