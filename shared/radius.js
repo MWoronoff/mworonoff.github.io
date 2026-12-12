@@ -1484,8 +1484,9 @@
     bar.innerHTML = ""; s.newsZip = null;
     var R = this.news && this.news.replica, rp = 0, W = this.news && this.news.web, wb = 0;
     if (R && typ !== "weekly") rows.forEach(function (r) { rp += R.zip[r.zip] || 0; });
-    if (W && typ !== "weekly") rows.forEach(function (r) { wb += W.zip[r.zip] || 0; });
-    if (!T0 || (!T0.list.length && !rp && !wb)) { bar.hidden = true; return; }
+    var wn = 0;
+    if (W && typ !== "weekly") rows.forEach(function (r) { wb += W.zip[r.zip] || 0; if (W.net) wn += W.net.zip[r.zip] || 0; });
+    if (!T0 || (!T0.list.length && !rp && !wb && !wn)) { bar.hidden = true; return; }
     bar.hidden = false;
     bar.appendChild(el("h3", { class: "rz-newshead" }, [el("span", { "aria-hidden": "true", text: "\ud83d\udcf0 " }), "Newspapers in this trade area"]));
     bar.appendChild(newsTypeDrop(typ, function (v) { s.newsType = v; self.renderNewsSummary(self.visible()); if (self.newsMapOn()) self.renderMap(); }));
@@ -1497,12 +1498,14 @@
       el("tr", null, [el("th", { scope: "row", text: "Print" }), el("td", { class: "num" }, [el("b", { text: P(gn) })]), el("td", { text: NF0.format(gn) + " copies · " + NF0.format(T.list.length) + (T.list.length === 1 ? " paper" : " papers") })]),
       R ? el("tr", null, [el("th", { scope: "row", text: "Replica" }), el("td", { class: "num" }, [el("b", { text: typ === "weekly" ? "\u2013" : P(rp) })]), el("td", { text: typ === "weekly" ? "E-editions are for the dailies." : NF0.format(rp) + " e-edition subscribers" })]) : soon("Replica"),
       W ? el("tr", null, [el("th", { scope: "row", text: "Web" }), el("td", { class: "num" }, [el("b", { text: typ === "weekly" ? "\u2013" : P(wb) })]), el("td", { text: typ === "weekly" ? "Web is counted with the dailies." : NF0.format(wb) + " est. reader households on our news sites" })]) : soon("Web"),
-      el("tr", { class: "rz-ch-gross" }, [el("th", { scope: "row", text: "Gross HH Penetration" }), el("td", { class: "num" }, [el("b", { text: P(gn + rp + wb) })]), el("td", { text: NF0.format(gn + rp + wb) + (wb ? " copies + subscribers + web households" : " copies + subscribers") + ". Gross includes duplication." })])
+      el("tr", { class: "rz-ch-gross" }, [el("th", { scope: "row", text: "Gross HH Penetration" }), el("td", { class: "num" }, [el("b", { text: P(gn + rp + wb) })]), el("td", { text: NF0.format(gn + rp + wb) + (wb ? " copies + subscribers + web households" : " copies + subscribers") + ". Gross includes duplication." })]),
+      W && W.net && typ !== "weekly" ? el("tr", { class: "rz-ch-net", title: "Every one of our news sites counted wherever its readers live, including out-of-market readers (for example, Denver Post readers in Orlando). Not added into Gross." },
+        [el("th", { scope: "row", text: "Web network reach" }), el("td", { class: "num", text: P(wn) }), el("td", { text: NF0.format(wn) + " est. households reading any of our news sites \u00b7 not in Gross" })]) : null
     ])]));
     var dates = {}; T.list.forEach(function (x) { dates[x.p.asOf] = 1; });
     bar.appendChild(el("span", { class: "az-news-hint", text: "Print: NMS circulation, " + Object.keys(dates).sort().map(newsDate).join(" and ") + "." +
       (R ? " Replica: paid digital-only subscribers (they include the e-edition), week ending " + newsDate(R.asOf) + "." : "") +
-      (W ? " Web: Google Analytics, " + W.label + ", converted to estimated reader households; each site is counted in its own markets." : "") + " % of the area's " + NF0.format(T.hh) + " households." }));
+      (W ? " Web: Google Analytics, " + W.label + ", converted to estimated reader households; Web counts each site in its own markets, network reach counts all our sites." : "") + " % of the area's " + NF0.format(T.hh) + " households." }));
     return;
     var ids = T.list.map(function (x) { return x.i; });
     if (s.newsZip != null && ids.indexOf(s.newsZip) < 0) s.newsZip = null;

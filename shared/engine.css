@@ -857,6 +857,7 @@ details.az-sources.az-fold > summary { font-size: 14px; font-weight: 700; }
 .rz-ch-soon th, .rz-ch-soon td { color: #8a99a8; }
 .rz-ch-gross { border-top: 1px solid #ead9b5; }
 .rz-ch-gross b { font-size: 17px; }
+.rz-ch-net th, .rz-ch-net td { color: #5b6b7c; font-weight: 400; font-size: 13px; }
 
 /* adtaxi.com look (Dec 2026): Poppins headings, white-then-mint titles, pill-shaped buttons and switches */
 .az-title h1, .az-detail h2, .az-table-head h2, .az-modal h2, .az-modal h3, .rz-filters-head h2, .az-ad-head h2, .az-sources h2,

@@ -208,19 +208,28 @@ def build_web_audience(zx):
     if not os.path.exists(f):
         return None
     meta = json.load(open(os.path.join(d, "meta.json")))
-    z, dropped = collections.Counter(), 0
+    z, zn, dropped = collections.Counter(), collections.Counter(), 0
     for row in csv.DictReader(open(f, newline="", encoding="utf-8-sig")):
-        k, n = row["zip"].strip().zfill(5), int(float(row["reader_households"] or 0))
+        k = row["zip"].strip().zfill(5)
+        n, nn = int(float(row["reader_households"] or 0)), int(float(row.get("network_reader_households") or 0))
         if k in zx:
-            z[k] += n
+            if n: z[k] += n
+            if nn: zn[k] += nn
         else:
-            dropped += n
-    out = {"asOf": meta.get("asOf"), "label": meta.get("label"), "sites": meta.get("sites"), "zip": dict(z), "county": {}, "metro": {}, "dma": {}}
-    for k, n in z.items():
-        for lv, i in (("county", 0), ("metro", 1), ("dma", 2)):
-            if zx[k][i]:
-                out[lv][zx[k][i]] = out[lv].get(zx[k][i], 0) + n
-    print("web: sites", meta.get("sites"), "reader households", sum(z.values()), "zips", len(z), "dropped (no market)", dropped)
+            dropped += nn or n
+
+    def roll(c):
+        o = {"zip": dict(c), "county": {}, "metro": {}, "dma": {}}
+        for k, n in c.items():
+            for lv, i in (("county", 0), ("metro", 1), ("dma", 2)):
+                if zx[k][i]:
+                    o[lv][zx[k][i]] = o[lv].get(zx[k][i], 0) + n
+        return o
+    # Local Web (each site in its own markets) feeds the Web channel and Gross; network reach (every site everywhere) is shown beside it only
+    out = {"asOf": meta.get("asOf"), "label": meta.get("label"), "sites": meta.get("sites"), **roll(z)}
+    if zn:
+        out["net"] = roll(zn)
+    print("web: sites", meta.get("sites"), "local reader households", sum(z.values()), "network", sum(zn.values()), "zips", len(zn or z), "dropped (no market)", dropped)
     return out
 
 
