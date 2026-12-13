@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sign in | Market Analyzers</title>
+<title>Sign in | MAPPi</title>
 <script src="/shared/gate.js?v=13"></script>
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="/shared/adtaxi-logo.svg" type="image/svg+xml">
+<link rel="icon" href="/shared/brand/mappi/mappi-icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/shared/brand/mappi/mappi-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
@@ -20,7 +21,7 @@
   html, body { min-height: 100%; }
   body { margin: 0; font-family: var(--font); color: #fff; background: var(--navy); display: flex; flex-direction: column; min-height: 100vh; }
   .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; width: 100%; }
-  header { padding-top: 22px; }
+  header { padding-top: 26px; }
   .brand { display: inline-flex; align-items: center; gap: 18px; color: #fff; text-decoration: none; }
   .brand img { width: 84px; height: 84px; }
   .brand span { font-weight: 600; font-size: 24px; }
@@ -66,16 +67,22 @@
   .powered { display: inline-flex; align-items: center; gap: 10px; }
   .powered img { width: 32px; height: 32px; }
   .brand img[hidden] { display: none; }
+  /* MAPPi lockup */
+  .brand.mappi { gap: 14px; }
+  .brand.mappi img.owl { width: 72px; height: 72px; }
+  .brand.mappi img.word { width: auto; height: 46px; }
+  .powered img.pw { width: auto; height: 30px; }
   @media (max-width: 900px) {
     .grid { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 22px; }
     .signin { order: -1; }
     .brand img { width: 60px; height: 60px; } .brand span { font-size: 19px; }
+    .brand.mappi img.owl { width: 56px; height: 56px; } .brand.mappi img.word { height: 36px; }
     h1 { font-size: 28px; }
   }
 </style>
 </head>
 <body>
-<header class="wrap"><span class="brand"><img alt="" hidden><span>Market Analyzers</span></span></header>
+<header class="wrap"><span class="brand mappi"><img class="owl" src="/shared/brand/mappi/mappi-owl-navy.png" alt="" width="224" height="224"><img class="word" src="/shared/brand/mappi/mappi-wordmark-navy.png" alt="MAPPi" width="295" height="105"></span></header>
 <main>
   <div class="wrap grid">
     <div>
@@ -91,7 +98,7 @@
     </div>
     <div class="signin">
       <form class="card" id="f" novalidate>
-        <h2>Sign in to continue</h2>
+        <h2>Sign in to MAPPi</h2>
         <p class="sub">For Adtaxi and MediaNews Group staff.</p>
         <label for="name">Name<input id="name" type="text" autocomplete="name" placeholder="First and last name" aria-describedby="err" required autofocus></label>
         <label for="company-pick">Company<select id="company-pick" aria-describedby="err" required>
@@ -107,7 +114,7 @@
         <p class="brandnote" id="brandnote" aria-live="polite"></p>
         <p class="err" id="err" role="alert"></p>
         <button type="submit">Continue</button>
-        <p class="note">You'll sign in on each visit; a visit ends when you close the browser or after 30 minutes away. Visits are recorded to help us improve the site.</p>
+        <p class="note">You'll sign in on each visit; a visit ends after 30 minutes away from the site. Visits are recorded to help us improve the site.</p>
       </form>
       <div class="card" id="back" hidden>
         <h2>Welcome back<span id="back-name"></span></h2>
@@ -118,7 +125,7 @@
     </div>
   </div>
 </main>
-<footer><span class="powered"><img src="/shared/adtaxi-logo.svg" alt="Adtaxi"><span>Market Analyzers powered by Adtaxi · For internal use</span></span></footer>
+<footer><span class="powered"><img class="pw" src="/shared/brand/mappi/mappi-powered-navy.png" alt="Powered by Adtaxi" width="149" height="46"><span>· For internal use</span></span></footer>
 <script>
 (function () {
   var KEY = "az-signin3", WHO = "az-who", SESSION_MIN = 30, HOME = "/analyzers/";
@@ -126,12 +133,9 @@
   pick.addEventListener("change", function () { err.textContent = ""; pick.removeAttribute("aria-invalid"); });
   var f = document.getElementById("f"), inp = document.getElementById("email"), nm = document.getElementById("name"), err = document.getElementById("err");
   // Newspaper branding preview: a newspaper email shows that paper's logo in the header as it's typed
-  var hImg = document.querySelector("header .brand img"), hTxt = document.querySelector("header .brand > span"), bNote = document.getElementById("brandnote");
-  function brandPreview() {
-    var B = window.AZ_BRAND_FOR && window.AZ_BRAND_FOR(inp.value);
-    if (B) { hImg.onload = function () { if (window.AZ_BRAND_SIZE) window.AZ_BRAND_SIZE(hImg, 1.1); }; hImg.src = B.logo; hImg.hidden = false; hImg.alt = B.name; hImg.classList.add("az-brandlogo"); hTxt.textContent = "Market Analyzers"; hImg.closest("header").classList.add("branded"); bNote.textContent = "You'll see the site with " + B.name + " branding."; }
-    else { hImg.onload = null; hImg.style.removeProperty("width"); hImg.style.removeProperty("height"); hImg.removeAttribute("src"); hImg.hidden = true; hImg.alt = ""; hImg.classList.remove("az-brandlogo"); hTxt.textContent = "Market Analyzers"; hImg.closest("header").classList.remove("branded"); bNote.textContent = ""; }
-  }
+  var bNote = document.getElementById("brandnote");
+  // Site pages carry only the MAPPi logo; a paper's own logo appears on the sales materials its staff download
+  function brandPreview() {}
   inp.addEventListener("input", brandPreview);
 
   // Only follow a "next" address on this site (a path starting with a single "/")
