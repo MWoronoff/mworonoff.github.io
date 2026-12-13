@@ -21,7 +21,7 @@
   html, body { min-height: 100%; }
   body { margin: 0; font-family: var(--font); color: #fff; background: var(--navy); display: flex; flex-direction: column; min-height: 100vh; }
   .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; width: 100%; }
-  header { padding-top: 26px; }
+  header.wrap { padding-top: 36px; }
   .brand { display: inline-flex; align-items: center; gap: 18px; color: #fff; text-decoration: none; }
   .brand img { width: 84px; height: 84px; }
   .brand span { font-weight: 600; font-size: 24px; }
@@ -31,7 +31,7 @@
   h1 span { display: block; }
   h1 .m { color: var(--mint-2); }
   .lead { margin: 0; color: var(--soft); font-size: 17px; line-height: 1.6; max-width: 60ch; }
-  figure { margin: 22px 0 0; max-width: 560px; }
+  figure { margin: 22px 0 0; max-width: 448px; }
   canvas { display: block; width: 100%; height: auto; aspect-ratio: 975 / 613; }
   .cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-top: 12px; }
   .now { font-size: 14px; color: var(--soft); min-height: 22px; }
@@ -68,15 +68,15 @@
   .powered img { width: 32px; height: 32px; }
   .brand img[hidden] { display: none; }
   /* MAPPi lockup */
-  .brand.mappi { gap: 14px; }
-  .brand.mappi img.owl { width: 72px; height: 72px; }
-  .brand.mappi img.word { width: auto; height: 46px; }
+  .brand.mappi { gap: 20px; }
+  .brand.mappi img.owl { width: 112px; height: 112px; }
+  .brand.mappi img.word { width: auto; height: 72px; }
   .powered img.pw { width: auto; height: 30px; }
   @media (max-width: 900px) {
     .grid { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 22px; }
     .signin { order: -1; }
     .brand img { width: 60px; height: 60px; } .brand span { font-size: 19px; }
-    .brand.mappi img.owl { width: 56px; height: 56px; } .brand.mappi img.word { height: 36px; }
+    .brand.mappi img.owl { width: 76px; height: 76px; } .brand.mappi img.word { height: 49px; }
     h1 { font-size: 28px; }
   }
 </style>
@@ -125,14 +125,14 @@
     </div>
   </div>
 </main>
-<footer><span class="powered"><img class="pw" src="/shared/brand/mappi/mappi-powered-navy.png" alt="Powered by Adtaxi" width="149" height="46"><span>· For internal use</span></span></footer>
+<footer><span class="powered"><img class="pw" src="/shared/brand/mappi/mappi-powered-navy.png" alt="Powered by Adtaxi" width="149" height="46"></span></footer>
 <script>
 (function () {
   var KEY = "az-signin3", WHO = "az-who", SESSION_MIN = 30, HOME = "/analyzers/";
   var pick = document.getElementById("company-pick");
   pick.addEventListener("change", function () { err.textContent = ""; pick.removeAttribute("aria-invalid"); });
   var f = document.getElementById("f"), inp = document.getElementById("email"), nm = document.getElementById("name"), err = document.getElementById("err");
-  // Newspaper branding preview: a newspaper email shows that paper's logo in the header as it's typed
+  // (Newspaper staff see their paper's logo on downloaded sales materials, not on site pages)
   var bNote = document.getElementById("brandnote");
   // Site pages carry only the MAPPi logo; a paper's own logo appears on the sales materials its staff download
   function brandPreview() {}
