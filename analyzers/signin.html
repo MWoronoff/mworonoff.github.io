@@ -72,6 +72,14 @@
   .brand.mappi img.owl { width: 112px; height: 112px; }
   .brand.mappi img.word { width: auto; height: 72px; }
   .powered img.pw { width: auto; height: 30px; }
+  /* The owl blinks: the eyes-closed picture shows for a split second every few seconds (a double blink now and then) */
+  .owlwrap { position: relative; display: inline-block; line-height: 0; flex: none; }
+  .owlwrap .blink { position: absolute; left: 0; top: 0; opacity: 0; animation: owl-blink 8.4s infinite; }
+  @keyframes owl-blink {
+    0%, 47.99% { opacity: 0; } 48%, 49.59% { opacity: 1; } 49.6%, 89.99% { opacity: 0; }
+    90%, 91.59% { opacity: 1; } 91.6%, 94.99% { opacity: 0; } 95%, 96.59% { opacity: 1; } 96.6%, 100% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .owlwrap .blink { animation: none; } }
   @media (max-width: 900px) {
     .grid { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 22px; }
     .signin { order: -1; }
@@ -82,7 +90,7 @@
 </style>
 </head>
 <body>
-<header class="wrap"><span class="brand mappi"><img class="owl" src="/shared/brand/mappi/mappi-owl-navy.png" alt="" width="224" height="224"><img class="word" src="/shared/brand/mappi/mappi-wordmark-navy.png" alt="MAPPi" width="295" height="105"></span></header>
+<header class="wrap"><span class="brand mappi"><span class="owlwrap"><img class="owl" src="/shared/brand/mappi/mappi-owl-navy.png" alt="" width="224" height="224"><img class="owl blink" src="/shared/brand/mappi/mappi-owl-navy-blink.png" alt="" width="224" height="224"></span><img class="word" src="/shared/brand/mappi/mappi-wordmark-navy.png" alt="MAPPi" width="295" height="105"></span></header>
 <main>
   <div class="wrap grid">
     <div>
