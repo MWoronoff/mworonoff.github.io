@@ -35,12 +35,12 @@
   if (location.pathname === SIGNIN) return;   // the sign-in page loads this file only for the domain list
   var IDLE_MIN = 30, PING_S = 60;
 
+  // The sign-in cookie has no expiry date, so the browser drops it when it closes: no cookie, no sign-in
   function read() {
+    var m = document.cookie.match(/(?:^|; )az-signin3=([^;]*)/);
+    if (!m) return null;
     try { var v = localStorage.getItem(KEY); if (v) return JSON.parse(v); } catch (e) {}
-    try {
-      var m = document.cookie.match(/(?:^|; )az-signin3=([^;]*)/);
-      if (m) return JSON.parse(decodeURIComponent(m[1]));
-    } catch (e) {}
+    try { return JSON.parse(decodeURIComponent(m[1])); } catch (e) {}
     return null;
   }
 
@@ -50,7 +50,7 @@
     location.href = SIGNIN;
   };
 
-  // Sign-in lasts for one visit: it ends after SESSION_MIN minutes away from the site (closing the browser alone doesn't end it)
+  // Sign-in lasts for one visit: it ends when the browser closes or after SESSION_MIN minutes away from the site
   var SESSION_MIN = 30, s = read();
   if (!(s && s.t && s.name && Date.now() - (s.last || s.t) < SESSION_MIN * 60000 && window.AZ_ALLOWED(s.email))) {
     document.documentElement.style.visibility = "hidden";
