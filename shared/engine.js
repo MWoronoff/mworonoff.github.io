@@ -1007,7 +1007,7 @@
   /* ---------- Layout ---------- */
   Analyzer.prototype.build = function () {
     var cfg = this.cfg, self = this;
-    document.title = cfg.title;
+    document.title = cfg.title + " | MAPPi";
     // A link with tab: true sits in the section tab bar after the tabs (where the site has Timing or Benchmarks tabs)
     var tabbed = cfg.timing === false && cfg.benchmarks === false ? [] : (cfg.links || []).filter(function (l) { return l.tab; });
     var links = (cfg.links || []).filter(function (l) { return tabbed.indexOf(l) < 0; }).map(function (l) { return el("a", { href: l.url, text: l.label }); });
@@ -1018,7 +1018,7 @@
           el("p", { text: cfg.subtitle || "" }),
           links.length ? el("nav", { class: "az-links", "aria-label": "Related tools" }, links) : null
         ]),
-        el("div", { class: "az-head-right" }, [AdtaxiView.switcher(this.print), el("img", { class: "az-logo", src: cfg.logo || "../shared/adtaxi-logo.svg", alt: "Adtaxi" })])
+        el("div", { class: "az-head-right" }, [AdtaxiView.switcher(this.print), el("img", { class: "az-logo", src: cfg.screenLogo || "../shared/brand/mappi/mappi-icon-180.png", alt: "MAPPi" })])
       ]),
       this.tabBar = el("nav", { class: "az-tabs", "aria-label": "Analyzer sections", hidden: true }, [["markets", "Markets"], ["timing", "Timing"], ["bench", "Benchmarks"]].map(function (t) {
         return el("button", { type: "button", "data-tab": t[0], "aria-pressed": String(t[0] === "markets"), text: t[1], hidden: t[0] !== "markets", onclick: function () { self.setTab(t[0]); } });
@@ -1149,7 +1149,7 @@
     });
     this.sourcesNote = el("p", { text: cfg.sourcesNote || "" });
     var disclaimer = el("p", { class: "az-disclaimer", text: cfg.disclaimer || DISCLAIMER });
-    var version = el("p", { class: "az-version", text: "Adtaxi Market Analyzers \u00b7 " + (cfg.version || VERSION) });
+    var version = el("p", { class: "az-version", text: "MAPPi \u00b7 " + (cfg.version || VERSION) });
     var sources = el("section", { class: "az-panel az-sources" }, [el("h2", { text: "Sources" }), el("p", null, srcLinks), this.sourcesNote, disclaimer, version]);
 
     // Methodology dialog
@@ -1255,7 +1255,7 @@
     }
     if (window.AdtaxiRadius) go();
     else {
-      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261212a";   // version tag: browsers fetch the new file after an update
+      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261213a";   // version tag: browsers fetch the new file after an update
       sc.onload = go; sc.onerror = function () { self.showError("The radius tool didn't load. Refresh the page and try again."); };
       document.head.appendChild(sc);
     }

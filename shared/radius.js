@@ -508,12 +508,12 @@
   /* ---------- Layout ---------- */
   Radius.prototype.build = function () {
     var cfg = this.cfg, self = this, s = this.state;
-    if (!cfg.embedded) document.title = cfg.title;
+    if (!cfg.embedded) document.title = cfg.title + " | MAPPi";
     var links = (cfg.links || []).map(function (l) { return el("a", { href: l.url, text: l.label }); });
     var header = cfg.embedded ? null : el("header", { class: "az-header" }, [el("div", { class: "az-header-inner" }, [
       el("div", { class: "az-title" }, [el("h1", { text: cfg.title }), el("p", { text: cfg.subtitle || "" }),
         links.length ? el("nav", { class: "az-links", "aria-label": "Related tools" }, links) : null]),
-      el("div", { class: "az-head-right" }, [this.viewSwitch(), el("img", { class: "az-logo", src: cfg.logo || "../shared/adtaxi-logo.svg", alt: "Adtaxi" })])])]);
+      el("div", { class: "az-head-right" }, [this.viewSwitch(), el("img", { class: "az-logo", src: cfg.screenLogo || "../shared/brand/mappi/mappi-icon-180.png", alt: "MAPPi" })])])]);
 
     this.zipIn = el("input", { type: "text", inputmode: "search", list: "rz-towns", placeholder: "ZIP or town", "aria-label": "Center ZIP or town", value: s.zip,
       onchange: function () { self.setCenter(this.value); }, onkeydown: function (e) { if (e.key === "Enter") self.setCenter(this.value); },
@@ -605,7 +605,7 @@
     this.modal = el("dialog", { class: "az-modal", "aria-labelledby": "rz-method-title" }, [this.modalBody]);
     var sources = el("section", { class: "az-panel az-sources" }, [el("h2", { text: "Sources" }), this.sourcesP = el("p"),
       el("p", { class: "az-disclaimer", text: cfg.disclaimer || "Estimates for planning. Scores and figures are modeled from public government and licensed third-party data." }),
-      el("p", { class: "az-version", text: "Adtaxi Market Analyzers · " + (cfg.version || "Fall 2026") })]);
+      el("p", { class: "az-version", text: "MAPPi · " + (cfg.version || "Fall 2026") })]);
     this.budgetBox = this.buildBudget();
 
     // Order: who and where (map, ZIPs) -> how they respond (ad response, category ad spend) -> Recommended allocation
@@ -1566,7 +1566,7 @@
     if (window.AdtaxiPlan) { done(); return; }
     if (loadPlan.waiting) { loadPlan.waiting.push(done); return; }
     loadPlan.waiting = [done];
-    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261212a";
+    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261213a";
     sc.onload = function () { var w = loadPlan.waiting; loadPlan.waiting = null; w.forEach(function (f) { f(); }); };
     sc.onerror = function () { loadPlan.waiting = null; };
     document.head.appendChild(sc);
@@ -1830,7 +1830,7 @@
     (this.rows || []).forEach(function (r) { if (r.dma && r.dma !== "0") byDma[r.dma] = (byDma[r.dma] || 0) + (r.pop || r.base || 1); });
     var top = Object.keys(byDma).sort(function (a, b) { return byDma[b] - byDma[a]; })[0];
     if (top) q.push("dma=" + encodeURIComponent(top));
-    q.push("from=" + encodeURIComponent(((this.cfg.embedded ? document.title : this.cfg.title) || "the Trade area").replace(/\s*[\u2013\u2014|-]\s*Adtaxi.*$/i, "")));
+    q.push("from=" + encodeURIComponent(((this.cfg.embedded ? document.title : this.cfg.title) || "the Trade area").replace(/\s*[\u2013\u2014|-]\s*(?:Adtaxi|MAPPi).*$/i, "")));
     return "../TV/?" + q.join("&");
   };
   Radius.prototype.resultsCat = function () { return String(this.cfg.resultsCategory || this.cfg.exportName || "").replace(/-radius$/, ""); };
@@ -2359,7 +2359,7 @@
     if (!b.amount || !A.strat || !A.withDollars || !A.plan || !A.plan.tier || !A.channels.length) { st.textContent = "Enter a monthly budget and choose a media strategy first."; return Promise.resolve(null); }
     st.textContent = "Building…";
     var base = this.proposalBase();
-    return Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261212a"), this.benchmarks(), this.logoImage()])
+    return Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261213a"), this.benchmarks(), this.logoImage()])
       .then(function (res) { return window.AdtaxiProposal.build(self.proposalContext(res[2], res[3]), opt); })
       .then(function (out) { st.textContent = "Downloaded. Open it in PowerPoint or Google Slides to edit."; return out; })
       .catch(function (e) { st.textContent = "The proposal couldn't be built (" + e.message + "). Try again in a minute."; throw e; });

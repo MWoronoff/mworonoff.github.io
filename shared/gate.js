@@ -1,4 +1,4 @@
-/* Sign-in gate, visit log and Admin button for the Adtaxi Market Analyzers.
+/* Sign-in gate, visit log, Admin button and "Powered by adtaxi" footer for MAPPi (the Adtaxi Market Analyzers).
    - Sign-in: a visitor enters name, company and email on /analyzers/signin.html; this check sends anyone without a
      recent sign-in there first, then back to the page they asked for. A deterrent only: a static site can't truly
      restrict access, and data files and PDFs stay reachable by direct address.
@@ -106,8 +106,8 @@
 
   var em = String(s.email || "").trim().toLowerCase();
   // ---------- Newspaper branding ----------
-  // A newspaper email swaps every Adtaxi logo (headers, print leave-behinds, proposals) for the paper's logo on a white
-  // badge, drops "Adtaxi" from the site name and reads "Prepared by <paper>". adtaxi.com addresses keep Adtaxi.
+  // Site pages carry the MAPPi logo for everyone. On downloads and printouts (leave-behinds, proposals), a newspaper email
+  // swaps the Adtaxi logo for the paper's logo on a white badge and reads "Prepared by <paper>"; adtaxi.com addresses keep Adtaxi.
   var B = window.AZ_BRAND_FOR(em);
   if (B) {
     window.AZ_BRAND = B;
@@ -134,6 +134,28 @@
     var bstart = function () { brand(); try { new MutationObserver(bsoon).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {} };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bstart); else bstart();
   }
+
+  // ---------- "Powered by adtaxi" footer (MAPPi branding) ----------
+  // Every page shows it at the bottom; it's left off printouts and downloads, which carry their own logo. A page that
+  // ends in a dark footer gets the light version inside that footer; otherwise a small footer with the dark version.
+  function addPowered() {
+    if (!document.body || document.querySelector(".az-powered, footer .powered") || /signin\.html$/.test(location.pathname)) return;
+    var st = document.createElement("style");
+    st.textContent = ".az-powered{display:flex;justify-content:center;align-items:center;padding:22px 16px 26px}.az-powered img{height:30px;width:auto}" +
+      "footer .az-powered{padding:18px 0 0}@media print{.az-powered{display:none!important}}";
+    document.head.appendChild(st);
+    var foot = document.querySelector("body > footer:not(.src)"), dark = false;
+    if (foot) {
+      var m = getComputedStyle(foot).backgroundColor.match(/\d+(\.\d+)?/g);
+      if (m && (m.length < 4 || +m[3] > 0)) dark = (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) < 128;
+    }
+    var box = document.createElement("div"); box.className = "az-powered";
+    var im = document.createElement("img"); im.alt = "Powered by Adtaxi"; im.width = 149; im.height = 46;
+    im.src = "/shared/brand/mappi/mappi-powered-" + (dark ? "light" : "dark") + ".png";
+    box.appendChild(im);
+    if (foot && dark) foot.appendChild(box); else document.body.appendChild(box);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addPowered); else addPowered();
 
   // ---------- Admin button (admins only) ----------
   var isAdmin = ADMIN_USERS.indexOf(String(em || "").trim().toLowerCase()) >= 0;   // adtaxi.com addresses only
