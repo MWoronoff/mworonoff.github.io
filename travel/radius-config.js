@@ -5,6 +5,14 @@ window.ADTAXI_RADIUS = {
   logo: "../shared/adtaxi-logo.svg",
   exportName: "travel-radius",
   profileNoun: "traveler",   // headline: "Adults matching the <profile> traveler profile"
+  // Likely buyers in the next 12 months: 20.6 million ocean cruise passengers from the U.S. in 2025 (CLIA), shared out by
+  // the profile audience. Counts trips: someone who sails twice counts twice.
+  buyers: {
+    cruises: { us: 20568100, text: "Cruise passengers likely to sail", basis: "estimated from 2025 U.S. cruise passengers", short: "cruise passengers likely to sail in the next 12 months (est.)" }
+  },
+  buyersTitle: "Likely cruise passengers in the next 12 months",
+  buyersNote: "20.6 million ocean cruise passengers from the U.S. in 2025 (Cruise Lines International Association), shared out by where the profile lives. Counts trips, so repeat cruisers count more than once.",
+  buyersMethod: "Shown for Cruises only. Start from the 20.6 million ocean cruise passengers from the U.S. in 2025 (Cruise Lines International Association) and share them out to each ZIP in proportion to the profile audience. It counts trips, so someone who sails twice counts twice. Not shown for hotels, resorts, casinos, tours or visitors bureaus: nearly every household travels in a year, so the figure would repeat the audience, and there's no reliable count of buyers for the others.",
   links: [ { label: "Travel Market Analyzer", url: "./" }, { label: "Home", url: "../analyzers/" } ],
   audienceData: "../shared/audience/zip_audience.json",
   extraData: [

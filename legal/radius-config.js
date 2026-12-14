@@ -5,6 +5,21 @@ window.ADTAXI_RADIUS = {
   logo: "../shared/adtaxi-logo.svg",
   exportName: "legal-radius",
   profileNoun: "client",   // headline: "Adults matching the <profile> client profile"
+  // Likely clients in the next 12 months. Bankruptcy: 549,577 nonbusiness filings in 2025 (U.S. Courts, Table F-5A,
+  // 12 months to Dec. 31, 2025), adjusted by each state's filings per household. Divorce: 986,810 women divorced in the
+  // past year (ACS 2024, via NCFMR), adjusted by each state's refined divorce rate. Personal injury: 2.42 million people
+  // injured in police-reported traffic crashes in 2024 (NHTSA), shown as a range. Each is shared out by the profile audience.
+  buyers: {
+    bankruptcy: { us: 549577, by: "households", text: "Households likely to file for bankruptcy", stateTable: "buyersBankruptcy", basis: "estimated from 2025 filings" },
+    family: { us: 986810, by: "households", text: "Households likely to go through a divorce", stateTable: "buyersDivorce", basis: "estimated from 2024 divorces" },
+    pi: { us: 2422195, by: "acs_pop", text: "People likely to be injured in a traffic crash", range: [0.85, 1.15], basis: "estimated range, from 2024 crash injuries; not all hire a lawyer", short: "people likely to be injured in a crash in the next 12 months (est. range)" }
+  },
+  buyersTitle: "Likely clients in the next 12 months",
+  buyersShort: "households likely to need this in the next 12 months (est.)",
+  buyersNote: "Bankruptcy: U.S. Courts 2025 nonbusiness filings by state. Divorce: American Community Survey 2024 divorces and state divorce rates (NCFMR). Personal injury: NHTSA 2024 crash injuries. Shared out by households (people for injuries) and adjusted by state.",
+  buyersMethod: "Shown for Bankruptcy, Family law and Personal injury. Start from the U.S. yearly count (549,577 nonbusiness bankruptcy filings in 2025, U.S. Courts; 986,810 divorces in 2024, American Community Survey via NCFMR; 2.42 million people injured in traffic crashes in 2024, NHTSA), share it out to each ZIP in proportion to its households (people, for injuries), and adjust by state (bankruptcy filings per household; refined divorce rate). Personal injury is shown as a range (±15%) and counts people injured, not clients: only some hire a lawyer. Not shown for estate planning or employment law, which have no comparable yearly count.",
+  buyersBankruptcy: { AK: 0.18, AL: 2.43, AR: 1.33, AZ: 1.04, CA: 0.9, CO: 0.81, CT: 0.59, DC: 0.37, DE: 0.9, FL: 1.15, GA: 1.78, HI: 0.55, IA: 0.65, ID: 0.79, IL: 1.21, IN: 1.57, KS: 0.82, KY: 1.57, LA: 1.29, MA: 0.41, MD: 1.21, ME: 0.21, MI: 1.28, MN: 1.03, MO: 0.98, MS: 1.98, MT: 0.4, NC: 0.52, ND: 0.43, NE: 0.8, NH: 0.36, NJ: 0.91, NM: 0.45, NV: 1.79, NY: 0.65, OH: 1.25, OK: 1.08, OR: 1.1, PA: 0.6, RI: 0.55, SC: 0.57, SD: 0.42, TN: 1.79, TX: 0.73, UT: 1.64, VA: 1.1, VT: 0.24, WA: 0.7, WI: 0.95, WV: 0.56, WY: 0.52 },
+  buyersDivorce: { AK: 1.24, AL: 1.27, AR: 1.26, AZ: 1.01, CA: 0.92, CO: 1.04, CT: 1.01, DC: 1.24, DE: 1.11, FL: 1.06, GA: 1.08, HI: 0.92, IA: 0.99, ID: 0.79, IL: 0.91, IN: 1.08, KS: 0.86, KY: 1.19, LA: 1.2, MA: 0.97, MD: 0.98, ME: 0.7, MI: 0.85, MN: 0.85, MO: 0.97, MS: 1.35, MT: 0.82, NC: 0.88, ND: 1.0, NE: 1.14, NH: 1.08, NJ: 0.77, NM: 0.92, NV: 1.4, NY: 0.87, OH: 0.99, OK: 1.46, OR: 1.2, PA: 0.91, RI: 1.18, SC: 0.82, SD: 1.13, TN: 1.15, TX: 1.09, UT: 0.96, VA: 0.93, VT: 1.09, WA: 1.13, WI: 0.76, WV: 1.12, WY: 1.32 },
   links: [ { label: "Legal Market Analyzer", url: "./" }, { label: "Home", url: "../analyzers/" } ],
   audienceData: "../shared/audience/zip_audience.json",
   extraData: [ { url: "../shared/audience/zip_audience_legal.json", label: "Home, home value and employment data" } ],

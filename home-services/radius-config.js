@@ -5,6 +5,22 @@ window.ADTAXI_RADIUS = {
   logo: "../shared/adtaxi-logo.svg",
   exportName: "home-services-radius",
   profileNoun: "customer",   // headline: "Adults matching the <profile> customer profile"
+  // Likely buyers in the next 12 months: homeowners who did each kind of project in 2023 (American Housing Survey, via
+  // Harvard JCHS Improving America's Housing 2025, Table A-1), applied to each ZIP's own homeowners (86.9 million U.S. owners). Shown as a range: the low
+  // end assumes the 64% of projects done by professionals (Census AHS 2023), the high end counts every project.
+  buyers: {
+    any: { local: true, cols: ["owners"], mult: 0.2969, text: "Homeowner households likely to take on a home improvement project", range: [0.64, 1] },
+    hvac: { local: true, cols: ["owners"], mult: 0.0554, text: "Homeowner households likely to replace or add heating or air conditioning", range: [0.64, 1] },
+    roof: { local: true, cols: ["owners"], mult: 0.0478, text: "Homeowner households likely to have roofing work done", range: [0.64, 1] },
+    plumb: { local: true, cols: ["owners"], mult: 0.0571, text: "Homeowner households likely to replace plumbing fixtures", range: [0.64, 1] },
+    elec: { local: true, cols: ["owners"], mult: 0.038, text: "Homeowner households likely to update wiring, fuse boxes or breakers", range: [0.64, 1] },
+    floor: { local: true, cols: ["owners"], mult: 0.063, text: "Homeowner households likely to replace flooring", range: [0.64, 1] },
+    windows: { local: true, cols: ["owners"], mult: 0.0454, text: "Homeowner households likely to replace windows or doors", range: [0.64, 1] }
+  },
+  buyersBasis: "estimated range, from 2023 home projects",
+  buyersShort: "homeowner households likely to do this in the next 12 months (est. range)",
+  buyersNote: "Homeowners who did each kind of project in 2023 (American Housing Survey, Harvard JCHS). Range: low end = hired out (64% of projects use a professional), high end = all projects. Applied to the homeowners in each ZIP.",
+  buyersMethod: "Shown for every profile except Painting, which the survey doesn't count. Start from the number of homeowners who did each kind of project in 2023 (American Housing Survey, via Harvard's Joint Center for Housing Studies: for example 4.8 million HVAC, 4.2 million roofing, 25.8 million any project) and apply that rate to each ZIP's own homeowners (86.9 million owners nationally), so the figure covers all homeowners in the area, not only the profile. Shown as a range because some projects are done by the homeowner: the low end counts the 64% of projects done by professionals (Census, AHS 2023), the high end counts all of them.",
   links: [ { label: "Home Services Market Analyzer", url: "./" }, { label: "Home", url: "../analyzers/" } ],
   audienceData: "../shared/audience/zip_audience.json",
   extraData: [ { url: "../shared/audience/zip_audience_legal.json", label: "Homeowner and home value data" },

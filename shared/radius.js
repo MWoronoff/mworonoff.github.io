@@ -943,24 +943,32 @@
       if (!got) return null;
     } else {
       if (!(this.natBuyW || this.natAud)) return null;
-      rows.forEach(function (r) { if (r.aud != null) B += r.aud * self.buyerFactor(bz, c.state[r.i]); });
+      rows.forEach(function (r) { var w = bz.by ? c[bz.by] && c[bz.by][r.i] : r.aud; if (w) B += w * self.buyerFactor(bz, c.state[r.i]); });   // by: share by households or people rather than the profile
       B = B / (this.natBuyW || this.natAud) * bz.us;
     }
-    var n = B >= 100000 ? Math.round(B / 1000) * 1000 : B >= 1000 ? Math.round(B / 100) * 100 : Math.round(B / 10) * 10;
+    var rnd = function (x) { return x >= 100000 ? Math.round(x / 1000) * 1000 : x >= 1000 ? Math.round(x / 100) * 100 : Math.round(x / 10) * 10; };
+    var n = rnd(B), lo = null, hi = null;
+    if (bz.range) {   // rougher estimates show a range sized to the data (e.g. projects that may be done yourself)
+      var r2 = function (x) { var k = Math.pow(10, Math.max(0, Math.floor(Math.log10(Math.max(x, 1))) - 1)); return Math.round(x / k) * k; };
+      lo = r2(B * bz.range[0]); hi = r2(B * bz.range[1]);
+    }
     var text = (bz.text || "Households likely to buy " + bz.what) + " in the next 12 months (" + (bz.basis || cfg.buyersBasis || "estimated from 2025 sales") + ")";
-    return { n: n, text: text, note: bz.note || cfg.buyersNote || "", short: bz.short || cfg.buyersShort || "households likely to buy in the next 12 months (est.)" };
+    return { n: n, lo: lo, hi: hi, shown: lo != null ? NF0.format(lo) + " to " + NF0.format(hi) : "About " + NF0.format(n), text: text, note: bz.note || cfg.buyersNote || "", short: bz.short || cfg.buyersShort || "households likely to buy in the next 12 months (est.)" };
   };
   Radius.prototype.buyerFactor = function (bz, st) {
     var f = 1, B = this.cfg.buyersState, E = this.cfg.buyersEV;
     if (bz.newState && B && B[st]) f *= B[st];
     if (bz.ev && E && E[st] && E.US) f *= E[st] / E.US;
+    var X = bz.stateTable && this.cfg[bz.stateTable];   // e.g. bankruptcy filings or divorce rate by state (1 = U.S. average)
+    if (X && X[st]) f *= X[st];
     return f;
   };
   Radius.prototype.computeNational = function () {
     var A = 0, P = 0, W = 0, c = this.c, bz = this.cfg.buyers && this.state.profile && this.cfg.buyers[this.state.profile];
     for (var i = 0; i < this.n; i++) {
       var a = this.audience(i), p = this.baseOf(i);
-      if (a != null && p) { A += a; P += p; if (bz) W += a * this.buyerFactor(bz, c.state[i]); }
+      if (a != null && p) { A += a; P += p; }
+      if (bz && !bz.local) { var w = bz.by ? c[bz.by] && c[bz.by][i] : a; if (w) W += w * this.buyerFactor(bz, c.state[i]); }
     }
     this.natBuyW = W;   // state-adjusted U.S. total, so likely buyers across every ZIP add back up to U.S. sales
     this.natRate = P ? A / P : 0;
@@ -1046,7 +1054,7 @@
     // Likely buyers in the next 12 months (see likelyBuyers): a full-width row under the other figures
     var lb = this.likelyBuyers(rows), bs = null;
     if (lb) {
-      bs = stat("About " + NF0.format(lb.n), lb.text + where + minTxt);
+      bs = stat(lb.shown, lb.text + where + minTxt);
       bs.classList.add("rz-stat-buyers"); bs.title = lb.note;
     }
     var shareStat = stat(share == null ? "—" : NF1.format(share * 100) + "%", this.cfg.shareLabel || "Share of population");
@@ -1620,7 +1628,7 @@
     if (window.AdtaxiPlan) { done(); return; }
     if (loadPlan.waiting) { loadPlan.waiting.push(done); return; }
     loadPlan.waiting = [done];
-    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261214b";
+    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261214c";
     sc.onload = function () { var w = loadPlan.waiting; loadPlan.waiting = null; w.forEach(function (f) { f(); }); };
     sc.onerror = function () { loadPlan.waiting = null; };
     document.head.appendChild(sc);
@@ -2413,7 +2421,7 @@
     if (!b.amount || !A.strat || !A.withDollars || !A.plan || !A.plan.tier || !A.channels.length) { st.textContent = "Enter a monthly budget and choose a media strategy first."; return Promise.resolve(null); }
     st.textContent = "Building…";
     var base = this.proposalBase();
-    return Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261214b"), this.benchmarks(), this.logoImage()])
+    return Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261214c"), this.benchmarks(), this.logoImage()])
       .then(function (res) { return window.AdtaxiProposal.build(self.proposalContext(res[2], res[3]), opt); })
       .then(function (out) { st.textContent = "Downloaded. Open it in PowerPoint or Google Slides to edit."; return out; })
       .catch(function (e) { st.textContent = "The proposal couldn't be built (" + e.message + "). Try again in a minute."; throw e; });
@@ -2440,7 +2448,7 @@
     var s = this.state, c = this.c, ci = this.byZip[s.zip];
     var where = s.mode === "area" ? "Custom area: " + this.areaPhrase() : "Within " + s.r + " miles of " + s.zip + " " + c.city[ci] + ", " + c.state[ci];
     var lb = this.likelyBuyers(this.visible());   // client-facing: the in-market estimate, labeled as an estimate
-    printLeaveBehind(this.cfg.logo, [this.cfg.printTitle || this.cfg.title, where, "Audience: " + this.describe()].concat(lb ? ["About " + NF0.format(lb.n) + " " + lb.text.charAt(0).toLowerCase() + lb.text.slice(1)] : []).concat(["Prepared by " + (window.AZ_BRAND ? window.AZ_BRAND.name : "Adtaxi") + " \u00b7 " +
+    printLeaveBehind(this.cfg.logo, [this.cfg.printTitle || this.cfg.title, where, "Audience: " + this.describe()].concat(lb ? [lb.shown + " " + lb.text.charAt(0).toLowerCase() + lb.text.slice(1)] : []).concat(["Prepared by " + (window.AZ_BRAND ? window.AZ_BRAND.name : "Adtaxi") + " \u00b7 " +
       new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })]), this.mapEl.style.display === "none" ? this.minis : [this.map]);
   };
 
