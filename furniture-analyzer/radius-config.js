@@ -5,6 +5,24 @@ window.ADTAXI_RADIUS = {
   logo: "../shared/adtaxi-logo.svg",
   exportName: "furniture-radius",
   profileNoun: "buyer",   // headline: "Adults matching the <profile> buyer profile"
+  // Likely buyers in the next 12 months: 29.5 million U.S. households (22.5%) bought from a furniture store in the past
+  // 12 months (Scarborough USA+ 2026 Release 1, household total), shared out by households and adjusted by each measured
+  // DMA's own buying rate (1 = U.S. average; "other" = the rest of the country, worked out from the U.S. total).
+  // Scarborough asks about any furniture store purchase, not by type, so every profile shows the same any-furniture figure.
+  buyers: {
+    any: { us: 29473456, by: "households", dmaTable: "buyersDMA", text: "Households likely to buy from a furniture store" },
+    living: { us: 29473456, by: "households", dmaTable: "buyersDMA", text: "Households likely to buy from a furniture store (any furniture, not only this type)" },
+    bedroom: { us: 29473456, by: "households", dmaTable: "buyersDMA", text: "Households likely to buy from a furniture store (any furniture, not only this type)" },
+    mattress: { us: 29473456, by: "households", dmaTable: "buyersDMA", text: "Households likely to buy from a furniture store (any furniture, not only this type)" },
+    dining: { us: 29473456, by: "households", dmaTable: "buyersDMA", text: "Households likely to buy from a furniture store (any furniture, not only this type)" },
+    outdoor: { us: 29473456, by: "households", dmaTable: "buyersDMA", text: "Households likely to buy from a furniture store (any furniture, not only this type)" },
+    baby: { us: 29473456, by: "households", dmaTable: "buyersDMA", text: "Households likely to buy from a furniture store (any furniture, not only this type)" }
+  },
+  buyersBasis: "estimated from Scarborough furniture buyers",
+  buyersShort: "households likely to buy furniture in the next 12 months (est.)",
+  buyersNote: "22.5% of U.S. households bought from a furniture store in the past 12 months (Scarborough USA+ 2026 Release 1), adjusted by each measured market's own rate. Any furniture, not by type.",
+  buyersMethod: "Start from the 29.5 million U.S. households (22.5%) that bought from a furniture store in the past 12 months (Scarborough USA+ 2026 Release 1), share them out to each ZIP by its households, and adjust by the DMA's own buying rate where Scarborough measures it (83 markets, from 0.68 to 1.36 times the U.S. rate; the rest of the country runs at 0.82). Scarborough asks about any furniture store purchase, not by type, so Living room, Bedroom, Mattress and the other profiles show the same any-furniture figure.",
+  buyersDMA: { "501": 1.08, "504": 1.03, "505": 1.03, "506": 1.1, "508": 1.03, "510": 0.83, "511": 1.15, "512": 1.12, "513": 0.68, "514": 0.88, "515": 1.01, "517": 1.04, "518": 0.76, "521": 0.92, "524": 1.01, "527": 0.88, "528": 1.0, "529": 0.72, "532": 0.88, "533": 0.92, "534": 0.95, "535": 0.89, "538": 0.82, "539": 1.07, "541": 0.79, "542": 0.8, "544": 1.15, "547": 0.88, "548": 1.09, "555": 0.83, "556": 0.91, "557": 0.75, "560": 1.04, "561": 1.0, "563": 0.89, "564": 0.91, "566": 0.84, "567": 0.87, "571": 0.98, "573": 0.98, "575": 0.75, "577": 0.8, "602": 1.08, "609": 1.12, "613": 1.03, "616": 1.15, "617": 0.91, "618": 1.13, "622": 0.88, "623": 0.98, "630": 0.87, "635": 1.14, "636": 1.1, "640": 1.07, "641": 1.02, "650": 0.86, "652": 1.3, "658": 0.94, "659": 0.82, "671": 0.73, "678": 0.71, "679": 0.97, "686": 0.69, "693": 0.91, "744": 0.78, "751": 1.28, "752": 1.2, "753": 1.33, "765": 0.97, "770": 1.3, "789": 0.89, "790": 0.98, "800": 0.98, "803": 1.24, "804": 1.07, "807": 1.23, "819": 1.29, "820": 1.14, "825": 1.36, "839": 1.05, "862": 1.19, "866": 0.74, "881": 0.77, "other": 0.82 },
   links: [ { label: "Furniture Market Analyzer", url: "./" }, { label: "Home", url: "../analyzers/" } ],
   audienceData: "../shared/audience/zip_audience.json",
   extraData: [ { url: "../shared/audience/zip_audience_legal.json", label: "Home and home value data" } ],

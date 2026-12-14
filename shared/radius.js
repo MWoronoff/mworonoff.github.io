@@ -943,7 +943,7 @@
       if (!got) return null;
     } else {
       if (!(this.natBuyW || this.natAud)) return null;
-      rows.forEach(function (r) { var w = bz.by ? c[bz.by] && c[bz.by][r.i] : r.aud; if (w) B += w * self.buyerFactor(bz, c.state[r.i]); });   // by: share by households or people rather than the profile
+      rows.forEach(function (r) { var w = bz.by ? c[bz.by] && c[bz.by][r.i] : r.aud; if (w) B += w * self.buyerFactor(bz, c.state[r.i], c.dma[r.i]); });   // by: share by households or people rather than the profile
       B = B / (this.natBuyW || this.natAud) * bz.us;
     }
     var rnd = function (x) { return x >= 100000 ? Math.round(x / 1000) * 1000 : x >= 1000 ? Math.round(x / 100) * 100 : Math.round(x / 10) * 10; };
@@ -955,12 +955,14 @@
     var text = (bz.text || "Households likely to buy " + bz.what) + " in the next 12 months (" + (bz.basis || cfg.buyersBasis || "estimated from 2025 sales") + ")";
     return { n: n, lo: lo, hi: hi, shown: lo != null ? NF0.format(lo) + " to " + NF0.format(hi) : "About " + NF0.format(n), text: text, note: bz.note || cfg.buyersNote || "", short: bz.short || cfg.buyersShort || "households likely to buy in the next 12 months (est.)" };
   };
-  Radius.prototype.buyerFactor = function (bz, st) {
+  Radius.prototype.buyerFactor = function (bz, st, dma) {
     var f = 1, B = this.cfg.buyersState, E = this.cfg.buyersEV;
     if (bz.newState && B && B[st]) f *= B[st];
     if (bz.ev && E && E[st] && E.US) f *= E[st] / E.US;
     var X = bz.stateTable && this.cfg[bz.stateTable];   // e.g. bankruptcy filings or divorce rate by state (1 = U.S. average)
     if (X && X[st]) f *= X[st];
+    var D = bz.dmaTable && this.cfg[bz.dmaTable];   // e.g. furniture buying by measured DMA (Scarborough); "other" for the rest
+    if (D) f *= D[dma] || D.other || 1;
     return f;
   };
   Radius.prototype.computeNational = function () {
@@ -968,7 +970,7 @@
     for (var i = 0; i < this.n; i++) {
       var a = this.audience(i), p = this.baseOf(i);
       if (a != null && p) { A += a; P += p; }
-      if (bz && !bz.local) { var w = bz.by ? c[bz.by] && c[bz.by][i] : a; if (w) W += w * this.buyerFactor(bz, c.state[i]); }
+      if (bz && !bz.local) { var w = bz.by ? c[bz.by] && c[bz.by][i] : a; if (w) W += w * this.buyerFactor(bz, c.state[i], c.dma[i]); }
     }
     this.natBuyW = W;   // state-adjusted U.S. total, so likely buyers across every ZIP add back up to U.S. sales
     this.natRate = P ? A / P : 0;
@@ -1628,7 +1630,7 @@
     if (window.AdtaxiPlan) { done(); return; }
     if (loadPlan.waiting) { loadPlan.waiting.push(done); return; }
     loadPlan.waiting = [done];
-    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261214c";
+    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261214d";
     sc.onload = function () { var w = loadPlan.waiting; loadPlan.waiting = null; w.forEach(function (f) { f(); }); };
     sc.onerror = function () { loadPlan.waiting = null; };
     document.head.appendChild(sc);
@@ -2421,7 +2423,7 @@
     if (!b.amount || !A.strat || !A.withDollars || !A.plan || !A.plan.tier || !A.channels.length) { st.textContent = "Enter a monthly budget and choose a media strategy first."; return Promise.resolve(null); }
     st.textContent = "Building…";
     var base = this.proposalBase();
-    return Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261214c"), this.benchmarks(), this.logoImage()])
+    return Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261214d"), this.benchmarks(), this.logoImage()])
       .then(function (res) { return window.AdtaxiProposal.build(self.proposalContext(res[2], res[3]), opt); })
       .then(function (out) { st.textContent = "Downloaded. Open it in PowerPoint or Google Slides to edit."; return out; })
       .catch(function (e) { st.textContent = "The proposal couldn't be built (" + e.message + "). Try again in a minute."; throw e; });
