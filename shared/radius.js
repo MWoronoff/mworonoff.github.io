@@ -916,6 +916,40 @@
   };
   // What share and index are measured against: residents, or all households when the count is households (cfg.hhCount)
   Radius.prototype.baseOf = function (i) { var c = this.c; return this.cfg.hhCount ? (c.hh19037 ? c.hh19037[i] : null) : c.acs_pop[i]; };
+  // Likely buyers in the next 12 months for the selected profile, or null. Two kinds (cfg.buyers[profile]):
+  //  - shared (Auto, Higher Ed): a U.S. annual total (us) shared out to these ZIPs in proportion to the profile audience,
+  //    adjusted by state where the config has factors; the U.S. sum of every ZIP adds back up to the U.S. total.
+  //  - local (Apartments, Financial): counted from each ZIP's own data (cols, times mult), optionally narrowed by a share
+  //    of the ZIP (share.num / share.den), so the figure covers everyone in the area, not only the profile.
+  // Returns { n: rounded count, text: label without the place, note: sources }.
+  Radius.prototype.likelyBuyers = function (rows) {
+    var s = this.state, cfg = this.cfg, c = this.c, bz = cfg.buyers && s.profile && cfg.buyers[s.profile];
+    if (!bz) return null;
+    var B = 0, self = this;
+    if (bz.local) {
+      var got = false;
+      rows.forEach(function (r) {
+        var i = r.i, v = 0, ok = true;
+        bz.cols.forEach(function (k) { var x = c[k] && c[k][i]; if (x == null) ok = false; else v += x; });
+        if (!ok) return;
+        if (bz.share) {
+          var den = c[bz.share.den] && c[bz.share.den][i], num = 0;
+          if (!den) return;
+          bz.share.num.forEach(function (k) { num += (c[k] && c[k][i]) || 0; });
+          v *= num / den;
+        }
+        B += v * (bz.mult || 1); got = true;
+      });
+      if (!got) return null;
+    } else {
+      if (!(this.natBuyW || this.natAud)) return null;
+      rows.forEach(function (r) { if (r.aud != null) B += r.aud * self.buyerFactor(bz, c.state[r.i]); });
+      B = B / (this.natBuyW || this.natAud) * bz.us;
+    }
+    var n = B >= 100000 ? Math.round(B / 1000) * 1000 : B >= 1000 ? Math.round(B / 100) * 100 : Math.round(B / 10) * 10;
+    var text = (bz.text || "Households likely to buy " + bz.what) + " in the next 12 months (" + (bz.basis || cfg.buyersBasis || "estimated from 2025 sales") + ")";
+    return { n: n, text: text, note: bz.note || cfg.buyersNote || "", short: bz.short || cfg.buyersShort || "households likely to buy in the next 12 months (est.)" };
+  };
   Radius.prototype.buyerFactor = function (bz, st) {
     var f = 1, B = this.cfg.buyersState, E = this.cfg.buyersEV;
     if (bz.newState && B && B[st]) f *= B[st];
@@ -1009,16 +1043,11 @@
                         : (est ? "Estimated audience" : "Audience") + where + minTxt;
     }
     this.summary.appendChild(el("div", { class: "rz-stat rz-stat-main" }, [el("b", { class: "num", text: NF0.format(Math.round(A)) }), el("span", { text: label })]));
-    // Likely buyers in the next 12 months (Auto): U.S. retail sales for the profile's vehicle type, shared out to these ZIPs in
-    // proportion to the profile audience, then adjusted by state (new-vehicle retail registrations per household; EV share)
-    var bz = cfg.buyers && s.profile && cfg.buyers[s.profile], bs = null;
-    if (bz && (this.natBuyW || this.natAud)) {
-      var B = 0, self = this;
-      rows.forEach(function (r) { if (r.aud != null) B += r.aud * self.buyerFactor(bz, c.state[r.i]); });
-      B = B / (this.natBuyW || this.natAud) * bz.us;
-      var Br = B >= 100000 ? Math.round(B / 1000) * 1000 : Math.round(B / 100) * 100;
-      bs = stat("About " + NF0.format(Br), "Households likely to buy " + bz.what + " in the next 12 months (estimated from 2025 sales)" + where + minTxt);
-      bs.classList.add("rz-stat-buyers"); bs.title = cfg.buyersNote || "";
+    // Likely buyers in the next 12 months (see likelyBuyers): a full-width row under the other figures
+    var lb = this.likelyBuyers(rows), bs = null;
+    if (lb) {
+      bs = stat("About " + NF0.format(lb.n), lb.text + where + minTxt);
+      bs.classList.add("rz-stat-buyers"); bs.title = lb.note;
     }
     var shareStat = stat(share == null ? "—" : NF1.format(share * 100) + "%", this.cfg.shareLabel || "Share of population");
     var idxStat = stat(idx == null ? "—" : NF0.format(idx), "Index vs. U.S. (100 = average)");
@@ -1591,7 +1620,7 @@
     if (window.AdtaxiPlan) { done(); return; }
     if (loadPlan.waiting) { loadPlan.waiting.push(done); return; }
     loadPlan.waiting = [done];
-    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261214a";
+    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261214b";
     sc.onload = function () { var w = loadPlan.waiting; loadPlan.waiting = null; w.forEach(function (f) { f(); }); };
     sc.onerror = function () { loadPlan.waiting = null; };
     document.head.appendChild(sc);
@@ -2373,7 +2402,7 @@
     return {
       client: client, place: place, placeShort: placeShort, logoPng: logo, logoAspect: this.logoAspect || 1, brand: window.AZ_BRAND ? window.AZ_BRAND.name : null, mapPng: this.mapImage(),
       mapCaption: "ZIPs shaded by concentration of " + audienceNoun + " (index vs. U.S.; darker is higher)." + (s.mode === "area" ? "" : " Dashed ring: " + s.r + "-mile radius.") + " " + "Prepared by " + (window.AZ_BRAND ? window.AZ_BRAND.name : "Adtaxi") + ", " + d.toLocaleDateString("en-US", { month: "long", year: "numeric" }) + ".",
-      audienceNoun: audienceNoun, stats: { aud: aud, idx: idx, zips: rows.length, pop: pop, planAud: pAud }, topZips: top, competitors: comps, audCol: PC.audCol || null,
+      audienceNoun: audienceNoun, stats: { aud: aud, idx: idx, zips: rows.length, pop: pop, planAud: pAud }, buyers: this.likelyBuyers(rows), topZips: top, competitors: comps, audCol: PC.audCol || null,
       topTitle: big ? "Largest above-average ZIPs" : "Highest-concentration ZIPs", topTown: oneTown ? top[0].town : null,
       strategy: PC.goals && PC.goals[A.strat.id] ? Object.assign({}, A.strat, { success: PC.goals[A.strat.id] }) : A.strat, plan: plan, total: total, footnote: foot,
       fileName: "Adtaxi proposal - " + client.replace(/[\\/:*?"<>|]/g, "") + " - " + d.toISOString().slice(0, 10) + ".pptx"
@@ -2384,7 +2413,7 @@
     if (!b.amount || !A.strat || !A.withDollars || !A.plan || !A.plan.tier || !A.channels.length) { st.textContent = "Enter a monthly budget and choose a media strategy first."; return Promise.resolve(null); }
     st.textContent = "Building…";
     var base = this.proposalBase();
-    return Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261214a"), this.benchmarks(), this.logoImage()])
+    return Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261214b"), this.benchmarks(), this.logoImage()])
       .then(function (res) { return window.AdtaxiProposal.build(self.proposalContext(res[2], res[3]), opt); })
       .then(function (out) { st.textContent = "Downloaded. Open it in PowerPoint or Google Slides to edit."; return out; })
       .catch(function (e) { st.textContent = "The proposal couldn't be built (" + e.message + "). Try again in a minute."; throw e; });
@@ -2410,8 +2439,9 @@
     this.errorBox.hidden = true;
     var s = this.state, c = this.c, ci = this.byZip[s.zip];
     var where = s.mode === "area" ? "Custom area: " + this.areaPhrase() : "Within " + s.r + " miles of " + s.zip + " " + c.city[ci] + ", " + c.state[ci];
-    printLeaveBehind(this.cfg.logo, [this.cfg.printTitle || this.cfg.title, where, "Audience: " + this.describe(), "Prepared by " + (window.AZ_BRAND ? window.AZ_BRAND.name : "Adtaxi") + " \u00b7 " +
-      new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })], this.mapEl.style.display === "none" ? this.minis : [this.map]);
+    var lb = this.likelyBuyers(this.visible());   // client-facing: the in-market estimate, labeled as an estimate
+    printLeaveBehind(this.cfg.logo, [this.cfg.printTitle || this.cfg.title, where, "Audience: " + this.describe()].concat(lb ? ["About " + NF0.format(lb.n) + " " + lb.text.charAt(0).toLowerCase() + lb.text.slice(1)] : []).concat(["Prepared by " + (window.AZ_BRAND ? window.AZ_BRAND.name : "Adtaxi") + " \u00b7 " +
+      new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })]), this.mapEl.style.display === "none" ? this.minis : [this.map]);
   };
 
   Radius.prototype.sortRows = function (rows) {
@@ -2736,6 +2766,8 @@
     if (cf.indexOf("parented") >= 0) secs.push(["Parents' education", "This is the education of the head of household in every household in the ZIP. Combine it with Children at home to estimate households with children whose head of household has no college."]);
     secs.push(["Index vs. U.S.", "A ZIP's audience share of its population, divided by the same share nationally, times 100. Above 100 means the audience is more concentrated there than in the U.S. overall."]);
     secs = secs.concat((this.cfg.methodology || []).map(function (m) { return [m.title, m.body]; }));
+    secs.push(["What the main number counts", "The large number is the people (or, where noted, households) in the trade area who fit the selected profile: the reachable audience. It is not a count of people shopping now."]);
+    if (this.cfg.buyers && this.cfg.buyersMethod) secs.push([this.cfg.buyersTitle || "Likely buyers in the next 12 months", this.cfg.buyersMethod]);
     secs.forEach(function (x) { b.appendChild(el("h3", { text: x[0] })); b.appendChild(el("p", { text: x[1] })); });
     if (this.meta) b.appendChild(el("p", { class: "az-empty", text: "Census ACS " + this.meta.acsYears + ". Data built " + this.meta.built + "." }));
     if (this.modal.showModal) this.modal.showModal(); else this.modal.setAttribute("open", "");

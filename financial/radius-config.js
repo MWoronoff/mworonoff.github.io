@@ -5,6 +5,15 @@ window.ADTAXI_RADIUS = {
   logo: "../shared/adtaxi-logo.svg",
   exportName: "financial-radius",
   profileNoun: "customer",   // headline: "Adults matching the <profile> customer profile"
+  // Likely buyers in the next 12 months: home loans actually made in each ZIP in 2025 (HMDA, owner-occupied, originated),
+  // counted for the whole trade area. One loan is counted as one household.
+  buyers: {
+    purchase: { local: true, cols: ["purch"], text: "Households likely to take out a home purchase mortgage", short: "households likely to take out a purchase mortgage in the next 12 months (est.)", basis: "based on 2025 home purchase loans made here" },
+    refi: { local: true, cols: ["refi", "equity"], text: "Households likely to refinance or take out a home equity loan", short: "households likely to refinance or borrow on equity in the next 12 months (est.)", basis: "based on 2025 refinance and home equity loans made here" }
+  },
+  buyersTitle: "Likely borrowers in the next 12 months",
+  buyersNote: "Counts every owner-occupied home purchase, refinance or home equity loan made in these ZIPs in 2025 (FFIEC/CFPB HMDA), across all households, not only the profile. Next year's count depends on rates and home sales.",
+  buyersMethod: "Shown for Home purchase mortgage and Refinance and home equity. It counts the owner-occupied home loans actually made in these ZIPs in 2025 (FFIEC/CFPB HMDA), one loan per household, across all households in the area. Next year's count will rise or fall with mortgage rates and home sales. Not shown for profiles without a comparable yearly sale (banks, credit unions, wealth, retirement, tax preparation).",
   links: [ { label: "Financial Market Analyzer", url: "./" }, { label: "Home", url: "../analyzers/" } ],
   audienceData: "../shared/audience/zip_audience.json",
   extraData: [

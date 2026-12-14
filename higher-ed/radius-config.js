@@ -5,6 +5,17 @@ window.ADTAXI_RADIUS = {
   logo: "../shared/adtaxi-logo.svg",
   exportName: "higher-ed-radius",
   profileNoun: "student",   // headline: "Adults matching the <profile> student profile"
+  // Likely buyers (new students) in the next 12 months: U.S. first-time degree/certificate-seeking students by sector
+  // (NCES IPEDS, fall 2022, the latest actual figures by sector), shared out in proportion to the profile audience.
+  buyers: {
+    fouryear: { us: 1943746, text: "New students likely to start at a four-year college" },
+    community: { us: 757064, text: "New students likely to start at a community college" }
+  },
+  buyersBasis: "estimated from first-time enrollment",
+  buyersShort: "new students likely to enroll in the next 12 months (est.)",
+  buyersTitle: "Likely new students in the next 12 months",
+  buyersNote: "U.S. first-time college students in fall 2022 (NCES IPEDS: 1.94 million at four-year colleges, 757,000 at public two-year colleges), shared out by where the profile lives. Counts students, not households.",
+  buyersMethod: "Shown for Four-year colleges and Community colleges. Start from U.S. first-time college students (NCES IPEDS, fall 2022, the latest actual figures by type of school: 1.94 million at four-year colleges, 757,000 at public two-year colleges) and share them out to each ZIP in proportion to the profile audience. Counts students, not households. Not shown for graduate, trade, adult completion or private high school profiles, where comparable national counts aren't published.",
   links: [ { label: "Education Market Analyzer", url: "./" }, { label: "Home", url: "../analyzers/" } ],
   audienceData: "../shared/audience/zip_audience.json",
   extraData: [ { url: "../shared/audience/zip_audience_enroll.json", label: "College enrollment by age" } ],

@@ -479,9 +479,9 @@ def main():
     # Radius tool columns (counts by ZIP; the tool turns them into shares)
     rz = z[z.acs_pop.notna() | z.returns.notna()].copy()
     cols = {"zip": rz.zip.tolist()}
-    for c in ["returns"] + IRS_SHARES + ["own_units", "mortg", "mortg_free", "movers", "mob_tot"]:
+    for c in ["returns"] + IRS_SHARES + ["own_units", "mortg", "mortg_free", "movers", "mob_tot", "purch", "refi", "equity"]:   # purch/refi/equity: HMDA loans (likely buyers)
         cols[c] = [None if pd.isna(x) else int(round(x)) for x in rz[c]]
-    json.dump({"meta": {"built": built, "acsYears": aud["meta"]["acsYears"], "irsYear": irs_year}, "cols": cols},
+    json.dump({"meta": {"built": built, "acsYears": aud["meta"]["acsYears"], "irsYear": irs_year, "hmdaYear": hf["year"]}, "cols": cols},
               open(os.path.join(AUD, "zip_audience_fin.json"), "w"), separators=(",", ":"))
     log(f"Wrote radius columns for {len(rz):,} ZIPs")
 

@@ -5,6 +5,20 @@ window.ADTAXI_RADIUS = {
   logo: "../shared/adtaxi-logo.svg",
   exportName: "apartment-radius",
   profileNoun: "renter",   // headline: "Adults matching the <profile> renter profile"
+  // Likely buyers (renters likely to move) in the next 12 months: each ZIP's renter households who moved in most recently
+  // (Census ACS 2020-2024, newest move-in group), scaled so the U.S. total matches the annual renter moving rate of 18.3%
+  // (Census CPS 2024, via NMHC): x1.943. Narrowed by building type or renter income from each ZIP's own data.
+  buyers: {
+    all: { local: true, cols: ["r_moved21"], mult: 1.943, share: { num: ["r_5p"], den: "r_tot" }, text: "Renter households in apartment buildings likely to move" },
+    luxury: { local: true, cols: ["r_moved21"], mult: 1.943, share: { num: ["rinc_100_150", "rinc_150p"], den: "rinc_tot" }, text: "Renter households earning $100K+ likely to move" },
+    mid: { local: true, cols: ["r_moved21"], mult: 1.943, share: { num: ["rinc_35_50", "rinc_50_75", "rinc_75_100"], den: "rinc_tot" }, text: "Renter households earning $35K–$99K likely to move" },
+    affordable: { local: true, cols: ["r_moved21"], mult: 1.943, share: { num: ["rinc_lt35", "rinc_35_50"], den: "rinc_tot" }, text: "Renter households earning under $50K likely to move" }
+  },
+  buyersBasis: "based on how often renters here move",
+  buyersShort: "renter households likely to move in the next 12 months (est.)",
+  buyersTitle: "Likely movers in the next 12 months",
+  buyersNote: "Each ZIP's share of renters who moved in recently (Census ACS 2020–2024), scaled to the U.S. rate of 18.3% of renter households moving each year (Census Current Population Survey 2024, via NMHC). Every move is a new lease. Counts all renter households of that type in the area, not only the profile.",
+  buyersMethod: "Shown for All apartments and the three income profiles. Each ZIP's renter households who moved in most recently (Census ACS 2020–2024) are scaled so the U.S. total matches the 18.3% of renter households who move each year (Census Current Population Survey 2024, via NMHC). Every move is a new lease. The figure is narrowed to renters in apartment buildings, or to the profile's renter income, using each ZIP's own data, and covers all such renter households in the area. Not shown for student or 55+ housing, where moving rates differ too much by age.",
   links: [ { label: "Apartment Market Analyzer", url: "./" }, { label: "Home", url: "../analyzers/" } ],
   audienceData: "../shared/audience/zip_audience.json",
   extraData: [ { url: "../shared/audience/zip_audience_legal.json", label: "Renter and owner households by age" },

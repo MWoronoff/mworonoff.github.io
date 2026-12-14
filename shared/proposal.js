@@ -53,7 +53,7 @@
     s.addText(nf(ctx.stats.aud), { x: X + 0.15, y: 1.9, w: W - 0.3, h: 0.55, fontFace: FONT, fontSize: 26, bold: true, color: C.teal, margin: 0, isTextBox: true });
     s.addText("estimated " + ctx.audienceNoun + " in the trade area", { x: X + 0.15, y: 2.45, w: W - 0.3, h: 0.45, fontFace: FONT, fontSize: 10, color: C.ink, margin: 0, valign: "top", isTextBox: true });
     var half = (W - 0.15) / 2;
-    [[ctx.stats.idx == null ? "—" : nf(ctx.stats.idx), "Index vs. U.S. (100 = average)"], [nf(ctx.stats.zips), "ZIPs in the trade area"]].forEach(function (st, i) {
+    [[ctx.stats.idx == null ? "—" : nf(ctx.stats.idx), "Index vs. U.S. (100 = average)"], ctx.buyers ? ["~" + nf(ctx.buyers.n), ctx.buyers.short || "likely to buy in the next 12 months (est.)"] : [nf(ctx.stats.zips), "ZIPs in the trade area"]].forEach(function (st, i) {
       var x = X + i * (half + 0.15);
       s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x, y: 3.07, w: half, h: 0.82, fill: { color: C.band }, line: { color: C.band }, rectRadius: 0.06 });
       s.addText(st[0], { x: x + 0.1, y: 3.1, w: half - 0.2, h: 0.4, fontFace: FONT, fontSize: 18, bold: true, color: C.ink, margin: 0, isTextBox: true });
