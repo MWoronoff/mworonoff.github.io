@@ -34,24 +34,24 @@
 
   var AGE = [["15_17", "15–17"], ["18_24", "18–24"], ["25_34", "25–34"], ["35_44", "35–44"], ["45_54", "45–54"], ["55p", "55+"]];
   var AGE_SETS = {
-    "default": { options: AGE, col: function (sex, b) { return sex + b; }, all: "acs_pop",
+    "default": { options: AGE, col: function (sex, b) { return sex + b; }, all: "acs_pop", unit: "People",
                  note: "Gender and age cover people 15 and older. Leave a group blank to include everyone.",
                  method: "Counts of people by sex and age come from one Census table, so a gender and age selection is an exact count for people 15 and older." },
     health:    { options: [["u18", "Under 18"], ["18_34", "18–34"], ["35_64", "35–64"], ["65_74", "65–74"], ["75p", "75+"]],
-                 col: function (sex, b) { return sex + "h" + b; }, all: "acs_pop",
+                 col: function (sex, b) { return sex + "h" + b; }, all: "acs_pop", unit: "People",
                  note: "Ages cover everyone. Leave a group blank to include everyone.",
                  method: "Counts of people by sex and age come from one Census table, so a gender and age selection is an exact count. The age groups match the ones Census uses for insurance, hearing and vision, so those filters use the rate for each age group." },
     // Franchise tools: 55+ split at 65 (sex x age columns m55_64, m65p, f55_64, f65p in zip_audience_inc.json)
     adult65:   { options: [["18_24", "18–24"], ["25_34", "25–34"], ["35_44", "35–44"], ["45_54", "45–54"], ["55_64", "55–64"], ["65p", "65+"]],
-                 col: function (sex, b) { return sex + b; }, all: "adults18",
+                 col: function (sex, b) { return sex + b; }, all: "adults18", unit: "Adults",
                  note: "Counts cover adults 18 and older. Leave a group blank to include every adult.",
                  method: "The audience starts from adults 18 and older. Counts of adults by sex and age come from one Census table, so a gender and age selection is an exact count." },
     // Franchise Trade area with cfg.hhCount: households by the householder's age, counted directly with income (Census B19037)
-    householder: { options: [["2544", "25–44"], ["4564", "45–64"], ["65p", "65+"]], col: null, all: "hh19037",
+    householder: { options: [["2544", "25–44"], ["4564", "45–64"], ["65p", "65+"]], col: null, all: "hh19037", unit: "Households",
                  note: "Counts are households, by the householder's age and the household's income, counted directly from one Census table. Leave a group blank to include every household.",
                  method: "Households come from one Census table of householder age by household income, so an age and income selection is a direct count of households, not an estimate. Census groups householders as 25 to 44, 45 to 64 and 65 and older." },
     adult:     { options: [["18_24", "18–24"], ["25_34", "25–34"], ["35_44", "35–44"], ["45_54", "45–54"], ["55p", "55+"]],
-                 col: function (sex, b) { return sex + b; }, all: "adults18",
+                 col: function (sex, b) { return sex + b; }, all: "adults18", unit: "Adults",
                  note: "Counts cover adults 18 and older. Leave a group blank to include every adult.",
                  method: "The audience starts from adults 18 and older. Counts of adults by sex and age come from one Census table, so a gender and age selection is an exact count." }
   };
@@ -718,7 +718,9 @@
     if (this.viewSeg) { var pb = this.viewSeg.querySelector('[data-view="plan"]'); if (pb) pb.disabled = !rows.length; }
     if (!rows.length) return;
     rows.forEach(function (r) { if (r.aud != null) A += r.aud; });
-    var noun = this.cfg.audienceNoun ? this.cfg.audienceNoun.toLowerCase() : this.isEstimate() ? "estimated audience" : "audience";
+    var noun = this.cfg.audienceNoun ? this.cfg.audienceNoun.toLowerCase()
+      : this.state.profile ? ((this.ages && this.ages.unit) || "People").toLowerCase() + " matching the profile"
+      : this.isEstimate() ? "estimated audience" : "audience";
     this.handText.textContent = NF0.format(rows.length) + " ZIP" + (rows.length === 1 ? "" : "s") + " \u00b7 " + NF0.format(Math.round(A)) + " " + noun + ". Next: the plan, with ad response, the recommended allocation and the proposal." +
       (this.wantPlan && (this.hand || (this.budget && this.budget.fixed)) ? " Digital Video from the TV + Video plan is waiting there." : "");
   };
@@ -914,13 +916,21 @@
   };
   // What share and index are measured against: residents, or all households when the count is households (cfg.hhCount)
   Radius.prototype.baseOf = function (i) { var c = this.c; return this.cfg.hhCount ? (c.hh19037 ? c.hh19037[i] : null) : c.acs_pop[i]; };
+  Radius.prototype.buyerFactor = function (bz, st) {
+    var f = 1, B = this.cfg.buyersState, E = this.cfg.buyersEV;
+    if (bz.newState && B && B[st]) f *= B[st];
+    if (bz.ev && E && E[st] && E.US) f *= E[st] / E.US;
+    return f;
+  };
   Radius.prototype.computeNational = function () {
-    var A = 0, P = 0;
+    var A = 0, P = 0, W = 0, c = this.c, bz = this.cfg.buyers && this.state.profile && this.cfg.buyers[this.state.profile];
     for (var i = 0; i < this.n; i++) {
       var a = this.audience(i), p = this.baseOf(i);
-      if (a != null && p) { A += a; P += p; }
+      if (a != null && p) { A += a; P += p; if (bz) W += a * this.buyerFactor(bz, c.state[i]); }
     }
+    this.natBuyW = W;   // state-adjusted U.S. total, so likely buyers across every ZIP add back up to U.S. sales
     this.natRate = P ? A / P : 0;
+    this.natAud = A;   // U.S. total for the current selection: likely buyers are shared out in proportion to it
   };
 
   /* ---------- Update ---------- */
@@ -993,15 +1003,30 @@
       label = cfg.audienceNoun + (est ? " (estimated)" : "") + where + minTxt +
         (s.profile && cfg.audienceFit ? ": " + cfg.audienceFit.replace("{profile}", this.profiles[s.profile].label) : "");
     } else {
-      label = (s.profile ? "Target audience: " + this.profiles[s.profile].label + ", e" : est ? "E" : "") + (s.profile || est ? "stimated audience" : "Audience") + where + minTxt;
+      // Clear about what the number is: people who fit the profile, not people shopping now
+      var who = (this.ages && this.ages.unit) || "People";
+      label = s.profile ? who + " matching the " + this.profiles[s.profile].label + " " + (cfg.profileNoun || "customer") + " profile" + (est ? " (estimated)" : "") + where + minTxt
+                        : (est ? "Estimated audience" : "Audience") + where + minTxt;
     }
     this.summary.appendChild(el("div", { class: "rz-stat rz-stat-main" }, [el("b", { class: "num", text: NF0.format(Math.round(A)) }), el("span", { text: label })]));
+    // Likely buyers in the next 12 months (Auto): U.S. retail sales for the profile's vehicle type, shared out to these ZIPs in
+    // proportion to the profile audience, then adjusted by state (new-vehicle retail registrations per household; EV share)
+    var bz = cfg.buyers && s.profile && cfg.buyers[s.profile], bs = null;
+    if (bz && (this.natBuyW || this.natAud)) {
+      var B = 0, self = this;
+      rows.forEach(function (r) { if (r.aud != null) B += r.aud * self.buyerFactor(bz, c.state[r.i]); });
+      B = B / (this.natBuyW || this.natAud) * bz.us;
+      var Br = B >= 100000 ? Math.round(B / 1000) * 1000 : Math.round(B / 100) * 100;
+      bs = stat("About " + NF0.format(Br), "Households likely to buy " + bz.what + " in the next 12 months (estimated from 2025 sales)" + where + minTxt);
+      bs.classList.add("rz-stat-buyers"); bs.title = cfg.buyersNote || "";
+    }
     var shareStat = stat(share == null ? "—" : NF1.format(share * 100) + "%", this.cfg.shareLabel || "Share of population");
     var idxStat = stat(idx == null ? "—" : NF0.format(idx), "Index vs. U.S. (100 = average)");
     if (cfg.leadWithIndex) { idxStat.classList.add("rz-stat-key"); this.summary.appendChild(idxStat); this.summary.appendChild(shareStat); }
     else { this.summary.appendChild(shareStat); this.summary.appendChild(idxStat); }
     this.summary.appendChild(stat(NF0.format(rows.length), "ZIPs"));
     this.summary.appendChild(stat(NF0.format(pop), "Population"));
+    if (bs) this.summary.appendChild(bs);   // full-width row under the other figures
     if (cfg.summaryNote) this.summary.appendChild(el("p", { class: "rz-summary-note", text: cfg.summaryNote }));
     this.newsLoad();
     this.renderNewsSummary(rows);

@@ -4,6 +4,25 @@ window.ADTAXI_RADIUS = {
   subtitle: "Pick a center ZIP or town and a radius, then choose the vehicle buyers you want to reach to see how many live there and which ZIPs over-index.",
   logo: "../shared/adtaxi-logo.svg",
   exportName: "auto-radius",
+  profileNoun: "buyer",   // headline: "Adults matching the <profile> buyer profile"
+  // Likely buyers in the next 12 months, in households (one retail sale = one buying household).
+  // us: 2025 U.S. retail sales for the vehicle type. New: J.D. Power-GlobalData retail 13,599,300, split car 17% / truck-SUV 83%
+  // (NADA/Omdia: cars 2.75M of 16.22M). Used: Cox Automotive retail ~20.4M, split car 36.6% / truck-SUV 63.4% (Experian used
+  // retail registrations). Hybrid ~14% and EV 7.8% of new retail (EIA/Omdia; Kelley Blue Book).
+  buyers: {
+    newcar: { us: 2305677, what: "a new car", newState: true },
+    newtruck: { us: 11293623, what: "a new truck or SUV", newState: true },
+    usedcar: { us: 7482175, what: "a used car" },
+    usedtruck: { us: 12960927, what: "a used truck or SUV" },
+    hybrid: { us: 1903902, what: "a new hybrid", newState: true },
+    ev: { us: 1060745, what: "a new electric vehicle", newState: true, ev: true }
+  },
+  buyersNote: "Estimated from 2025 U.S. retail sales (J.D. Power-GlobalData, Cox Automotive, Experian, Kelley Blue Book), shared out by where the profile lives and adjusted by state (NADA/S&P Global Mobility new-vehicle retail registrations; Alliance for Automotive Innovation EV share). Counts households; hybrid and EV buyers are part of the new-vehicle totals.",
+  // New-vehicle retail registrations per household, by state (1 = U.S. average): 2025 state share of new-vehicle retail
+  // registrations (NADA Data 2025, from S&P Global Mobility; shown to one decimal) / state share of U.S. households (ACS). DC: 1.
+  buyersState: { AK: 0.96, AL: 0.91, AR: 0.96, AZ: 0.95, CA: 1.13, CO: 0.93, CT: 0.99, DE: 0.96, FL: 1.39, GA: 0.95, HI: 1.05, IA: 0.79, ID: 0.91, IL: 0.87, IN: 0.76, KS: 0.66, KY: 0.71, LA: 0.93, MA: 1.02, MD: 0.93, ME: 1.08, MI: 1.11, MN: 0.78, MO: 0.77, MS: 0.79, MT: 1.13, NC: 0.91, ND: 1.17, NE: 0.81, NH: 1.39, NJ: 1.22, NM: 0.93, NV: 0.97, NY: 0.97, OH: 0.96, OK: 0.83, OR: 0.75, PA: 0.91, RI: 0.88, SC: 0.98, SD: 1.06, TN: 0.82, TX: 1.26, UT: 0.92, VA: 0.88, VT: 1.42, WA: 0.76, WI: 0.83, WV: 1.06, WY: 1.06 },
+  // EV share of new light-duty registrations by state, full-year 2025 (Alliance for Automotive Innovation, Get Connected Q4 2025)
+  buyersEV: { AK: 3.13, AL: 3.62, AR: 2.57, AZ: 8.77, CA: 23.86, CO: 19.85, CT: 10.42, DC: 18.98, DE: 9.26, FL: 9.93, GA: 8.70, HI: 10.80, IA: 3.76, ID: 4.81, IL: 8.14, IN: 5.29, KS: 4.56, KY: 3.79, LA: 3.49, MA: 10.56, MD: 9.75, ME: 4.66, MI: 8.61, MN: 6.58, MO: 3.81, MS: 2.24, MT: 3.77, NC: 7.63, ND: 1.82, NE: 4.24, NH: 5.57, NJ: 12.23, NM: 4.99, NV: 16.20, NY: 9.11, OH: 5.24, OK: 1.23, OR: 15.51, PA: 6.32, RI: 6.77, SC: 4.45, SD: 3.35, TN: 5.26, TX: 7.10, UT: 8.78, VA: 8.37, VT: 9.19, WA: 18.98, WI: 4.45, WV: 2.01, WY: 2.26, US: 9.59 },
   links: [ { label: "Auto Market Analyzer", url: "./" }, { label: "Home", url: "../analyzers/" } ],
   audienceData: "../shared/audience/zip_audience.json",
   extraData: [

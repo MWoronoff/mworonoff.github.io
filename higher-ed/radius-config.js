@@ -4,6 +4,7 @@ window.ADTAXI_RADIUS = {
   subtitle: "Pick a center ZIP or town and a radius, then choose the audience to see how many people it reaches and which ZIPs over-index.",
   logo: "../shared/adtaxi-logo.svg",
   exportName: "higher-ed-radius",
+  profileNoun: "student",   // headline: "Adults matching the <profile> student profile"
   links: [ { label: "Education Market Analyzer", url: "./" }, { label: "Home", url: "../analyzers/" } ],
   audienceData: "../shared/audience/zip_audience.json",
   extraData: [ { url: "../shared/audience/zip_audience_enroll.json", label: "College enrollment by age" } ],

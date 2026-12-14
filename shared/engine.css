@@ -241,6 +241,9 @@ button, input, select { font: inherit; color: inherit; }
 .rz-stat b { font-size: 20px; color: var(--navy); line-height: 1.2; }
 .rz-stat span { font-size: 12px; color: var(--muted); }
 .rz-stat-main b { font-size: 30px; color: var(--teal); }
+.rz-stat-buyers { grid-column: 1 / -1; flex-direction: row; align-items: baseline; gap: 12px; background: #f3faf9; }
+.rz-stat-buyers b { color: var(--teal); font-size: 22px; white-space: nowrap; }
+.rz-stat-buyers span { font-size: 13px; color: var(--navy); }
 .rz-summary .az-empty { background: #fff; padding: 14px; margin: 0; grid-column: 1 / -1; }
 .rz-map { height: 520px; }
 .rz-stat-key b { color: var(--teal); font-size: 24px; }
