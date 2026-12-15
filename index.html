@@ -212,6 +212,19 @@
 
     .warm { background:var(--paper2); }
 
+    .story-feature {
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(0,430px);
+      gap:48px;
+      align-items:start;
+      margin-top:28px;
+    }
+
+    .story-card { margin:0; grid-column:2; grid-row:1; }
+    .story-text { grid-column:1; grid-row:1; }
+    .story-text p:first-child { margin-top:0; }
+    .story-card .fact-box { margin-top:20px; font-size:15px; }
+
     .artifact-feature {
       display:grid;
       grid-template-columns:1.08fr .92fr;
@@ -597,6 +610,9 @@
         grid-template-columns:1fr 1fr;
       }
 
+      .story-feature { grid-template-columns:1fr; gap:26px; }
+      .story-card, .story-text { grid-column:1; grid-row:auto; }
+
       .press-review { grid-template-columns:1fr; }
       .press-reading { max-width:520px; margin:auto; }
 
@@ -638,7 +654,6 @@
       <a href="#story">Story</a>
       <a href="#family">Family</a>
       <a href="#residence">Residence</a>
-      <a href="#evidence">Evidence</a>
       <a href="#timeline">Timeline</a>
       <a href="#archive">Archive</a>
       <a href="#newspapers">Newspapers</a>
@@ -698,26 +713,48 @@
       music, entertainment and dancing.
     </p>
 
-    <p>
-      Family history records that <strong>Mike (Michele) Ronzitti</strong>
-      entered the restaurant business with Andy and Gus. Together they acquired
-      an existing restaurant called The Panda and retained its established
-      name and customer base.
-    </p>
+<div class="story-feature">
+      <figure class="story-card">
+        <div class="artifact-image">
+          <img src="panda-business-card.jpg"
+               alt="Promotional card for The Panda Restaurant, Inc., 13 East 47th Street, naming Mike, Andy and Gus">
+        </div>
+        <div class="fact-box">
+          <strong>Telephone:</strong> ELdorado 5-7808<br>
+          <strong>Address:</strong> 13 East 47th Street<br>
+          <strong>Entertainment:</strong> Music · Entertainment · Dancing
+        </div>
+      </figure>
 
-    <p>
-      The name itself had a simple origin. According to a 1947
-      <a href="#newspapers">New York Post review</a>, a friend of the
-      owner passed the panda&rsquo;s cage at the Bronx Zoo while
-      the restaurant was being planned, and the two ideas stuck together.
-    </p>
+      <div class="story-text">
+        <p>
+          Family history records that <strong>Mike (Michele) Ronzitti</strong>
+          entered the restaurant business with Andy and Gus. Together they acquired
+          an existing restaurant called The Panda and retained its established
+          name and customer base.
+        </p>
 
-    <p>
-      Mike later bought out Andy and Gus and became sole proprietor.
-      The restaurant became closely associated with Mike and the Ronzitti family,
-      and surviving memorabilia, photographs and newspaper coverage provide
-      fragments of its story.
-    </p>
+        <p>
+          A surviving promotional card for <strong>The Panda Restaurant, Inc.</strong>
+          names all three men, <strong>Mike, Andy and Gus</strong>, and advertises
+          cocktails, dinner, supper, music, entertainment and dancing.
+        </p>
+
+        <p>
+          The name itself had a simple origin. According to a 1947
+          <a href="#newspapers">New York Post review</a>, a friend of the
+          owner passed the panda&rsquo;s cage at the Bronx Zoo while
+          the restaurant was being planned, and the two ideas stuck together.
+        </p>
+
+        <p>
+          Mike later bought out Andy and Gus and became sole proprietor.
+          The restaurant became closely associated with Mike and the Ronzitti family,
+          and surviving memorabilia, photographs and newspaper coverage provide
+          fragments of its story.
+        </p>
+      </div>
+    </div>
 
     <div class="quote-box">
       The goal of this project is not to recreate what we wish The Panda had been,
@@ -826,42 +863,7 @@
   </div>
 </section>
 
-<section id="evidence" class="dark">
-  <div class="wide">
-    <div class="section-label">Restaurant Evidence</div>
-    <h2>The Panda in its own words</h2>
-
-    <div class="artifact-feature">
-
-      <div class="artifact-image">
-        <img src="panda-business-card.jpg"
-             alt="Promotional card for The Panda Restaurant at 13 East 47th Street">
-      </div>
-
-      <div>
-        <p class="lead">
-          Surviving promotional material identifies the establishment as
-          <strong>The Panda Restaurant, Inc.</strong> at
-          <strong>13 East 47th Street</strong>.
-        </p>
-
-        <p>
-          The card names <strong>Mike, Andy and Gus</strong> and advertises
-          cocktails, dinner, supper, music, entertainment and dancing.
-        </p>
-
-        <div class="fact-box">
-          <strong>Telephone:</strong> ELdorado 5-7808<br>
-          <strong>Address:</strong> 13 East 47th Street<br>
-          <strong>Entertainment:</strong> Music · Entertainment · Dancing
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section id="timeline">
+<section id="timeline" class="warm">
   <div class="container">
     <div class="section-label">Chronology</div>
     <h2>A family and restaurant timeline</h2>
