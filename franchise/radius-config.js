@@ -33,7 +33,7 @@ window.ADTAXI_RADIUS = {
   }
  ],
  "zipGeo": "../shared/geo/zip/{level}/{id}.json",
- "planScript": "../shared/media-plan.js?v=20261214d",
+ "planScript": "../shared/media-plan.js?v=20261215a",
  "mediaMixUrl": "../media-mix/",
  "planCategory": "none",
  "customArea": true,

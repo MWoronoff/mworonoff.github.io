@@ -1446,6 +1446,9 @@
     if (!this.cfg.newspapers || this.newsP) return;
     this.newsP = fetch(this.cfg.newspapers, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { self.news = d; if (d && self.rows) { self.renderSummary(); self.renderTable(); self.renderMapMode(); } }, function () { return null; });
+    // Households with an internet subscription by ZIP (shared/media/internet.json): the Web switch's Adtaxi choice
+    fetch(this.cfg.newspapers.replace(/newspapers\.json/, "internet.json"), { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { self.inet = d; if (d && self.news && self.rows) { self.renderSummary(); self.renderMapMode(); } }, function () {});
     // Newspaper rate cards (shared/media/ratecards.json): papers with one get priced lines in the plan
     fetch(this.cfg.newspapers.replace(/newspapers\.json/, "ratecards.json"), { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { self.rateCards = d && d.papers; if (d && window.AdtaxiPlan && self.budget && self.budget.strat) self.renderBudget(); }, function () {});
@@ -1515,7 +1518,8 @@
     rows.forEach(function (r) {
       hh += (c.households && c.households[r.i]) || 0;
       if (R && typ !== "weekly") rp += R.zip[r.zip] || 0;
-      if (W && typ !== "weekly") wb += ((self.state.webNet && W.net ? W.net : W).zip[r.zip]) || 0;
+      if (self.state.webAd && self.inet && typ !== "weekly") wb += self.inet.zip[r.zip] || 0;
+      else if (W && typ !== "weekly") wb += ((self.state.webNet && W.net ? W.net : W).zip[r.zip]) || 0;
       var t = N.zip[r.zip]; if (!t) return;
       Object.keys(t).forEach(function (i) { var p = N.papers[+i]; if (!p || !(typ === "both" || newsKind(p) === typ)) return; var L = newsLines(p, t[i], 0); n += (L[0] && L[0].n) || 0; });
     });
@@ -1555,29 +1559,33 @@
     bar.appendChild(el("h3", { class: "rz-newshead" }, [el("span", { "aria-hidden": "true", text: "\ud83d\udcf0 " }), "Newspapers in this trade area"]));
     bar.appendChild(newsTypeDrop(typ, function (v) { s.newsType = v; self.renderNewsSummary(self.visible()); if (self.newsMapOn()) self.renderMap(); }));
     // Web: In-market (each site in its own markets; the default every visit) or Network (all our sites wherever their readers live). It decides which Web figure feeds Gross and the map.
-    var net = !!(s.webNet && W && W.net);
-    if (W && W.net) bar.appendChild(el("div", { class: "az-news-drop rz-webnet" }, [el("span", { text: "Web" }),
-      el("div", { class: "az-seg", role: "group", "aria-label": "Web audience" }, [["local", "In-market", "Each news site counted only in its own markets (the DMAs that hold at least 5% of its readers)"], ["net", "Network", "Every one of our news sites counted wherever its readers live, including out-of-market readers"]].map(function (o) {
-        return el("button", { type: "button", title: o[2], "aria-pressed": String((net ? "net" : "local") === o[0]), text: o[1], onclick: function () {
-          if ((net ? "net" : "local") === o[0]) return; s.webNet = o[0] === "net"; self.renderNewsSummary(self.visible()); if (self.newsMapOn()) self.renderMap(); } });
+    var I = this.inet, ad = !!(s.webAd && I), net = !ad && !!(s.webNet && W && W.net), ai = 0, mode = ad ? "ad" : net ? "net" : "local";
+    if (I && typ !== "weekly") rows.forEach(function (r) { ai += I.zip[r.zip] || 0; });
+    if ((W && W.net) || I) bar.appendChild(el("div", { class: "az-news-drop rz-webnet" }, [el("span", { text: "Web" }),
+      el("div", { class: "az-seg", role: "group", "aria-label": "Web audience" }, [["local", "In-market", "Each news site counted only in its own markets (the DMAs that hold at least 5% of its readers)"], ["net", "Network", "Every one of our news sites counted wherever its readers live, including out-of-market readers"],
+        ["ad", "Adtaxi", "Adtaxi reaches 97% of online U.S. adults: shown as the area's households with an internet subscription (Census)"]].filter(function (o) { return o[0] === "ad" ? !!I : o[0] === "net" ? !!(W && W.net) : !!W; }).map(function (o) {
+        return el("button", { type: "button", title: o[2], "aria-pressed": String(mode === o[0]), text: o[1], onclick: function () {
+          if (mode === o[0]) return; s.webAd = o[0] === "ad"; s.webNet = o[0] === "net"; self.renderNewsSummary(self.visible()); if (self.newsMapOn()) self.renderMap(); } });
       }))]));
     var T = { hh: T0.hh, list: T0.list.filter(function (x) { return typ === "both" || newsKind(x.p) === typ; }) };
     if (!T.list.length && !rp && !wb) { bar.appendChild(el("span", { class: "az-news-hint", text: "No " + (typ === "daily" ? "daily" : "weekly") + " papers report copies in this area." })); return; }
     var gn = 0; T.list.forEach(function (x) { var L = newsLines(x.p, x.vals, 0); gn += (L[0] && L[0].n) || 0; });
-    var wl = wb, wo = wn; if (net) { wb = wn; wo = wl; }
+    var wl = wb, wo = wn; if (net) { wb = wn; wo = wl; } if (ad) { wo = wl; wb = ai; }
     var P = function (n) { return NF1.format((T.hh > 0 ? n / T.hh : 0) * 100) + "%"; }, soon = function (lab) { return el("tr", { class: "rz-ch-soon" }, [el("th", { scope: "row", text: lab }), el("td", { class: "num", text: "\u2013" }), el("td")]); };
     bar.appendChild(el("table", { class: "rz-ch" }, [el("tbody", null, [
       el("tr", null, [el("th", { scope: "row", text: "Print" }), el("td", { class: "num" }, [el("b", { text: P(gn) })]), el("td", { text: NF0.format(gn) + " copies · " + NF0.format(T.list.length) + (T.list.length === 1 ? " paper" : " papers") })]),
       R ? el("tr", null, [el("th", { scope: "row", text: "Replica" }), el("td", { class: "num" }, [el("b", { text: typ === "weekly" ? "\u2013" : P(rp) })]), el("td", { text: typ === "weekly" ? "E-editions are for the dailies." : NF0.format(rp) + " e-edition subscribers" })]) : soon("Replica"),
+      ad ? el("tr", { class: "rz-ch-ad" }, [el("th", { scope: "row", text: "Web (Adtaxi)" }), el("td", { class: "num" }, [el("b", { text: typ === "weekly" ? "\u2013" : P(wb) })]), el("td", { text: typ === "weekly" ? "Web is counted with the dailies." : NF0.format(wb) + " households with internet, where Adtaxi reaches 97% of online adults" })]) :
       W ? el("tr", null, [el("th", { scope: "row", text: net ? "Web (network)" : "Web" }), el("td", { class: "num" }, [el("b", { text: typ === "weekly" ? "\u2013" : P(wb) })]), el("td", { text: typ === "weekly" ? "Web is counted with the dailies." : NF0.format(wb) + (net ? " est. households reading any of our news sites" : " est. reader households on our news sites in their own markets") })]) : soon("Web"),
-      el("tr", { class: "rz-ch-gross" }, [el("th", { scope: "row", text: net ? "Gross HH Penetration (network)" : "Gross HH Penetration" }), el("td", { class: "num" }, [el("b", { text: P(gn + rp + wb) })]), el("td", { text: NF0.format(gn + rp + wb) + (wb ? " copies + subscribers + web households" : " copies + subscribers") + ". Gross includes duplication." })]),
-      W && W.net && typ !== "weekly" ? el("tr", { class: "rz-ch-net", title: net ? "Each news site counted only in its own markets. Shown for reference; not in Gross." : "Every one of our news sites counted wherever its readers live, including out-of-market readers (for example, Denver Post readers in Orlando). Shown for reference; not in Gross." },
-        [el("th", { scope: "row", text: net ? "Web in-market" : "Web network reach" }), el("td", { class: "num", text: P(wo) }), el("td", { text: NF0.format(wo) + (net ? " est. reader households, each site in its own markets" : " est. households reading any of our news sites") + " \u00b7 not in Gross" })]) : null
+      el("tr", { class: "rz-ch-gross" }, [el("th", { scope: "row", text: ad ? "Gross HH Penetration (Adtaxi)" : net ? "Gross HH Penetration (network)" : "Gross HH Penetration" }), el("td", { class: "num" }, [el("b", { text: P(gn + rp + wb) })]), el("td", { text: NF0.format(gn + rp + wb) + (ad ? " copies + subscribers + internet households" : wb ? " copies + subscribers + web households" : " copies + subscribers") + ". Gross includes duplication." })]),
+      W && (W.net || ad) && typ !== "weekly" ? el("tr", { class: "rz-ch-net", title: ad || net ? "Each news site counted only in its own markets. Shown for reference; not in Gross." : "Every one of our news sites counted wherever its readers live, including out-of-market readers (for example, Denver Post readers in Orlando). Shown for reference; not in Gross." },
+        [el("th", { scope: "row", text: ad || net ? "Web in-market" : "Web network reach" }), el("td", { class: "num", text: P(wo) }), el("td", { text: NF0.format(wo) + (ad || net ? " est. reader households, each site in its own markets" : " est. households reading any of our news sites") + " \u00b7 not in Gross" })]) : null
     ])]));
     var dates = {}; T.list.forEach(function (x) { dates[x.p.asOf] = 1; });
     bar.appendChild(el("span", { class: "az-news-hint", text: "Print: NMS circulation, " + Object.keys(dates).sort().map(newsDate).join(" and ") + "." +
       (R ? " Replica: paid digital-only subscribers (they include the e-edition), week ending " + newsDate(R.asOf) + "." : "") +
-      (W ? " Web: Google Analytics, " + W.label + ", converted to estimated reader households; Web counts each site in its own markets, network reach counts all our sites." : "") + " % of the area's " + NF0.format(T.hh) + " households." }));
+      (W ? " Web: Google Analytics, " + W.label + ", converted to estimated reader households; Web counts each site in its own markets, network reach counts all our sites." : "") +
+      (ad ? " Adtaxi: households with an internet subscription (Census " + I.asOf + "); Adtaxi reaches 97% of online U.S. adults." : "") + " % of the area's " + NF0.format(T.hh) + " households." }));
     return;
     var ids = T.list.map(function (x) { return x.i; });
     if (s.newsZip != null && ids.indexOf(s.newsZip) < 0) s.newsZip = null;
@@ -1630,7 +1638,7 @@
     if (window.AdtaxiPlan) { done(); return; }
     if (loadPlan.waiting) { loadPlan.waiting.push(done); return; }
     loadPlan.waiting = [done];
-    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261214d";
+    var sc = document.createElement("script"); sc.src = src || "../shared/media-plan.js?v=20261215a";
     sc.onload = function () { var w = loadPlan.waiting; loadPlan.waiting = null; w.forEach(function (f) { f(); }); };
     sc.onerror = function () { loadPlan.waiting = null; };
     document.head.appendChild(sc);
@@ -2423,7 +2431,7 @@
     if (!b.amount || !A.strat || !A.withDollars || !A.plan || !A.plan.tier || !A.channels.length) { st.textContent = "Enter a monthly budget and choose a media strategy first."; return Promise.resolve(null); }
     st.textContent = "Building…";
     var base = this.proposalBase();
-    return Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261214d"), this.benchmarks(), this.logoImage()])
+    return Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261215a"), this.benchmarks(), this.logoImage()])
       .then(function (res) { return window.AdtaxiProposal.build(self.proposalContext(res[2], res[3]), opt); })
       .then(function (out) { st.textContent = "Downloaded. Open it in PowerPoint or Google Slides to edit."; return out; })
       .catch(function (e) { st.textContent = "The proposal couldn't be built (" + e.message + "). Try again in a minute."; throw e; });
