@@ -24,6 +24,30 @@
       }
     },
     {
+      "id": "online",
+      "pill": "Ecommerce",
+      "label": "Non-Store - Online sales vs. a year ago",
+      "value": "+8.9%",
+      "change": "vs. +3.2% for store retailers (excl. gas)",
+      "tone": "pos",
+      "period": "October 2026 (preliminary)",
+      "bullet": "Online sellers have outgrown store-based retailers every month for the past year and now take 18.1% of retail sales.",
+      "takeaway": "Online sellers are growing about three times as fast as stores, so local retailers need to be found where shoppers search and buy online.",
+      "source": "U.S. Census Bureau, Monthly Retail Trade (not seasonally adjusted): electronic shopping and mail-order houses (NAICS 4541), which includes catalog sellers, vs. all other retailers excluding nonstore retailers and gas stations. Store chains' own website sales are counted with the stores. Released Dec. 16; next release Jan. 15.",
+      "url": "https://www.census.gov/retail/index.html",
+      "chart": {
+        "type": "line",
+        "title": "Sales, % change from a year earlier",
+        "unit": "%",
+        "ticks": [0, 4, 8, 12, 16],
+        "labels": ["Oct '25", "Nov '25", "Dec '25", "Jan '26", "Feb '26", "Mar '26", "Apr '26", "May '26", "Jun '26", "Jul '26", "Aug '26", "Sep '26", "Oct '26"],
+        "series": [
+          { "name": "Non-Store - Online", "values": [5.0, 3.9, 5.9, 4.1, 7.3, 11.1, 8.0, 7.1, 13.5, 4.8, 9.6, 10.2, 8.9] },
+          { "name": "Store retailers, excl. gas", "values": [2.2, 0.1, 2.7, 1.4, 2.5, 1.6, 0.8, 2.4, 5.3, 2.8, 2.4, 3.7, 3.2] }
+        ]
+      }
+    },
+    {
       "id": "confidence",
       "pill": "Consumer confidence",
       "label": "Consumer Confidence Index",

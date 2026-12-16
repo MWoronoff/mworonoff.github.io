@@ -1200,6 +1200,7 @@
   // 13-month chart, drawn at the container's real pixel width so text stays readable on phones
   function drawChart(holder, c) {
     holder.innerHTML = "";
+    if (c.series && !c.values) c.values = c.series[0].values;
     var W = Math.max(260, Math.round(holder.getBoundingClientRect().width || 520)), narrow = W < 480;
     var H = narrow ? 210 : 240, L = 40, R = 18, T = 26, B = 28, pw = W - L - R, ph = H - T - B;
     var n = c.values.length, tk = c.ticks, lo = tk[0], hi = tk[tk.length - 1];
@@ -1215,7 +1216,7 @@
       sv(svg, "line", { x1: L, x2: L + pw, y1: y(v), y2: y(v), stroke: v === lo ? "#b6c4d1" : "#e3e9ef" });
       sv(svg, "text", { x: L - 8, y: y(v) + 4, fill: "#5a6d81", "font-size": fs, "text-anchor": "end", "font-family": "Inter, sans-serif" }, v + (c.unit || ""));
     });
-    var step = 3;
+    var step = n > 7 ? 3 : 1;
     c.labels.forEach(function (lab, i) {
       if ((n - 1 - i) % step) return;
       sv(svg, "text", { x: xs[i], y: H - 8, fill: "#5a6d81", "font-size": fs, "text-anchor": i === n - 1 && c.type !== "bar" ? "end" : "middle", "font-family": "Inter, sans-serif" }, lab);
@@ -1227,6 +1228,19 @@
         sv(svg, "rect", { x: xs[i] - bw / 2, y: y(v), width: bw, height: y(lo) - y(v), rx: 2, fill: i === last ? "#0f7e70" : "#b7d8d2" });
       });
       sv(svg, "text", { x: lx, y: ly - 7, fill: "#0f2742", "font-size": fs + 1.5, "font-weight": 700, "text-anchor": "middle", "font-family": "Inter, sans-serif" }, fmt(c.values[last], c.unit));
+    } else if (c.series) {
+      // Two or more lines: each series in its own color, its latest value labeled at the right, a key above the plot
+      var kx = L;
+      c.series.forEach(function (s, si) {
+        var col = s.color || (si ? "#0f2742" : "#0f7e70");
+        var d2 = s.values.map(function (v, i) { return (i ? "L" : "M") + xs[i].toFixed(1) + " " + y(v).toFixed(1); }).join("");
+        sv(svg, "path", { d: d2, fill: "none", stroke: col, "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round" });
+        s.values.forEach(function (v, i) { sv(svg, "circle", { cx: xs[i], cy: y(v), r: i === last ? 4.5 : 2.4, fill: col, stroke: i === last ? "#fff" : "none", "stroke-width": 1.5 }); });
+        sv(svg, "text", { x: xs[last] + 4, y: y(s.values[last]) + (si ? 20 : -14), fill: col, "font-size": fs + 1.5, "font-weight": 700, "text-anchor": "end", "font-family": "Inter, sans-serif" }, fmt(s.values[last], c.unit));
+        sv(svg, "rect", { x: kx, y: 4, width: 14, height: 3, rx: 1.5, fill: col });
+        var t = sv(svg, "text", { x: kx + 19, y: 10, fill: "#33475b", "font-size": fs - .5, "font-family": "Inter, sans-serif" }, s.name);
+        kx += 19 + (t.getComputedTextLength ? t.getComputedTextLength() : s.name.length * 6.5) + 18;
+      });
     } else {
       var d = c.values.map(function (v, i) { return (i ? "L" : "M") + xs[i].toFixed(1) + " " + y(v).toFixed(1); }).join("");
       sv(svg, "path", { d: d, fill: "none", stroke: "#0f2742", "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round" });
@@ -1294,6 +1308,7 @@
     var paused = reduce, hover = false, cur = 0, timer = null;   // reduced motion: no automatic rotation
     function show(i) {
       cur = i;
+      document.getElementById("econ-take").textContent = (E.slides[i] && E.slides[i].takeaway) || E.takeaway || "";   // a tab may carry its own advertiser note
       slides.forEach(function (s, j) { s.classList.toggle("on", j === i); s.setAttribute("aria-hidden", j === i ? "false" : "true"); s.inert = j !== i; });
       Array.prototype.forEach.call(pills.querySelectorAll("button[data-i]"), function (b) { b.setAttribute("aria-pressed", +b.getAttribute("data-i") === i ? "true" : "false"); });
     }
