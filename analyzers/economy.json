@@ -1,17 +1,17 @@
 {
-  "updated": "Nov. 27, 2026",
+  "updated": "Dec. 16, 2026",
   "takeaway": "Consumers turned more upbeat in November. Confidence has risen two months in a row from September's low, and sentiment posted its first gain since July. But both are coming back from weak levels, and November's confidence figure is still preliminary, so treat this as an opening, not a trend. Plan for firmer holiday and early-2027 demand, and keep leading with value, proof and payment options, because price-sensitive shoppers haven't gone away.",
   "slides": [
     {
       "id": "retail",
       "pill": "Retail sales",
       "label": "Retail sales vs. a year ago",
-      "value": "+7.1%",
-      "change": "Up 4.8% year to date",
+      "value": "+6.9%",
+      "change": "Up 5.0% year to date",
       "tone": "pos",
-      "period": "September 2026 (preliminary)",
-      "bullet": "Gas is a big part of the gain: gas station sales are up 27.5% from a year ago. Furniture and home furnishings (+8.5%) outpaced the total, while building materials (+4.2%) and auto dealers (+2.7%) trailed it.",
-      "source": "U.S. Census Bureau, Monthly Retail Trade (not seasonally adjusted). Released Nov. 17; next release Dec. 16.",
+      "period": "October 2026 (preliminary)",
+      "bullet": "Gas is a big part of the gain: gas station sales are up 29.4% from a year ago. Building materials (+4.6%), furniture and home furnishings (+2.2%) and auto dealers (+2.0%) all trailed the total.",
+      "source": "U.S. Census Bureau, Monthly Retail Trade (not seasonally adjusted). Released Dec. 16; next release Jan. 15.",
       "url": "https://www.census.gov/retail/index.html",
       "report": { "label": "View the Retail Sales report", "file": "/analyzers/retail-sales-report.pdf" },
       "chart": {
@@ -19,8 +19,8 @@
         "title": "Retail sales, % change from a year earlier",
         "unit": "%",
         "ticks": [0, 2, 4, 6, 8],
-        "labels": ["Sep '25", "Oct '25", "Nov '25", "Dec '25", "Jan '26", "Feb '26", "Mar '26", "Apr '26", "May '26", "Jun '26", "Jul '26", "Aug '26", "Sep '26"],
-        "values": [5.3, 2.9, 1.4, 3.4, 1.9, 3.4, 4.1, 3.8, 5.1, 7.6, 4.7, 5.1, 7.1]
+        "labels": ["Oct '25", "Nov '25", "Dec '25", "Jan '26", "Feb '26", "Mar '26", "Apr '26", "May '26", "Jun '26", "Jul '26", "Aug '26", "Sep '26", "Oct '26"],
+        "values": [2.9, 1.4, 3.4, 1.9, 3.4, 4.1, 3.8, 5.1, 7.6, 4.7, 5.1, 7.2, 6.9]
       }
     },
     {
