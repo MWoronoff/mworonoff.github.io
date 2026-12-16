@@ -34,7 +34,7 @@
       "bullet": "Online sellers have outgrown store-based retailers every month for the past year and now take 18.1% of retail sales.",
       "takeaway": "Online sellers are growing about three times as fast as stores, so local retailers need to be found where shoppers search and buy online.",
       "source": "U.S. Census Bureau, Monthly Retail Trade (not seasonally adjusted): electronic shopping and mail-order houses (NAICS 4541), which includes catalog sellers, vs. all other retailers excluding nonstore retailers and gas stations. Store chains' own website sales are counted with the stores. Released Dec. 16; next release Jan. 15.",
-      "url": "https://www.census.gov/retail/index.html",
+      "report": { "label": "View the Quarterly Ecommerce report", "file": "/analyzers/ecommerce-report-2026-q3.pdf" },
       "chart": {
         "type": "line",
         "title": "Sales, % change from a year earlier",
