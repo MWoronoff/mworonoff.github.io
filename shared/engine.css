@@ -909,3 +909,6 @@ details.az-sources.az-fold > summary { font-size: 14px; font-weight: 700; }
 .rz-paperlist tr:first-child td { border-top: 0; }
 .rz-paperlist td.k { color: #5b6b7c; }
 .rz-paperlist td.num { text-align: right; white-space: nowrap; }
+
+.rz-ch-undup th, .rz-ch-undup td { color: #0f2742; }
+.rz-ch-undup td.num b { font-size: 1.05em; }
