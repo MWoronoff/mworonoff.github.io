@@ -1692,11 +1692,19 @@
     this.pStatus = el("span", { class: "rz-pstatus", role: "status" });
     this.pBox = el("div", { class: "rz-proposal", hidden: true }, [
       GUIDE ? el("p", { class: "rz-pstep" }, [el("span", { class: "az-step", text: this.stepNo(4) }), "Proposal"]) : null,
-      el("p", { class: "rz-ptitle", text: "Proposal (PowerPoint, 2 slides): your trade area, then a package summary (investment, targeted impressions, reach and frequency, average CPM, clicks and leads) and the recommended platforms with why each one. Investment includes Adtaxi management. The file is editable." }),
+      el("p", { class: "rz-ptitle", text: "Proposal (2 slides): your trade area, then a package summary (investment, targeted impressions, reach and frequency, average CPM, clicks and leads) and the recommended platforms with why each one. Investment includes Adtaxi management." }),
       el("div", { class: "rz-pfields" }, [
         el("label", { class: "az-field" }, [el("span", { text: "Client or business name" }), this.pClient]),
         el("label", { class: "az-field rz-pcomp" }, [el("span", { text: "Local competitors" }), this.pComp]),
-        el("div", { class: "rz-pact" }, [el("button", { type: "button", class: "az-btn primary", text: "Download PowerPoint", onclick: function () { self.buildProposal().catch(function () {}); } }), this.pStatus])])]);
+        el("div", { class: "rz-pact" }, [
+          el("div", { class: "az-field rz-pfmt" }, [el("span", { text: "Download as" }),
+            this.pFmt = el("div", { class: "az-seg", role: "group", "aria-label": "Download as" }, PFORMATS.map(function (o, i) {
+              return el("button", { type: "button", "data-fmt": o[0], "aria-pressed": String(i === 0), text: o[1], onclick: function () { self.setProposalFormat(o[0]); } }); }))]),
+          this.pDl = el("button", { type: "button", class: "az-btn primary", text: PFORMATS[0][2], onclick: function () {
+            if (self.pFormat === "gslides") self.driveTab = window.open("https://drive.google.com/drive/my-drive", "_blank");   // opened on the click itself so the browser doesn't block it
+            self.buildProposal({ format: self.pFormat }).catch(function () {}); } }), this.pStatus]),
+        this.pHint = el("p", { class: "rz-phint", text: PFORMATS[0][3] })])]);
+    this.pFormat = "pptx";
     // Results shows only when this category has case studies of its own
     // Hidden only when the case-study file has loaded and says this category has none of its own
     loadResults(this.cfg.resultsScript, function () { if (window.AdtaxiResults && AdtaxiResults.has && !AdtaxiResults.has(self.resultsCat())) self.resultsBtn.hidden = true; });
@@ -2265,6 +2273,16 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   };
   /* ---------- Proposal (PowerPoint) ---------- */
+  // Proposal download formats: [id, label, button text, note]
+  var PFORMATS = [["pptx", "PowerPoint", "Download PowerPoint", "Editable in PowerPoint."],
+    ["pdf", "PDF", "Download PDF", "A PDF of the same 2 slides, ready to email. Not editable."],
+    ["gslides", "Google Slides", "Save for Google Slides", "Downloads the file and opens your Google Drive: upload it, then choose Open with \u2192 Google Slides."]];
+  Radius.prototype.setProposalFormat = function (f) {
+    var o = PFORMATS.filter(function (x) { return x[0] === f; })[0] || PFORMATS[0];
+    this.pFormat = o[0];
+    Array.prototype.forEach.call(this.pFmt.children, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-fmt") === o[0])); });
+    this.pDl.textContent = o[2]; this.pHint.textContent = o[3]; this.pHint.hidden = false; this.pStatus.textContent = "";
+  };
   function loadScriptOnce(url) {
     loadScriptOnce.p = loadScriptOnce.p || {};
     if (!loadScriptOnce.p[url]) loadScriptOnce.p[url] = new Promise(function (ok, bad) {
@@ -2442,9 +2460,19 @@
     if (!b.amount || !A.strat || !A.withDollars || !A.plan || !A.plan.tier || !A.channels.length) { st.textContent = "Enter a monthly budget and choose a media strategy first."; return Promise.resolve(null); }
     st.textContent = "Building…";
     var base = this.proposalBase();
-    return Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261215a"), this.benchmarks(), this.logoImage()])
-      .then(function (res) { return window.AdtaxiProposal.build(self.proposalContext(res[2], res[3]), opt); })
-      .then(function (out) { st.textContent = "Downloaded. Open it in PowerPoint or Google Slides to edit."; return out; })
+    var pdf = opt && opt.format === "pdf", gs = opt && opt.format === "gslides";
+    return Promise.all([loadScriptOnce(pdf ? VENDOR + "jspdf-2.5.2.umd.min.js" : this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261216f"),
+        this.benchmarks(), this.logoImage(), pdf ? loadScriptOnce(base + "proposal-pdf.js?v=20261216f") : null])
+      .then(function (res) {
+        var ctx = self.proposalContext(res[2], res[3]);
+        if (pdf) ctx.fileName = ctx.fileName.replace(/\.pptx$/, ".pdf");
+        return window.AdtaxiProposal.build(ctx, opt);
+      })
+      .then(function (out) {
+        st.textContent = pdf ? "Downloaded the PDF." : gs ? "Downloaded. In the Google Drive tab: New \u2192 File upload, choose the file, then open it with Google Slides." : "Downloaded. Open it in PowerPoint or Google Slides to edit.";
+        if (gs && self.driveTab == null) st.textContent += " (Open drive.google.com if the tab didn't open.)";
+        if (self.pHint) self.pHint.hidden = true;
+        self.driveTab = null; return out; })
       .catch(function (e) { st.textContent = "The proposal couldn't be built (" + e.message + "). Try again in a minute."; throw e; });
   };
   Radius.prototype.openPersona = function () {

@@ -912,3 +912,8 @@ details.az-sources.az-fold > summary { font-size: 14px; font-weight: 700; }
 
 .rz-ch-undup th, .rz-ch-undup td { color: #0f2742; }
 .rz-ch-undup td.num b { font-size: 1.05em; }
+
+/* Proposal: Download as PowerPoint | PDF | Google Slides */
+.rz-pact { flex-wrap: wrap; align-items: flex-end; }
+.rz-pfmt .az-seg button { padding-left: 14px; padding-right: 14px; }
+.rz-phint { margin: 6px 0 0; font-size: 13px; color: #5b6b7c; }

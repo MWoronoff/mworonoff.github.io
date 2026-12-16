@@ -4,7 +4,7 @@
             included), why it's recommended (ad response, audience concentration, its role) and estimated delivery,
             after a package summary (investment, targeted impressions, reach and frequency, average CPM, clicks, leads);
             then the goal.
-   Uses PptxGenJS (loaded on demand). window.AdtaxiProposal.build(ctx) returns a Promise that resolves when the file
+   Uses PptxGenJS (loaded on demand); for a PDF, the same slides are drawn by shared/proposal-pdf.js. window.AdtaxiProposal.build(ctx) returns a Promise that resolves when the file
    is saved. ctx is assembled by shared/radius.js. */
 (function () {
   var C = { black: "1A1A1A", teal: "0F7E70", mint: "D9F2EE", orange: "F7941D", gray: "4D4D4D", light: "EDEDED",
@@ -176,7 +176,7 @@
   }
 
   function build(ctx, opt) {
-    var pres = new window.PptxGenJS();
+    var pres = opt && opt.format === "pdf" ? new window.AdtaxiPdfPres() : new window.PptxGenJS();   // PDF: same layout, drawn by shared/proposal-pdf.js
     pres.layout = "LAYOUT_4x3";
     pres.author = ctx.brand || "Adtaxi"; pres.company = ctx.brand || "Adtaxi"; pres.title = "Proposal: " + ctx.client;
     slideMarket(pres, ctx);
