@@ -561,9 +561,12 @@
     fetch("pulse.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j) return;
       var NF = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
-      var eDay = j.ecommerce.total / j.ecommerce.days, aDay = j.adSpend.total / j.adSpend.days, hDay = j.digitalHours.perAdult * j.digitalHours.adults;
+      // Digital ad spend switches to the new year's forecast on Jan. 1 (Eastern) when pulse.json carries it in adSpend.byYear
+      var yr = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric" }).format(new Date());
+      var AS = (j.adSpend.byYear && j.adSpend.byYear[yr]) || j.adSpend;
+      var eDay = j.ecommerce.total / j.ecommerce.days, aDay = AS.total / AS.days, hDay = j.digitalHours.perAdult * j.digitalHours.adults;
       var strip = document.getElementById("pstrip"), eE = document.getElementById("ps-e"), eA = document.getElementById("ps-a"), eH = document.getElementById("ps-h");
-      strip.title = "Paced to an average day from 5 a.m. ET. " + j.digitalHours.source + "; " + j.adSpend.source + "; " + j.ecommerce.source + ".";
+      strip.title = "Paced to an average day from 5 a.m. ET. " + j.digitalHours.source + "; " + AS.source + "; " + j.ecommerce.source + ".";
       var lastT = 0;
       function tick(now) {
         if (now - lastT > 90) {   // about 11 updates a second: the dollar figures visibly run

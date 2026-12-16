@@ -7,10 +7,14 @@
   "source": "E-commerce: U.S. Census Bureau, Quarterly Retail E-Commerce Sales, Q3 2026 ($335.7B, not seasonally adjusted)"
  },
  "adSpend": {
-  "total": 417720000000,
+  "total": 407910000000,
   "days": 365,
   "period": "2026",
-  "source": "Digital ad spend: eMarketer forecast, 2026 ($417.7B)"
+  "source": "Digital ad spend: EMARKETER forecast (June 2026), 2026 ($407.9B)",
+  "byYear": {
+   "2026": { "total": 407910000000, "days": 365, "source": "Digital ad spend: EMARKETER forecast (June 2026), 2026 ($407.9B)" },
+   "2027": { "total": 457540000000, "days": 365, "source": "Digital ad spend: EMARKETER forecast (June 2026), 2027 ($457.5B)" }
+  }
  },
  "digitalHours": {
   "perAdult": 9.4,
