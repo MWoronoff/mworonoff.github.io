@@ -13,7 +13,7 @@
       "bullet": "Gas is a big part of the gain: gas station sales are up 29.4% from a year ago. Building materials (+4.6%), furniture and home furnishings (+2.2%) and auto dealers (+2.0%) all trailed the total.",
       "source": "U.S. Census Bureau, Monthly Retail Trade (not seasonally adjusted). Released Dec. 16; next release Jan. 15.",
       "url": "https://www.census.gov/retail/index.html",
-      "report": { "label": "View the Retail Sales report", "file": "/analyzers/retail-sales-report.pdf" },
+      "report": { "label": "View the Retail Sales report", "file": "/analyzers/retail-sales-report-2026-10.pdf" },
       "chart": {
         "type": "bar",
         "title": "Retail sales, % change from a year earlier",
