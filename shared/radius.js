@@ -1573,7 +1573,14 @@
     var wl = wb, wo = wn; if (net) { wb = wn; wo = wl; } if (ad) { wo = wl; wb = ai; }
     var P = function (n) { return NF1.format((T.hh > 0 ? n / T.hh : 0) * 100) + "%"; }, soon = function (lab) { return el("tr", { class: "rz-ch-soon" }, [el("th", { scope: "row", text: lab }), el("td", { class: "num", text: "\u2013" }), el("td")]); };
     bar.appendChild(el("table", { class: "rz-ch" }, [el("tbody", null, [
-      el("tr", null, [el("th", { scope: "row", text: "Print" }), el("td", { class: "num" }, [el("b", { text: P(gn) })]), el("td", { text: NF0.format(gn) + " copies · " + NF0.format(T.list.length) + (T.list.length === 1 ? " paper" : " papers") })]),
+      el("tr", null, [el("th", { scope: "row", text: "Print" }), el("td", { class: "num" }, [el("b", { text: P(gn) })]), el("td", null, [NF0.format(gn) + " copies · ",
+        T.list.length === 1 ? el("span", { class: "rz-paper1", text: T.list[0].p.name }) :
+        el("button", { type: "button", class: "rz-paperbtn", "aria-expanded": String(!!s.papersOpen), text: NF0.format(T.list.length) + " papers " + (s.papersOpen ? "\u25b4" : "\u25be"),
+          onclick: function () { s.papersOpen = !s.papersOpen; self.renderNewsSummary(self.visible()); } })])]),
+      T.list.length > 1 && s.papersOpen ? el("tr", { class: "rz-papers" }, [el("td", { colspan: "3" }, [el("table", { class: "rz-paperlist" }, [el("tbody", null, T.list.map(function (x) {
+        var n = (newsLines(x.p, x.vals, 0)[0] || {}).n || 0;
+        return el("tr", null, [el("td", { text: x.p.name }), el("td", { class: "k", text: newsKind(x.p) === "daily" ? "Daily" : "Weekly" }), el("td", { class: "num", text: NF0.format(n) + " copies" }), el("td", { class: "num", text: P(n) })]);
+      }))])])]) : null,
       R ? el("tr", null, [el("th", { scope: "row", text: "Replica" }), el("td", { class: "num" }, [el("b", { text: typ === "weekly" ? "\u2013" : P(rp) })]), el("td", { text: typ === "weekly" ? "E-editions are for the dailies." : NF0.format(rp) + " e-edition subscribers" })]) : soon("Replica"),
       ad ? el("tr", { class: "rz-ch-ad" }, [el("th", { scope: "row", text: "Web (Adtaxi)" }), el("td", { class: "num" }, [el("b", { text: typ === "weekly" ? "\u2013" : P(wb) })]), el("td", { text: typ === "weekly" ? "Web is counted with the dailies." : NF0.format(wb) + " households with internet, where Adtaxi reaches 97% of online adults" })]) :
       W ? el("tr", null, [el("th", { scope: "row", text: net ? "Web (network)" : "Web" }), el("td", { class: "num" }, [el("b", { text: typ === "weekly" ? "\u2013" : P(wb) })]), el("td", { text: typ === "weekly" ? "Web is counted with the dailies." : NF0.format(wb) + (net ? " est. households reading any of our news sites" : " est. reader households on our news sites in their own markets") })]) : soon("Web"),
