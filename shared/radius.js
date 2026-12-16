@@ -15,8 +15,8 @@
   "use strict";
   // Libraries are served from the site itself (shared/vendor, next to this script), so the tools don't depend on outside CDNs
   var VENDOR = ((document.currentScript && document.currentScript.src) || "../shared/radius.js").replace(/radius\.js[^/]*$/, "") + "vendor/";
-  // Site view (Digital / Digital & Print), the same switch as shared/engine.js; on the standalone Trade Area Tool page
-  // the Digital & Print view adds newspaper coverage for the area (shared/media/newspapers.json).
+  // Site view (Digital / Print & Digital), the same switch as shared/engine.js; on the standalone Trade Area Tool page
+  // the Print & Digital view adds newspaper coverage for the area (shared/media/newspapers.json).
   var RZ_NEWS_FILE = VENDOR.replace(/vendor\/$/, "") + "media/newspapers.json";
   var RzView = {
     isPrint: function () {
@@ -593,7 +593,7 @@
     this.miniGrid = el("div", { class: "rz-minis", hidden: true });
     this.mapEl = el("div", { class: "az-map rz-map", role: "region", "aria-label": "Map of ZIPs in the radius" });
     this.extra = el("div", { class: "rz-extra" });   // filled by an analyzer page that embeds the tool (ad response and category ad spend, below the ZIP table)
-    this.newsBar = el("section", { class: "az-panel rz-newsbox", "aria-label": "Newspaper coverage in this trade area", hidden: true });   // Digital & Print: whole-area newspaper total (renderNewsSummary)
+    this.newsBar = el("section", { class: "az-panel rz-newsbox", "aria-label": "Newspaper coverage in this trade area", hidden: true });   // Print & Digital: whole-area newspaper total (renderNewsSummary)
     var right = el("div", { class: "rz-right" }, [this.summary, this.newsBar, el("div", { class: "az-panel az-map-panel rz-map-panel" }, [this.mapModeBar = el("div", { class: "az-mapmode rz-mapmode", hidden: true }), this.mktBar, this.mapEl, this.miniGrid, this.legend])]);
 
     // Table
@@ -1467,7 +1467,7 @@
     return { hh: hh, list: list };
   };
   function newsKind(p) { return p.days.filter(function (d) { return d !== "Web"; }).length > 1 ? "daily" : "weekly"; }
-  // Newspaper map (Digital & Print view): Map: Audience | Newspaper. Same fixed steps and amber shades as the analyzer maps.
+  // Newspaper map (Print & Digital view): Map: Audience | Newspaper. Same fixed steps and amber shades as the analyzer maps.
   var NEWS_BREAKS = [0.02, 0.05, 0.10, 0.20], NEWS_RAMP = ["#fbecc9", "#f6cf86", "#eaa944", "#c97f17", "#8f540a"], NEWS_NONE = "#e6eaee", NEWS_MIN_HH = 100;
   // Channels: Print (NMS copies), Replica (e-edition subscribers), Web (estimated reader households on our news sites) and Gross (all three added up)
   var NEWS_CHANNELS = [["print", "Print", "Print circulation (NMS), each paper's Sunday or main print day"], ["replica", "Replica", "E-edition subscribers (paid digital-only subscriptions, which include the e-edition)"],
@@ -1544,7 +1544,7 @@
     })));
     if (on) { bar.appendChild(newsChannelSeg(this.newsCh(), { replica: !!this.news.replica, web: !!this.news.web }, function (v) { s.newsCh = v; self.renderMap(); })); bar.appendChild(newsTypeDrop(s.newsType || "both", function (v) { s.newsType = v; self.renderNewsSummary(self.visible()); self.renderMap(); })); }
   };
-  // Newspaper coverage for the whole trade area (Digital & Print view): Gross HH Penetration across the papers, with Both / Dailies / Weeklies.
+  // Newspaper coverage for the whole trade area (Print & Digital view): Gross HH Penetration across the papers, with Both / Dailies / Weeklies.
   // No per-county or per-ZIP newspaper columns.
   Radius.prototype.renderNewsSummary = function (rows) {
     var self = this, s = this.state, bar = this.newsBar, T0 = this.newsTotals(rows), typ = s.newsType || "both";
@@ -1590,7 +1590,7 @@
     var ids = T.list.map(function (x) { return x.i; });
     if (s.newsZip != null && ids.indexOf(s.newsZip) < 0) s.newsZip = null;
     if (s.newsPick == null || ids.indexOf(s.newsPick) < 0) s.newsPick = ids[0];
-    // Digital & Print view (the only time newspaper data is loaded): coverage columns start on until the rep turns them off
+    // Print & Digital view (the only time newspaper data is loaded): coverage columns start on until the rep turns them off
     if (!s.newsSet && s.newsZip == null) { s.newsZip = s.newsPick; s.newsSet = true; }
     var on = s.newsZip != null;
     // Gross HH Penetration for the whole area: each paper's main print day (plus web when loaded), added up across papers
@@ -1757,7 +1757,7 @@
     var P = window.AdtaxiPlan; if (!P || !id) return null;
     var s = P.STRATEGIES.filter(function (x) { return x.id === id; })[0];
     s = s && P.tune ? P.tune(s, this.resultsCat()) : s;
-    // Digital & Print view: the trade area's paper with a rate card (most copies first) adds its newspaper lines
+    // Print & Digital view: the trade area's paper with a rate card (most copies first) adds its newspaper lines
     var nw = this.newsPlan();
     if (s && nw && nw.weights[s.id]) s = Object.assign({}, s, { newsW: nw.weights[s.id], news: nw.card, newsShare: this.budget && this.budget.newsShare != null ? this.budget.newsShare : null });
     // Lines the rep removed from or added to the plan (they stay through budget and strategy changes until reset)
@@ -1765,7 +1765,7 @@
     if (s && ((b.drop && b.drop.length) || (b.add && b.add.length))) { s = Object.assign({}, s, { drop: (b.drop || []).slice(), force: (b.add || []).slice() }); }
     return s;
   };
-  // "Newspaper share" (Digital & Print, when the trade area's paper has a rate card): Recommended (the strategy's default) or a set share
+  // "Newspaper share" (Print & Digital, when the trade area's paper has a rate card): Recommended (the strategy's default) or a set share
   Radius.prototype.renderNewsShare = function (A) {
     var P = window.AdtaxiPlan, f = this.bNewsF, sel = this.bNews, card = A.strat && A.strat.news;
     if (!f) return;
@@ -1777,7 +1777,7 @@
     [0, 0.1, 0.2, 0.3, 0.4, 0.5].forEach(function (v) { sel.appendChild(el("option", { value: String(v), text: v ? Math.round(v * 100) + "% " + card.short : "None", selected: cur === v ? "selected" : null })); });
     f.title = card.short + " lines are priced from its rate card. Print starts at a 1/4 page every Sunday; a share too small for print goes to its website, e-edition or email.";
   };
-  // The paper whose rate card prices the plan's newspaper lines: the one with the most copies in the trade area (Digital & Print only)
+  // The paper whose rate card prices the plan's newspaper lines: the one with the most copies in the trade area (Print & Digital only)
   Radius.prototype.newsPlan = function () {
     var P = window.AdtaxiPlan, C = this.rateCards;
     if (!P || !P.setNews) return null;
@@ -3298,7 +3298,7 @@
 
   Radius.prototype.viewSwitch = function () {
     var print = !!this.print, wrap = el("div", { class: "az-viewswitch", role: "group", "aria-label": "Site view" });
-    [["digital", "Digital"], ["print", "Digital & Print"]].forEach(function (o) {
+    [["digital", "Digital"], ["print", "Print & Digital"]].forEach(function (o) {
       var on = (o[0] === "print") === print;
       wrap.appendChild(el("button", { type: "button", "aria-pressed": String(on), "data-view": o[0],
         title: o[0] === "print" ? "Add newspaper coverage for the trade area" : "Digital media only",

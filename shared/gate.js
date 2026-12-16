@@ -5,7 +5,7 @@
    - Visit log: when LOG_URL is set, each page view and a check-in every 60 seconds while the page is on screen go
      to the Google Apps Script logger (data-build/admin/Logger.gs), which writes them to a private Google Sheet.
    - Sign-in is limited to the company email domains in DOMAINS.
-   - Admin: an "Admin" button after Digital | Digital & Print, shown only to the ADMIN_USERS. It opens the activity report
+   - Admin: an "Admin" button after Digital | Print & Digital, shown only to the ADMIN_USERS. It opens the activity report
      (data-build/admin/Report.gs), which only people the Sheet is shared with can see.
    Remove this script (one line in each page's <head>) when the site moves behind the company server's sign-in. */
 (function () {

@@ -32,7 +32,7 @@
   }
   function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
 
-  // Site view: "digital" (default) or "print" (Digital & Print: newspaper coverage on the map, lists, market details and
+  // Site view: "digital" (default) or "print" (Print & Digital: newspaper coverage on the map, lists, market details and
   // trade area). ?view=print|digital sets it; the choice holds for the rest of the visit (this tab) and is carried in the page address. Each new visit opens in Digital.
   var SHARED = ((document.currentScript && document.currentScript.src) || "../shared/engine.js").replace(/engine\.js[^/]*$/, "");
   var NEWS_FILE = SHARED + "media/newspapers.json";
@@ -51,10 +51,10 @@
     mark: function (print) {
       try { var u = new URL(location.href); if (u.searchParams.get("view") !== (print ? "print" : "digital")) { u.searchParams.set("view", print ? "print" : "digital"); history.replaceState(history.state, "", u.toString()); } } catch (e) {}
     },
-    // The two-part switch: [Digital | Digital & Print]
+    // The two-part switch: [Digital | Print & Digital]
     switcher: function (print) {
       var wrap = el("div", { class: "az-viewswitch", role: "group", "aria-label": "Site view" });
-      [["digital", "Digital"], ["print", "Digital & Print"]].forEach(function (o) {
+      [["digital", "Digital"], ["print", "Print & Digital"]].forEach(function (o) {
         var on = (o[0] === "print") === !!print;
         wrap.appendChild(el("button", { type: "button", "aria-pressed": String(on), "data-view": o[0],
           title: o[0] === "print" ? "Add newspaper coverage for the trade area" : "Digital media only",
@@ -1176,7 +1176,7 @@
     this.tabParts = [controlBar, this.startLine, this.notice, this.errorBox, this.drillBar, stage, this.adPanel, this.tablePanel, sources, this.radiusBox];
     var main = el("main", { class: "az-main" }, [controlBar, this.startLine, this.notice, this.errorBox, this.drillBar, stage, this.adPanel, this.tablePanel, sources, this.radiusBox, this.benchPanel, this.timingPanel]);
     if (this.print) main.insertBefore(el("div", { class: "az-printband", role: "note" }, [
-      el("b", { text: "Digital & Print view." }),
+      el("b", { text: "Print & Digital view." }),
       " Inside a metro or county, and in Trade area, switch the map to Newspaper to see print penetration by area. In Trade area, the totals appear under the audience count."
     ]), main.firstChild);
     this.root.innerHTML = "";
@@ -1351,7 +1351,7 @@
         cat: "Choose " + (/^[aeiou]/.test(catWord) ? "an " : "a ") + catWord + " above. The map and rankings update to match.",
         geo: "Choose how to view markets: DMA, Metro, County or ZIPs.",
         pick: "Click a market on the map or in the ranked list to see its numbers. Tick the boxes to add several markets to one trade area.",
-        trade: "Open Trade area to size this business\u2019s area, count likely customers and build its plan." + (this.print ? " In Digital & Print, Trade area also totals the newspapers' household penetration." : "")
+        trade: "Open Trade area to size this business\u2019s area, count likely customers and build its plan." + (this.print ? " In Print & Digital, Trade area also totals the newspapers' household penetration." : "")
       };
       if (n < 0) { this.startStep.textContent = "Next: "; this.startText.textContent = this.cfg.radius ? "Open Trade area to size this business\u2019s area and build its plan." : "Look inside a market to rank its counties and ZIPs, or export the list."; }
       else { this.startStep.textContent = "Step " + (n + 1) + " of " + steps.length + ": "; this.startText.textContent = TXT[step]; }
@@ -1586,7 +1586,7 @@
         return el("option", { value: o[0], selected: cur === o[0] ? "selected" : null, text: o[1] });
       }))]);
   }
-  // Map switch (Digital & Print view, inside a market): Market potential | Newspaper, and Both / Dailies / Weeklies for the newspaper map
+  // Map switch (Print & Digital view, inside a market): Market potential | Newspaper, and Both / Dailies / Weeklies for the newspaper map
   Analyzer.prototype.newsMapSwitch = function (on) {
     var self = this, s = this.state;
     var wrap = el("div", { class: "az-mapmode" }, [el("span", { class: "az-mapmode-l", text: "Map" }),
@@ -1694,7 +1694,7 @@
       "Radio (over-the-air, online, mobile or tablet)": "Radio", "Outdoor ad/sign/billboard/transit": "Outdoor", "Newspaper (print, online, mobile or tablet)": "Newspaper",
       "Ads at movie theater": "Movie theater", "Ad on a podcast": "Podcast", "Magazine (print, online, mobile or on tablet)": "Magazine" };
     var short = function (t) { return SHORT[t] || t.replace(/ \(.*\)$/, ""); };
-    // The summary points to what Adtaxi sells: digital media in the Digital view. In Digital & Print it also calls out newspaper
+    // The summary points to what Adtaxi sells: digital media in the Digital view. In Print & Digital it also calls out newspaper
     // when there's something good to say (this audience is more likely than average to act on a newspaper ad). The full list is unchanged.
     var DIGITAL = { "Social": 1, "Streaming TV": 1, "Search": 1, "Mobile": 1, "Pre-roll": 1, "Online display": 1, "Email": 1, "Text link": 1, "Podcast": 1 };
     var printView = !!this.print;
@@ -1837,7 +1837,7 @@
     var inside = lv === "zip" || ((lv === "county" || lv === "metro") && this.key(lv) !== lv);   // a market's metros, counties or ZIPs
     var usSolid = !!this.cfg.drill && s.level === "us";   // the U.S. view: one color for the national total, not the DMA shading
     if (fc && (lv === "county" || lv === "metro") && inside) fc ={ type: "FeatureCollection", features: fc.features.filter(function (f) { return d.byId[String(f.properties[idField])]; }) };
-    // Digital & Print view, inside a market: "Map: Market potential | Newspaper". Newspaper shades each area by Gross HH Penetration
+    // Print & Digital view, inside a market: "Map: Market potential | Newspaper". Newspaper shades each area by Gross HH Penetration
     // on fixed steps; areas without copies are grey, ZIPs with very few homes are hatched. National views keep the score map.
     // Not inside a DMA: our papers cover only part of most DMAs, so the map would be mostly grey
     var newsGeo = this.print && inside && s.parent && s.parent.level !== "dma" && s.parent.level !== "sel" && !pointsViewOf(L0) && !!this.news && d.rows.some(function (r) { return self.newsGross(lv, r); });

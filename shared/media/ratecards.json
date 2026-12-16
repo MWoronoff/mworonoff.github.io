@@ -1,5 +1,5 @@
 {
- "note": "Newspaper rate cards used to price newspaper lines in the Digital & Print view's plan. Keyed by the paper's name in newspapers.json. Rates confirmed current by Adtaxi (Dec. 2026).",
+ "note": "Newspaper rate cards used to price newspaper lines in the Print & Digital view's plan. Keyed by the paper's name in newspapers.json. Rates confirmed current by Adtaxi (Dec. 2026).",
  "papers": {
   "South Florida Sun-Sentinel": {
    "short": "Sun Sentinel",

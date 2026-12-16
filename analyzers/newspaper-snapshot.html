@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/shared/gate.js?v=15"></script>
+<script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
+(function(){var V="20261216a";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newspaper Reliance Snapshot</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../shared/brand/mappi/mappi-icon-64.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+  /* Newspaper Reliance Snapshot: one-sheet from Scarborough USA+ (update with each Scarborough release). */
+  :root { --teal: #0B7E71; --teal-dk: #075a51; --teal-lt: #5FD3C2; --mint: #E3F4F1; --ink: #111111; --muted: #555555;
+          --cable: #2F3B44; --brd: #9AA6AE; --oth: #DCE2E5; --rule: #D5DCDF; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #e9eef0; }
+  body { font-family: Poppins, Arial, sans-serif; color: var(--ink); }
+  .toolbar { max-width: 816px; margin: 0 auto; padding: 16px 0 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .toolbar nav { display: flex; gap: 16px; flex-wrap: wrap; }
+  .toolbar a { color: var(--teal-dk); font-weight: 600; font-size: 14px; text-underline-offset: 3px; }
+  .toolbar button { font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 18px; border-radius: 6px; border: 0; background: var(--teal); color: #fff; cursor: pointer; }
+  .toolbar button:hover { background: var(--teal-dk); }
+  .toolbar button.ghost { background: #fff; color: var(--teal-dk); border: 1.5px solid var(--teal); }
+  .toolbar button.ghost:hover { background: var(--mint); }
+  .toolbar button[disabled] { opacity: .6; cursor: progress; }
+  .toolbar button[hidden] { display: none; }
+  .tb-actions { display: flex; gap: 10px; }
+  .tb-note { flex-basis: 100%; margin: 0; text-align: right; font-size: 12.5px; color: var(--muted); }
+  .sheet { width: 816px; height: 1056px; margin: 0 auto 32px; background: #fff; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 2px 14px rgba(0,0,0,.12); }
+  header.top { background: #111; color: #fff; padding: 18px 48px 22px; display: flex; flex-direction: column; gap: 7px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--teal-lt); }
+  .top-row img { width: 58px; height: 58px; display: block; }
+  h1 { margin: 0; font-size: 29px; line-height: 1.2; font-weight: 700; letter-spacing: -.5px; white-space: nowrap; }
+  h1 span, .second span { color: var(--teal-lt); }
+  .second { font-size: 15px; font-weight: 600; }
+  .period { font-size: 12.5px; color: #D0D6DA; }
+  .accent { height: 6px; background: var(--teal); }
+  .body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; padding: 10px 0 14px; }
+  .sec { padding: 0 48px; }
+  .divider { margin: 0 48px; height: 1px; background: var(--rule); }
+  h2 { margin: 0; font-size: 17px; font-weight: 700; }
+  .hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: center; }
+  .pie-wrap { display: flex; flex-direction: column; gap: 8px; }
+  .pie-row { display: flex; align-items: center; gap: 14px; }
+  .legend { display: flex; flex-direction: column; gap: 7px; font-size: 12px; }
+  .legend .lt { font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--teal-dk); }
+  .legend div { display: flex; align-items: center; gap: 7px; }
+  .sw { width: 11px; height: 11px; border-radius: 2px; display: inline-block; flex: 0 0 auto; }
+  .sw.s-oth { border: 1px solid #B8C1C6; }
+  .s-str { background: var(--teal); color: #fff; } .s-cab { background: var(--cable); color: #fff; }
+  .s-brd { background: var(--brd); color: var(--ink); } .s-oth { background: var(--oth); color: var(--ink); }
+  .means { background: var(--mint); border-radius: 10px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .means h2 { font-size: 15px; color: var(--teal-dk); }
+  .means p { margin: 0; font-size: 12px; line-height: 1.4; }
+  .trend { display: flex; flex-direction: column; gap: 10px; }
+  .trend-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .keys { display: flex; gap: 14px; font-size: 11.5px; color: #333; }
+  .keys div { display: flex; align-items: center; gap: 5px; }
+  .bar-row { display: flex; align-items: center; gap: 12px; }
+  .bar-label { width: 62px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .bar-label.cur { font-weight: 700; color: var(--ink); }
+  .bar { flex: 1; display: flex; height: 26px; border-radius: 6px; overflow: hidden; font-size: 13px; font-weight: 600; }
+  .seg { display: flex; align-items: center; padding-left: 8px; white-space: nowrap; }
+  .seg.s-str { padding-left: 10px; }
+  .chips { display: flex; gap: 8px; font-size: 12px; font-weight: 600; flex-wrap: wrap; }
+  .chips .lbl { font-weight: 500; color: var(--muted); padding: 3px 0; }
+  .chip { border-radius: 20px; padding: 3px 11px; background: #F1F3F4; color: var(--cable); }
+  .chip.up { background: var(--mint); color: var(--teal-dk); }
+  .plats-sec { display: flex; flex-direction: column; gap: 6px; }
+  .sub { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+  .plats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; row-gap: 10px; }
+  .plat { display: flex; flex-direction: column; gap: 2px; }
+  .plat-top { display: flex; justify-content: space-between; font-size: 12px; }
+  .plat-name { font-weight: 600; }
+  .chg { margin-left: 8px; display: inline-block; width: 52px; text-align: right; }
+  .chg.up { color: var(--teal-dk); } .chg.down { color: #9A4A00; } .chg.flat { color: var(--muted); }
+  .track { height: 8px; background: #EEF1F2; border-radius: 4px; overflow: hidden; }
+  .fill { height: 8px; border-radius: 4px; background: #5E9F96; }
+  .fill.lead { background: var(--teal); }
+  /* Oct 2026 layout (approved Dec 15, 2026): two donuts, no trend bars. Temporary: return to the trend-bar layout once a few months of new-methodology Gauge data show the trend. */
+  .donuts-sec { display: flex; flex-direction: column; gap: 10px; }
+  h2.ctr { text-align: center; }
+  .donuts { display: flex; gap: 24px; align-items: flex-start; }
+  .dc { flex: 1; display: flex; flex-direction: column; align-items: center; }
+  .dc p { margin: 0; }
+  .dt { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--teal-dk); }
+  .ds { font-size: 12.5px; color: var(--muted); margin-top: 2px !important; }
+  .dc svg { margin-top: 8px; }
+  .dn { font-size: 11px; color: #7a8087; margin-top: 4px !important; }
+  .dv { width: 1px; align-self: stretch; background: var(--rule); }
+  .ctrk { justify-content: center; }
+  .plats.cols { grid-template-rows: repeat(4, auto); grid-auto-flow: column; }
+  .ages { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 32px; row-gap: 14px; margin-top: 4px; }
+  .age-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .age-name { font-size: 13.5px; font-weight: 600; }
+  .age-pct { font-size: 26px; font-weight: 700; color: var(--teal-dk); }
+  .age.all .age-pct { color: var(--teal); }
+  .track.big { height: 12px; border-radius: 6px; } .track.big .fill { height: 12px; border-radius: 6px; }
+  .age-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .chs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 32px; }
+  .ch-col { display: flex; flex-direction: column; gap: 9px; }
+  .ch-h { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--teal-dk); }
+  .yg { margin-left: 8px; font-size: 11px; color: var(--muted); display: inline-block; width: 78px; white-space: nowrap; }
+  .chs .plat-top > span:last-child { white-space: nowrap; }
+  .second span, h1 span { color: var(--teal-lt); }
+  .tgs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 4px; }
+  .tg { border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .tg-h { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--teal-dk); }
+  .tg-row { display: flex; align-items: center; gap: 10px; }
+  .tg-n { flex: 0 0 22px; height: 22px; border-radius: 50%; background: var(--mint); color: var(--teal-dk); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .tg-t { flex: 1; display: flex; flex-direction: column; font-size: 11.5px; line-height: 1.25; }
+  .tg-t span { font-size: 11px; color: var(--muted); }
+  .tg-i { font-size: 20px; font-weight: 700; color: var(--teal); }
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 4px; }
+  .tile { border: 1px solid var(--rule); border-radius: 10px; padding: 8px 10px; }
+  .tile.all { background: var(--mint); border-color: var(--mint); }
+  .t-pct { font-size: 26px; font-weight: 700; color: var(--teal-dk); line-height: 1.1; }
+  .t-name { font-size: 11.5px; font-weight: 600; margin-top: 2px; white-space: nowrap; }
+  .t-sub { font-size: 11px; color: var(--muted); }
+  .acts { display: flex; flex-direction: column; gap: 7px; margin-top: 4px; }
+  .act { display: grid; grid-template-columns: 210px 1fr 110px 150px; align-items: center; gap: 12px; font-size: 12px; }
+  .a-name { font-weight: 600; }
+  .a-pct { text-align: right; white-space: nowrap; }
+  .a-who { color: var(--muted); white-space: nowrap; } .a-who b { color: var(--teal-dk); }
+  footer.src { margin: 0 48px; border-top: 1px solid #B8C1C6; padding: 8px 0 20px; font-size: 9.5px; line-height: 1.4; color: var(--muted); }
+  @media (max-width: 860px) { .toolbar { padding: 12px 16px; } .sheet-scroll { overflow-x: auto; padding: 0 16px; } }
+  @page { size: letter; margin: 0; }
+  @media print {
+    html, body { background: #fff; }
+    .toolbar { display: none; }
+    .sheet { margin: 0; box-shadow: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+<link rel="stylesheet" href="../shared/depth.css?v=20261119a">
+</head>
+<body>
+<div class="toolbar">
+  <nav aria-label="Related tools"><a href="../analyzers/">Home</a></nav>
+  <div class="tb-actions">
+    <button type="button" id="pdfBtn">Download PDF</button>
+    <button type="button" id="emailBtn" class="ghost" hidden>Email</button>
+  </div>
+  <p class="tb-note" id="tbNote"></p>
+</div>
+<div class="sheet-scroll">
+<main class="sheet">
+  <header class="top">
+    <div class="top-row"><div class="eyebrow">Newspaper Reliance Snapshot · Scarborough USA+</div><img src="../shared/adtaxi-logo.svg" alt="Adtaxi"></div>
+    <h1><span>7 in 10</span> U.S. adults rely on<br>their newspaper</h1>
+    <div class="second">In print and digital, across every age group.</div>
+    <div class="period">Scarborough USA+ 2026 Release 1 (Jan 2025–May 2026) · adults 18+</div>
+  </header>
+  <div class="accent"></div>
+  <div class="body">
+    <section class="sec">
+      <h2>Newspaper reliance by age</h2>
+      <div class="sub">Share of U.S. adults who rely on newspapers, in print or digital</div>
+      <div class="tiles"><div class="tile all"><div class="t-pct">68.6%</div><div class="t-name">All adults</div><div class="t-sub">Ages 18+ · 184.7M adults</div></div><div class="tile"><div class="t-pct">64.4%</div><div class="t-name">Young adults</div><div class="t-sub">Ages 18–34 · 49.8M adults</div></div><div class="tile"><div class="t-pct">68.6%</div><div class="t-name">Peak wage earners</div><div class="t-sub">Ages 35–54 · 59.2M adults</div></div><div class="tile"><div class="t-pct">71.7%</div><div class="t-name">Older adults</div><div class="t-sub">Ages 55+ · 75.7M adults</div></div></div>
+    </section>
+    <section class="sec">
+      <div class="means">
+        <h2>What it means for local advertisers</h2>
+        <p><b>Digital leads.</b> 34.3% used a newspaper website or app in the past month, vs. 20.2% for a daily print edition.</p>
+        <p><b>Match the goal to the age group.</b> Adults 55+ are the most likely to buy after a newspaper ad; adults 18–34 are the most likely to share it.</p>
+      </div>
+    </section>
+    <div class="divider"></div>
+    <section class="sec plats-sec">
+      <h2>Top 3 ways each age group engages with newspapers</h2>
+      <div class="sub">Ranked by index: 100 = the average for all adults 18+</div>
+      <div class="tgs"><div class="tg"><div class="tg-h">Young adults 18–34</div><div class="tg-row"><span class="tg-n">1</span><div class="tg-t"><b>Posted or followed on social after an ad</b><span>2.6% of the group</span></div><span class="tg-i">173</span></div><div class="tg-row"><span class="tg-n">2</span><div class="tg-t"><b>Recommended an advertiser after an ad</b><span>3.3% of the group</span></div><span class="tg-i">146</span></div><div class="tg-row"><span class="tg-n">3</span><div class="tg-t"><b>Social media articles or alerts</b><span>31.7% of the group</span></div><span class="tg-i">110</span></div></div><div class="tg"><div class="tg-h">Peak wage earners 35–54</div><div class="tg-row"><span class="tg-n">1</span><div class="tg-t"><b>Posted or followed on social after an ad</b><span>1.7% of the group</span></div><span class="tg-i">115</span></div><div class="tg-row"><span class="tg-n">2</span><div class="tg-t"><b>Social media articles or alerts</b><span>31.4% of the group</span></div><span class="tg-i">109</span></div><div class="tg-row"><span class="tg-n">3</span><div class="tg-t"><b>Newspaper website or app</b><span>37.1% of the group</span></div><span class="tg-i">108</span></div></div><div class="tg"><div class="tg-h">Older adults 55+</div><div class="tg-row"><span class="tg-n">1</span><div class="tg-t"><b>Paid print subscription</b><span>12.0% of the group</span></div><span class="tg-i">165</span></div><div class="tg-row"><span class="tg-n">2</span><div class="tg-t"><b>Bought after a newspaper ad</b><span>5.1% of the group</span></div><span class="tg-i">151</span></div><div class="tg-row"><span class="tg-n">3</span><div class="tg-t"><b>Paid digital subscription</b><span>12.3% of the group</span></div><span class="tg-i">133</span></div></div></div>
+    </section>
+  </div>
+  <footer class="src">Source: Scarborough USA+ 2026 Release 1 (Jan 2025–May 2026), adults 18+ (269.1 million; 208,939 respondents). “Rely on their newspaper” = Scarborough’s Any Newspaper Reliance measure. Index = an age group’s share ÷ the share of all adults × 100. Ways compared: newspaper website/app and mobile reading (past 30 days), print and e-Edition readership, how adults access newspaper content, and actions taken because of newspaper ads (past 3 months).</footer>
+</main>
+</div>
+<script>
+/* Download PDF and Email. Update EMAIL each month along with the figures on the sheet. */
+(function () {
+  var EMAIL = {
+    file: "Newspaper-Reliance-Scarborough-2026.pdf",
+    subject: "7 in 10 U.S. adults rely on their newspaper (Scarborough 2026)",
+    lines: [
+      "Newspaper reliance, Scarborough USA+ 2026 Release 1",
+      "",
+      "7 in 10 U.S. adults (68.6%, 184.7 million) rely on their newspaper, in print or digital:",
+      "- Young adults 18-34: 64.4%",
+      "- Peak wage earners 35-54: 68.6%",
+      "- Older adults 55+: 71.7%",
+      "",
+      "34.3% used a newspaper website or app in the past month, and 31.7% of adults 18-34 get newspaper articles and alerts on social media.",
+      "",
+      "The one-page summary is attached.",
+      "",
+      "Source: Scarborough USA+ 2026 Release 1 (Jan 2025-May 2026), adults 18+."
+    ]
+  };
+
+
+  var pdfBtn = document.getElementById("pdfBtn"), emailBtn = document.getElementById("emailBtn"), note = document.getElementById("tbNote");
+  function loadScript(src) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  var libs = null;
+  function loadLibs() {
+    if (!libs) libs = Promise.all([loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"),
+                                   loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js")]);
+    return libs;
+  }
+  // html2canvas drops an SVG <img> with no intrinsic size, so the logo is swapped for a PNG while the page is captured
+  function logoPng(img) {
+    return fetch(img.src).then(function (r) { return r.text(); }).then(function (svg) {
+      return new Promise(function (ok, no) {
+        var i = new Image(); i.onload = function () { var c = document.createElement("canvas"); c.width = c.height = 512; c.getContext("2d").drawImage(i, 0, 0, 512, 512); ok(c.toDataURL("image/png")); };
+        i.onerror = no; i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", '<svg width="512" height="512" '));
+      });
+    });
+  }
+  function makePdf() {
+    var sheet = document.querySelector(".sheet"), logo = sheet.querySelector(".top-row img"), oldSrc = logo.getAttribute("src");
+    return Promise.all([loadLibs(), document.fonts ? document.fonts.ready : null, logoPng(logo).catch(function () { return null; })]).then(function (r) {
+      if (r[2]) logo.src = r[2];
+      return (logo.decode ? logo.decode().catch(function () {}) : Promise.resolve()).then(function () {
+        return window.html2canvas(sheet, { scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false }); });
+    }).then(function (canvas) {
+      logo.setAttribute("src", oldSrc);
+      var pdf = new window.jspdf.jsPDF({ unit: "pt", format: "letter", orientation: "portrait" });
+      pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 612, 792);
+      pdf.save(EMAIL.file);
+    }, function (e) { logo.setAttribute("src", oldSrc); throw e; });
+  }
+  function busy(on, msg) { pdfBtn.disabled = emailBtn.disabled = on; note.textContent = msg || ""; }
+  // Email appears only after the PDF has downloaded, so the rep has the file in hand to attach
+  pdfBtn.addEventListener("click", function () {
+    busy(true, "Preparing the PDF…");
+    makePdf().then(function () {
+      busy(false, "Saved as " + EMAIL.file + ". Email opens a draft with the key figures; attach the PDF.");
+      emailBtn.hidden = false;
+    }, function () { busy(false, "The PDF couldn't be made here. Use your browser's Print, then Save as PDF."); });
+  });
+  emailBtn.addEventListener("click", function () {
+    location.href = "mailto:?subject=" + encodeURIComponent(EMAIL.subject) + "&body=" + encodeURIComponent(EMAIL.lines.join("\n"));
+  });
+})();
+</script>
+</body>
+</html>

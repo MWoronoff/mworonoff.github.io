@@ -812,7 +812,7 @@ details.az-sources.az-fold > summary { font-size: 14px; font-weight: 700; }
 .rz-news-pick { display: block; margin-top: 10px; color: var(--muted); }
 .rz-news-pick select { font: inherit; padding: 3px 6px; border: 1px solid var(--line); border-radius: 7px; margin-left: 4px; max-width: 100%; }
 
-/* Site view switch: Digital | Digital & Print (shared by the hub, analyzers and the trade-area tool) */
+/* Site view switch: Digital | Print & Digital (shared by the hub, analyzers and the trade-area tool) */
 .az-head-right { display: flex; align-items: center; gap: 18px; flex: 0 0 auto; }
 .az-viewswitch { display: inline-flex; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: 3px; background: rgba(255,255,255,.08); }
 .az-viewswitch button { border: 0; background: transparent; color: #e3edf6; font: 600 13px/1 Inter, system-ui, sans-serif; padding: 9px 14px; min-height: 36px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
@@ -826,7 +826,7 @@ details.az-sources.az-fold > summary { font-size: 14px; font-weight: 700; }
 .az-news-gross b { color: var(--navy); }
 @media (max-width: 760px) { .az-head-right .az-logo { display: none; } }
 
-/* Trade area: whole-area newspaper total (Digital & Print view), under the area's summary */
+/* Trade area: whole-area newspaper total (Print & Digital view), under the area's summary */
 .rz-newsbox { padding: 14px 16px; margin: 0 0 14px; border-left: 4px solid #e0a03a; background: #fffaf0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .rz-newsbox[hidden] { display: none; }
 .rz-newshead { flex: 1 0 100%; margin: 0; font-size: 15px; color: #10263f; }
@@ -834,7 +834,7 @@ details.az-sources.az-fold > summary { font-size: 14px; font-weight: 700; }
 .rz-newsbox .az-news-gross b { font-size: 18px; color: #10263f; }
 .rz-newsbox .az-news-hint { flex: 1 0 100%; font-size: 12px; color: #5a6d81; }
 
-/* Newspaper map switch (Digital & Print view, inside a market) */
+/* Newspaper map switch (Print & Digital view, inside a market) */
 .az-mapmode { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 6px; pointer-events: auto; }
 .az-mapmode-l { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #5a6d81; }
 .az-mapmode .az-seg button[aria-pressed="true"] { background: #10263f; color: #fff; }
@@ -873,7 +873,7 @@ details.az-sources.az-fold > summary { font-size: 14px; font-weight: 700; }
 .az-seg button:first-child { padding-left: 14px; }
 .az-seg button:last-child { padding-right: 14px; }
 @media (max-width: 760px) { .az-seg { border-radius: 12px; } }
-/* phones: title on top, the Digital | Digital & Print | Admin switch below it (it used to squeeze the title into a narrow column) */
+/* phones: title on top, the Digital | Print & Digital | Admin switch below it (it used to squeeze the title into a narrow column) */
 @media (max-width: 760px) {
   .az-header-inner { flex-direction: column; align-items: flex-start; gap: 14px; }
   .az-header .az-viewswitch { max-width: 100%; }

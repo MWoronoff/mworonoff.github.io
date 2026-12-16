@@ -240,7 +240,7 @@
       var limit = Math.max(1, tier.channels + limitShift), newsCap = NEWS_SLOTS[tier.channels] || 1;
       var isNews = function (r) { return CHANNELS[r.id] && CHANNELS[r.id].news; };
       list.forEach(function (r) {
-        // Newspaper lines (Digital & Print view) have their own slots, so they don't push digital channels out of the plan
+        // Newspaper lines (Print & Digital view) have their own slots, so they don't push digital channels out of the plan
         var n = chosen.filter(isNews).length;
         if (isNews(r) ? n >= newsCap : chosen.length - n >= limit) return;
         if (st.available.indexOf(r.id) < 0) { unavailable.push(r); return; }
@@ -275,7 +275,7 @@
   }
 
 
-  /* Plan with newspaper lines (Digital & Print view). The newspaper share of the budget (s.newsShare, else the strategy's
+  /* Plan with newspaper lines (Print & Digital view). The newspaper share of the budget (s.newsShare, else the strategy's
      default in NEWS_SHARE) goes to the paper's lines, weighted by NEWS_W, each set to a real schedule and kept only if
      its minimum fits (print's minimum is a 1/4 page every Sunday, so the plan never recommends a tiny ad); what the
      newspaper lines don't use goes back to digital. Digital is planned as usual on the rest, with the tier set by the
@@ -638,7 +638,7 @@
   }
 
 
-  /* ---------- Newspaper lines (Digital & Print view) ----------
+  /* ---------- Newspaper lines (Print & Digital view) ----------
      setNews(card, ctx) turns a paper's rate card (shared/media/ratecards.json) into plan lines: print ROP, the paper's
      website, a homepage takeover, the e-edition and email. ctx: { copies: { Sun, Wed, Daily } print copies in the trade
      area (NMS) }. Returns the weights each strategy adds, or null to clear the lines. Rates are the paper's; there is no

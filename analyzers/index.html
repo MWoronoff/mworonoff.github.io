@@ -43,7 +43,7 @@
   .brand-mappi img.word { width: auto; height: 40px; }
   .bar nav { display: flex; gap: 22px; flex-wrap: nowrap; white-space: nowrap; }
   .viewrow { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 10px 20px; margin-top: -6px; padding-bottom: 6px; }
-  /* Site Activity (Digital & Print view): a live strip in the menu bar; "Audience mix" opens the bars in a panel under the menu */
+  /* Site Activity (Print & Digital view): a live strip in the menu bar; "Audience mix" opens the bars in a panel under the menu */
   #visits { display: none !important; }
   .vstrip { display: none; align-items: center; color: #cfe0ee; font-size: 13px; background: rgba(255,255,255,.06); border: 1px solid rgba(207,224,238,.22); border-radius: 999px; padding: 5px 6px 5px 14px; white-space: nowrap; margin-right: auto; }
   body.print-view .vstrip.ready:not(.pstrip), body:not(.print-view) .pstrip.ready { display: inline-flex; }
@@ -66,7 +66,7 @@
   @media (max-width: 760px) { .vstrip { margin-right: 0; } .vstrip .who, .vstrip .k.v, .vstrip .k.m { display: none; } }
   .bar nav a { color: #cfe0ee; text-decoration: none; font-size: 14px; font-weight: 500; }
   .bar nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-  /* Site view switch: Digital | Digital & Print (same switch as in each analyzer) */
+  /* Site view switch: Digital | Print & Digital (same switch as in each analyzer) */
   .viewswitch { display: inline-flex; flex: 0 0 auto; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: 3px; background: rgba(255,255,255,.08); }
   .viewswitch button { border: 0; background: transparent; color: #e3edf6; font: 600 13px/1 Inter, system-ui, sans-serif; padding: 9px 14px; min-height: 36px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
   .viewswitch button:hover { color: #fff; }
@@ -238,7 +238,8 @@
 
   /* economic snapshot banner (data: economy.json) */
   #economy { padding-top: 48px; scroll-margin-top: 12px; }
-  /* Digital & Print view: the newspaper-site visitor counter takes the economic snapshot's place */
+  /* Print & Digital view: the newspaper-site visitor counter takes the economic snapshot's place */
+  .btn.dp-only { display: none; } body.print-view .btn.dp-only { display: inline-flex; }   /* Print & Digital view only */
   body.print-view #economy, body.print-view #nav-economy, body.print-view #emarketer, body.print-view #nav-emarketer { display: none !important; }
   #visits { padding-top: 48px; }
   #visits[hidden] { display: none; }
@@ -377,12 +378,12 @@
     </div>
     <div class="viewswitch" role="group" aria-label="Site view">
       <button type="button" data-view="digital" aria-pressed="true" title="Digital media only"><span aria-hidden="true">&#9634;</span>Digital</button>
-      <button type="button" data-view="print" aria-pressed="false" title="Add newspaper coverage for the trade area"><span aria-hidden="true">&#128240;</span>Digital &amp; Print</button>
+      <button type="button" data-view="print" aria-pressed="false" title="Add newspaper coverage for the trade area"><span aria-hidden="true">&#128240;</span>Print &amp; Digital</button>
     </div>
   </div>
 </header>
 <script>
-/* Site view: "digital" or "print" (Digital & Print). Each visit opens in Digital; a switch holds for the rest of that visit (this tab) and is carried in the address as ?view=. */
+/* Site view: "digital" or "print" (Print & Digital). Each visit opens in Digital; a switch holds for the rest of that visit (this tab) and is carried in the address as ?view=. */
 (function () {
   var print = false, q = /[?&]view=(print|digital)\b/.exec(location.search);
   try { if (q) sessionStorage.setItem("az-view", q[1]); print = (q ? q[1] : sessionStorage.getItem("az-view")) === "print"; } catch (e) { print = !!q && q[1] === "print"; }
@@ -441,7 +442,7 @@
     var GENERAL = makeCurve(ONLINE);
     function fraction(h) { return GENERAL.fraction(h); }   // U.S. Online Today
 
-  /* Newspaper-site visitor counter (Digital & Print view). An approximation from each group's Comscore monthly unique
+  /* Newspaper-site visitor counter (Print & Digital view). An approximation from each group's Comscore monthly unique
      visitors: monthly / 30 = a day (a bit more on weekdays, less on weekends); the day is paced by the news-site curve above,
      blended across Eastern and Pacific time and counted from 5 a.m. Eastern, so
      everyone sees the same number at the same moment. */
@@ -661,7 +662,7 @@
           <div class="tool-body">
             <h3>TV-to-Digital Analyzer</h3>
             <p>See what happens when budget moves from local broadcast TV into targeted digital video: target delivery, reach, GRPs, wasted impressions and effective CPM.</p>
-            <div class="tool-actions"><a class="btn btn-navy" href="/TV/">Open TV-to-Digital Analyzer</a><a class="btn btn-ghost" href="/TV/snapshot.html" title="Streaming vs. broadcast and cable: average share of U.S. TV-set viewing (Nielsen, monthly)">Monthly TV viewing snapshot</a></div>
+            <div class="tool-actions"><a class="btn btn-navy" href="/TV/">Open TV-to-Digital Analyzer</a><a class="btn btn-ghost" href="/TV/snapshot.html" title="Streaming vs. broadcast and cable: average share of U.S. TV-set viewing (Nielsen, monthly)">Monthly TV viewing snapshot</a><a class="btn btn-ghost dp-only" href="/analyzers/newspaper-snapshot.html" title="How U.S. adults rely on newspapers, by age (Scarborough USA+)">Newspaper reliance snapshot</a></div>
           </div>
         </article>
       </div>
