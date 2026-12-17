@@ -1741,6 +1741,8 @@
           this.fpBtn = el("button", { type: "button", class: "az-btn primary", text: "Full presentation", onclick: function () { self.openFullPres(); } }),
           this.fpStatus = el("span", { class: "rz-pstatus", role: "status" })])])]);
     this.pFormat = "pptx";
+    // Full presentation is switched off on the live site until it is presented internally (Dec. 17, 2026)
+    this.fpBox.hidden = true;
     // Results shows only when this category has case studies of its own
     // Hidden only when the case-study file has loaded and says this category has none of its own
     loadResults(this.cfg.resultsScript, function () { if (window.AdtaxiResults && AdtaxiResults.has && !AdtaxiResults.has(self.resultsCat())) self.resultsBtn.hidden = true; });
