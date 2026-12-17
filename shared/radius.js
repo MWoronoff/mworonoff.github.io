@@ -2529,8 +2529,8 @@
     if (!b.strat || !b.amount) { st.textContent = "Choose a media strategy and enter a monthly budget first."; return; }
     st.textContent = "Loading the slides\u2026"; this.fpBtn.disabled = true;
     var base = this.proposalBase();
-    Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261217a"),
-      loadScriptOnce(base + "download.js?v=20261217a"), loadScriptOnce(base + "media/category-spend.js?v=20261217a"), loadScriptOnce(base + "fullpres.js?v=20261217a")])
+    Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261217b"),
+      loadScriptOnce(base + "download.js?v=20261217b"), loadScriptOnce(base + "media/category-spend.js?v=20261217b"), loadScriptOnce(base + "fullpres.js?v=20261217b")])
       .then(function () { return window.AdtaxiFullPres.open(self); })
       .then(function () { st.textContent = ""; }, function (e) { st.textContent = "The storyboard couldn't open (" + e.message + "). Try again in a minute."; })
       .then(function () { self.fpBtn.disabled = false; });
@@ -2568,8 +2568,8 @@
     st.textContent = "Building…";
     var base = this.proposalBase();
     var pdf = opt && opt.format === "pdf", gs = opt && opt.format === "gslides";
-    return Promise.all([loadScriptOnce(pdf ? VENDOR + "jspdf-2.5.2.umd.min.js" : this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261217a"),
-        this.benchmarks(), this.logoImage(), pdf ? loadScriptOnce(base + "proposal-pdf.js?v=20261217a") : null])
+    return Promise.all([loadScriptOnce(pdf ? VENDOR + "jspdf-2.5.2.umd.min.js" : this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261217b"),
+        this.benchmarks(), this.logoImage(), pdf ? loadScriptOnce(base + "proposal-pdf.js?v=20261217b") : null])
       .then(function (res) {
         var ctx = self.proposalContext(res[2], res[3]);
         if (pdf) ctx.fileName = ctx.fileName.replace(/\.pptx$/, ".pdf");

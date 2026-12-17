@@ -1,5 +1,5 @@
 {
- "note": "Content from the Adtaxi Category Outlooks (reports/outlook-<category>.pdf) for the Full presentation (shared/fullpres.js). Refresh with each Outlook edition. Items marked news: true are newspaper-specific: the Digital view uses digitalAlt in their place, or leaves them out.",
+ "note": "Content from the Adtaxi Category Outlooks (reports/outlook-<category>.pdf) for the Full presentation (shared/fullpres.js). Refresh with each Outlook edition. Items marked news: true are newspaper-specific: the Digital view uses digitalAlt in their place, or leaves them out. A spotlight whose value is a string points to another profile's spotlight (the same Outlook page).",
  "cats": {
   "home-services": {
    "edition": "Winter 2027",
@@ -10,7 +10,7 @@
     "lead": "Homeowners facing 7% mortgage rates are staying put, and remodeling spending fell 18% in a year. Repairs and replacements can’t be put off: building-materials store sales are up 4.3% this year and hardware stores 9.2%.",
     "kpis": [
      {
-      "value": "−18.0%",
+      "value": "–18.0%",
       "label": "Remodeling spending",
       "note": "Home improvement spending, Sept. 2026 vs. a year earlier (Census, via NAHB)"
      },
@@ -114,7 +114,7 @@
        "note": "revenue across nearly 128,000 plumbing businesses (AdMall)"
       },
       {
-       "value": "−3%",
+       "value": "–3%",
        "label": "Water heaters",
        "note": "residential storage water heater shipments, Sept. 2026 vs. a year earlier (AHRI)"
       },
@@ -323,6 +323,2451 @@
      }
     ],
     "sources": "Census Construction Spending (Sept. 2026); Freddie Mac PMMS; SalesFuel/AdMall reports and AudienceSCAN® 2026 (licensed)."
+   }
+  },
+  "apartment-analyzer": {
+   "edition": "Winter 2027",
+   "asOf": "Nov. 2026",
+   "file": "outlook-apartments.pdf",
+   "summary": {
+    "headline": "More vacancies. Pickier renters.",
+    "lead": "The rental vacancy rate rose to 7.6%, up from 7.1% a year earlier, as new buildings keep opening. Rents are rising slower than inflation, yet a record 22.7 million renter households are cost-burdened. Communities that answer fast, show the unit online and make the monthly cost clear will fill first.",
+    "kpis": [
+     {
+      "value": "7.6%",
+      "label": "Rental vacancy",
+      "note": "U.S. rental vacancy rate, Q3 2026, up from 7.1% a year earlier (Census HVS)."
+     },
+     {
+      "value": "+2.8%",
+      "label": "Rent prices",
+      "note": "Rent of primary residence, Sept. 2026 vs. a year earlier; all items +3.7% (BLS CPI)."
+     },
+     {
+      "value": "$1,388",
+      "label": "Median rent",
+      "note": "National median rent, Sept. 2026, down 0.4% from a year earlier (Apartment List)."
+     },
+     {
+      "value": "49%",
+      "label": "Cost-burdened",
+      "note": "Share of renter households paying over 30% of income for housing, 2024 (Harvard JCHS)."
+     }
+    ],
+    "means": "Renters have more choices than they have had in years. Win the lease with speed, transparency and a strong online tour, and stay visible where renters compare."
+   },
+   "spotlights": {
+    "luxury": {
+     "title": "Luxury / Class A: Lease up faster.",
+     "lead": "New towers are still opening as rental vacancies rise. Class A operators that show the unit online, answer fast and price clearly fill their lease-ups first.",
+     "stats": [
+      {
+       "value": "362,000",
+       "label": "Completions",
+       "note": "apartments in 5+ unit buildings completed, Oct. 2026 annual rate, down 9% from a year earlier (Census)"
+      },
+      {
+       "value": "7.6%",
+       "label": "Rental vacancy",
+       "note": "U.S. rental vacancy rate, Q3 2026, up from 7.1% a year earlier (Census)"
+      },
+      {
+       "value": "34 days",
+       "label": "Time to lease",
+       "note": "median list-to-lease time for a vacant unit, Sept. 2026 (Apartment List)"
+      },
+      {
+       "value": "88%",
+       "label": "Reviews matter",
+       "note": "of renters say a manager’s reputation on review sites is important (AdMall)"
+      }
+     ],
+     "market": [
+      "About 667,000 apartments are still under construction (HUD, via Apartment List).",
+      "Concessions remain elevated, especially in Sun Belt markets (Apartment List).",
+      "Renters want videos, 3D floor plans and virtual tours before they visit (AdMall).",
+      "Smart-home features and self-guided tours are becoming standard (AdMall)."
+     ],
+     "buyers": [
+      "Apartment switchers act most on app or text (41.9%) and social (41.3%) ads (AudienceSCAN 2026).",
+      "95% of renters prioritize clear, transparent listings (AdMall).",
+      "97% choose an apartment that makes moving easy (AdMall).",
+      "76% expect a reply within 24 hours of an inquiry (AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Apartment Rental and Management report and AudienceSCAN® 2026 (licensed); U.S. Census Bureau (HVS; New Residential Construction, Oct. 2026); Apartment List."
+    },
+    "mid": {
+     "title": "Workforce Housing: Sell the monthly cost.",
+     "lead": "Rents are rising slower than overall prices, but half of renters still struggle to pay. Mid-market communities win by making the total monthly cost, flexibility and service easy to see.",
+     "stats": [
+      {
+       "value": "+2.8%",
+       "label": "Rent prices",
+       "note": "rent of primary residence, Sept. 2026 vs. a year earlier; all items +3.7% (BLS CPI)"
+      },
+      {
+       "value": "$1,388",
+       "label": "Median rent",
+       "note": "national median rent, Sept. 2026, down 0.4% from a year earlier (Apartment List)"
+      },
+      {
+       "value": "49%",
+       "label": "Cost-burdened",
+       "note": "of renter households spent over 30% of income on housing in 2024 (Harvard JCHS)"
+      },
+      {
+       "value": "93%",
+       "label": "Flexible pay",
+       "note": "of renters are interested in flexible rent payments (AdMall)"
+      }
+     ],
+     "market": [
+      "Units renting under $1,400 fell by 9.3 million from 2014 to 2024 (Harvard JCHS).",
+      "The median U.S. rental unit is 45 years old, the oldest on record (Harvard JCHS).",
+      "Rents are back near their long-run trend after four soft years (Apartment List).",
+      "Renter household growth slowed sharply in late 2025 (Harvard JCHS)."
+     ],
+     "buyers": [
+      "Gen Z added 6.7 million renter households from 2019 to 2024, to 10.4 million (Harvard JCHS).",
+      "Millennials still head about a third of renter households, 15.2 million (Harvard JCHS).",
+      "98% of renters want a loyalty program for paying rent (AdMall).",
+      "88% check a manager’s reputation on review sites before applying (AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Apartment Rental and Management report and AudienceSCAN® 2026 (licensed); BLS CPI; Harvard JCHS America’s Rental Housing 2026; Apartment List."
+    },
+    "affordable": {
+     "title": "Affordable Housing: Make applying easy.",
+     "lead": "A record 22.7 million renter households are cost-burdened, and low-cost units keep disappearing. Affordable communities fill fastest when eligibility, waitlists and next steps are clear.",
+     "stats": [
+      {
+       "value": "22.7M",
+       "label": "Cost-burdened",
+       "note": "renter households spent over 30% of income on housing in 2024, a record (Harvard JCHS)"
+      },
+      {
+       "value": "12.1M",
+       "label": "Severely burdened",
+       "note": "renter households spent more than half of income on housing (Harvard JCHS)"
+      },
+      {
+       "value": "$210",
+       "label": "Left over",
+       "note": "a month left after housing for renters earning under $30,000, down 60% since 2001 (Harvard JCHS)"
+      },
+      {
+       "value": "3.8M",
+       "label": "Shortage",
+       "note": "affordable, available homes for 11.0 million extremely low-income renters (Harvard JCHS)"
+      }
+     ],
+     "market": [
+      "Units renting under $1,400 fell by 9.3 million from 2014 to 2024 (Harvard JCHS).",
+      "About 41% of rental units needed at least one repair in 2024 (Harvard JCHS).",
+      "Federal rental assistance remains far short of need (Harvard JCHS).",
+      "Cost-burdened renters grew by 2.3 million since 2019 (Harvard JCHS)."
+     ],
+     "buyers": [
+      "Lower-income renter households skew older (Harvard JCHS).",
+      "13.0 million children and 5.8 million older adults live in cost-burdened renter homes (Harvard JCHS).",
+      "95% of renters prioritize clear, transparent listings (AdMall).",
+      "76% expect a reply within 24 hours of an inquiry (AdMall)."
+     ],
+     "sources": "Harvard JCHS, America’s Rental Housing 2026 and State of the Nation’s Housing 2026; SalesFuel/AdMall Apartment report and AudienceSCAN® 2026 (licensed)."
+    },
+    "senior": {
+     "title": "Active Adult 55+: The renters you overlook.",
+     "lead": "Renters 65 and older grew faster than any other age group over the past decade. Active adult communities that sell ease, accessibility and community reach a large, growing audience.",
+     "stats": [
+      {
+       "value": "+2.4M",
+       "label": "65+ renters",
+       "note": "renters 65 and older, 2013–2023, up 29.4%, the fastest of any age group (Census, via Point2Homes)"
+      },
+      {
+       "value": "8.6M",
+       "label": "Boomer renters",
+       "note": "renter households headed by baby boomers, about one in five (Harvard JCHS)"
+      },
+      {
+       "value": "+4M",
+       "label": "Age 75+",
+       "note": "projected growth in the U.S. population 75 and older by 2030 (Census, via PwC/ULI)"
+      },
+      {
+       "value": "5.8M",
+       "label": "Burdened",
+       "note": "older adults live in cost-burdened renter households (Harvard JCHS)"
+      }
+     ],
+     "market": [
+      "Renting offers older households more accessibility features and less maintenance (Harvard JCHS).",
+      "Boomer renter households fell by 1.1 million since 2019, so competition for them is real (Harvard JCHS).",
+      "Many older owners are aging in place longer, delaying moves (NAR).",
+      "Social amenities like happy hours and co-working spaces attract residents (AdMall)."
+     ],
+     "buyers": [
+      "Empty nesters and retirees trading home upkeep for convenience (Harvard JCHS).",
+      "Older renters on fixed incomes who need predictable costs (Harvard JCHS).",
+      "Seniors are also renting single-family homes at higher rates (Point2Homes).",
+      "88% of renters check a manager’s reputation on review sites (AdMall)."
+     ],
+     "sources": "Harvard JCHS, America’s Rental Housing 2026; U.S. Census Bureau via Point2Homes and PwC/ULI; NAR; SalesFuel/AdMall Apartment report (licensed)."
+    },
+    "student": {
+     "title": "Student Housing: Pre-lease on mobile.",
+     "lead": "College enrollment is still growing, slowly, and students shop for housing on their phones. Student communities that market early on apps, social and streaming fill beds first.",
+     "stats": [
+      {
+       "value": "+0.6%",
+       "label": "Undergraduates",
+       "note": "undergraduate enrollment, fall 2026 vs. 2025 (National Student Clearinghouse, preliminary)"
+      },
+      {
+       "value": "–5.9%",
+       "label": "International",
+       "note": "international graduate students, fall 2025 vs. 2024 (National Student Clearinghouse)"
+      },
+      {
+       "value": "48.4%",
+       "label": "App response",
+       "note": "of full-time students acted on an app or text ad in 30 days (AudienceSCAN 2026)"
+      },
+      {
+       "value": "+36%",
+       "label": "Newspaper lift",
+       "note": "full-time students vs. U.S. adults acting on a newspaper ad (AudienceSCAN 2026)",
+       "news": true,
+       "digitalAlt": {
+        "value": "48.4%",
+        "label": "App response",
+        "note": "of full-time students acted on an app or text ad in 30 days (AudienceSCAN 2026)"
+       }
+      }
+     ],
+     "market": [
+      "High school graduates peaked in 2025 and are projected to decline through 2041 (WICHE).",
+      "Community colleges are growing fastest; master’s enrollment fell 3.7% this fall (NSC, preliminary).",
+      "Wi-Fi is now a necessity, not an amenity, for residents (AdMall).",
+      "Renters under 30 make up about 48% of all renters (AdMall)."
+     ],
+     "buyers": [
+      "Full-time students act most on app or text (48.4%), social (46.9%) and streaming (46.2%) ads (AudienceSCAN 2026).",
+      "They respond to email ads 41% more than U.S. adults (AudienceSCAN 2026).",
+      "Renters want videos, 3D floor plans and virtual tours (AdMall).",
+      "76% expect a reply within 24 hours (AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Apartment report and AudienceSCAN® 2026 (licensed); National Student Clearinghouse Research Center; WICHE."
+    }
+   },
+   "challenges": {
+    "headline": "Renters want speed, clarity and trust.",
+    "lead": "More vacancies, tight budgets and low trust in landlords are changing how renters choose. Each challenge points to a way to win the lease.",
+    "rows": [
+     {
+      "challenge": "More choices for renters",
+      "opportunity": "Rental vacancy hit 7.6% in Q3 2026; concessions remain elevated (Census; Apartment List).",
+      "response": "Compete on speed, tours and service, not only price cuts."
+     },
+     {
+      "challenge": "Stretched budgets",
+      "opportunity": "49% of renter households are cost-burdened (Harvard JCHS).",
+      "response": "Show total monthly cost, fees and flexible payment options up front."
+     },
+     {
+      "challenge": "Low trust",
+      "opportunity": "Only 10.9% of adults find apartment landlords credible (AdMall).",
+      "response": "Use real resident reviews, transparent listings and fast maintenance promises."
+     },
+     {
+      "challenge": "Slow follow-up",
+      "opportunity": "76% of renters expect a reply within 24 hours; 27% within hours (AdMall).",
+      "response": "Answer instantly with leasing staff or AI chat, and book tours online."
+     }
+    ],
+    "sources": "Adtaxi Category Outlook, Winter 2027 (data as of Nov. 2026)."
+   }
+  },
+  "auto": {
+   "edition": "Winter 2027",
+   "asOf": "Nov. 2026",
+   "file": "outlook-auto.pdf",
+   "summary": {
+    "headline": "Demand hasn’t disappeared. It’s conditional.",
+    "lead": "Sales are on pace for about 16 million vehicles in 2026, but the average new-vehicle loan payment hit $823 in October before insurance and fuel, gasoline is up 37% in a year and rates are rising. Dealers must market the deal structure and the relationship—not just the vehicle—so affordability is easy to understand.",
+    "kpis": [
+     {
+      "value": "15.54M",
+      "label": "Oct. sales pace (SAAR)",
+      "note": "Light-vehicle units, down 0.9% year over year; 16.05M year to date (NADA, Oct. 2026)."
+     },
+     {
+      "value": "$823",
+      "label": "Avg. loan payment",
+      "note": "Oct. estimate for a new-vehicle finance contract, up 2.6%, at a 6.81% rate; excludes insurance and fuel (NADA, J.D. Power)."
+     },
+     {
+      "value": "103.3",
+      "label": "Consumer confidence",
+      "note": "November index, up 11.4 points (Conference Board). Michigan sentiment: 51.5, still historically low."
+     },
+     {
+      "value": "20.8%",
+      "label": "Purchase intent",
+      "note": "Share of U.S. adults planning a new car or truck purchase within a year, down 14.4% from 2025 (AudienceSCAN 2026)."
+     }
+    ],
+    "means": "Affordability—not a lack of interest—is the market’s defining constraint. With payments, rates and fuel costs all rising, dealers that make price, payment, trade-in value and ownership cost easy to compare will win the demand that remains."
+   },
+   "spotlights": {
+    "newcar": {
+     "title": "New Vehicles: Win the payment math.",
+     "lead": "New-vehicle sales are holding near a 15.8 million annual pace, but prices, rates and the end of EV tax credits are squeezing budgets. Dealers who make the monthly payment easy to understand win the buyers still in the market.",
+     "stats": [
+      {
+       "value": "15.8M",
+       "label": "Sales pace",
+       "note": "Nov. 2026 seasonally adjusted annual rate, matching Nov. 2025 (Cox Automotive forecast)"
+      },
+      {
+       "value": "+0.6%",
+       "label": "New-vehicle prices",
+       "note": "CPI for new vehicles, Sept. 2026 vs. a year earlier (BLS)"
+      },
+      {
+       "value": "16,990",
+       "label": "Dealerships",
+       "note": "new-car dealerships; $1.3 trillion in franchised dealer sales (AdMall)"
+      },
+      {
+       "value": "+57%",
+       "label": "Newspaper lift",
+       "note": "new-vehicle shoppers vs. U.S. adults acting on a newspaper ad (AudienceSCAN 2026)",
+       "news": true,
+       "digitalAlt": {
+        "value": "53.1%",
+        "label": "Streaming response",
+        "note": "of new-vehicle shoppers acted on a streaming TV ad in 30 days (AudienceSCAN 2026)"
+       }
+      }
+     ],
+     "market": [
+      "Cox Automotive expects 15.8 million new-vehicle sales in 2026, down 2.4% from a stronger 2025.",
+      "EV and plug-in hybrid sales dropped sharply after the federal tax credit expired at the end of Sept. 2025 (Cox Automotive).",
+      "Affordability is creating a K-shaped market: higher-income buyers keep buying while others delay (AdMall).",
+      "Automaker direct-to-consumer and agency models are pressuring dealer margins and pricing control (AdMall)."
+     ],
+     "buyers": [
+      "Adults 25–54 with mid-to-high incomes account for the largest share of new-vehicle purchases.",
+      "Reliability is the top purchase factor (47%), ahead of budget (35%) and fuel type (23%) (CarGurus/NielsenIQ, Dec. 2025).",
+      "Shoppers expect to pick a vehicle, estimate payments and apply for credit online before visiting.",
+      "Upgrades (29%) and replacement needs (26%) start more purchases than a sale or offer (15%) (CarGurus/NielsenIQ)."
+     ],
+     "sources": "SalesFuel/AdMall Auto Dealerships report and AudienceSCAN® 2026 (licensed); Cox Automotive November 2026 forecast and 2026 outlook; BLS CPI, Sept. 2026; CarGurus/NielsenIQ 2025 Consumer Insights Report."
+    },
+    "newtruck": "newcar",
+    "hybrid": "newcar",
+    "ev": "newcar",
+    "usedcar": {
+     "title": "Used Vehicles: Sell value and trust.",
+     "lead": "High new-vehicle prices keep sending shoppers to used lots, but used prices are rising too. Dealers who prove value with certified programs, up-front pricing and easy financing win price-conscious buyers.",
+     "stats": [
+      {
+       "value": "16.3%",
+       "label": "Plan to buy",
+       "note": "of U.S. adults plan to buy a used car or truck within a year, up 1.2% from 2025 (AudienceSCAN 2026)"
+      },
+      {
+       "value": "$27,133",
+       "label": "Avg. listing price",
+       "note": "Oct. 2026, up 4.9% from a year earlier (Cox Automotive)"
+      },
+      {
+       "value": "1.38M",
+       "label": "Retail sales",
+       "note": "used vehicles sold at retail in Oct. 2026, down 1.3% from a year earlier (Cox Automotive)"
+      },
+      {
+       "value": "16.4%",
+       "label": "Certified",
+       "note": "of retail used sales were certified pre-owned in Oct. 2026 (Cox Automotive)"
+      }
+     ],
+     "market": [
+      "Nearly 130,000 used-car businesses generate $173.9 billion in revenue and compete with private sellers (AdMall).",
+      "Rising lease returns in 2026 add affordable inventory for buyers trading down from new (AdMall).",
+      "The average used vehicle on the road is 12.6 years old; the average trade-in is 9.4 years (AdMall).",
+      "Ford, Chevrolet, Toyota, Honda and Nissan make up more than 49% of retail used sales (Cox Automotive)."
+     ],
+     "buyers": [
+      "Price-conscious households priced out of new vehicles; about 33% of used cars are financed (AdMall).",
+      "Adults 25–54 make up 52% of used-car buyers; those 55 and older, 47% (AdMall).",
+      "83% of car buyers are open to doing more of the process online, up from 72% in 2022 (CarGurus/NielsenIQ, Dec. 2025).",
+      "Certified pre-owned protection reassures buyers worried about reliability."
+     ],
+     "sources": "SalesFuel/AdMall Used Car Dealers report and AudienceSCAN® 2026 (licensed); Cox Automotive used-vehicle inventory and sales, Oct. 2026; CarGurus/NielsenIQ 2025 Consumer Insights Report."
+    },
+    "usedtruck": "usedcar"
+   },
+   "challenges": {
+    "headline": "Affordability is more than sticker price.",
+    "lead": "AAA puts the cost to own and operate a new vehicle at $12,863 a year ($1,071.92 a month); depreciation alone averages $4,422 (AAA, 2026).",
+    "rows": [
+     {
+      "challenge": "Record payments",
+      "opportunity": "At $823 a month for the loan alone, with rates near 6.8%, payment transparency is a competitive differentiator.",
+      "response": "Lead with payment options, incentives and trade-in value; add payment and trade tools to key pages."
+     },
+     {
+      "challenge": "Fuel-cost pressure",
+      "opportunity": "Gasoline is up 37% in a year, and hybrids cost less to own than gas models in every class AAA compared.",
+      "response": "Lead with fuel savings and total cost, feature hybrid inventory, and keep EV messaging specific."
+     },
+     {
+      "challenge": "Blurred departments",
+      "opportunity": "66% of shoppers consider both new and used: one shopper, one inventory story.",
+      "response": "Organize campaigns around shopper decisions, not internal departments."
+     },
+     {
+      "challenge": "Cautious consumers",
+      "opportunity": "Confidence is improving, yet 34.8% of auto shoppers check reviews before acting.",
+      "response": "Put reputation, inspection and warranty proof into the conversion plan."
+     }
+    ],
+    "sources": "Adtaxi Category Outlook, Winter 2027 (data as of Nov. 2026)."
+   }
+  },
+  "ecommerce": {
+   "edition": "Winter 2027",
+   "asOf": "Nov. 2026",
+   "file": "outlook-ecommerce.pdf",
+   "summary": {
+    "headline": "Online keeps winning share.",
+    "lead": "Online and mail-order retailers grew 8.4% in the first nine months of 2026, faster than total retail (4.8%). Cyber Monday set a record at $15.6 billion, and shoppers arriving from AI tools jumped 91%. Sellers who show up in search, social and AI answers, with clear deals, will win the season.",
+    "kpis": [
+     {
+      "value": "17.9%",
+      "label": "E-commerce share",
+      "note": "Share of U.S. retail sales made online, Q3 2026, seasonally adjusted (Census)."
+     },
+     {
+      "value": "+10.4%",
+      "label": "E-commerce growth",
+      "note": "U.S. retail e-commerce sales, Q3 2026 vs. a year earlier; total retail +5.6% (Census)."
+     },
+     {
+      "value": "$15.6B",
+      "label": "Cyber Monday",
+      "note": "Record online sales on Cyber Monday, Nov. 30, 2026, up 9.5% from 2025 (Adobe)."
+     },
+     {
+      "value": "+91%",
+      "label": "AI traffic",
+      "note": "AI-referred traffic to U.S. retail sites, Cyber Monday 2026 vs. 2025 (Adobe)."
+     }
+    ],
+    "means": "Shoppers are buying online more often and comparing harder. Win with visible deals, strong reviews and a presence everywhere they search, scroll and ask."
+   },
+   "spotlights": {
+    "apparel": {
+     "title": "Apparel & Shoes: Win the deal hunters.",
+     "lead": "Apparel is the second-biggest online category on Cyber Monday, and clothing stores are growing too. Brands that pair sharp deals with easy returns win the click and the repeat order.",
+     "stats": [
+      {
+       "value": "$2.9B",
+       "label": "Cyber Monday",
+       "note": "online apparel sales on Cyber Monday 2026, up 8.3% from 2025 (Adobe)"
+      },
+      {
+       "value": "25%",
+       "label": "Peak discount",
+       "note": "average peak apparel discount off list price, Cyber Monday 2026 (Adobe)"
+      },
+      {
+       "value": "+6.2%",
+       "label": "Clothing stores",
+       "note": "clothing store sales, Jan.–Sept. 2026 vs. 2025 (Census, not seasonally adjusted)"
+      },
+      {
+       "value": "$2,250",
+       "label": "Online spend",
+       "note": "average household online spending on apparel per year (EASI)"
+      }
+     ],
+     "market": [
+      "Online and mail-order sales grew 8.4% in Jan.–Sept. 2026, faster than all retail at 4.8% (Census).",
+      "Family clothing stores grew 10.0%, while women’s clothing stores fell 6.3% (Census, Jan.–Sept. 2026).",
+      "55% of shoppers prefer in-store returns for online purchases (Ryder, via AdMall).",
+      "Online-only deals motivate 40.6% of shoppers (Retail Dive, via AdMall)."
+     ],
+     "buyers": [
+      "Online First Shoppers act most on app or text (40.8%) and social (40.3%) ads (AudienceSCAN 2026).",
+      "About 73% of Gen Zers have bought something through social media (AdMall).",
+      "Women shop online slightly more often than men: 72% vs. 68% monthly (AdMall).",
+      "Customer reviews and ratings sway 33.2% of shoppers (Retail Dive, via AdMall)."
+     ],
+     "sources": "U.S. Census Bureau Monthly Retail Trade (Jan.–Sept. 2026); Adobe Digital Insights (Dec. 1, 2026); SalesFuel/AdMall E-commerce Retailers report, AudienceSCAN® 2026 and EASI (licensed)."
+    },
+    "beauty": {
+     "title": "Beauty & Personal Care: Build the routine.",
+     "lead": "Online beauty sales grew faster than apparel and furniture this Cyber Monday, while health and personal care store sales slipped. Sellers who turn one order into a routine win.",
+     "stats": [
+      {
+       "value": "$549M",
+       "label": "Cyber Monday",
+       "note": "online cosmetics sales on Cyber Monday 2026, up 9.9% from 2025 (Adobe)"
+      },
+      {
+       "value": "+320%",
+       "label": "Stock-up",
+       "note": "jump in online personal hygiene sales on Cyber Monday vs. the October average (Adobe)"
+      },
+      {
+       "value": "–1.8%",
+       "label": "Store sales",
+       "note": "health and personal care store sales, Jan.–Sept. 2026 vs. 2025 (Census)"
+      },
+      {
+       "value": "$235",
+       "label": "Online spend",
+       "note": "average household online spending on beauty per year (EASI)"
+      }
+     ],
+     "market": [
+      "Shoppers used holiday deals to stock up on everyday essentials (Adobe, 2026 holiday forecast).",
+      "Subscriptions with auto-reorder and member perks are spreading (AdMall).",
+      "Live shopping events with creators and demos are growing (AdMall).",
+      "Online-only deals motivate 40.6% of shoppers (Retail Dive, via AdMall)."
+     ],
+     "buyers": [
+      "Online First Shoppers are 13% more likely than adults to act on online video ads (AudienceSCAN 2026).",
+      "Online First Shoppers are 37% more likely to read a blog every day (AudienceSCAN 2026).",
+      "Customer reviews and ratings sway 33.2% of shoppers (Retail Dive, via AdMall).",
+      "75% of consumers take part in retail loyalty programs (AdMall)."
+     ],
+     "sources": "Adobe Digital Insights (Dec. 1, 2026; Sept. 28, 2026); U.S. Census Bureau Monthly Retail Trade (Jan.–Sept. 2026); SalesFuel/AdMall E-commerce Retailers report, AudienceSCAN® 2026 and EASI (licensed)."
+    },
+    "electronics": {
+     "title": "Electronics: Win the price check.",
+     "lead": "Electronics led Cyber Monday with $4.2 billion online and the deepest discounts. Sellers win by being in the comparison when shoppers check price, reviews and delivery.",
+     "stats": [
+      {
+       "value": "$4.2B",
+       "label": "Cyber Monday",
+       "note": "online electronics sales on Cyber Monday 2026, up 13.5% from 2025 (Adobe)"
+      },
+      {
+       "value": "32%",
+       "label": "Peak discount",
+       "note": "average peak electronics discount off list price, Cyber Monday 2026 (Adobe)"
+      },
+      {
+       "value": "+7.6%",
+       "label": "Electronics stores",
+       "note": "electronics store sales, Jan.–Sept. 2026 vs. 2025 (Census, not seasonally adjusted)"
+      },
+      {
+       "value": "59.0%",
+       "label": "By phone",
+       "note": "of Cyber Monday online sales were made on mobile devices, up from 54.3% in 2023 (Adobe)"
+      }
+     ],
+     "market": [
+      "Electronics, apparel and furniture made up 57.7% of Cyber Monday online spending (Adobe).",
+      "AI-referred traffic to retail sites rose 91% on Cyber Monday and converted 72% better (Adobe).",
+      "Buy Now, Pay Later hit a record $1.10B on Cyber Monday, up 6.0% (Adobe).",
+      "Adobe expects December discounts of 10% to 15% off list price (Adobe)."
+     ],
+     "buyers": [
+      "Online First Shoppers are 11% more likely than adults to act on search ads (AudienceSCAN 2026).",
+      "60.3% of Online First Shoppers acted on a search ad in the past year (AudienceSCAN 2026).",
+      "When they search, 23.3% of Online First Shoppers already have a company in mind (AudienceSCAN 2026).",
+      "Millennials lead frequent online shopping; 55% shop online several times a week (AdMall)."
+     ],
+     "sources": "Adobe Digital Insights (Dec. 1, 2026); U.S. Census Bureau Monthly Retail Trade (Jan.–Sept. 2026); SalesFuel/AdMall E-commerce Retailers report and AudienceSCAN® 2026 (licensed)."
+    },
+    "home": {
+     "title": "Home & Furniture: Make big buys feel easy.",
+     "lead": "Furniture was the third-biggest category online on Cyber Monday, while furniture store sales are flat this year. Sellers who show the room, the price and the delivery date close the sale.",
+     "stats": [
+      {
+       "value": "$1.9B",
+       "label": "Cyber Monday",
+       "note": "online furniture sales on Cyber Monday 2026, up 8.2% from 2025 (Adobe)"
+      },
+      {
+       "value": "19%",
+       "label": "Peak discount",
+       "note": "average peak furniture discount off list price, Cyber Monday 2026 (Adobe)"
+      },
+      {
+       "value": "–2.0%",
+       "label": "Furniture stores",
+       "note": "furniture store sales, Jan.–Sept. 2026 vs. 2025 (Census, not seasonally adjusted)"
+      },
+      {
+       "value": "$647",
+       "label": "Online spend",
+       "note": "average household online spending on furniture per year (EASI)"
+      }
+     ],
+     "market": [
+      "Furniture store sales rose 11.0% in September after a soft first half (Census, not seasonally adjusted).",
+      "Buy Now, Pay Later hit a record $1.10B on Cyber Monday (Adobe).",
+      "55% of shoppers prefer in-store returns for online purchases (Ryder, via AdMall).",
+      "Shoppers are open to augmented-reality tools; 9 in 10 Gen Zers show interest (AdMall)."
+     ],
+     "buyers": [
+      "Home furniture buyers act most on streaming (50.7%), social (49.8%) and app or text (49.6%) ads (AudienceSCAN 2026).",
+      "Home furniture buyers are 46% more likely than adults to act on a newspaper ad (AudienceSCAN 2026).",
+      "They are 43% more likely to act on display ads and 44% more on text links (AudienceSCAN 2026).",
+      "Customer reviews and ratings sway 33.2% of online shoppers (Retail Dive, via AdMall)."
+     ],
+     "sources": "Adobe Digital Insights (Dec. 1, 2026); U.S. Census Bureau Monthly Retail Trade (NAICS 4421); SalesFuel/AdMall E-commerce Retailers report, AudienceSCAN® 2026 and EASI (licensed)."
+    },
+    "pets": {
+     "title": "Pet Supplies: Earn the reorder.",
+     "lead": "Pet spending keeps growing, and food is a repeat purchase. Online sellers who win the first order and make reordering easy keep the customer for years.",
+     "stats": [
+      {
+       "value": "$158B",
+       "label": "2025 spending",
+       "note": "U.S. pet industry spending in 2025, up 3.7%; $165B projected for 2026 (APPA)"
+      },
+      {
+       "value": "95M",
+       "label": "Pet homes",
+       "note": "U.S. households owned at least one pet in 2025 (APPA)"
+      },
+      {
+       "value": "53%",
+       "label": "Dog homes",
+       "note": "of U.S. households owned a dog in 2025, up from 51% (APPA)"
+      },
+      {
+       "value": "$745",
+       "label": "Online spend",
+       "note": "average household online spending on pet products per year (EASI)"
+      }
+     ],
+     "market": [
+      "Amazon held 21.4% of pet product sales in the 52 weeks to June 13, 2026 (NIQ, via Global Pet Industry).",
+      "The online pet channel held 12.8%, down 0.6 points from a year earlier (NIQ, via Global Pet Industry).",
+      "About 2 points of the 4.4% growth APPA projects for 2026 comes from inflation (APPA).",
+      "Dog owners are shopping smarter on routine items while protecting food (APPA 2026 Dog Report)."
+     ],
+     "buyers": [
+      "Online First Shoppers act most on app or text (40.8%) and social (40.3%) ads (AudienceSCAN 2026).",
+      "Dog-owning households grew about 4 million in 2025, to 71 million (APPA).",
+      "Food is 27% and vet care 29% of dog owners’ pet spending (APPA 2026 Dog Report).",
+      "Subscriptions with auto-reorder and member perks are spreading (AdMall)."
+     ],
+     "sources": "APPA 2026 State of the Industry Report and 2026 Dog Report; NIQ via Global Pet Industry; SalesFuel/AdMall E-commerce Retailers report, AudienceSCAN® 2026 and EASI (licensed)."
+    }
+   },
+   "challenges": {
+    "headline": "Shoppers want deals, proof and speed.",
+    "lead": "Shoppers compare more, wait for deals and now ask AI tools what to buy. Each challenge points to a way to win the order and the next one.",
+    "rows": [
+     {
+      "challenge": "Deal-driven shoppers",
+      "opportunity": "Peak discounts reached 32% for electronics and 25% for apparel on Cyber Monday (Adobe).",
+      "response": "Plan clear offers by season; reward loyalty instead of discounting every day."
+     },
+     {
+      "challenge": "New ways to search",
+      "opportunity": "AI-referred retail traffic rose 91% and converted 72% better (Adobe).",
+      "response": "Keep product data, reviews and FAQs complete so AI tools and search can find you."
+     },
+     {
+      "challenge": "Mobile-first checkout",
+      "opportunity": "59.0% of Cyber Monday sales came from phones (Adobe).",
+      "response": "Make mobile pages fast, offer wallets and BNPL, and test checkout often."
+     },
+     {
+      "challenge": "Returns and trust",
+      "opportunity": "55% prefer in-store returns; reviews sway 33.2% of shoppers (Ryder; Retail Dive, via AdMall).",
+      "response": "State return terms clearly and show real reviews near the buy button."
+     }
+    ],
+    "sources": "Adtaxi Category Outlook, Winter 2027 (data as of Nov. 2026)."
+   }
+  },
+  "financial": {
+   "edition": "Winter 2027",
+   "asOf": "Nov. 2026",
+   "file": "outlook-financial.pdf",
+   "summary": {
+    "headline": "Rates are up. So is borrowing.",
+    "lead": "Mortgage rates climbed back above 7% this fall as the Fed raised rates in September and again on Dec. 9. Banks are still earning more than a year ago, credit card balances keep growing and credit unions keep adding members. Lenders that explain options clearly and stay visible locally will win the customers who are shopping.",
+    "kpis": [
+     {
+      "value": "7.21%",
+      "label": "30-year mortgage",
+      "note": "Average 30-year fixed rate, Dec. 3, 2026, vs. 6.19% a year earlier (Freddie Mac)."
+     },
+     {
+      "value": "$84.8B",
+      "label": "Bank earnings",
+      "note": "U.S. bank net income, Q3 2026, up 7.0% from a year earlier (FDIC)."
+     },
+     {
+      "value": "+14.5%",
+      "label": "Revolving credit",
+      "note": "Growth in revolving consumer credit, Sept. 2026, annual rate (Federal Reserve G.19)."
+     },
+     {
+      "value": "146.1M",
+      "label": "CU members",
+      "note": "Credit union members, Q2 2026, up 2.3 million over the year (NCUA)."
+     }
+    ],
+    "means": "Higher rates make every customer decision bigger. Win with clear rates, simple next steps and trusted local visibility across digital and newspaper.",
+    "meansDigital": "Higher rates make every customer decision bigger. Win with clear rates, simple next steps and trusted local visibility across streaming, social and search."
+   },
+   "spotlights": {
+    "bank": {
+     "title": "Banks: Win the switchers.",
+     "lead": "Bank profits are up from a year ago, but deposits are hard-won. Community banks that stay visible locally and make switching easy can win customers who are ready to move.",
+     "stats": [
+      {
+       "value": "$84.8B",
+       "label": "Net income",
+       "note": "U.S. bank net income, Q3 2026, up 7.0% from a year earlier (FDIC)"
+      },
+      {
+       "value": "$8.7B",
+       "label": "Community banks",
+       "note": "earned by 3,783 community banks in Q3 2026 (FDIC)"
+      },
+      {
+       "value": "9.3%",
+       "label": "Ready to switch",
+       "note": "of U.S. adults want to switch banks or credit unions in the next 12 months (AdMall)"
+      },
+      {
+       "value": "41.6%",
+       "label": "Credibility",
+       "note": "of adults find bank and credit union marketing credible (AdMall)"
+      }
+     ],
+     "market": [
+      "Domestic deposits rose for the ninth straight quarter, to $20.9T in total deposits (FDIC, Q3 2026).",
+      "Loans grew 1.9% from the prior quarter to $14.2T (FDIC, Q3 2026).",
+      "Nearly 75% of community banks are exploring growth within their current markets (ABA, via AdMall).",
+      "Competition for low-cost deposits from banks, nonbanks and fintechs is a top concern (CSBS, via AdMall)."
+     ],
+     "buyers": [
+      "Bank switchers act most on streaming (54.1%), app or text (52.9%) and social (52.4%) ads (AudienceSCAN 2026).",
+      "Bank switchers are 53% more likely than U.S. adults to act on a newspaper ad (AudienceSCAN 2026).",
+      "70% of small businesses prefer, or would prefer, to bank with a community bank (AdMall).",
+      "55% of small businesses plan to begin or expand a community bank relationship (AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Banks (Community) report and AudienceSCAN® 2026 (licensed); FDIC Quarterly Banking Profile, Q3 2026."
+    },
+    "cu": {
+     "title": "Credit Unions: Reach the next generation.",
+     "lead": "Credit unions keep adding members and assets, but their base skews older. Growth depends on reaching younger adults with digital tools and local proof of value.",
+     "stats": [
+      {
+       "value": "146.1M",
+       "label": "Members",
+       "note": "credit union members, Q2 2026, up 2.3 million over the year (NCUA)"
+      },
+      {
+       "value": "$2.50T",
+       "label": "Assets",
+       "note": "total assets, Q2 2026, up 5.0% over the year (NCUA)"
+      },
+      {
+       "value": "82.9%",
+       "label": "Loan-to-share",
+       "note": "loan-to-share ratio, Q2 2026, down from 83.1% a year earlier (NCUA)"
+      },
+      {
+       "value": "20.3%",
+       "label": "Membership",
+       "note": "of U.S. adults say they are a credit union member (AdMall)"
+      }
+     ],
+     "market": [
+      "The average loan balance rose 5.2% over the year to $19,906 (NCUA, Q2 2026).",
+      "Used auto loans grew 1.2%, while new auto loans fell 1.1% (NCUA, Q2 2026).",
+      "Mergers are reshaping local markets as credit unions seek scale (S&P Global, via AdMall).",
+      "Baby boomers are overrepresented among members; Gen Z is underrepresented (America’s Credit Unions, via AdMall)."
+     ],
+     "buyers": [
+      "Credit union members act most on app or text (35.7%) and search (35.2%) ads, in line with all adults (AudienceSCAN 2026).",
+      "Members aged 45–64 are the loyal core, holding multiple products (AdMall).",
+      "About 29% of Gen Zers used a credit union to finance a car loan (AdMall).",
+      "Members approaching retirement hold a large share of deposits (AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Credit Unions report and AudienceSCAN® 2026 (licensed); NCUA Quarterly Credit Union Data Summary, Q2 2026."
+    },
+    "purchase": {
+     "title": "Mortgage Lenders: Help buyers qualify.",
+     "lead": "Mortgage rates climbed back above 7% this fall. Lenders that explain options, payments and programs clearly will win the buyers who are still in the market.",
+     "stats": [
+      {
+       "value": "7.21%",
+       "label": "30-year rate",
+       "note": "30-year fixed average, Dec. 3, 2026, vs. 6.19% a year earlier (Freddie Mac)"
+      },
+      {
+       "value": "6.50%",
+       "label": "15-year rate",
+       "note": "15-year fixed average, Dec. 3, 2026, vs. 5.44% a year earlier (Freddie Mac)"
+      },
+      {
+       "value": "16.3%",
+       "label": "First-timers",
+       "note": "of renters plan to become first-time homeowners in the next 12 months (AdMall)"
+      },
+      {
+       "value": "42%",
+       "label": "DTI denials",
+       "note": "of purchase loan denials cite debt-to-income, up from 35% in 2021 (NCRC, via AdMall)"
+      }
+     ],
+     "market": [
+      "The 30-year rate rose from 5.98% in late February to 7.40% in mid-October (Freddie Mac).",
+      "Rising home equity opens doors for cash-out refinance and home-equity loans (Cotality, via AdMall).",
+      "Buyers increasingly find their lender online (IBISWorld, via AdMall).",
+      "Non-QM and niche products are growing as qualified-mortgage rules tighten (AdMall)."
+     ],
+     "buyers": [
+      "Homebuyers act most on streaming and app or text (54.1% each) and social (53.4%) ads (AudienceSCAN 2026).",
+      "Homebuyers are 87% more likely than U.S. adults to act on a newspaper ad (AudienceSCAN 2026).",
+      "77% of first-time buyers used a fixed-rate mortgage (AdMall).",
+      "28% of first-time buyers used an FHA loan; 51% used a conventional loan (AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Mortgage Companies report and AudienceSCAN® 2026 (licensed); Freddie Mac Primary Mortgage Market Survey®."
+    },
+    "refi": "purchase",
+    "invest": "purchase",
+    "wealth": {
+     "title": "Wealth & Retirement: Lead with trust.",
+     "lead": "Higher rates have savers asking more questions. Advisors who teach first and show credentials win clients who want a human they can trust.",
+     "stats": [
+      {
+       "value": "4.25%",
+       "label": "Fed funds",
+       "note": "top of the 4.00–4.25% target range after a Dec. 9, 2026 increase, the second since September (Federal Reserve)"
+      },
+      {
+       "value": "10.2%",
+       "label": "Plan to pay",
+       "note": "of adults expect to pay for financial or retirement planning in 12 months (AdMall)"
+      },
+      {
+       "value": "$124T",
+       "label": "Wealth transfer",
+       "note": "projected to pass to heirs in the U.S. through 2048 (Cerulli Associates)"
+      },
+      {
+       "value": "65%",
+       "label": "Prefer a human",
+       "note": "of wealthy investors ages 21–45 prefer advice from a human advisor (Bank of America, June 2026)"
+      }
+     ],
+     "market": [
+      "The Fed raised rates unanimously on Dec. 9; officials’ median projection is 4.6% by the end of 2027 (Federal Reserve).",
+      "Of people using AI for financial guidance, 31% asked about investing and 20% about retirement (J.D. Power, Mar. 2026).",
+      "57% of affluent investors use AI, but only 7% call it the top influence on their last decision (HSBC, Feb. 2026).",
+      "68% of mass-affluent parents haven’t told their children whether or what they will inherit (Fidelity, Nov. 2025)."
+     ],
+     "buyers": [
+      "Planning clients act most on streaming (44.0%), social (43.4%) and search (43.3%) ads (AudienceSCAN 2026).",
+      "Planning clients are 30% more likely than U.S. adults to act on a newspaper ad (AudienceSCAN 2026).",
+      "Key targets: pre-retirees and retirees, business owners and high-net-worth households (AdMall).",
+      "64% of mass-affluent inheritors say an expected inheritance shaped their plans; 29% never discussed it (Key Wealth, May 2026)."
+     ],
+     "sources": "SalesFuel/AdMall Financial Advisory Services report and AudienceSCAN® 2026 (licensed); Federal Reserve FOMC statement and projections, Dec. 9, 2026; Cerulli; Bank of America; J.D. Power; HSBC; Fidelity; Key Wealth."
+    },
+    "retire": "wealth",
+    "tax": {
+     "title": "Tax Preparation: Own tax season.",
+     "lead": "Refunds grew sharply in 2026, and millions of filers still pay a professional. Preparers that show up before January and make booking easy will fill their calendars.",
+     "stats": [
+      {
+       "value": "$3,273",
+       "label": "Average refund",
+       "note": "2026 filing season through May 1, up 11.1% from 2025 (IRS)"
+      },
+      {
+       "value": "74.7M",
+       "label": "Filed by pros",
+       "note": "returns e-filed by tax professionals, 2026 season through May 1 (IRS)"
+      },
+      {
+       "value": "13.4%",
+       "label": "Plan to pay",
+       "note": "of adults expect to pay for accounting or tax services in 12 months (AdMall)"
+      },
+      {
+       "value": "31.8%",
+       "label": "Credibility",
+       "note": "of adults find tax preparer marketing credible (AdMall)"
+      }
+     ],
+     "market": [
+      "Self-prepared e-filed returns rose 1.7% to 65.6 million (IRS, 2026 season through May 1).",
+      "Visits to IRS.gov rose 61.3% from the 2025 season (IRS).",
+      "About 124,000 businesses offer paid tax prep, with about $13.9B in revenue (AdMall).",
+      "AI and value-based pricing are reshaping how firms work and bill (Thomson Reuters, via AdMall)."
+     ],
+     "buyers": [
+      "Tax service clients act most on social (37.8%) and search (37.1%) ads, close to all adults (AudienceSCAN 2026).",
+      "Private individuals are 45% of the average firm’s client base (Thomson Reuters, via AdMall).",
+      "45% of clients have been with their firm less than a year (Thomson Reuters, via AdMall).",
+      "More filers have complex situations and want personal advice (AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Tax Preparation Services report and AudienceSCAN® 2026 (licensed); IRS 2026 Filing Season Statistics."
+    }
+   },
+   "challenges": {
+    "headline": "Customers want clarity and trust.",
+    "lead": "Higher rates, tight deposit competition and low trust shape how people choose a bank, lender, advisor or tax preparer. Each challenge points to a way to win.",
+    "rows": [
+     {
+      "challenge": "Higher borrowing costs",
+      "opportunity": "30-year mortgage at 7.21% (Dec. 3, 2026); 42% of purchase denials cite debt-to-income (Freddie Mac; NCRC via AdMall).",
+      "response": "Lead with payment calculators, buyer programs and pre-approval."
+     },
+     {
+      "challenge": "Deposit competition",
+      "opportunity": "Banks, nonbanks and fintechs compete for low-cost deposits (CSBS, via AdMall).",
+      "response": "Give switchers a clear reason to move: rate, perk or local service."
+     },
+     {
+      "challenge": "Low trust",
+      "opportunity": "Only 41.6% of adults find bank marketing credible; 31.8% for tax preparers (AdMall).",
+      "response": "Use real reviews, local faces and plain-English terms."
+     },
+     {
+      "challenge": "An aging customer base",
+      "opportunity": "Credit union members skew older; Gen Z is underrepresented (America’s Credit Unions, via AdMall).",
+      "response": "Reach younger adults on apps, social and search with digital-first offers."
+     }
+    ],
+    "sources": "Adtaxi Category Outlook, Winter 2027 (data as of Nov. 2026)."
+   }
+  },
+  "franchise": {
+   "edition": "Winter 2027",
+   "asOf": "Nov. 2026",
+   "file": "outlook-franchise.pdf",
+   "summary": {
+    "headline": "More owners. Bigger bets.",
+    "lead": "Franchising is forecast to add more than 12,000 units in 2026, and Americans are filing to start businesses at a strong pace. But startup costs are rising and multi-unit owners now run most locations. Brands that reach the right households and prove the economics will win the best candidates.",
+    "kpis": [
+     {
+      "value": "845,000",
+      "label": "Establishments",
+      "note": "U.S. franchise establishments forecast for 2026, up 1.5% (IFA/FRANdata)."
+     },
+     {
+      "value": "12,000+",
+      "label": "New units",
+      "note": "New franchised businesses forecast to open in 2026 (IFA/FRANdata)."
+     },
+     {
+      "value": "57%",
+      "label": "Multi-unit",
+      "note": "Share of franchised units run by multi-unit owners (FRANdata, 2026)."
+     },
+     {
+      "value": "501,609",
+      "label": "New businesses",
+      "note": "U.S. business applications, Oct. 2026, seasonally adjusted (Census)."
+     }
+    ],
+    "means": "The candidates are out there, but they compare brands carefully. Target qualified households, lead with unit economics and validation, and nurture leads across digital and newspaper.",
+    "meansDigital": "The candidates are out there, but they compare brands carefully. Target qualified households, lead with unit economics and validation, and nurture leads across search, social and streaming."
+   },
+   "spotlights": {
+    "exec": {
+     "title": "Master Candidates: Recruit the operators.",
+     "lead": "Multi-unit owners now run most franchised locations. Brands that reach established executive households with clear unit economics can sign area and multi-unit deals faster.",
+     "stats": [
+      {
+       "value": "57%",
+       "label": "Multi-unit share",
+       "note": "of 433,558 franchised units are run by multi-unit owners (FRANdata, 2026)"
+      },
+      {
+       "value": "83%",
+       "label": "QSR multi-unit",
+       "note": "of quick-service franchised units are run by multi-unit owners (FRANdata, 2026)"
+      },
+      {
+       "value": "44.2%",
+       "label": "High income",
+       "note": "of candidate households earn $150K+, vs. 24.0% of U.S. adults (AudienceSCAN)"
+      },
+      {
+       "value": "83.2%",
+       "label": "Homeowners",
+       "note": "of candidate households own their home, vs. 63.0% of U.S. adults (AudienceSCAN)"
+      }
+     ],
+     "market": [
+      "84% of franchise brands surveyed sell multi-unit opportunities (Franchise Update AFDR, 2025).",
+      "Franchise output is forecast to rise 1.6% to $921.4 billion in 2026 (IFA/FRANdata).",
+      "Owners launching with more than $1 million rose from 6.7% to 9.6% (Guidant Financial, 2026).",
+      "QSR leads multi-unit ownership: 117,790 of 142,081 units (FRANdata, 2026)."
+     ],
+     "buyers": [
+      "Candidates skew male (59.9%) and ages 25–44 (47.5% vs. 34.4% of adults) (AudienceSCAN).",
+      "53.9% live in a city, vs. 38.9% of U.S. adults (AudienceSCAN).",
+      "Small business owners are 55% more likely than adults to plan a new business within a year (AudienceSCAN).",
+      "Financial planning clients are 30% more likely to act on newspaper ads (AudienceSCAN 2026)."
+     ],
+     "sources": "FRANdata 2026 Multi-Unit Franchising Landscape; IFA/FRANdata 2026 Franchising Economic Outlook; Franchise Update AFDR; Guidant Financial 2026 Franchise Trends; AudienceSCAN® 2026 via Adtaxi Franchise Analyzer (licensed)."
+    },
+    "owner": {
+     "title": "First-Time Buyers: Make the first step clear.",
+     "lead": "Americans keep filing to start businesses, but franchise buyers face higher startup costs and more choices. Brands that explain cost, support and payback clearly win the first deal.",
+     "stats": [
+      {
+       "value": "12,000+",
+       "label": "New units",
+       "note": "new franchised businesses forecast to open in 2026 (IFA/FRANdata)"
+      },
+      {
+       "value": "37.1%",
+       "label": "Startup cost",
+       "note": "of new franchise owners launched with more than $375,000, up from 34.9% (Guidant, 2026)"
+      },
+      {
+       "value": "501,609",
+       "label": "New businesses",
+       "note": "U.S. business applications, Oct. 2026, seasonally adjusted (Census)"
+      },
+      {
+       "value": "32%",
+       "label": "Recruiting",
+       "note": "of franchisors under 100 units call recruitment a significant growth limiter (FBR)"
+      }
+     ],
+     "market": [
+      "Applications have stayed above 500,000 a month since April 2026 (Census BFS).",
+      "Retail is the top industry for new franchise owners, at 16.1% (Guidant Financial, 2026).",
+      "82% of franchisees own a single location (IFA, via Franchising.com).",
+      "Franchisees at top-rated brands are twice as likely to trust their franchisor (FBR)."
+     ],
+     "buyers": [
+      "39.0% of buyer households earn $150K+, vs. 24.0% of U.S. adults (AudienceSCAN).",
+      "78.8% own their home; 43.8% are ages 25–44 (AudienceSCAN).",
+      "Small business owners are 28% more likely than adults to want to invest more (AudienceSCAN).",
+      "Texas grew to nearly 11% of new franchise owners (Guidant Financial, 2026)."
+     ],
+     "sources": "IFA/FRANdata 2026 Franchising Economic Outlook; Guidant Financial 2026 Franchise Trends; Franchise Business Review Outlook 2026; Census Business Formation Statistics (Oct. 2026); AudienceSCAN® 2026 via Adtaxi Franchise Analyzer (licensed)."
+    }
+   },
+   "challenges": {
+    "headline": "Candidates want proof and support.",
+    "lead": "Recruiting is hard, entry costs more and financing is pricier. Each challenge points to a way to sign better franchisees.",
+    "rows": [
+     {
+      "challenge": "Recruiting is hard",
+      "opportunity": "32% of franchisors under 100 units call recruitment a significant growth limiter (FBR).",
+      "response": "Target qualified households by income, title and location, not broad reach."
+     },
+     {
+      "challenge": "Higher entry costs",
+      "opportunity": "37.1% of new owners launched with more than $375,000 (Guidant, 2026).",
+      "response": "Show total investment, financing paths and payback up front."
+     },
+     {
+      "challenge": "Costlier financing",
+      "opportunity": "The Fed raised rates to 4.00–4.25% on Dec. 9, 2026, its second increase since September (Federal Reserve).",
+      "response": "Feature lender partners, SBA options and franchisor incentives."
+     },
+     {
+      "challenge": "Validation decides",
+      "opportunity": "Franchisees at top-rated brands are twice as likely to trust, and nearly 3x as likely to recommend (FBR).",
+      "response": "Put happy franchisees front and center in ads and discovery days."
+     }
+    ],
+    "sources": "Adtaxi Category Outlook, Winter 2027 (data as of Nov. 2026)."
+   }
+  },
+  "furniture-analyzer": {
+   "edition": "Winter 2027",
+   "asOf": "Nov. 2026",
+   "file": "outlook-furniture.pdf",
+   "summary": {
+    "headline": "Mood is lifting; demand is waiting.",
+    "lead": "The Conference Board’s confidence index jumped to 103.3 in November, though Michigan’s sentiment index (51.5) is still historically low. Furniture store sales are down 2.0% this year while total retail is up 4.8%, and home sales hit their slowest pace since 2010. Retailers that win in-market shoppers can grow share.",
+    "kpis": [
+     {
+      "value": "–2.0%",
+      "label": "Furniture store sales",
+      "note": "Jan.–Sept. 2026 vs. 2025; total retail +4.8% (U.S. Census, not seasonally adjusted)."
+     },
+     {
+      "value": "$84.7B",
+      "label": "Consumer spending",
+      "note": "Est. 2025 household furniture spending, all channels; $91.7B projected by 2030 (EASI)."
+     },
+     {
+      "value": "103.3",
+      "label": "Consumer confidence",
+      "note": "November index, up 11.4 points (Conference Board). Michigan sentiment: 51.5, still historically low."
+     },
+     {
+      "value": "–28%",
+      "label": "Home-buying plans",
+      "note": "Adults planning to buy a home in the next year: 15.3M, down from 21.2M in 2021 (Scarborough)."
+     }
+    ],
+    "means": "Growth will come from taking share: focus spend on active shoppers, lead with financing and clear value, connect online research to the showroom, and time budgets to peak buying windows."
+   },
+   "spotlights": {
+    "mattress": {
+     "title": "Mattresses: Win the in-store test.",
+     "lead": "Mattress buyers research online, and many buy there. Stores that pair strong online visibility with a real reason to visit, such as comfort testing, clear prices and fast delivery, compete with bed-in-a-box brands.",
+     "stats": [
+      {
+       "value": "21.6%",
+       "label": "Plan to buy",
+       "note": "of U.S. adults plan to buy a bed or mattress in the next 12 months (AdMall)"
+      },
+      {
+       "value": "–3.7%",
+       "label": "Prices",
+       "note": "CPI for bedroom furniture, Sept. 2026 vs. a year earlier (BLS)"
+      },
+      {
+       "value": "$27.4B",
+       "label": "Industry",
+       "note": "revenue across about 14,400 bed and mattress businesses (AdMall)"
+      },
+      {
+       "value": "35.9M",
+       "label": "Units",
+       "note": "mattresses sold in the U.S. each year; average spend about $750 (AdMall)"
+      }
+     ],
+     "market": [
+      "54% of consumers say they bought a mattress online instead of in a store, and 61% want to buy the next one online (AdMall).",
+      "Direct-to-consumer bed-in-a-box brands and Amazon keep gaining share (AdMall).",
+      "Custom firmness and sizing, plus fit quizzes and AI assistants, are driving sales (AdMall).",
+      "Furniture store sales peak in November, 6% above an average month (Census, 2024–25)."
+     ],
+     "buyers": [
+      "Replacement buyers: experts advise a new mattress every six to eight years (AdMall).",
+      "52% of adults sleep on a queen; about 25% on a king or California king (AdMall).",
+      "Shoppers will drive 20 to 40 minutes to a mattress store (AdMall).",
+      "Only 17.4% of adults find furniture and mattress marketing credible (AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Bedding/Mattress Stores report and AudienceSCAN® 2026 (licensed); BLS CPI, Sept. 2026; Census Monthly Retail Trade (NAICS 4421)."
+    },
+    "living": {
+     "title": "Living Room: The anchor purchase.",
+     "lead": "Living room furniture is the most-planned furniture purchase, and prices are easing. Retailers who inspire the whole room and make delivery and financing easy capture shoppers early in a long decision.",
+     "stats": [
+      {
+       "value": "18.5%",
+       "label": "Plan to buy",
+       "note": "of U.S. adults plan to buy living room furniture in the next 12 months (AdMall)"
+      },
+      {
+       "value": "–0.7%",
+       "label": "Prices",
+       "note": "CPI for living room, kitchen and dining room furniture, Sept. 2026 vs. a year earlier (BLS)"
+      },
+      {
+       "value": "–2.0%",
+       "label": "Store sales",
+       "note": "furniture store sales, Jan.–Sept. 2026 vs. 2025 (Census)"
+      },
+      {
+       "value": "+35%",
+       "label": "Newspaper lift",
+       "note": "living room buyers vs. U.S. adults acting on a newspaper ad (AudienceSCAN 2026)",
+       "news": true,
+       "digitalAlt": {
+        "value": "49.5%",
+        "label": "Streaming response",
+        "note": "of living room buyers acted on a streaming TV ad in 30 days (AudienceSCAN 2026)"
+       }
+      }
+     ],
+     "market": [
+      "Shoppers still prefer to buy recliners and other key pieces in a store (AdMall).",
+      "Online sellers like Wayfair and direct-to-consumer brands have raised the bar for retailers’ websites (AdMall).",
+      "Because furniture is a big ticket, retailers that offer financing compete better (AdMall).",
+      "Furniture store sales run highest in November, with July, August and December close behind (Census, 2024–25)."
+     ],
+     "buyers": [
+      "30.5% of living room shoppers have a company name in mind when they search (AdMall).",
+      "They are 57% more likely than U.S. adults to check a company blog to judge expertise (AdMall).",
+      "48% of furniture shoppers take weeks or months to decide, so frequency matters (AdMall).",
+      "Only 17.4% of adults find furniture marketing credible; reviews and real rooms help (AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Furniture Stores report and AudienceSCAN® 2026 (licensed); BLS CPI, Sept. 2026; Census Monthly Retail Trade (NAICS 4421)."
+    },
+    "outdoor": {
+     "title": "Outdoor & Patio: Sell the season.",
+     "lead": "Patio furniture is the most seasonal furniture purchase, and most households have outdoor space to fill. Retailers who build presence before spring and show complete outdoor rooms win buyers when the weather turns.",
+     "stats": [
+      {
+       "value": "13.2%",
+       "label": "Plan to buy",
+       "note": "of U.S. adults plan to buy patio furniture in the next 12 months (AudienceSCAN 2026)"
+      },
+      {
+       "value": "$21.2B",
+       "label": "Market",
+       "note": "U.S. outdoor and patio furniture market (AdMall)"
+      },
+      {
+       "value": "–2.4%",
+       "label": "Prices",
+       "note": "CPI for furniture and bedding, Sept. 2026 vs. a year earlier (BLS)"
+      },
+      {
+       "value": "+32%",
+       "label": "Newspaper lift",
+       "note": "patio shoppers vs. U.S. adults acting on a newspaper ad (AudienceSCAN 2026)",
+       "news": true,
+       "digitalAlt": {
+        "value": "47.0%",
+        "label": "Streaming response",
+        "note": "of patio shoppers acted on a streaming TV ad in 30 days (AudienceSCAN 2026)"
+       }
+      }
+     ],
+     "market": [
+      "Outdoor furniture is sold by specialty retailers, furniture stores, home and garden centers and mass merchants (AdMall).",
+      "In warmer climates demand runs year-round; elsewhere it is sharply seasonal (AdMall).",
+      "Over 30% of new buyers seek eco-friendly pieces; fire features and durable, easy-care furniture are trending (AdMall).",
+      "Manufacturers’ fluctuating input costs are squeezing retail margins, especially on economy lines (AdMall)."
+     ],
+     "buyers": [
+      "Homeowners replacing worn pieces are the core; 85% of households have a porch, patio, balcony or deck (ICFA, via AdMall).",
+      "59% of consumers plan outdoor furniture or accessory purchases; 76% of millennials do (ICFA, via AdMall).",
+      "Patio shoppers are 39% more likely than U.S. adults to check reviews after seeing an ad (AudienceSCAN).",
+      "Shoppers still prefer to buy outdoor furniture in a store (AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Outdoor/Patio Furniture Retailers report and AudienceSCAN® 2026 Patio Furniture Shoppers (licensed); International Casual Furnishings Association via AdMall; BLS CPI, Sept. 2026."
+    }
+   },
+   "challenges": {
+    "headline": "Pressure is real, but so are the openings.",
+    "lead": "Rising living costs, fading home-buying plans, higher import costs and the shift online are slowing store sales. Each challenge points to a specific way to win share.",
+    "rows": [
+     {
+      "challenge": "Squeezed household budgets",
+      "opportunity": "Confidence rebounded in November, but prices rose 3.7% in the year to September.",
+      "response": "Promote low-or no-interest financing and phased purchases so big decisions feel manageable."
+     },
+     {
+      "challenge": "Fewer home buyers, rising rates",
+      "opportunity": "25 million adults still plan to move, and fewer of those moves involve buying a home.",
+      "response": "Reach renters and apartment movers with space-smart pieces, and add replacement and room-refresh audiences."
+     },
+     {
+      "challenge": "Tariffs and freight costs",
+      "opportunity": "A scheduled tariff increase on Jan. 1, 2027 gives shoppers a reason to buy now.",
+      "response": "Run “buy before prices rise” messaging while it applies, paired with delivery and warranties."
+     },
+     {
+      "challenge": "Sales shifting online",
+      "opportunity": "Shoppers research online but many still want to see furniture in person.",
+      "response": "Keep inventory, pricing, reviews and AI-search visibility current, and drive research to the showroom."
+     }
+    ],
+    "sources": "Adtaxi Category Outlook, Winter 2027 (data as of Nov. 2026)."
+   }
+  },
+  "healthcare": {
+   "edition": "Winter 2027",
+   "asOf": "Nov. 2026",
+   "file": "outlook-healthcare.pdf",
+   "summary": {
+    "headline": "Demand is steady. Patients are shopping.",
+    "lead": "Americans will spend about $6.0 trillion on health care in 2026, and outpatient revenue rose 5.7% in the first three quarters. But marketplace premiums are rising 13% for 2027 after a 26% jump, so more patients will compare cost, coverage and convenience. Providers who are easy to find, book and afford win them.",
+    "kpis": [
+     {
+      "value": "+5.7%",
+      "label": "Outpatient revenue",
+      "note": "Ambulatory health care revenue, Jan.–Sept. 2026 vs. 2025 (Census Quarterly Services Survey)."
+     },
+     {
+      "value": "$6.0T",
+      "label": "Health spending",
+      "note": "Projected for 2026, 18.7% of GDP, up from $5.7T in 2025 (CMS)."
+     },
+     {
+      "value": "+13%",
+      "label": "Marketplace premiums",
+      "note": "Average 2027 benchmark silver premium increase, after +26% for 2026 (KFF)."
+     },
+     {
+      "value": "+42K",
+      "label": "Health care jobs",
+      "note": "Added in Oct. 2026, above the 31,000 monthly average of the prior 12 months (BLS)."
+     }
+    ],
+    "means": "Patients still need care, but more of them are paying attention to cost. Make access, accepted coverage and self-pay options easy to understand, and be present where patients search, compare and book."
+   },
+   "spotlights": {
+    "dental": {
+     "title": "Dental: Fill the chair, keep the patient.",
+     "lead": "Dental prices are rising faster than other medical care, and practices lose about 1 in 10 patients a year. Practices that make booking, financing and cosmetic options easy to find keep the schedule full.",
+     "stats": [
+      {
+       "value": "14.9%",
+       "label": "Plan to pay",
+       "note": "of U.S. adults expect to pay for fillings, crowns, bridges or root canals in 12 months (AdMall)"
+      },
+      {
+       "value": "+6.0%",
+       "label": "Dental prices",
+       "note": "CPI for dental services, Sept. 2026 vs. a year earlier; all items +3.7% (BLS)"
+      },
+      {
+       "value": "$190.4B",
+       "label": "Industry",
+       "note": "revenue across about 181,000 dental businesses (AdMall)"
+      },
+      {
+       "value": "43.2%",
+       "label": "Trust",
+       "note": "of adults find dentist and orthodontist marketing credible, high for health care (AdMall)"
+      }
+     ],
+     "market": [
+      "The cosmetic dentistry market is projected to top $5.6 billion in 2026; veneers, whitening and smile makeovers lead (AdMall).",
+      "About 90% of practices report trouble hiring staff (AdMall).",
+      "About 14% of practices are affiliated with a dental support organization (DSO), adding branded competition (AdMall).",
+      "Teledentistry is projected to handle 30% of dental consultations in 2026 (AdMall)."
+     ],
+     "buyers": [
+      "71% of U.S. adults visited a dentist in the past 12 months (AdMall).",
+      "Practices keep 1,300–1,500 active patients per dentist and aim to add about 25 new patients a month (AdMall).",
+      "About 10% of patients leave each year, so retention marketing matters (AdMall).",
+      "Patients seeking work insurance won’t cover look for payment plans and financing (AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Dentists and Orthodontists report and AudienceSCAN® 2026 (licensed); BLS CPI, Sept. 2026."
+    },
+    "urgent": {
+     "title": "Urgent Care: Be there in the moment.",
+     "lead": "Urgent care sits between the doctor’s office and the ER, and patients choose in minutes. Centers that show up first in search and maps, with wait times and strong reviews, win the visit.",
+     "stats": [
+      {
+       "value": "19.0%",
+       "label": "Past-year visits",
+       "note": "of U.S. adults visited an urgent care center in the past 12 months (AdMall)"
+      },
+      {
+       "value": "15,000",
+       "label": "Centers",
+       "note": "U.S. urgent care centers with $46.7B in revenue (AdMall)"
+      },
+      {
+       "value": "+4.9%",
+       "label": "Outpatient revenue",
+       "note": "ambulatory health care revenue, Q3 2026 vs. a year earlier (Census)"
+      },
+      {
+       "value": "73%",
+       "label": "Reviews",
+       "note": "of consumers require at least a 4-star rating to consider a provider (AdMall)"
+      }
+     ],
+     "market": [
+      "Over half (54%) of urgent care operators own more than 10 locations (AdMall).",
+      "More than 94% of centers offer telemedicine; patients expect online check-in and virtual waiting rooms (AdMall).",
+      "Primary care offices, community health centers and retail clinics increasingly compete with urgent-care services (AdMall).",
+      "Demand for urgent behavioral health services is rising (AdMall)."
+     ],
+     "buyers": [
+      "74% of Americans have used an urgent care or retail clinic (AdMall).",
+      "Younger adults increasingly use urgent care as their main source of care (AdMall).",
+      "Parents bring children for colds, coughs and flu, among the most common visits (AdMall).",
+      "86% of consumers read reviews before choosing a provider (AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Urgent Care Centers report and AudienceSCAN® 2026 (licensed); Census Quarterly Services Survey, Q3 2026."
+    },
+    "senior": {
+     "title": "Senior Care: Market to the family.",
+     "lead": "America is aging, and the decision about senior care is usually a family one. Adult children research for months, and the audience is the most responsive to advertising of any healthcare group.",
+     "stats": [
+      {
+       "value": "18.9%",
+       "label": "Age 65+",
+       "note": "of the U.S. population in 2025, projected to reach 23.4% by 2060 (Census)"
+      },
+      {
+       "value": "32,231",
+       "label": "Communities",
+       "note": "assisted living communities with nearly 1.2 million beds; about $48.0B market (AdMall)"
+      },
+      {
+       "value": "3.6%",
+       "label": "Plan to pay",
+       "note": "of adults expect to pay for eldercare or nursing home services for themselves or family (AdMall)"
+      },
+      {
+       "value": "+98%",
+       "label": "Newspaper lift",
+       "note": "eldercare shoppers vs. U.S. adults acting on a newspaper ad (AudienceSCAN 2026)",
+       "news": true,
+       "digitalAlt": {
+        "value": "53.4%",
+        "label": "App response",
+        "note": "of eldercare shoppers acted on an app or text ad in 30 days (AudienceSCAN 2026)"
+       }
+      }
+     ],
+     "market": [
+      "About 56% of communities are part of a chain; about 42% are independently owned (AdMall).",
+      "One in five assisted living residents relies on Medicaid for daily care (AdMall).",
+      "Streaming TV viewers 65+ are growing 5.5% in 2026, vs. 1.8% across all ages (EMARKETER forecast, Oct. 2026).",
+      "Only 24.8% of adults find senior care marketing credible (AdMall)."
+     ],
+     "buyers": [
+      "Baby boomers in their late 70s and early 80s, the largest age cohort in U.S. history (AdMall).",
+      "Adult children 45–65 often start the research and influence the final decision (AdMall).",
+      "Families compare multiple options over an extended research process (AdMall).",
+      "Demand rises as care needs grow and staying at home becomes unsafe (AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Senior Living and Care report and AudienceSCAN® 2026 (licensed); U.S. Census Bureau, An Aging World: 2025; EMARKETER, US Healthcare and Pharma Ad Spending 2026."
+    },
+    "medspa": {
+     "title": "Med Spa: Sell the membership.",
+     "lead": "Med spa services are paid out of pocket, and clients return for repeat treatments. Spas that turn one-off visits into packages and memberships, and earn trust in a skeptical market, grow fastest.",
+     "stats": [
+      {
+       "value": "$22B",
+       "label": "Industry",
+       "note": "U.S. med spa industry at the end of 2024, about 10,500 locations (AdMall)"
+      },
+      {
+       "value": "50%",
+       "label": "Injectables",
+       "note": "of minimally invasive procedures were neuromodulators like Botox in 2025 (ASPS)"
+      },
+      {
+       "value": "+24%",
+       "label": "Fastest-growing",
+       "note": "growth in cosmetic procedures among adults 66 and older in 2025 (ASPS)"
+      },
+      {
+       "value": "11.9%",
+       "label": "Trust",
+       "note": "of adults find med spa marketing credible (AdMall)"
+      }
+     ],
+     "market": [
+      "Recurring packages and memberships are a growing share of spending (AdMall).",
+      "Average tickets fell from $500 to $454 at top spas as clients chose smaller visits (AdMall).",
+      "IV therapy, hormone, weight loss and regenerative services are among the biggest growth areas (AdMall).",
+      "82% of plastic surgeons reported consultations related to GLP-1 weight-loss drugs (ASPS)."
+     ],
+     "buyers": [
+      "About 89% of aesthetic patients are women; about 54% are 35 to 54 (AdMall).",
+      "About a third of clients come from households earning $100,000 or more (AdMall).",
+      "52.8% of Gen Z and 36.9% of millennials who look up health info use social media, vs. 14.4% of boomers (EMARKETER, Jan. 2026).",
+      "97% of clients want mobile appointment booking (AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Medical Spas report and AudienceSCAN® 2026 (licensed); American Society of Plastic Surgeons, 2025 Procedural Statistics; EMARKETER US Digital Health survey, Jan. 2026."
+    }
+   },
+   "challenges": {
+    "headline": "Patients shop on cost and convenience.",
+    "lead": "Rising coverage costs, easy switching and tight staffing are changing how patients choose. Each challenge points to a way to win them.",
+    "rows": [
+     {
+      "challenge": "Cost-conscious patients",
+      "opportunity": "Marketplace premiums +13% for 2027 after +26% for 2026 (KFF).",
+      "response": "Publish accepted plans, self-pay prices and financing; promote in-network status."
+     },
+     {
+      "challenge": "Choice in the moment",
+      "opportunity": "Urgent care patients respond to ads 15% less than U.S. adults; 73% need 4+ stars.",
+      "response": "Own search, maps, reviews and online booking, with wait times shown."
+     },
+     {
+      "challenge": "Leads that slip away",
+      "opportunity": "63% of practices call lead follow-up their biggest bottleneck; 58% of patients call first (AdMall).",
+      "response": "Track calls, answer fast and measure booked appointments by channel."
+     },
+     {
+      "challenge": "Trust for big decisions",
+      "opportunity": "Eldercare and elective-surgery shoppers are nearly twice as likely to act on newspaper ads.",
+      "response": "Use newspaper and streaming to build trust before families call.",
+      "news": true,
+      "digitalAlt": {
+       "challenge": "Trust for big decisions",
+       "opportunity": "Eldercare shoppers act on ads far more than U.S. adults; 53.4% acted on an app or text ad in 30 days.",
+       "response": "Use streaming, social and apps to build trust with families before they call."
+      }
+     }
+    ],
+    "sources": "Adtaxi Category Outlook, Winter 2027 (data as of Nov. 2026)."
+   }
+  },
+  "higher-ed": {
+   "edition": "Winter 2027",
+   "asOf": "Nov. 2026",
+   "file": "outlook-higher-ed.pdf",
+   "summary": {
+    "headline": "Growth is slowing. The fight for students is on.",
+    "lead": "Undergraduate enrollment grew just 0.6% this fall, the number of high school graduates has passed its peak, and tuition is rising 4%. Community colleges, trade programs and adult learners are where the growth is. Schools that prove value and make cost clear will win the students who are deciding.",
+    "kpis": [
+     {
+      "value": "+0.6%",
+      "label": "Undergraduates",
+      "note": "Undergraduate enrollment, fall 2026 vs. 2025, down from +1.2% a year earlier (NSC, preliminary)."
+     },
+     {
+      "value": "+1.2%",
+      "label": "Community colleges",
+      "note": "Community college undergraduates, fall 2026 vs. 2025, the growth leader (NSC, preliminary)."
+     },
+     {
+      "value": "+4.0%",
+      "label": "Tuition",
+      "note": "College tuition and fees, Sept. 2026 vs. a year earlier; all items +3.7% (BLS CPI)."
+     },
+     {
+      "value": "6.5%",
+      "label": "Plan to pay",
+      "note": "Share of U.S. adults who expect to pay college tuition within a year (AudienceSCAN 2026)."
+     }
+    ],
+    "means": "The traditional pipeline is shrinking, so growth must come from new students. Lead with outcomes and total cost, and reach working adults, career changers and parents where they already respond."
+   },
+   "spotlights": {
+    "community": {
+     "title": "Community Colleges: Win close to home.",
+     "lead": "Community colleges are again the growth sector in higher education. Short-term certificates, dual enrollment and new Workforce Pell grants give local colleges more to sell this year.",
+     "stats": [
+      {
+       "value": "+1.2%",
+       "label": "Enrollment",
+       "note": "community college undergraduates, fall 2026 vs. 2025, the fastest-growing sector (NSC, preliminary)"
+      },
+      {
+       "value": "752,000",
+       "label": "Certificates",
+       "note": "students in community college certificate programs, up 28.3% since fall 2021 (NSC)"
+      },
+      {
+       "value": "1.19M",
+       "label": "Dual enrollment",
+       "note": "high school students taking community college classes, nearly 20% of enrollment (AdMall)"
+      },
+      {
+       "value": "$3,860",
+       "label": "Tuition",
+       "note": "average yearly in-state tuition at public community colleges (AdMall)"
+      }
+     ],
+     "market": [
+      "Since July 2026, Pell grants can pay for 8- to 15-week workforce programs (U.S. Dept. of Education).",
+      "At least half of community college courses are now offered online (AdMall).",
+      "Enrollment is still about 250,000 students below pre-pandemic peaks (AdMall).",
+      "Students increasingly discover colleges through AI search and Reddit before visiting a website (AdMall)."
+     ],
+     "buyers": [
+      "Recent high school graduates ages 18 to 20 are the largest group of students (AdMall).",
+      "Hispanic students are 28% of community college enrollment (AdMall).",
+      "Adults 25 and older want part-time credentials and upskilling (AdMall).",
+      "Affordability is the top reason to choose a community college; most students live within 47 miles (AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Colleges, Community report and AudienceSCAN® 2026 (licensed); National Student Clearinghouse Research Center; U.S. Department of Education."
+    },
+    "trade": {
+     "title": "Trade Schools: Show the job at the end.",
+     "lead": "Gen Z is choosing hands-on training over student debt, and employers need skilled workers. Schools that prove job placement and promote new short-term Pell funding will fill seats.",
+     "stats": [
+      {
+       "value": "$17.5B",
+       "label": "Industry",
+       "note": "U.S. trade and technical school revenue in 2025, across 7,625 schools (AdMall)"
+      },
+      {
+       "value": "8–15 wks",
+       "label": "Workforce Pell",
+       "note": "length of training programs Pell grants can fund since July 2026 (U.S. Dept. of Education)"
+      },
+      {
+       "value": "871,000",
+       "label": "Vocational growth",
+       "note": "students at vocational public two-year colleges in spring 2025, up 20% since 2020 (AdMall)"
+      },
+      {
+       "value": "33%",
+       "label": "Trade over college",
+       "note": "of U.S. adults now recommend trade school over college (AdMall)"
+      }
+     ],
+     "market": [
+      "Data centers, HVAC and nuclear power are creating demand for skilled-trade training (AdMall).",
+      "Community colleges hold 54.4% of trade enrollments, so public competition is strong (AdMall).",
+      "New digital-first providers are taking share from traditional schools (AdMall).",
+      "About 240,000 students are enrolled in beauty, wellness and cosmetology programs (AdMall)."
+     ],
+     "buyers": [
+      "High school graduates ages 18 to 24 are 65.4% of trade school students (AdMall).",
+      "Career changers ages 25 to 34 are 14.9% and want quick skills for better pay (AdMall).",
+      "Students choose on job placement, employer partnerships, accreditation and hands-on labs (AdMall).",
+      "Most students live within 25 miles of the school (AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Technical and Trade Schools report and AudienceSCAN® 2026 (licensed); U.S. Department of Education, Workforce Pell final rule, May 2026."
+    },
+    "adult": {
+     "title": "Adult & Online: Bring them back.",
+     "lead": "Nearly 38 million working-age Americans have some college and no credential, and more than a million returned last year. Flexible online programs with clear costs win them back.",
+     "stats": [
+      {
+       "value": "37.8M",
+       "label": "Some college",
+       "note": "working-age Americans with some college and no credential, up 1.3% (NSC, Nov. 2026)"
+      },
+      {
+       "value": "1.03M",
+       "label": "Returned",
+       "note": "of them re-enrolled in 2024–25, up 3.4%, a second straight year above one million (NSC)"
+      },
+      {
+       "value": "2.7%",
+       "label": "Re-enrollment",
+       "note": "of the group returns each year, a rate steady for three years (NSC)"
+      },
+      {
+       "value": "42.6%",
+       "label": "AI search",
+       "note": "of online students search most often with ChatGPT or another AI tool, 77% more than adults (AudienceSCAN 2026)"
+      }
+     ],
+     "market": [
+      "Public two-year colleges are the top destination for returning students; online schools are another key one (NSC).",
+      "Online and hybrid learning are now baseline expectations for working adults (AdMall).",
+      "Colleges are expanding continuing education and online divisions to steady enrollment (AdMall).",
+      "Master’s enrollment fell 3.7% in fall 2026, so graduate programs compete harder (NSC, preliminary)."
+     ],
+     "buyers": [
+      "Adults over 25 seeking part-time, online or return-to-college pathways (AdMall).",
+      "About a third of returning students go back to the school they left (NSC).",
+      "66% of prospects cite cost and 35% cite program format when they inquire (AdMall).",
+      "After seeing an ad, 34.5% of online students searched with ChatGPT or another AI tool (AudienceSCAN 2026)."
+     ],
+     "sources": "SalesFuel/AdMall Colleges, Universities and Professional Schools report and AudienceSCAN® 2026 (licensed); National Student Clearinghouse Research Center, Some College, No Credential 2026."
+    }
+   },
+   "challenges": {
+    "headline": "Students want value, clarity and flexibility.",
+    "lead": "A shrinking pipeline, cost worries and low trust in college marketing are changing how students choose. Each challenge points to a way to win them.",
+    "rows": [
+     {
+      "challenge": "A shrinking pipeline",
+      "opportunity": "High school graduates peaked in 2025 and are projected to decline through 2041 (WICHE).",
+      "response": "Recruit adults, transfers, dual-enrollment students and career changers."
+     },
+     {
+      "challenge": "Cost and value worries",
+      "opportunity": "66% of prospects cite affordability first; tuition is up 4.0% (AdMall; BLS).",
+      "response": "Show net price, aid, payment plans and starting wages up front."
+     },
+     {
+      "challenge": "Low trust",
+      "opportunity": "Only 30.9% of adults find college marketing credible (AdMall).",
+      "response": "Use real students, outcomes data and local employer partners as proof."
+     },
+     {
+      "challenge": "New ways to search",
+      "opportunity": "Students find colleges through AI search and Reddit before your site (AdMall).",
+      "response": "Publish clear program, cost and outcome answers; keep listings current."
+     }
+    ],
+    "sources": "Adtaxi Category Outlook, Winter 2027 (data as of Nov. 2026)."
+   }
+  },
+  "legal": {
+   "edition": "Winter 2027",
+   "asOf": "Nov. 2026",
+   "file": "outlook-legal.pdf",
+   "summary": {
+    "headline": "Demand is rising. Trust is the gap.",
+    "lead": "Legal services revenue grew 11.0% in the first three quarters of 2026, bankruptcy filings are up 11% and workplace discrimination charges jumped 13%. Yet only 16.1% of adults find lawyer marketing credible. Firms that educate, price clearly and answer fast will win the clients who are looking.",
+    "kpis": [
+     {
+      "value": "+11.0%",
+      "label": "Legal revenue",
+      "note": "Legal services revenue (taxable firms), Jan.–Sept. 2026 vs. 2025 (Census Quarterly Services Survey)."
+     },
+     {
+      "value": "+11%",
+      "label": "Bankruptcy filings",
+      "note": "Total filings, Jan.–Sept. 2026 vs. 2025: 469,719 cases (Epiq AACER)."
+     },
+     {
+      "value": "+13%",
+      "label": "Workplace charges",
+      "note": "EEOC discrimination charges, fiscal 2026 vs. 2025: 99,486 (EEOC)."
+     },
+     {
+      "value": "6.9%",
+      "label": "Plan to hire",
+      "note": "Share of U.S. adults who plan to pay for legal services within a year (AudienceSCAN 2026)."
+     }
+    ],
+    "means": "People need lawyers, but few trust lawyer advertising. Lead with education, clear fees and real local proof, and make it easy to reach a person fast when the need arrives."
+   },
+   "spotlights": {
+    "pi": {
+     "title": "Personal Injury: Earn trust first.",
+     "lead": "Personal injury is crowded and heavily advertised, and national firms are buying local share. Firms that educate, answer fast and look trustworthy sign the case first.",
+     "stats": [
+      {
+       "value": "50,435",
+       "label": "Firms",
+       "note": "personal injury law firms operating in the U.S. (AdMall)"
+      },
+      {
+       "value": "–2.5%",
+       "label": "Traffic deaths",
+       "note": "first half of 2026 vs. 2025; an estimated 16,750 people died (NHTSA)"
+      },
+      {
+       "value": "0.8%",
+       "label": "Households",
+       "note": "used a personal injury attorney, about 995,000 households (Scarborough Spring 2026)"
+      },
+      {
+       "value": "16.1%",
+       "label": "Credibility",
+       "note": "of adults find lawyer marketing credible (AdMall)"
+      }
+     ],
+     "market": [
+      "National personal injury firms are aggressively buying local market share and talent (AdMall).",
+      "Most firms haven’t adopted legal-specific AI tools yet, an opening for faster intake and follow-up (AdMall).",
+      "Educational content, like claim-process videos, generates three times more qualified leads than promotional ads (AdMall).",
+      "Regulatory scrutiny of attorney advertising keeps intensifying (AdMall)."
+     ],
+     "buyers": [
+      "Victims of vehicle accidents, medical malpractice, premises injuries and product defects (AdMall).",
+      "Clients usually pay on contingency, and most claims settle before trial (AdMall).",
+      "87% of consumers use Google to research lawyers, and 28% now use ChatGPT (AdMall).",
+      "Recognition of non-physical harm is expanding the kinds of claims clients bring (AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Attorneys – Personal Injury report and AudienceSCAN® 2026 (licensed); Nielsen Scarborough USA+ Spring 2026; NHTSA, DOT HS 813 875."
+    },
+    "family": {
+     "title": "Family Law: Meet clients early.",
+     "lead": "Divorce rates keep easing, but life changes still drive family law. Firms that reach people early, with clear fees and compassion, win clients who shop carefully.",
+     "stats": [
+      {
+       "value": "$13.1B",
+       "label": "Market",
+       "note": "U.S. family law market in 2026, flat for five years (AdMall)"
+      },
+      {
+       "value": "2.3",
+       "label": "Divorce rate",
+       "note": "divorces per 1,000 people in 2024, down from 4.0 in 2000 (CDC)"
+      },
+      {
+       "value": "1.0%",
+       "label": "Households",
+       "note": "used a divorce or family attorney, about 1.35 million households (Scarborough Spring 2026)"
+      },
+      {
+       "value": "72%",
+       "label": "Self-represented",
+       "note": "of family cases involve at least one person without a lawyer (AdMall)"
+      }
+     ],
+     "market": [
+      "Divorce is still the largest revenue segment despite falling divorce rates (AdMall).",
+      "Most family cases don’t need a large firm, which favors local and solo practices (AdMall).",
+      "Firms are adding AI chatbots that answer inquiries around the clock (AdMall).",
+      "Marriages rose to 6.3 per 1,000 people in 2024, the highest since before the pandemic (CDC)."
+     ],
+     "buyers": [
+      "Couples divorcing, parents seeking custody or support, adoptive parents and guardians (AdMall).",
+      "About 40% of divorces now involve someone 50 or older (AdMall).",
+      "53% of engaged or married adults under 45 have signed a prenup, up from 41% in 2022 (AdMall).",
+      "Family-law clients are the youngest legal clients, averaging 44.6 years old (Scarborough)."
+     ],
+     "sources": "SalesFuel/AdMall Attorneys – Family Law report and AudienceSCAN® 2026 (licensed); Nielsen Scarborough USA+ Spring 2026; CDC/NCHS."
+    },
+    "estate": {
+     "title": "Estate Planning: Make the call easy.",
+     "lead": "Most adults have no estate plan, and the population is aging. A higher federal exemption in 2027 gives firms a timely reason to invite people in for a review.",
+     "stats": [
+      {
+       "value": "56%",
+       "label": "No plan",
+       "note": "of U.S. adults lack estate documents like a will or trust (AdMall)"
+      },
+      {
+       "value": "$15.48M",
+       "label": "Exemption",
+       "note": "federal estate and gift tax exemption per person in 2027, up from $15M (IRS)"
+      },
+      {
+       "value": "2.8%",
+       "label": "Households",
+       "note": "used an estate planning attorney, the largest consumer legal need (Scarborough Spring 2026)"
+      },
+      {
+       "value": "$17.5B+",
+       "label": "Market",
+       "note": "U.S. wills, trusts, estates and probate market in 2026 (AdMall)"
+      }
+     ],
+     "market": [
+      "More consumers use revocable living trusts to avoid probate (AdMall).",
+      "About 30% of adults say they would trust AI to help with estate planning (AdMall).",
+      "Digital assets and online accounts now belong in every plan (AdMall).",
+      "The 2027 exemption is $30.96 million for married couples (IRS)."
+     ],
+     "buyers": [
+      "62% of Gen Xers have no estate planning documents in place (AdMall).",
+      "Blended families and people with multiple heirs or investments need trusts (AdMall).",
+      "Women lag men in setting up plans but want to discuss them more (AdMall).",
+      "Estate clients are the oldest and highest-income legal clients: average age 56.7, income $152,849 (Scarborough)."
+     ],
+     "sources": "SalesFuel/AdMall Attorneys – Wills and Probate report and AudienceSCAN® 2026 (licensed); Nielsen Scarborough USA+ Spring 2026; IRS Rev. Proc. 2026-35."
+    },
+    "bankruptcy": {
+     "title": "Bankruptcy: Calm, clear and fast.",
+     "lead": "Financial stress pushed filings up double digits in 2026, though growth slowed this fall. Filers are often overwhelmed, so calm, judgment-free help wins the call.",
+     "stats": [
+      {
+       "value": "+11%",
+       "label": "Filings",
+       "note": "total bankruptcy filings, Jan.–Sept. 2026 vs. 2025: 469,719 cases (Epiq AACER)"
+      },
+      {
+       "value": "+13%",
+       "label": "Chapter 7",
+       "note": "individual Chapter 7 filings, Jan.– Sept. 2026 vs. 2025 (Epiq AACER)"
+      },
+      {
+       "value": "54,335",
+       "label": "Industry",
+       "note": "bankruptcy law businesses with $6.1B in revenue (AdMall)"
+      },
+      {
+       "value": "0.5%",
+       "label": "Households",
+       "note": "used a bankruptcy attorney, about 671,000 households (Scarborough Spring 2026)"
+      }
+     ],
+     "market": [
+      "Small-business Subchapter V elections rose 46% in the first nine months of 2026 (Epiq AACER).",
+      "Growth slowed in October, when individual filings were up 2% from a year earlier (Epiq AACER).",
+      "Rising demand may strain attorney capacity and push firms to expand (AdMall).",
+      "Media coverage of hires, expansions and pro bono work builds visibility (AdMall)."
+     ],
+     "buyers": [
+      "Consumer Chapter 7 and Chapter 13 filers are the core of demand (AdMall).",
+      "Single parents, homeowners with underwater mortgages and seniors (AdMall).",
+      "Graduates with student-loan debt and small businesses (AdMall).",
+      "Clients often face severe stress, so judgment-free messaging matters (AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Attorneys – Bankruptcy report and AudienceSCAN® 2026 (licensed); Nielsen Scarborough USA+ Spring 2026; Epiq AACER and ABI, 2026."
+    },
+    "employment": {
+     "title": "Employment Law: Both sides need help.",
+     "lead": "Discrimination charges hit one of their highest levels on record in 2026. Employees need advocates and employers need compliance help, so firms can market to both.",
+     "stats": [
+      {
+       "value": "99,486",
+       "label": "EEOC charges",
+       "note": "formal discrimination charges in fiscal 2026, up almost 13% (EEOC)"
+      },
+      {
+       "value": "270,871",
+       "label": "Inquiries",
+       "note": "inquiries to the EEOC in fiscal 2026, the most since tracking began in 2001 (EEOC)"
+      },
+      {
+       "value": "$637.7M",
+       "label": "Recovered",
+       "note": "for workers in fiscal 2026, the fourth-highest total in agency history (EEOC)"
+      },
+      {
+       "value": "+49%",
+       "label": "B2B lift",
+       "note": "business legal buyers vs. decision makers acting on a newspaper ad (B2B BuyersScan)",
+       "news": true,
+       "digitalAlt": {
+        "value": "54.8%",
+        "label": "Social response",
+        "note": "of business legal buyers acted on a social ad (B2B BuyersScan)"
+       }
+      }
+     ],
+     "market": [
+      "Disability, sex discrimination and retaliation were the most common claims in EEOC lawsuits (Duane Morris).",
+      "Pregnancy-related cases grew: EEOC Pregnant Workers Fairness Act suits doubled to 12 in fiscal 2026.",
+      "Businesses need help with compliance, data privacy and regulatory risk (AdMall).",
+      "Clients compare firms on price and value fixed or capped fees (AdMall)."
+     ],
+     "buyers": [
+      "Employees facing discrimination, harassment, retaliation or wage issues.",
+      "Small and midsize employers that need policies, training and defense counsel (AdMall).",
+      "Business legal buyers act most on social (54.8%) and search (50.0%) ads (B2B BuyersScan).",
+      "They are 73% more likely to consider a firm featured in a news article (B2B BuyersScan)."
+     ],
+     "sources": "SalesFuel/AdMall Attorneys – Legal Services and Corporate/B2B reports, B2B BuyersScan and AudienceSCAN® 2026 (licensed); EEOC FY 2026 Agency Financial Report."
+    }
+   },
+   "challenges": {
+    "headline": "Clients want trust, clarity and speed.",
+    "lead": "Low trust in lawyer advertising, price-conscious clients and slow follow-up cost firms cases. Each challenge points to a way to win them.",
+    "rows": [
+     {
+      "challenge": "Low trust",
+      "opportunity": "Only 16.1% of adults find lawyer marketing credible (AdMall).",
+      "response": "Lead with education, reviews, credentials and plain-English answers."
+     },
+     {
+      "challenge": "Price-conscious clients",
+      "opportunity": "Clients compare firms on price; fixed and capped fees stand out (AdMall).",
+      "response": "Advertise transparent, fixed or capped fees and free consultations."
+     },
+     {
+      "challenge": "Leads that go cold",
+      "opportunity": "Nearly 7 in 10 firms under 50 lawyers lack a written marketing strategy (AdMall).",
+      "response": "Answer 24/7 with intake staff or AI chat; track calls and signed cases."
+     },
+     {
+      "challenge": "National competition",
+      "opportunity": "National personal injury firms are buying local market share (AdMall).",
+      "response": "Compete on local reputation, newspaper presence and community ties.",
+      "news": true,
+      "digitalAlt": {
+       "challenge": "National competition",
+       "opportunity": "National personal injury firms are buying local market share (AdMall).",
+       "response": "Compete on local reputation, reviews and community ties."
+      }
+     }
+    ],
+    "sources": "Adtaxi Category Outlook, Winter 2027 (data as of Nov. 2026)."
+   }
+  },
+  "restaurants": {
+   "edition": "Winter 2027",
+   "asOf": "Nov. 2026",
+   "file": "outlook-restaurants.pdf",
+   "summary": {
+    "headline": "Diners still spend. Value decides where.",
+    "lead": "Restaurant and bar sales grew 4.4% in the first nine months of 2026, close to total retail. But menu prices are rising about twice as fast as grocery prices, limited-service sales grew just 2.4%, and 41.7% of adults say they eat at home more. Restaurants that lead with value and occasions will win the visits.",
+    "kpis": [
+     {
+      "value": "+4.4%",
+      "label": "Restaurant sales",
+      "note": "Restaurant and bar sales, Jan.–Sept. 2026 vs. 2025 (Census, not seasonally adjusted)."
+     },
+     {
+      "value": "+3.5%",
+      "label": "Menu prices",
+      "note": "Food away from home, Sept. 2026 vs. a year earlier; groceries +1.8% (BLS CPI)."
+     },
+     {
+      "value": "+2.4%",
+      "label": "Limited-service",
+      "note": "Limited-service eating place sales, Jan.–Sept. 2026 vs. 2025 (Census)."
+     },
+     {
+      "value": "41.7%",
+      "label": "Eating at home",
+      "note": "Share of U.S. adults eating at home more often, down 10.1% from 2025 (AudienceSCAN 2026)."
+     }
+    ],
+    "means": "Diners are still eating out but choosing carefully. Make the value clear, give regulars a reason to come back, and sell the occasions people still splurge on."
+   },
+   "spotlights": {
+    "qsr": {
+     "title": "Quick-Serve: Win on value and speed.",
+     "lead": "Fast-food traffic is under pressure as prices rise and fast casual closes the price gap. Brands that lead with value, deals and new reasons to visit keep regulars coming back.",
+     "stats": [
+      {
+       "value": "+2.4%",
+       "label": "Limited-service sales",
+       "note": "limited-service eating places, Jan.–Sept. 2026 vs. 2025 (Census, not seasonally adjusted)"
+      },
+      {
+       "value": "+3.2%",
+       "label": "Menu prices",
+       "note": "limited-service meals, Sept. 2026 vs. a year earlier (BLS CPI)"
+      },
+      {
+       "value": "–2.2%",
+       "label": "Sept. traffic",
+       "note": "quick-serve visits, Sept. 2026 vs. a year earlier; fast casual +2.2% (Placer.ai)"
+      },
+      {
+       "value": "31.2%",
+       "label": "Fast food fans",
+       "note": "of U.S. adults eat fast food at least twice a week (AudienceSCAN 2026)"
+      }
+     ],
+     "market": [
+      "48% of diners now use coupons or rewards points to spend less (Popmenu, Sept. 2026).",
+      "As menu prices rise, fast casual is narrowing the price gap with quick-serve (Bank of America, via AdMall).",
+      "Beverage and snack sales grew 5.9% in the first five months of 2026, a new reason to visit (BofA, via AdMall).",
+      "GLP-1 use is pushing diners toward smaller, protein-forward meals and drinks (VML, via AdMall)."
+     ],
+     "buyers": [
+      "80% of consumers eat fast food at least monthly; adults under 45 are the most frequent (AdMall).",
+      "Diners choose on taste (71%), price (67%) and convenience (43%) (AdMall).",
+      "66% of weekly quick-serve diners are motivated by value or discount menus (NRN, via AdMall).",
+      "Most customers come from within 10 miles (AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Restaurants (Quick-Serve) report and AudienceSCAN® 2026 (licensed); U.S. Census Bureau Monthly Retail Trade; BLS CPI, Sept. 2026; Placer.ai; Popmenu."
+    },
+    "fastcasual": {
+     "title": "Fast Casual: Win back the value seeker.",
+     "lead": "Restaurant prices are rising faster than groceries, and 4 in 10 adults say they eat at home more. Fast casual brands win with fresh, customizable meals and a clear deal close to home.",
+     "stats": [
+      {
+       "value": "$191B",
+       "label": "Segment",
+       "note": "U.S. fast casual spending in 2025, projected to grow 6.4% a year through 2034 (AdMall)"
+      },
+      {
+       "value": "+3.5%",
+       "label": "Menu vs. grocery",
+       "note": "restaurant prices in the year to Sept. 2026, vs. +1.8% for groceries (BLS CPI)"
+      },
+      {
+       "value": "41.7%",
+       "label": "Eating at home",
+       "note": "of adults say they eat at home more often, down 10.1% from 2025 (AudienceSCAN 2026)"
+      },
+      {
+       "value": "85%",
+       "label": "Look it up first",
+       "note": "of diners research online before visiting a restaurant (AdMall)"
+      }
+     ],
+     "market": [
+      "Fast casual led restaurant foot-traffic growth in most months of 2026; Sept. visits +2.2% (Placer.ai).",
+      "Brands are promoting budget-friendly deals to bring back diners who cut back (FSR, via AdMall).",
+      "Late third-party deliveries can hurt a fast casual brand’s reputation (Fast Casual, via AdMall).",
+      "27% of restaurants plan to invest in catering as a new channel (FSR, via AdMall)."
+     ],
+     "buyers": [
+      "Busy professionals ages 25–49 who want quick, nutritious meals on workdays (AdMall).",
+      "Millennials are the largest customer base; families are a growing group (AdMall).",
+      "Diners want fresh, customizable and healthier options (AdMall).",
+      "Most customers come from within about 2 miles (AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Restaurants (Fast-Casual) report and AudienceSCAN® 2026 (licensed); BLS CPI, Sept. 2026; Placer.ai Dining Index, Oct. 2026."
+    },
+    "full": {
+     "title": "Full-Service: Sell the occasion.",
+     "lead": "Full-service menu prices are up 3.8% in a year, so diners pick their nights out carefully. Restaurants that sell occasions, specials and great reviews fill tables.",
+     "stats": [
+      {
+       "value": "+3.8%",
+       "label": "Menu prices",
+       "note": "full-service meals, Sept. 2026 vs. a year earlier; limited-service +3.2% (BLS CPI)"
+      },
+      {
+       "value": "+4.4%",
+       "label": "Restaurant sales",
+       "note": "restaurant and bar sales, Jan.– Sept. 2026 vs. 2025 (Census, not seasonally adjusted)"
+      },
+      {
+       "value": "18.4%",
+       "label": "Frequent diners",
+       "note": "of U.S. adults eat out or order takeout at least twice a week (AudienceSCAN 2026)"
+      },
+      {
+       "value": "165,000",
+       "label": "Staffing",
+       "note": "fewer full-service jobs than before the pandemic, as of Oct. 2026 (NRA)"
+      }
+     ],
+     "market": [
+      "The share of adults dining at upscale restaurants doubled from 2024 (CivicScience, via AdMall).",
+      "Some diners trade down to moderately priced items while others still splurge (Restaurant Dive, via AdMall).",
+      "60% of diners say they eat out less often to save money (Popmenu, Sept. 2026).",
+      "Takeout is essential for 67% of millennials and 63% of Gen Zers (NRA, via AdMall)."
+     ],
+     "buyers": [
+      "56% of consumers dined out in the past week, including 90% of $100K+ households (NRA, via AdMall).",
+      "Diners choose on food quality (67%), cuisine (54%) and value for money (54%) (AdMall).",
+      "70% look for a discount or daily special when deciding where to eat (AdMall).",
+      "60% of adults have used AI to decide where or what to eat; 54% would use it to find nearby spots (Menufy, Sept. 2026)."
+     ],
+     "sources": "SalesFuel/AdMall Restaurants (Full-Service) report and AudienceSCAN® 2026 (licensed); BLS CPI; U.S. Census Bureau Monthly Retail Trade; National Restaurant Association; Popmenu; Menufy/Dynata."
+    },
+    "pizza": {
+     "title": "Pizza & Delivery: Bundle the value.",
+     "lead": "Pizza demand is steady, but price-conscious customers are ordering smaller and trying frozen. Pizzerias that sell bundles, specialty pies and group orders keep the phone and app ringing.",
+     "stats": [
+      {
+       "value": "16.8%",
+       "label": "Pizza fans",
+       "note": "of U.S. adults order pizza for pick-up or delivery at least twice a week (AudienceSCAN 2026)"
+      },
+      {
+       "value": "25%",
+       "label": "Frozen swap",
+       "note": "of consumers choose frozen over restaurant pizza because of price increases (AdMall)"
+      },
+      {
+       "value": "+3.2%",
+       "label": "Menu prices",
+       "note": "limited-service meals, Sept. 2026 vs. a year earlier (BLS CPI)"
+      },
+      {
+       "value": "+2.4%",
+       "label": "Limited-service sales",
+       "note": "limited-service eating places, Jan.–Sept. 2026 vs. 2025 (Census)"
+      }
+     ],
+     "market": [
+      "About 77,700 pizza restaurants report roughly $49.6 billion in revenue (AdMall).",
+      "Customers are ordering smaller pizzas with fewer toppings (New York Times, via AdMall).",
+      "Specialty pies are growing; hot honey is up 52% in a year (Baking Business, via AdMall).",
+      "More than half of pizzerias say catering is a key extra revenue stream (Pizza Today, via AdMall)."
+     ],
+     "buyers": [
+      "Families and multi-person households drive large shared orders and bundle deals (AdMall).",
+      "44% of adults under 30 pick up takeout at least weekly, vs. 18% of those 65+ (YouGov, Feb. 2026).",
+      "Office groups order for lunches and meetings, a high-value catering segment (AdMall).",
+      "Hot food (31%) and order accuracy (30%) now top speed for delivery customers (Intouch Insight, via AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Pizza Restaurants/Delivery report and AudienceSCAN® 2026 (licensed); BLS CPI; U.S. Census Bureau Monthly Retail Trade."
+    },
+    "catering": {
+     "title": "Catering: Win the big orders.",
+     "lead": "Weddings, office meals and holiday parties are still happening, on tighter budgets. Caterers with clear packages, strong reviews and steady local presence win the order.",
+     "stats": [
+      {
+       "value": "5.1%",
+       "label": "Plan to hire",
+       "note": "of U.S. adults plan to pay for catering within a year, down 15% from 2025 (AudienceSCAN 2026)"
+      },
+      {
+       "value": "$15.7B",
+       "label": "Industry",
+       "note": "U.S. catering services revenue across nearly 14,000 businesses (AdMall)"
+      },
+      {
+       "value": "+3.5%",
+       "label": "Menu prices",
+       "note": "food away from home, Sept. 2026 vs. a year earlier (BLS CPI)"
+      },
+      {
+       "value": "+4.4%",
+       "label": "Restaurant sales",
+       "note": "restaurant and bar sales, Jan.– Sept. 2026 vs. 2025 (Census)"
+      }
+     ],
+     "market": [
+      "67% of employees say employer-provided meals would make them more productive, an office catering opening (ezCater, via AdMall).",
+      "Budget-conscious clients still host events but trim guest lists and menus (AdMall).",
+      "55% of operators expect rising labor costs to be a top challenge (AdMall).",
+      "71% of event planners weigh eco-friendly practices when picking vendors (AdMall)."
+     ],
+     "buyers": [
+      "Wedding couples and affluent hosts planning milestone celebrations (AdMall).",
+      "Employers ordering meals for meetings, perks and holiday parties (AdMall).",
+      "Busy dual-income households ages 25–45 buying meal prep and personal chef services (AdMall).",
+      "Clients choose on price first, then food quality, reviews, flexibility and presentation (AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Catering/Chef Services/Meal Prep report and AudienceSCAN® 2026 (licensed); BLS CPI; U.S. Census Bureau Monthly Retail Trade."
+    }
+   },
+   "challenges": {
+    "headline": "Diners want value, ease and a reason to go.",
+    "lead": "Higher menu prices, softer counter traffic and rising costs are changing where people eat. Each challenge points to a way to win the visit.",
+    "rows": [
+     {
+      "challenge": "Price-sensitive diners",
+      "opportunity": "60% eat out less often to save money; 46% would cut dining out first if finances worsen (Popmenu; ICSC, Sept. 2026).",
+      "response": "Lead with bundles, value menus and off-peak deals."
+     },
+     {
+      "challenge": "Softer counter traffic",
+      "opportunity": "Quick-serve visits fell 2.2% in Sept. 2026 while fast casual rose 2.2% (Placer.ai).",
+      "response": "Give regulars app offers, rewards and new menu reasons to return."
+     },
+     {
+      "challenge": "Delivery apps own the customer",
+      "opportunity": "Younger diners tie orders to the app, not the restaurant (AdMall).",
+      "response": "Promote direct ordering with your own deals and loyalty points."
+     },
+     {
+      "challenge": "Rising costs",
+      "opportunity": "Food costs are up 38% and labor 35% since 2019 (NRA, via AdMall).",
+      "response": "Grow higher-margin sales: catering, beverages and group orders."
+     }
+    ],
+    "sources": "Adtaxi Category Outlook, Winter 2027 (data as of Nov. 2026)."
+   }
+  },
+  "travel": {
+   "edition": "Winter 2027",
+   "asOf": "Nov. 2026",
+   "file": "outlook-travel.pdf",
+   "summary": {
+    "headline": "Record demand. Pricier trips.",
+    "lead": "Hotels sold a record number of room nights in 2026, casinos posted a record third quarter and cruising is headed for a fifth record year. But airfares are up more than 20% and holiday travel has leveled off. Travel brands that sell the full value of the trip, and reach nearby travelers, will win 2027.",
+    "kpis": [
+     {
+      "value": "+4.7M",
+      "label": "Hotel demand",
+      "note": "More U.S. hotel room nights sold in Oct. 2026 than Oct. 2025, a record October (CoStar)."
+     },
+     {
+      "value": "+22.4%",
+      "label": "Airfares",
+      "note": "Airline fares, Sept. 2026 vs. a year earlier; all items +3.7% (BLS CPI)."
+     },
+     {
+      "value": "$19.81B",
+      "label": "Gaming revenue",
+      "note": "U.S. commercial gaming revenue, Q3 2026, up 4.6%, a Q3 record (AGA)."
+     },
+     {
+      "value": "22.4M",
+      "label": "Cruisers",
+      "note": "Americans forecast to take an ocean cruise in 2027, up 3.6% (AAA)."
+     }
+    ],
+    "means": "Travelers are still going, but they are counting the cost. Win with clear value, drive-to options and steady visibility as they plan, across digital and newspaper.",
+    "meansDigital": "Travelers are still going, but they are counting the cost. Win with clear value, drive-to options and steady visibility across streaming, social and search as they plan."
+   },
+   "spotlights": {
+    "hotels": {
+     "title": "Hotels & Lodging: Ride the record demand.",
+     "lead": "U.S. hotels sold more room nights in 2026 than ever, and rates are rising with demand. Properties that stay visible to nearby drive-in travelers can fill rooms on more nights.",
+     "stats": [
+      {
+       "value": "+4.7M",
+       "label": "October demand",
+       "note": "more room nights sold in Oct. 2026 than Oct. 2025, a record for October (CoStar)"
+      },
+      {
+       "value": "69.8%",
+       "label": "Occupancy",
+       "note": "U.S. hotel occupancy, week of Oct. 18–24, 2026, up 4.8% (CoStar)"
+      },
+      {
+       "value": "$179.55",
+       "label": "Room rate",
+       "note": "average daily rate, week of Oct. 18–24, 2026, up 7.4% (CoStar)"
+      },
+      {
+       "value": "45.2%",
+       "label": "Vacation plans",
+       "note": "of U.S. adults plan a vacation inside the U.S. in the next 12 months (AdMall)"
+      }
+     ],
+     "market": [
+      "2026 U.S. hotel demand is set to be an all-time record (CoStar and Tourism Economics).",
+      "RevPAR rose 12.6% to $125.31 in the week of Oct. 18–24, 2026 (CoStar).",
+      "August was softer: occupancy 66.4% (+0.5%) and ADR $161.78 (+1.5%) (CoStar).",
+      "Business travel, events and conventions drove many of the fall gains (CoStar)."
+     ],
+     "buyers": [
+      "Domestic travelers act most on social (38.3%), search (37.7%) and streaming (37.3%) ads (AudienceSCAN 2026).",
+      "49% of travelers drive less than 5 hours to reach their hotel (AdMall).",
+      "Hotel websites (43%) trail only search engines (51%) as planning tools U.S. travelers expect to use (Leger, Jan. 2026).",
+      "Reviews sway 61% of North American Gen Z travelers choosing where to stay; amenities 48% (Rival Technologies, Aug. 2026)."
+     ],
+     "sources": "CoStar/STR weekly and monthly U.S. hotel results (Aug.–Oct. 2026); Leger (Jan. 2026); Rival Technologies (Aug. 2026); SalesFuel/AdMall Hotels & Lodging report and AudienceSCAN® 2026 (licensed)."
+    },
+    "resorts": {
+     "title": "Resorts: Make the trip worth the fare.",
+     "lead": "Getting there costs far more this year: airfares are up more than 20%. Resorts that bundle value and court drive-in guests can win travelers who are watching the total trip cost.",
+     "stats": [
+      {
+       "value": "+22.4%",
+       "label": "Airfares",
+       "note": "airline fares, Sept. 2026 vs. a year earlier, not seasonally adjusted (BLS CPI)"
+      },
+      {
+       "value": "+4.4%",
+       "label": "Lodging",
+       "note": "lodging away from home, Sept. 2026 vs. a year earlier (BLS CPI)"
+      },
+      {
+       "value": "$800",
+       "label": "Holiday fares",
+       "note": "average domestic round-trip Thanksgiving fare booked through AAA, up 17% (AAA)"
+      },
+      {
+       "value": "$3.82",
+       "label": "Gas",
+       "note": "national average per gallon, Nov. 15, 2026, vs. $3.08 a year earlier (AAA)"
+      }
+     ],
+     "market": [
+      "Thanksgiving travel was forecast to dip 0.1%, ending a three-year record streak, partly on higher costs (AAA).",
+      "AAA called August–October gas prices monthly records (AAA).",
+      "Experiential and wellness stays grew nearly 18% year over year (thehotelGM, via AdMall).",
+      "49% of U.S. travelers plan to spend more on lodging, second only to transportation at 51% (TakeUp/Pollfish, Mar. 2026)."
+     ],
+     "buyers": [
+      "Affluent couples and families earning $100K+ are the core resort guests (AdMall).",
+      "Domestic travelers act most on social (38.3%) and search (37.7%) ads (AudienceSCAN 2026).",
+      "41% of parents would rather spend on family travel than leave an inheritance (AdMall).",
+      "Wedding parties, families and groups are key secondary markets (AdMall)."
+     ],
+     "sources": "BLS Consumer Price Index (Sept. 2026); AAA Thanksgiving forecast (Nov. 16, 2026); TakeUp/Pollfish State of Travel Demand 2026; SalesFuel/AdMall Resorts report and AudienceSCAN® 2026 (licensed)."
+    },
+    "cruises": {
+     "title": "Cruises: Win wave season.",
+     "lead": "Cruising keeps setting records, and the January–March booking season is weeks away. Travel sellers who reach first-timers and repeat cruisers now will fill 2027 sailings.",
+     "stats": [
+      {
+       "value": "22.4M",
+       "label": "2027 forecast",
+       "note": "Americans expected to take an ocean cruise in 2027, up 3.6%, a fifth record year (AAA)"
+      },
+      {
+       "value": "37.3M",
+       "label": "2025 global",
+       "note": "ocean cruise passengers worldwide in 2025, up 7.7% (CLIA)"
+      },
+      {
+       "value": "85%",
+       "label": "Repeat intent",
+       "note": "of cruisers say they will cruise again (CLIA survey, July 2026)"
+      },
+      {
+       "value": "69%",
+       "label": "First-timers",
+       "note": "of non-cruisers say they are considering a first cruise (CLIA survey, July 2026)"
+      }
+     ],
+     "market": [
+      "CLIA forecasts 39.1 million global passengers in 2026 (CLIA, Nov. 2026).",
+      "North America supplied about 22 million cruisers in 2025, about three in five worldwide (CLIA).",
+      "The Caribbean accounts for 71% of U.S. cruise bookings (AAA).",
+      "Shorter sailings are gaining as more passengers book quick trips (AAA)."
+     ],
+     "buyers": [
+      "Cruise vacationers act most on streaming (48.5%), social (48.0%) and app or text (47.6%) ads (AudienceSCAN 2026).",
+      "Cruise vacationers are 41% more likely than U.S. adults to act on a newspaper ad (AudienceSCAN 2026).",
+      "17.5% of U.S. adults plan to take a cruise in the next 12 months (AdMall).",
+      "North American cruisers average 45.8 years old, younger than in the past (CLIA, via NerdWallet)."
+     ],
+     "sources": "AAA/Tourism Economics cruise forecast (Oct. 2026); CLIA State of the Cruise Industry 2026 and Cruise Forward Summit (Nov. 2026); SalesFuel/AdMall Cruise Ships report and AudienceSCAN® 2026 (licensed)."
+    },
+    "casinos": {
+     "title": "Casinos: Earn trust, then the trip.",
+     "lead": "Casino revenue hit a third-quarter record, but online gaming and prediction markets are pulling players away. Casinos that sell the night out, not just the games, will win visits. Q3 REVENUE CASINO FLOORS iGAMING CREDIBILITY",
+     "stats": [
+      {
+       "value": "$19.81B",
+       "label": "Q3 revenue",
+       "note": "U.S. commercial gaming revenue, Q3 2026, up 4.6%, a third-quarter record (AGA)"
+      },
+      {
+       "value": "$13.17B",
+       "label": "Casino floors",
+       "note": "traditional casino gaming revenue, Q3 2026, up 3.0% (AGA)"
+      },
+      {
+       "value": "+13.5%",
+       "label": "iGaming",
+       "note": "online casino revenue growth, Q3 2026, to $3.05B (AGA)"
+      },
+      {
+       "value": "9.2%",
+       "label": "Credibility",
+       "note": "of U.S. adults find casino and sports betting marketing credible (AdMall)"
+      }
+     ],
+     "market": [
+      "Commercial gaming revenue reached a record $78.6B in 2025, up 9.1% (AGA).",
+      "State gaming taxes rose 5.8% to $4.42B in Q3 2026 (AGA).",
+      "AGA says prediction markets may have cost states $1.7B in gaming taxes since 2025 (AGA).",
+      "iGaming growth is the slowest since 2018 as no new states have opened (AGA)."
+     ],
+     "buyers": [
+      "Casino guests act most on app or text (45.1%), social (44.5%) and streaming (43.3%) ads (AudienceSCAN 2026).",
+      "Casino guests are 35% more likely than U.S. adults to act on a newspaper ad (AudienceSCAN 2026).",
+      "16.5% of U.S. adults plan a casino trip in the next 12 months (AdMall).",
+      "Over 43% of respondents prefer playing at a physical casino (AdMall)."
+     ],
+     "sources": "American Gaming Association Commercial Gaming Revenue Tracker, Q3 2026 (Nov. 20, 2026), and State of the States 2026; SalesFuel/AdMall Casinos report and AudienceSCAN® 2026 (licensed)."
+    },
+    "tours": {
+     "title": "Tour Operators: Sell the experience.",
+     "lead": "Travelers want trips built around events and interests, not just places. Tour operators that package experiences and make them easy to book can stand out from big online platforms.",
+     "stats": [
+      {
+       "value": "$13.3B",
+       "label": "Industry size",
+       "note": "annual U.S. tour revenue from about 13,000 businesses (AdMall)"
+      },
+      {
+       "value": "72%",
+       "label": "Custom trips",
+       "note": "of tour operators now offer customizable itineraries (USTOA, via AdMall)"
+      },
+      {
+       "value": "12%",
+       "label": "Ad budgets",
+       "note": "of sales is a typical tour operator marketing budget (AdMall)"
+      },
+      {
+       "value": "81.5M",
+       "label": "Holiday travel",
+       "note": "Americans forecast to travel for Thanksgiving 2026, down 0.1% (AAA)"
+      }
+     ],
+     "market": [
+      "Trips built around concerts, sports and festivals are a growing niche (Guidant Financial, via AdMall).",
+      "“Seen on screen” trips to filming locations are gaining popularity (AdMall).",
+      "Hertz Thanksgiving bookings rose 16%; bus bookings rose 17% (ABC News).",
+      "Large online platforms spend well over 12% of revenue on marketing (AdMall)."
+     ],
+     "buyers": [
+      "International travelers act most on social (46.1%), streaming (45.9%) and search (44.1%) ads (AudienceSCAN 2026).",
+      "International travelers are 36% more likely than U.S. adults to act on a newspaper ad (AudienceSCAN 2026).",
+      "Targets include adventure, senior, solo, family and luxury travelers (AdMall).",
+      "Tour operators also market to travel agents and group planners (AdMall)."
+     ],
+     "sources": "SalesFuel/AdMall Tour Operators report and AudienceSCAN® 2026 (licensed); AAA Thanksgiving forecast (Nov. 16, 2026); ABC News (Nov. 23, 2026)."
+    }
+   },
+   "challenges": {
+    "headline": "Travelers want value and trust.",
+    "lead": "Higher costs, new competition and low trust shape how travelers choose where to stay, sail and play. Each challenge points to a way to win the booking.",
+    "rows": [
+     {
+      "challenge": "Higher trip costs",
+      "opportunity": "Airfares +22.4% (Sept. 2026); gas $3.82 a gallon (BLS; AAA).",
+      "response": "Promote drive-to trips, bundles and flexible dates."
+     },
+     {
+      "challenge": "Flat holiday volumes",
+      "opportunity": "Thanksgiving travel forecast down 0.1%, ending a three-year record run (AAA).",
+      "response": "Win share with timing, packages and loyalty, not just reach."
+     },
+     {
+      "challenge": "New competition",
+      "opportunity": "Prediction markets and online casinos pull spending from casino floors (AGA).",
+      "response": "Sell the night out: shows, dining and stays, not just games."
+     },
+     {
+      "challenge": "Low trust",
+      "opportunity": "Only 9.2% of adults find casino and sports betting marketing credible (AdMall).",
+      "response": "Use real reviews, clear pricing and responsible messages."
+     }
+    ],
+    "sources": "Adtaxi Category Outlook, Winter 2027 (data as of Nov. 2026)."
    }
   }
  }

@@ -86,8 +86,8 @@
   /* ---------- Data for the deck ---------- */
   function gather(R) {
     var A = R.allocation(), s = R.state;
-    return Promise.all([R.benchmarks(), R.logoImage(), getJSON(BASE + "media/prospects.json?v=20261217a"), getJSON("../analyzers/economy.json?v=" + Date.now()),
-      getJSON(BASE + "timing.json?v=20261205t"), getJSON(BASE + "media/outlooks.json?v=20261217c")]).then(function (r) {
+    return Promise.all([R.benchmarks(), R.logoImage(), getJSON(BASE + "media/prospects.json?v=20261217b"), getJSON("../analyzers/economy.json?v=" + Date.now()),
+      getJSON(BASE + "timing.json?v=20261205t"), getJSON(BASE + "media/outlooks.json?v=20261217d")]).then(function (r) {
       var bench = r[0], logo = r[1], ctx = R.proposalContext(bench, logo), ctx0 = R.cfg.context ? R.cfg.context() || {} : {};
       var cat = R.resultsCat(), catKey = cat === "apartment" ? "apartments" : cat;
       var folder = (location.pathname.split("/").filter(Boolean)[0] || "").toLowerCase();
@@ -124,6 +124,7 @@
         return w ? a / w / D.nr.area * 100 : null;
       };
       D.spot = D.ol && D.ol.spotlights && pid ? D.ol.spotlights[pid] || null : null;
+      if (typeof D.spot === "string") D.spot = D.ol.spotlights[D.spot] || null;   // related profiles share one Outlook page
       if (tiers) D.tierCounts = tiers.tiers.map(function (t) { var c = R.countSel(t.sel, true), n = c.total; return { n: n, share: n != null && base ? n / base : null, news: D.newsIndex(c.zip) }; });
       // Case studies: the category's own first, then related ones, then those that used the most of the plan's channels
       var RS = window.AdtaxiResults;
@@ -182,7 +183,7 @@
         ks.forEach(function (k, i) { tile(pres, s, 0.4 + i * (w + 0.15), 2.75, w, 1.75, k.value, k.label, k.note, i === 0); });
         rect(pres, s, 0.4, 4.7, 9.2, 1.15, C.band, 0.06);
         T(s, "WHAT THIS MEANS FOR " + (D.service || catName(D)).toUpperCase() + " MARKETERS", { x: 0.6, y: 4.8, w: 8.8, h: 0.22, fontSize: 8.5, bold: true, color: C.teal, charSpacing: 1 });
-        T(s, S.means, { x: 0.6, y: 5.05, w: 8.8, h: 0.75, fontSize: 12, fit: "shrink" });
+        T(s, (!D.print && S.meansDigital) || S.means, { x: 0.6, y: 5.05, w: 8.8, h: 0.75, fontSize: 12, fit: "shrink" });
         var cc = D.economy && D.economy.slides ? D.economy.slides.filter(function (x) { return x.id === "confidence" || /confidence/i.test(x.pill || ""); })[0] : null;
         if (cc) T(s, [{ text: "Nationally: ", options: { bold: true } }, { text: "consumer confidence " + cc.value + (cc.change ? " (" + cc.change + ")" : "") + ", " + (cc.period || "") + "." }], { x: 0.4, y: 6.0, w: 9.2, h: 0.3, fontSize: 10.5, fit: "shrink" });
         source(s, "Source: Adtaxi Category Outlook, " + catName(D) + ", " + D.ol.edition + ", and the sources named in each figure" + (cc ? "; The Conference Board." : "."));
@@ -216,7 +217,7 @@
         var ks = S.stats.map(function (k) { return pick(D, k); }).filter(Boolean).slice(0, 4), w = (9.2 - 0.15 * (ks.length - 1)) / ks.length;
         ks.forEach(function (k, i) { tile(pres, s, 0.4 + i * (w + 0.15), 2.25, w, 1.25, k.value, k.label, k.note, i === 0); });
         // Category knowledge only: the market and the buyers (no media advice here; the plan comes in "How to reach them")
-        [["The market", S.market], ["Who's buying, and why", S.buyers]].forEach(function (col, i) {
+        [["The market", S.market], ["Who's buying, and why", S.buyers]].map(function (col) { return [col[0], D.print ? col[1] : col[1].filter(function (b) { return !/newspaper|e-edition/i.test(b); })]; }).forEach(function (col, i) {
           var x = 0.4 + i * 4.7;
           rect(pres, s, x, 3.68, 4.5, 2.82, C.band, 0.06);
           T(s, col[0].toUpperCase(), { x: x + 0.18, y: 3.8, w: 4.15, h: 0.24, fontSize: 9.5, bold: true, color: C.teal, charSpacing: 1 });
@@ -387,7 +388,7 @@
         var hdr = { bold: true, color: C.white, fill: { color: C.gray }, fontSize: 10 }, r = function (v) { return { text: v, options: { align: "right" } }; };
         var rows = [[{ text: "Platform", options: hdr }, { text: "Measure", options: hdr }, { text: "Typical", options: Object.assign({ align: "right" }, hdr) }]];
         if (B && B.search) { rows.push(["Google Search", "Click-through rate", r(B.search.ctr + "%")]); rows.push(["", "Cost per click", r("$" + B.search.cpc.toFixed(2))]); if (B.search.cpl) rows.push(["", "Cost per lead", r(money(B.search.cpl))]); }
-        if (B && B.socialTraffic) rows.push(["Meta (Facebook & Instagram)", "Click-through rate", r(B.socialTraffic.ctr + "%")]);
+        if (B && B.socialTraffic && B.socialTraffic.ctr != null) rows.push(["Meta (Facebook & Instagram)", "Click-through rate", r(B.socialTraffic.ctr + "%")]);
         if (B && B.socialLeads && B.socialLeads.cpl) rows.push(["", "Cost per lead", r(money(B.socialLeads.cpl))]);
         if (E.ctr) rows.push(["Display", "Click-through rate", r((E.ctr * 100).toFixed(2) + "%")]);
         if (E.vcr) rows.push(["Streaming TV", "Completion rate", r((E.vcr * 100).toFixed(1) + "%")]);
@@ -644,7 +645,7 @@
   /* ---------- Build the deck ---------- */
   function build(D, chosen, fmt, status) {
     var pdf = fmt === "pdf";
-    var libs = pdf ? [load(VENDOR + "jspdf-2.5.2.umd.min.js"), load(BASE + "proposal-pdf.js?v=20261217a")] : [load(VENDOR + "pptxgenjs-4.0.1.bundle.js")];
+    var libs = pdf ? [load(VENDOR + "jspdf-2.5.2.umd.min.js"), load(BASE + "proposal-pdf.js?v=20261217b")] : [load(VENDOR + "pptxgenjs-4.0.1.bundle.js")];
     status.textContent = "Gathering " + chosen.length + " slides\u2026";
     return Promise.all(libs).then(function () {
       // Pictures first: category slides and one-sheets as images, case studies' first pages drawn from their PDFs
