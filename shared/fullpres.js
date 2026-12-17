@@ -533,7 +533,7 @@
   // Short names for AudienceSCAN's media descriptions, so each fits on one line
   var AD_SHORT = [[/circular|insert/i, "Newspaper inserts"], [/newspaper/i, "Newspaper (print or digital)"], [/streaming tv/i, "Streaming TV"],
     [/before or during the video/i, "Online video"], [/online display/i, "Display"], [/social network/i, "Social"], [/search results/i, "Search"],
-    [/mobile phone app|text message/i, "Mobile app or text"], [/emailed|email/i, "Email"], [/text link/i, "Text links"], [/podcast/i, "Podcasts"],
+    [/mobile phone app|text message/i, "In-app & text"], [/emailed|email/i, "Email"], [/text link/i, "Text links"], [/podcast/i, "Podcasts"],
     [/television|cable or satellite/i, "TV"], [/radio/i, "Radio"], [/magazine/i, "Magazines"], [/billboard|outdoor/i, "Outdoor"], [/theater/i, "Movie theaters"], [/mailbox|direct mail/i, "Direct mail"]];
   function adName(t) { for (var i = 0; i < AD_SHORT.length; i++) if (AD_SHORT[i][0].test(t)) return AD_SHORT[i][1]; return t; }
   // Digital view: digital media, ranked by the share who acted. Print & Digital: the media we sell, ranked by lift over all adults.

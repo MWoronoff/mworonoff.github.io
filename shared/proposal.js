@@ -135,9 +135,11 @@
       // TV terms: every platform's targeted rating points added up (duplication counted, as TV does), and the cost per point
       [R && R.trp ? nf(Math.round(R.trp)) : "—", "TRPs", R && R.trp ? money(T.$impr / R.trp) + " targeted CPP (cost per point)" + (partial ? " (platforms with an estimate)" : "") : "Estimate on request"],
       [T.cpm != null ? money2(T.cpm) : "—", "Average CPM", partial ? "On platforms with an estimate" : "Investment per 1,000 targeted impressions"],
-      [T.clicks ? approx(T.clicks) : "—", "Est. clicks", T.cpc != null ? money2(T.cpc) + " average cost per click" : ""],
-      [T.leads ? approx(T.leads) : "—", "Est. leads", "Search & Meta" + (T.cpl != null ? ", " + money(T.cpl) + " average cost per lead" : "")]
-    ];
+      T.clicks ? [approx(T.clicks), "Est. clicks", T.cpc != null ? money2(T.cpc) + " average cost per click" : ""] : null,
+      T.leads ? [approx(T.leads), "Est. leads", "Search & Meta" + (T.cpl != null ? ", " + money(T.cpl) + " average cost per lead" : "")] : null,
+      // An awareness plan has no click or lead estimates: show its completed video views rather than blank tiles
+      !T.clicks && !T.leads && T.views ? [approx(T.views), "Est. video views", "Completed views, streaming TV and online video"] : null
+    ].filter(Boolean);
     var gap = 0.1, tw = (9.2 - gap * (tiles.length - 1)) / tiles.length, ty = 1.82, th = 0.95;
     s.addText("PACKAGE SUMMARY", { x: 0.4, y: ty, w: 4, h: 0.22, fontFace: FONT, fontSize: 8.5, bold: true, color: C.teal, charSpacing: 1, margin: 0, isTextBox: true });
     ty += 0.25;

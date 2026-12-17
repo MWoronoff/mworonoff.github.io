@@ -1727,7 +1727,7 @@
     var byDiff = rows.slice().sort(function (a, b) { return b.diff - a.diff; });
     // Short names for AudienceSCAN's ad types (the full survey wording shows on hover)
     var SHORT = { "Ad on a social network": "Social", "Streaming TV advertising (such as Hulu, Pluto TV or YouTube TV)": "Streaming TV",
-      "Ad on search results pages (like on Google, Yahoo or Bing)": "Search", "Mobile phone app or text message": "Mobile",
+      "Ad on search results pages (like on Google, Yahoo or Bing)": "Search", "Mobile phone app or text message": "In-app & text",
       "Television (traditional, including cable or satellite subscription)": "TV/Cable/Sat.", "Ad that plays before or during the video you want to watch": "Pre-roll",
       "Online display ads (banners and pop-up ads)": "Online display", "Emailed ad or newsletter": "Email", "Text link ad on a website": "Text link",
       "Ads/Coupons in your mailbox": "Direct mail", "Advertising circulars in your mailbox or inserted in the newspaper": "Circulars",
@@ -1736,7 +1736,7 @@
     var short = function (t) { return SHORT[t] || t.replace(/ \(.*\)$/, ""); };
     // The summary points to what Adtaxi sells: digital media in the Digital view. In Print & Digital it also calls out newspaper
     // when there's something good to say (this audience is more likely than average to act on a newspaper ad). The full list is unchanged.
-    var DIGITAL = { "Social": 1, "Streaming TV": 1, "Search": 1, "Mobile": 1, "Pre-roll": 1, "Online display": 1, "Email": 1, "Text link": 1, "Podcast": 1 };
+    var DIGITAL = { "Social": 1, "Streaming TV": 1, "Search": 1, "In-app & text": 1, "Pre-roll": 1, "Online display": 1, "Email": 1, "Text link": 1, "Podcast": 1 };
     var printView = !!this.print;
     var sells = function (r) { return !!DIGITAL[short(r.label)]; };
     var list = function (a, f) { return a.map(function (r) { return short(r.label) + " (" + f(r) + ")"; }).join(", "); };
