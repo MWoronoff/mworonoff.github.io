@@ -1996,7 +1996,7 @@
     (this.rows || []).forEach(function (r) { if (r.dma && r.dma !== "0") byDma[r.dma] = (byDma[r.dma] || 0) + (r.pop || r.base || 1); });
     var top = Object.keys(byDma).sort(function (a, b) { return byDma[b] - byDma[a]; })[0];
     if (top) q.push("dma=" + encodeURIComponent(top));
-    q.push("from=" + encodeURIComponent(((this.cfg.embedded ? document.title : this.cfg.title) || "the Trade area").replace(/\s*[\u2013\u2014|-]\s*(?:Adtaxi|MAPPi).*$/i, "")));
+    q.push("from=" + encodeURIComponent(((this.cfg.embedded ? document.title : this.cfg.title) || "the Trade area").replace(/^Zip Code Radius Tool\s*-\s*/, "Trade area - ").replace(/\s*[\u2013\u2014|-]\s*(?:Adtaxi|MAPPi).*$/i, "")));
     return "../TV/?" + q.join("&");
   };
   Radius.prototype.resultsCat = function () { return String(this.cfg.resultsCategory || this.cfg.exportName || "").replace(/-radius$/, ""); };
@@ -2627,7 +2627,7 @@
     var s = this.state, c = this.c, ci = this.byZip[s.zip];
     var where = s.mode === "area" ? "Custom area: " + this.areaPhrase() : "Within " + s.r + " miles of " + s.zip + " " + c.city[ci] + ", " + c.state[ci];
     var lb = this.likelyBuyers(this.visible());   // client-facing: the in-market estimate, labeled as an estimate
-    printLeaveBehind(this.cfg.logo, [this.cfg.printTitle || this.cfg.title, where, "Audience: " + this.describe()].concat(lb ? [lb.shown + " " + lb.text.charAt(0).toLowerCase() + lb.text.slice(1)] : []).concat(["Prepared by " + (window.AZ_BRAND ? window.AZ_BRAND.name : "Adtaxi") + " \u00b7 " +
+    printLeaveBehind(this.cfg.logo, [(this.cfg.printTitle || this.cfg.title || "").replace(/^Zip Code Radius Tool\s*-\s*/, "Trade area - "), where, "Audience: " + this.describe()].concat(lb ? [lb.shown + " " + lb.text.charAt(0).toLowerCase() + lb.text.slice(1)] : []).concat(["Prepared by " + (window.AZ_BRAND ? window.AZ_BRAND.name : "Adtaxi") + " \u00b7 " +
       new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })]), this.mapEl.style.display === "none" ? this.minis : [this.map], fmt);
   };
 

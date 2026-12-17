@@ -402,9 +402,13 @@
         var s = pres.addSlide(); P.frame(pres, s, D.ctx, n); var x = D.ctx, t = P.totals(x.plan), rf = P.reachFreq(t.impr, x.stats.planAud || x.stats.aud), B = D.bench, E = window.AdtaxiPlan && window.AdtaxiPlan.EST || {};
         head(s, "What to expect each month", "Planning estimates for this plan, and how campaigns in this category typically perform");
         kicker(s, "Your plan (estimated monthly)", 1.88);
-        var tl = [[t.impr ? approx(t.impr) : "—", "Targeted impressions"], [rf ? approx(rf.reach) : "—", "People reached", rf ? pct(rf.share) + " of the audience, ~" + (Math.round(rf.freq * 10) / 10) + "x each" : ""],
-          [t.clicks ? approx(t.clicks) : "—", "Clicks", t.cpc ? "$" + t.cpc.toFixed(2) + " per click" : ""], [t.leads ? approx(t.leads) : "—", "Leads", t.cpl ? money(t.cpl) + " per lead (Search & Meta)" : "Search & Meta"]];
-        var w = (9.2 - 0.45) / 4;
+        // Only figures this plan actually produces: an awareness plan has no click or lead estimates, so it shows video views, frequency or CPM instead of blanks
+        var tl = [[t.impr ? approx(t.impr) : "—", "Targeted impressions"], [rf ? approx(rf.reach) : "—", "People reached", rf ? pct(rf.share) + " of the audience" : ""]];
+        if (t.clicks) tl.push([approx(t.clicks), "Clicks", t.cpc ? "$" + t.cpc.toFixed(2) + " per click" : ""]);
+        if (t.leads) tl.push([approx(t.leads), "Leads", t.cpl ? money(t.cpl) + " per lead (Search & Meta)" : "Search & Meta"]);
+        [t.views ? [approx(t.views), "Completed video views", "Streaming TV and online video"] : null, rf ? ["~" + (Math.round(rf.freq * 10) / 10) + "x", "Average frequency", "Times each person sees an ad, per month"] : null,
+          t.cpm ? ["$" + t.cpm.toFixed(2), "Average CPM", "Cost per 1,000 targeted impressions"] : null].forEach(function (x) { if (x && tl.length < 4) tl.push(x); });
+        var w = (9.2 - 0.15 * (tl.length - 1)) / tl.length;
         tl.forEach(function (a, i) { tile(pres, s, 0.4 + i * (w + 0.15), 2.15, w, 1.3, a[0], a[1], a[2] || "", i === 0); });
         kicker(s, "Category benchmarks" + (B && B.label ? ": " + B.label : ""), 3.7);
         var hdr = { bold: true, color: C.white, fill: { color: C.gray }, fontSize: 10 }, r = function (v) { return { text: v, options: { align: "right" } }; };

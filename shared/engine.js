@@ -802,6 +802,9 @@
      weakest is 0. Rankings don't change; the parts behind the score keep their percentiles. */
   function stretchScores(rows) {
     if (!rows || !rows.length) return;
+    // Business-count growth of exactly -100% means the ZIP had no Business Patterns record this year (not that every business
+    // closed): show it as unknown rather than as a collapse
+    rows.forEach(function (r) { for (var k in (r.v || {})) if ((k === "growth" || k.indexOf("growth@") === 0) && r.v[k] === -1) r.v[k] = null; });
     var keys = {};
     rows.forEach(function (r) { for (var k in (r.v || {})) if (k === "score" || k.indexOf("score@") === 0) keys[k] = 1; });
     Object.keys(keys).forEach(function (k) {
