@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../shared/vendor/leaflet-1.9.4/leaflet.css">
-<link rel="stylesheet" href="../shared/engine.css?v=20261216f">
+<link rel="stylesheet" href="../shared/engine.css?v=20261216g">
 <style>
   .tv-map { height: 440px; }
   .tv-side { max-height: 440px; }
@@ -121,7 +121,7 @@
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     body { background: #fff; }
     .az-header { padding: 14px 20px; } .az-logo { width: 64px; height: 64px; } .az-title p { font-size: 12px; }
-    .az-links, .az-controls, .az-stage, .tv-plan, .tv-slider, .tv-method, #err, #printBtn, .tv-need, .tv-hand { display: none !important; }
+    .az-links, .az-controls, .az-stage, .tv-plan, .tv-slider, .tv-method, #err, #printBtn, .dlm, .tv-need, .tv-hand { display: none !important; }
     .az-main { padding: 8px 0 0; max-width: none; zoom: 0.8; }
     .az-panel { box-shadow: none; }
     .tv-print-only { display: block; }
@@ -316,6 +316,7 @@
 
 <script src="../shared/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script src="../shared/vendor/topojson-client-3.1.0.min.js"></script>
+<script src="../shared/download.js?v=20261216g"></script>
 <script>
 (function () {
   "use strict";
@@ -784,7 +785,7 @@
     parts.forEach(function (el, i) {
       if (!el || el.hidden) return;
       var c = el.cloneNode(true);
-      Array.prototype.forEach.call(c.querySelectorAll(".az-links, .tv-slider, #printBtn, .tv-need, .tv-hand, .tv-print-only[hidden]"), function (x) { x.remove(); });
+      Array.prototype.forEach.call(c.querySelectorAll(".az-links, .tv-slider, #printBtn, .dlm, .tv-need, .tv-hand, .tv-print-only[hidden]"), function (x) { x.remove(); });
       Array.prototype.forEach.call(c.querySelectorAll("[id]"), function (x) { x.removeAttribute("id"); });
       c.removeAttribute("id");
       if (i === 0) {
@@ -797,37 +798,46 @@
     document.body.appendChild(sheet);
     return sheet;
   }
-  $("printBtn").addEventListener("click", function () {
-    var btn = this, label = btn.textContent;
-    btn.disabled = true; btn.textContent = "Preparing PDF…";
-    var done = function () { btn.disabled = false; btn.textContent = label; };
-    Promise.all([
-      loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"),
-      loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js")
-    ]).then(function () {
-      return logoPng().catch(function () { return null; });
-    }).then(function (logo) {
-      var sheet = buildSheet(logo);
+  /* Download summary: PowerPoint, PDF or Google Slides (shared/download.js). The sheet is captured once per download. */
+  function sheetCanvas() {
+    return Promise.all([AdtaxiDownload.load(AdtaxiDownload.LIBS.h2c), logoPng().catch(function () { return null; })]).then(function (r) {
+      var sheet = buildSheet(r[1]);
       var lg = sheet.querySelector(".az-logo");
-      return (lg && lg.decode ? lg.decode().catch(function () {}) : Promise.resolve()).then(function () { return sheet; });
-    }).then(function (sheet) {
-      return window.html2canvas(sheet, { scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false }).then(function (canvas) {
-        sheet.remove();
-        var pdf = new window.jspdf.jsPDF({ unit: "pt", format: "letter", orientation: "portrait" });
-        var pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight(), m = 22;
-        var w = pw - 2 * m, h = canvas.height * w / canvas.width;
-        if (h > ph - 2 * m) { h = ph - 2 * m; w = canvas.width * h / canvas.height; }
-        pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", (pw - w) / 2, m, w, h);
-        var safe = function (x) { return x.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
-        var d = new Date(), stamp = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-        pdf.save("Adtaxi-TV-Digital-" + safe(M.name) + "-" + safe(demoLabel()) + "-" + stamp + ".pdf");
-        done();
-      });
-    }).catch(function () {
-      Array.prototype.forEach.call(document.querySelectorAll(".tv-pdf"), function (x) { x.remove(); });
-      done(); window.print();   // fallback: the browser's print window, which can also save a PDF
+      return (lg && lg.decode ? lg.decode().catch(function () {}) : Promise.resolve()).then(function () {
+        return window.html2canvas(sheet, { scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false });
+      }).then(function (c) { sheet.remove(); return c; }, function (e) { sheet.remove(); throw e; });
     });
-  });
+  }
+  function sheetName() {
+    var safe = function (x) { return x.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
+    var d = new Date(), stamp = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    return "Adtaxi-TV-Digital-" + safe(M.name) + "-" + safe(demoLabel()) + "-" + stamp;
+  }
+  // One letter page: the sheet centered with 22 pt margins
+  function letterPage(canvas) {
+    var pw = 612, ph = 792, m = 22, w = pw - 2 * m, h = canvas.height * w / canvas.width;
+    if (h > ph - 2 * m) { h = ph - 2 * m; w = canvas.width * h / canvas.height; }
+    var k = canvas.width / w, c = document.createElement("canvas"); c.width = Math.round(pw * k); c.height = Math.round(ph * k);
+    var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+    x.drawImage(canvas, (c.width - canvas.width) / 2, m * k);
+    return c;
+  }
+  (function () {
+    var old = $("printBtn");
+    var dl = AdtaxiDownload.menu({ name: "summary", label: "Download summary", cls: "az-btn",
+      run: function (fmt) {
+        var name = sheetName();
+        return AdtaxiDownload.fromCanvases(function () { return sheetCanvas().then(function (c) { return [letterPage(c)]; }); }, name, { page: [612, 792] })(fmt)
+          .catch(function (e) {
+            Array.prototype.forEach.call(document.querySelectorAll(".tv-pdf"), function (x) { x.remove(); });
+            if (fmt === "pdf") { window.print(); return; }   // fallback: the browser's print window, which can also save a PDF
+            throw e;
+          });
+      } });
+    var b = dl.querySelector("button");
+    b.id = "printBtn"; b.disabled = old.disabled; b.title = old.title;
+    old.replaceWith(dl);
+  })();
   $("market").addEventListener("change", function () { selectMarket(this.value, true); });
   ["budget", "bcpm", "spot", "avgaud", "tvfreq", "dcpm", "dot", "dfreq", "shift"].forEach(function (id) { $(id).addEventListener("input", refresh); });
   $("dprod").addEventListener("change", function () { $("dcpm").value = this.value; refresh(); });

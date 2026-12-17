@@ -180,6 +180,7 @@
   <footer class="src">Source: Scarborough USA+ 2026 Release 1 (Jan 2025–May 2026), adults 18+ (269.1 million; 208,939 respondents). “Rely on their newspaper” = Scarborough’s Any Newspaper Reliance measure. Index = an age group’s share ÷ the share of all adults × 100. Ways compared: newspaper website/app and mobile reading (past 30 days), print and e-Edition readership, how adults access newspaper content, and actions taken because of newspaper ads (past 3 months).</footer>
 </main>
 </div>
+<script src="../shared/download.js?v=20261216g"></script>
 <script>
 /* Download PDF and Email. Update EMAIL each month along with the figures on the sheet. */
 (function () {
@@ -220,28 +221,24 @@
       });
     });
   }
-  function makePdf() {
+  // The sheet as a picture (html2canvas), for PowerPoint, PDF or Google Slides (shared/download.js)
+  function sheetCanvas() {
     var sheet = document.querySelector(".sheet"), logo = sheet.querySelector(".top-row img"), oldSrc = logo.getAttribute("src");
-    return Promise.all([loadLibs(), document.fonts ? document.fonts.ready : null, logoPng(logo).catch(function () { return null; })]).then(function (r) {
+    return Promise.all([AdtaxiDownload.load(AdtaxiDownload.LIBS.h2c), document.fonts ? document.fonts.ready : null, logoPng(logo).catch(function () { return null; })]).then(function (r) {
       if (r[2]) logo.src = r[2];
       return (logo.decode ? logo.decode().catch(function () {}) : Promise.resolve()).then(function () {
         return window.html2canvas(sheet, { scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false }); });
-    }).then(function (canvas) {
-      logo.setAttribute("src", oldSrc);
-      var pdf = new window.jspdf.jsPDF({ unit: "pt", format: "letter", orientation: "portrait" });
-      pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 612, 792);
-      pdf.save(EMAIL.file);
-    }, function (e) { logo.setAttribute("src", oldSrc); throw e; });
+    }).then(function (canvas) { logo.setAttribute("src", oldSrc); return [canvas]; }, function (e) { logo.setAttribute("src", oldSrc); throw e; });
   }
   function busy(on, msg) { pdfBtn.disabled = emailBtn.disabled = on; note.textContent = msg || ""; }
-  // Email appears only after the PDF has downloaded, so the rep has the file in hand to attach
-  pdfBtn.addEventListener("click", function () {
-    busy(true, "Preparing the PDF…");
-    makePdf().then(function () {
-      busy(false, "Saved as " + EMAIL.file + ". Email opens a draft with the key figures; attach the PDF.");
-      emailBtn.hidden = false;
-    }, function () { busy(false, "The PDF couldn't be made here. Use your browser's Print, then Save as PDF."); });
-  });
+  // Download: PowerPoint, PDF or Google Slides. Email appears after a download, so the rep has the file in hand to attach.
+  var dl = AdtaxiDownload.menu({ name: EMAIL.file.replace(/\.pdf$/i, ""), align: "left", status: note,
+    run: function (fmt) {
+      emailBtn.disabled = true;
+      return AdtaxiDownload.fromCanvases(sheetCanvas, EMAIL.file.replace(/\.pdf$/i, ""), { page: [612, 792] })(fmt)
+        .then(function () { emailBtn.disabled = false; emailBtn.hidden = false; }, function (e) { emailBtn.disabled = false; throw e; });
+    } });
+  pdfBtn.replaceWith(dl); pdfBtn = dl.querySelector("button"); pdfBtn.id = "pdfBtn";
   emailBtn.addEventListener("click", function () {
     location.href = "mailto:?subject=" + encodeURIComponent(EMAIL.subject) + "&body=" + encodeURIComponent(EMAIL.lines.join("\n"));
   });

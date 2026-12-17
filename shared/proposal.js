@@ -182,7 +182,25 @@
     slideMarket(pres, ctx);
     slideInvestment(pres, ctx);
     if (opt && opt.output) return pres.write({ outputType: opt.output });   // for testing
-    return pres.writeFile({ fileName: ctx.fileName });
+    if (opt && opt.format === "pdf") return pres.writeFile({ fileName: ctx.fileName });
+    return saveCleanPptx(pres, ctx.fileName);
+  }
+  // Save a PptxGenJS deck without the folder entries its zip carries: Google Drive and other cloud services can refuse a
+  // PowerPoint file that has them (PowerPoint itself doesn't mind)
+  function saveCleanPptx(pres, fileName) {
+    if (!window.JSZip || !pres.write) return pres.writeFile({ fileName: fileName });
+    return pres.write({ outputType: "arraybuffer" }).then(function (buf) { return window.JSZip.loadAsync(buf); }).then(function (z) {
+      var out = new window.JSZip(), names = Object.keys(z.files).filter(function (n) { return !z.files[n].dir; });
+      names.sort(function (a, b) { return (b === "[Content_Types].xml") - (a === "[Content_Types].xml"); });
+      return Promise.all(names.map(function (n) { return z.files[n].async("uint8array").then(function (d) { return [n, d]; }); })).then(function (all) {
+        all.forEach(function (x) { out.file(x[0], x[1], { createFolders: false }); });
+        return out.generateAsync({ type: "blob", compression: "DEFLATE", mimeType: "application/vnd.openxmlformats-officedocument.presentationml.presentation" });
+      });
+    }).then(function (blob) {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fileName;
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+      return fileName;
+    });
   }
   window.AdtaxiProposal = { build: build };
 })();

@@ -307,6 +307,8 @@
   .econ-rep a { font-size: 14px; font-weight: 600; text-decoration: none; border-radius: 6px; padding: 8px 14px; border: 1px solid var(--navy); }
   .econ-rep a.v { background: var(--navy); color: #fff; } .econ-rep a.v:hover { background: var(--navy-2); }
   .econ-rep a.d { color: var(--navy); background: #fff; } .econ-rep a.d:hover { background: #eef3f7; }
+  .econ-rep button.d { font: inherit; font-size: 14px; font-weight: 600; border-radius: 6px; padding: 8px 14px; border: 1px solid var(--navy); color: var(--navy); background: #fff; cursor: pointer; }
+  .econ-rep button.d:hover { background: #eef3f7; } .econ-rep .dlm-menu { left: 0; right: auto; }
   .econ-chart { min-width: 0; }
   .econ-chart h3 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
   .econ-chart svg { display: block; width: 100%; overflow: visible; }
@@ -382,6 +384,7 @@
     </div>
   </div>
 </header>
+<script src="../shared/download.js?v=20261216g"></script>
 <script>
 /* Site view: "digital" or "print" (Print & Digital). Each visit opens in Digital; a switch holds for the rest of that visit (this tab) and is carried in the address as ?view=. */
 (function () {
@@ -1291,6 +1294,8 @@
       var rep = s.report && s.report.file ? el("div", { class: "econ-rep" }, [
         el("a", { class: "v", href: s.report.file, target: "_blank", rel: "noopener", text: s.report.label || "View the report" }),
         /^https?:/.test(s.report.file) ? null   // another site's file (e.g. the Fed's Beige Book): browsers won't download it from here, so View only
+          : window.AdtaxiDownload ? window.AdtaxiDownload.menu({ cls: "d", name: s.report.file.split("/").pop().replace(/\.pdf$/i, ""),
+              run: window.AdtaxiDownload.fromPdfUrl(s.report.file, s.report.file.split("/").pop().replace(/\.pdf$/i, "")) })
           : el("a", { class: "d", href: s.report.file, download: s.report.file.split("/").pop(), text: "Download PDF" })]) : null;
       if (s.url) src.appendChild(el("a", { href: s.url, target: "_blank", rel: "noopener", text: "View release" }));
       var slide = el("div", { class: "econ-slide" + (i ? "" : " on"), id: "econ-s" + i, role: "group", "aria-roledescription": "slide", "aria-label": s.pill + " (" + (i + 1) + " of " + E.slides.length + ")" }, [

@@ -85,6 +85,26 @@
   function csvCell(s) { s = s == null ? "" : String(s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
 
   // Export menu: one button that opens a short list of choices (Leave-behind PDF, data CSV)
+  // Downloads: PowerPoint, PDF or Google Slides (shared/download.js, loaded on first use)
+  var DL_SRC = "../shared/download.js?v=20261216g";
+  function withDownload() {
+    if (window.AdtaxiDownload) return Promise.resolve(window.AdtaxiDownload);
+    if (withDownload.p) return withDownload.p;
+    return (withDownload.p = new Promise(function (ok, fail) {
+      var sc = document.createElement("script"); sc.src = DL_SRC;
+      sc.onload = function () { ok(window.AdtaxiDownload); }; sc.onerror = function () { withDownload.p = null; fail(new Error("the download tools didn't load")); };
+      document.head.appendChild(sc);
+    }));
+  }
+  // Three Export-menu items for one leave-behind: run(fmt) with fmt "pptx" or "pdf"; Google Slides opens Drive, then runs "pptx"
+  function formatItems(label, run) {
+    return [
+      { label: label + " (PowerPoint)", note: "Opens in PowerPoint", run: function () { run("pptx"); } },
+      { label: label + " (PDF)", note: "Opens the print window: choose Save as PDF", run: function () { run("pdf"); } },
+      { label: label + " (Google Slides)", note: "Downloads the file and opens Google Drive to upload it",
+        run: function () { try { window.open("https://drive.google.com/drive/my-drive", "_blank", "noopener"); } catch (e) { /* pop-up blocked */ } run("pptx"); } }];
+  }
+  window.AZ_DL = { withDownload: withDownload, formatItems: formatItems };
   function exportMenu(items) {
     var btn, menu, wrap;
     function close() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
@@ -231,7 +251,8 @@
 
   // Leave-behind: the current view laid out for print (the browser's Save as PDF), with an Adtaxi heading and no controls.
   // Maps are redrawn at page width for the print, then put back.
-  function printLeaveBehind(logo, lines, maps) {
+  // fmt "pptx": the same page captured as letter-size slides (PowerPoint, or Google Slides after upload) instead of printing
+  function printLeaveBehind(logo, lines, maps, fmt) {
     var head = el("div", { class: "az-print-head" }, [el("img", { src: logo || "../shared/adtaxi-logo.svg", alt: "Adtaxi" }),
       el("div", null, lines.filter(Boolean).map(function (t, i) { return el(i ? "p" : "h1", { text: t }); }))]);
     document.body.insertBefore(head, document.body.firstChild);
@@ -247,6 +268,12 @@
       window.removeEventListener("afterprint", cleanup);
       head.remove(); document.body.classList.remove("az-printing");
       views.forEach(function (v) { v.m.invalidateSize({ pan: false }); v.m.setView(v.c, v.z, { animate: false }); });
+    }
+    if (fmt === "pptx") {
+      var refit = function () { views.forEach(function (v) { v.m.invalidateSize({ pan: false }); v.m.fitBounds(v.b, { animate: false }); }); };
+      var name = (lines[0] || "Adtaxi") + " leave-behind";
+      return withDownload().then(function (D) { return D.printToPptx(name, refit); })
+        .then(cleanup, function (e) { cleanup(); window.alert("The PowerPoint file couldn't be made (" + e.message + "). Try again in a minute."); });
     }
     window.addEventListener("afterprint", cleanup);
     setTimeout(function () { window.print(); }, 450);   // give the map time to redraw at page width
@@ -1085,8 +1112,8 @@
     // Action buttons. Results (case studies and testimonials for the selected category, in a side panel) comes last and
     // stays available in the Trade area; the other buttons are hidden there (az-only).
     var exportBtn = exportMenu([
-        { label: "Leave-behind (PDF)", note: "A clean page of this view to send after the meeting", run: function () { self.leaveBehind(); } },
-        { label: "Data (CSV)", note: "The table's data for a spreadsheet", run: function () { self.exportCSV(); } }]);
+        ].concat(formatItems("Leave-behind", function (f) { self.leaveBehind(f); })).concat([
+        { label: "Data (CSV)", note: "The table's data for a spreadsheet", run: function () { self.exportCSV(); } }]));
     exportBtn.classList.add("az-only");
     controls.push(el("div", { class: "az-actions" }, [
       // Results lives in the Trade area's Recommended allocation (shared/radius.js), matched to the plan's channels
@@ -1255,7 +1282,7 @@
     }
     if (window.AdtaxiRadius) go();
     else {
-      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261216f";   // version tag: browsers fetch the new file after an update
+      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261216g";   // version tag: browsers fetch the new file after an update
       sc.onload = go; sc.onerror = function () { self.showError("The radius tool didn't load. Refresh the page and try again."); };
       document.head.appendChild(sc);
     }
@@ -1658,9 +1685,12 @@
     if (window.AdtaxiSlides) { done(); return; }
     if (loadSlides.waiting) { loadSlides.waiting.push(done); return; }
     loadSlides.waiting = [done];
-    var sc = document.createElement("script"); sc.src = "../shared/slides.js?v=20261119a";
-    sc.onload = sc.onerror = function () { var w = loadSlides.waiting; loadSlides.waiting = null; w.forEach(function (f) { f(); }); };
-    document.head.appendChild(sc);
+    var go = function () {
+      var sc = document.createElement("script"); sc.src = "../shared/slides.js?v=20261216g";
+      sc.onload = sc.onerror = function () { var w = loadSlides.waiting; loadSlides.waiting = null; w.forEach(function (f) { f(); }); };
+      document.head.appendChild(sc);
+    };
+    withDownload().then(go, go);
   }
 
   /* ---------- Ad response (optional, national survey data per category) ---------- */
@@ -2344,7 +2374,7 @@
     if (sel) sel.value = s.sub;
     return el("section", { class: "az-controls az-bench-controls", "aria-label": "Category" }, [
       sel ? el("label", { class: "az-field" }, [el("span", { text: cfg.subcategoryLabel || "Category" }), sel]) : null,
-      el("div", { class: "az-actions" }, [exportMenu([{ label: "Leave-behind (PDF)", note: note, run: function () { self.leaveBehind(); } }])])]);
+      el("div", { class: "az-actions" }, [exportMenu(formatItems("Leave-behind", function (f) { self.leaveBehind(f); }))])]);
   };
 
   /* ---------- Timing tab: when the category's sales peak through the year ---------- */
@@ -2483,17 +2513,17 @@
       el("p", null, B.sources.map(function (x, i) { return el("span", null, [i ? " \u00b7 " : "", el("a", { href: x.url, target: "_blank", rel: "noopener", text: x.label })]); }))]));
   };
 
-  Analyzer.prototype.leaveBehind = function () {
+  Analyzer.prototype.leaveBehind = function (fmt) {
     if (this.tab !== "markets") {
       var sub = this.subLabel ? this.subLabel() : "";
       return printLeaveBehind(this.cfg.logo, [this.cfg.title, (this.tab === "timing" ? "Sales timing through the year" : "Performance benchmarks") + (sub ? " \u00b7 " + (this.cfg.subcategoryLabel || "Category") + ": " + sub : ""),
-        "Prepared by " + (window.AZ_BRAND ? window.AZ_BRAND.name : "Adtaxi") + " \u00b7 " + today()], []);
+        "Prepared by " + (window.AZ_BRAND ? window.AZ_BRAND.name : "Adtaxi") + " \u00b7 " + today()], [], fmt);
     }
     var cfg = this.cfg, opt = this.rankSel && this.rankSel.options[this.rankSel.selectedIndex];
     var sub = this.subLabel ? this.subLabel() : "";
     printLeaveBehind(cfg.logo, [cfg.title,
       [sub ? (cfg.subcategoryLabel || "Category") + ": " + sub : null, this.tableTitle.textContent || null, opt ? "Ranked by " + opt.text : null].filter(Boolean).join(" \u00b7 "),
-      "Prepared by " + (window.AZ_BRAND ? window.AZ_BRAND.name : "Adtaxi") + " \u00b7 " + today()], [this.map]);
+      "Prepared by " + (window.AZ_BRAND ? window.AZ_BRAND.name : "Adtaxi") + " \u00b7 " + today()], [this.map], fmt);
   };
   Analyzer.prototype.exportCSV = function () {
     var self = this, s = this.state;

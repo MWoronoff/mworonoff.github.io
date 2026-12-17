@@ -362,7 +362,7 @@
     return wrap;
   }
   // Leave-behind: the current view laid out for print (Save as PDF), with an Adtaxi heading and no controls
-  function printLeaveBehind(logo, lines, maps) {
+  function printLeaveBehind(logo, lines, maps, fmt) {
     var head = el("div", { class: "az-print-head" }, [el("img", { src: logo || "../shared/adtaxi-logo.svg", alt: "Adtaxi" }),
       el("div", null, lines.filter(Boolean).map(function (t, i) { return el(i ? "p" : "h1", { text: t }); }))]);
     document.body.insertBefore(head, document.body.firstChild);
@@ -378,6 +378,11 @@
       window.removeEventListener("afterprint", cleanup);
       head.remove(); document.body.classList.remove("az-printing");
       views.forEach(function (v) { v.m.invalidateSize({ pan: false }); v.m.setView(v.c, v.z, { animate: false }); });
+    }
+    if (fmt === "pptx") {
+      var refit = function () { views.forEach(function (v) { v.m.invalidateSize({ pan: false }); v.m.fitBounds(v.b, { animate: false }); }); };
+      return window.AZ_DL.withDownload().then(function (D) { return D.printToPptx((lines[0] || "Adtaxi") + " leave-behind", refit); })
+        .then(cleanup, function (e) { cleanup(); window.alert("The PowerPoint file couldn't be made (" + e.message + "). Try again in a minute."); });
     }
     window.addEventListener("afterprint", cleanup);
     setTimeout(function () { window.print(); }, 450);
@@ -546,9 +551,8 @@
       el("div", { class: "az-actions" }, [
         el("button", { type: "button", class: "az-btn", text: "How estimates work", onclick: function () { self.openMethod(); } }),
         cfg.persona ? el("button", { type: "button", class: "az-btn", text: "Persona", title: "A one-page portrait of the selected households in this area", onclick: function () { self.openPersona(); } }) : null,
-        exportMenu([
-          { label: "Leave-behind (PDF)", note: "A clean page of this trade area to send after the meeting", run: function () { self.leaveBehind(); } },
-          { label: "ZIP list (CSV)", note: "Every ZIP in the area for a spreadsheet", run: function () { self.exportCSV(); } }])])]);
+        exportMenu(window.AZ_DL.formatItems("Leave-behind", function (f) { self.leaveBehind(f); }).concat([
+          { label: "ZIP list (CSV)", note: "Every ZIP in the area for a spreadsheet", run: function () { self.exportCSV(); } }]))])]);
     this.errorBox = el("div", { class: "az-error", role: "alert", hidden: true });
     this.areaPanel = cfg.customArea ? this.buildArea() : null;
 
@@ -613,7 +617,7 @@
     // Opened with the Persona button; kept up to date with every selection while closed
     this.personaBox = cfg.persona ? el("div", { class: "rz-persona", hidden: true }) : null;
     this.personaDlg = cfg.persona ? el("dialog", { class: "az-modal rz-persona-dlg", "aria-label": "Persona" }, [el("div", { class: "rz-persona-bar" }, [
-      el("button", { type: "button", class: "az-btn primary", text: "Print or save as PDF", onclick: function () { self.printPersona(); } }),
+      this.personaDl = el("span", { class: "rz-persona-dl" }),
       el("button", { type: "button", class: "az-modal-close", "aria-label": "Close", text: "\u00d7", onclick: function () { self.personaDlg.close(); } })]), this.personaBox]) : null;
     /* Two tabs: Trade area (where and who: controls, map, ranked ZIPs) and Plan (what to do about it: ad response,
        category ad spend, Recommended allocation, proposal). The Trade area ends with a hand-off to the Plan. */
@@ -2461,8 +2465,8 @@
     st.textContent = "Building…";
     var base = this.proposalBase();
     var pdf = opt && opt.format === "pdf", gs = opt && opt.format === "gslides";
-    return Promise.all([loadScriptOnce(pdf ? VENDOR + "jspdf-2.5.2.umd.min.js" : this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261216f"),
-        this.benchmarks(), this.logoImage(), pdf ? loadScriptOnce(base + "proposal-pdf.js?v=20261216f") : null])
+    return Promise.all([loadScriptOnce(pdf ? VENDOR + "jspdf-2.5.2.umd.min.js" : this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261216g"),
+        this.benchmarks(), this.logoImage(), pdf ? loadScriptOnce(base + "proposal-pdf.js?v=20261216g") : null])
       .then(function (res) {
         var ctx = self.proposalContext(res[2], res[3]);
         if (pdf) ctx.fileName = ctx.fileName.replace(/\.pptx$/, ".pdf");
@@ -2478,27 +2482,35 @@
   Radius.prototype.openPersona = function () {
     if (!this.personaBox || this.personaBox.hidden) { this.showError("Choose a center and radius (or map a custom area) with at least one qualifying household first, then open the persona."); return; }
     this.errorBox.hidden = true;
+    var self = this;
+    if (this.personaDl && !this.personaDl.firstChild) window.AZ_DL.withDownload().then(function (D) {
+      if (self.personaDl.firstChild) return;
+      self.personaDl.appendChild(D.menu({ name: "Persona", label: "Download", cls: "az-btn primary", printPdf: true, run: function (f) { return self.printPersona(f); } }));
+    });
     this.personaDlg.showModal();
   };
   // Persona PDF: just the persona, with the Adtaxi heading, on its own page
-  Radius.prototype.printPersona = function () {
+  Radius.prototype.printPersona = function (fmt) {
     var cfg = this.cfg, box = this.personaBox;
     var wrap = el("div", { class: "rz-persona-print" }, [el("div", { class: "az-print-head" }, [el("img", { src: cfg.logo || "../shared/adtaxi-logo.svg", alt: "Adtaxi" }),
       el("div", null, [el("h1", { text: ((document.querySelector(".az-title h1") || {}).textContent || cfg.title || "Market analyzer") + ": Persona" }), el("p", { text: "Prepared " + new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) })])]), box.cloneNode(true)]);
     document.body.appendChild(wrap); document.body.classList.add("rz-printing-persona");
     var done = false;
     function cleanup() { if (done) return; done = true; window.removeEventListener("afterprint", cleanup); wrap.remove(); document.body.classList.remove("rz-printing-persona"); }
+    if (fmt === "pptx") return window.AZ_DL.withDownload().then(function (D) { return D.printToPptx("Persona"); })
+      .then(cleanup, function (e) { cleanup(); throw e; });
     window.addEventListener("afterprint", cleanup);
     setTimeout(function () { window.print(); setTimeout(cleanup, 1000); }, 300);
+    return Promise.resolve();
   };
-  Radius.prototype.leaveBehind = function () {
+  Radius.prototype.leaveBehind = function (fmt) {
     if (!this.rows) { this.showError("Choose a center and radius (or map a custom area) first, then create the leave-behind."); return; }
     this.errorBox.hidden = true;
     var s = this.state, c = this.c, ci = this.byZip[s.zip];
     var where = s.mode === "area" ? "Custom area: " + this.areaPhrase() : "Within " + s.r + " miles of " + s.zip + " " + c.city[ci] + ", " + c.state[ci];
     var lb = this.likelyBuyers(this.visible());   // client-facing: the in-market estimate, labeled as an estimate
     printLeaveBehind(this.cfg.logo, [this.cfg.printTitle || this.cfg.title, where, "Audience: " + this.describe()].concat(lb ? [lb.shown + " " + lb.text.charAt(0).toLowerCase() + lb.text.slice(1)] : []).concat(["Prepared by " + (window.AZ_BRAND ? window.AZ_BRAND.name : "Adtaxi") + " \u00b7 " +
-      new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })]), this.mapEl.style.display === "none" ? this.minis : [this.map]);
+      new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })]), this.mapEl.style.display === "none" ? this.minis : [this.map], fmt);
   };
 
   Radius.prototype.sortRows = function (rows) {

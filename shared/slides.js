@@ -41,7 +41,9 @@
     return el("figure", { class: "az-slide" }, [
       el("a", { href: BASE + file + ".png", target: "_blank", rel: "noopener", title: "Open full size" },
         [el("img", { src: BASE + file + ".png", alt: label, loading: "lazy" })]),
-      el("figcaption", null, [el("span", { text: label }), el("a", { href: BASE + file + ".pdf", download: file + ".pdf", text: "Download PDF" })])]);
+      el("figcaption", null, [el("span", { text: label }), window.AdtaxiDownload
+        ? window.AdtaxiDownload.menu({ name: file, run: window.AdtaxiDownload.fromPdfUrl(BASE + file + ".pdf", file) })
+        : el("a", { href: BASE + file + ".pdf", download: file + ".pdf", text: "Download PDF" })])]);
   }
   function platform(p, open) {
     return el("details", { class: "az-slide-pf", open: open ? "" : null }, [

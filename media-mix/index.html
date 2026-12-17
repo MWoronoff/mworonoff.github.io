@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="../shared/engine.css?v=20261216f">
+<link rel="stylesheet" href="../shared/engine.css?v=20261216g">
 <style>
   .mm-main { max-width: 1240px; margin: 0 auto; padding: 22px 20px 40px; }
   .mm-draft { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; font-size: 13px; }
@@ -93,7 +93,7 @@
   @page { size: letter; margin: 0.45in; }
   @media print {
     body { background: #fff; font-size: 11px; }
-    .az-header, .mm-controls, .mm-draft, .mm-noprint, .mm-prompt { display: none !important; }
+    .az-header, .mm-controls, .mm-draft, .mm-noprint, .mm-prompt, .dlm { display: none !important; }
     .mm-main { padding: 0; max-width: none; }
     .mm-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--teal); padding-bottom: 8px; }
     .mm-head h1 { margin: 0; font-size: 20px; color: var(--navy); }
@@ -149,6 +149,7 @@
 
 <script src="../shared/media-plan.js?v=20261216c"></script>
 <script src="../shared/results.js?v=20261119a"></script>
+<script src="../shared/download.js?v=20261216g"></script>
 <script>
 /* =====================  SETTINGS (draft: edit here)  =====================
    CATEGORIES: category ad spend, $ billions. Default source: eMarketer 2026 (all U.S. advertisers,
@@ -459,7 +460,13 @@ var P = window.AdtaxiPlan, CHANNELS = P.CHANNELS, ROLES = P.ROLES, STRATEGIES = 
   ctl.parentNode.insertBefore(P.rateEditor(function () { render(); }), ctl.nextSibling);
   budIn.addEventListener("input", render);
   budIn.addEventListener("blur", function () { var b = readBudget(); budIn.value = b ? Math.round(b).toLocaleString("en-US") : ""; });
-  $("print").addEventListener("click", function () { window.print(); });
+  // Leave-behind: PowerPoint, PDF (the print window) or Google Slides (shared/download.js)
+  (function () {
+    var old = $("print");
+    var dl = AdtaxiDownload.menu({ label: "Leave-behind", cls: "mm-print", align: "left", printPdf: true, name: "Adtaxi media mix leave-behind",
+      run: function (fmt) { if (fmt === "pdf") { window.print(); return; } return AdtaxiDownload.printToPptx("Adtaxi media mix leave-behind"); } });
+    var b = dl.querySelector("button"); b.id = "print"; b.disabled = old.disabled; old.replaceWith(dl);
+  })();
   // Email: opens the user's email program with a plain-text summary and a link back to this plan
   function mailtoLink() {
     var c = CATEGORIES.filter(function (x) { return x.id === catSel.value && !x.pending; })[0];
