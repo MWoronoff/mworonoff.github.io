@@ -64,7 +64,7 @@
   function T(s, text, o) { s.addText(text, Object.assign({ fontFace: FONT, color: C.ink, margin: 0, isTextBox: true, valign: "top" }, o)); }
   function rect(pres, s, x, y, w, h, color, round) { s.addShape(round ? pres.shapes.ROUNDED_RECTANGLE : pres.shapes.RECTANGLE, Object.assign({ x: x, y: y, w: w, h: h, fill: { color: color }, line: { color: color } }, round ? { rectRadius: round } : {})); }
   function head(s, title, sub) {
-    T(s, title, { x: 0.4, y: 0.98, w: 9.2, h: 0.45, fontSize: 21, bold: true, fit: "shrink" });
+    T(s, title, { x: 0.4, y: 0.95, w: 9.2, h: 0.5, fontSize: 23, bold: true, color: "111111", fit: "shrink" });
     if (sub) T(s, sub, { x: 0.4, y: 1.42, w: 9.2, h: 0.3, fontSize: 11, color: C.muted, fit: "shrink" });
   }
   function kicker(s, text, y) { T(s, text.toUpperCase(), { x: 0.4, y: y, w: 9.2, h: 0.22, fontSize: 8.5, bold: true, color: C.teal, charSpacing: 1 }); }
@@ -74,11 +74,27 @@
     s.addImage({ data: img.data, x: x + (w - bw) / 2, y: y + (h - bh) / 2, w: bw, h: bh });
   }
   function tile(pres, s, x, y, w, h, big, label, note, dark) {
+    if (P.style && P.style.outlook) {   // the Outlook's stat tiles: label, then the number, then the note, under a teal rule
+      rect(pres, s, x, y, w, h, OL.tile); rect(pres, s, x, y, w, 0.06, C.teal);
+      T(s, String(label).toUpperCase(), { x: x + 0.12, y: y + 0.16, w: w - 0.24, h: 0.22, fontSize: 8, bold: true, color: C.teal, fit: "shrink" });
+      T(s, big, { x: x + 0.12, y: y + 0.4, w: w - 0.24, h: 0.42, fontSize: 21, bold: true, color: "111111", fit: "shrink" });
+      if (note) T(s, note, { x: x + 0.12, y: y + 0.84, w: w - 0.24, h: h - 0.9, fontSize: 8, color: C.muted, fit: "shrink" });
+      return;
+    }
     rect(pres, s, x, y, w, h, dark ? C.teal : C.mint, 0.06);
     T(s, big, { x: x + 0.12, y: y + 0.08, w: w - 0.24, h: 0.45, fontSize: 20, bold: true, color: dark ? C.white : C.teal, fit: "shrink" });
     T(s, label, { x: x + 0.12, y: y + 0.55, w: w - 0.24, h: 0.25, fontSize: 9.5, bold: true, color: dark ? C.white : C.ink, fit: "shrink" });
     if (note) T(s, note, { x: x + 0.12, y: y + 0.8, w: w - 0.24, h: h - 0.86, fontSize: 8, color: dark ? C.mint : C.muted, fit: "shrink" });
   }
+  var OL = { tile: "F2F6F5", panel: "F2F6F5" };
+  // The Outlook's teal "What this means" box
+  function means(pres, s, x, y, w, h, label, text) {
+    rect(pres, s, x, y, w, h, C.teal);
+    T(s, label.toUpperCase(), { x: x + 0.2, y: y + 0.12, w: w - 0.4, h: 0.22, fontSize: 8.5, bold: true, color: "BFE3DC", charSpacing: 1 });
+    T(s, text, { x: x + 0.2, y: y + 0.38, w: w - 0.4, h: h - 0.46, fontSize: 12.5, color: C.white, fit: "shrink" });
+  }
+  // The Outlook's light panels with a teal edge
+  function panel(pres, s, x, y, w, h) { rect(pres, s, x, y, w, h, OL.panel); rect(pres, s, x, y, 0.06, h, C.teal); }
   function bullets(items, o) {
     return items.map(function (t, i) { return { text: t, options: Object.assign({ bullet: { indent: 12 }, breakLine: i < items.length - 1 }, o || {}) }; });
   }
@@ -181,9 +197,7 @@
         T(s, S.lead, { x: 0.4, y: 1.85, w: 9.2, h: 0.75, fontSize: 12.5, fit: "shrink" });
         var ks = S.kpis.map(function (k) { return pick(D, k); }).filter(Boolean).slice(0, 4), w = (9.2 - 0.15 * (ks.length - 1)) / ks.length;
         ks.forEach(function (k, i) { tile(pres, s, 0.4 + i * (w + 0.15), 2.75, w, 1.75, k.value, k.label, k.note, i === 0); });
-        rect(pres, s, 0.4, 4.7, 9.2, 1.15, C.band, 0.06);
-        T(s, "WHAT THIS MEANS FOR " + (D.service || catName(D)).toUpperCase() + " MARKETERS", { x: 0.6, y: 4.8, w: 8.8, h: 0.22, fontSize: 8.5, bold: true, color: C.teal, charSpacing: 1 });
-        T(s, (!D.print && S.meansDigital) || S.means, { x: 0.6, y: 5.05, w: 8.8, h: 0.75, fontSize: 12, fit: "shrink" });
+        means(pres, s, 0.4, 4.7, 9.2, 1.2, "What this means for " + (D.service || catName(D)) + " marketers", (!D.print && S.meansDigital) || S.means);
         var cc = D.economy && D.economy.slides ? D.economy.slides.filter(function (x) { return x.id === "confidence" || /confidence/i.test(x.pill || ""); })[0] : null;
         if (cc) T(s, [{ text: "Nationally: ", options: { bold: true } }, { text: "consumer confidence " + cc.value + (cc.change ? " (" + cc.change + ")" : "") + ", " + (cc.period || "") + "." }], { x: 0.4, y: 6.0, w: 9.2, h: 0.3, fontSize: 10.5, fit: "shrink" });
         source(s, "Source: Adtaxi Category Outlook, " + catName(D) + ", " + D.ol.edition + ", and the sources named in each figure" + (cc ? "; The Conference Board." : "."));
@@ -211,15 +225,15 @@
       preview: function (D) { var S = D.spot; return "<b>Spotlight: " + esc(S.title) + "</b><div class='fp-kpis'>" + S.stats.map(function (k) { return pick(D, k); }).filter(Boolean).slice(0, 3).map(function (k) { return "<span><i>" + esc(k.value) + "</i>" + esc(k.label) + "</span>"; }).join("") + "</div>"; },
       draw: function (pres, D, n) {
         var s = pres.addSlide(); P.frame(pres, s, D.ctx, n); var S = D.spot;
-        kicker(s, "Spotlight on", 0.95);
-        T(s, S.title, { x: 0.4, y: 1.15, w: 9.2, h: 0.45, fontSize: 21, bold: true, fit: "shrink" });
+        kicker(s, "Spotlight on", 0.92);
+        T(s, S.title, { x: 0.4, y: 1.12, w: 9.2, h: 0.48, fontSize: 23, bold: true, color: "111111", fit: "shrink" });
         T(s, S.lead, { x: 0.4, y: 1.6, w: 9.2, h: 0.55, fontSize: 10.5, color: C.muted, fit: "shrink" });
         var ks = S.stats.map(function (k) { return pick(D, k); }).filter(Boolean).slice(0, 4), w = (9.2 - 0.15 * (ks.length - 1)) / ks.length;
         ks.forEach(function (k, i) { tile(pres, s, 0.4 + i * (w + 0.15), 2.25, w, 1.25, k.value, k.label, k.note, i === 0); });
         // Category knowledge only: the market and the buyers (no media advice here; the plan comes in "How to reach them")
         [["The market", S.market], ["Who's buying, and why", S.buyers]].map(function (col) { return [col[0], D.print ? col[1] : col[1].filter(function (b) { return !/newspaper|e-edition/i.test(b); })]; }).forEach(function (col, i) {
           var x = 0.4 + i * 4.7;
-          rect(pres, s, x, 3.68, 4.5, 2.82, C.band, 0.06);
+          panel(pres, s, x, 3.68, 4.5, 2.82);
           T(s, col[0].toUpperCase(), { x: x + 0.18, y: 3.8, w: 4.15, h: 0.24, fontSize: 9.5, bold: true, color: C.teal, charSpacing: 1 });
           T(s, bullets(col[1].slice(0, 4)), { x: x + 0.18, y: 4.1, w: 4.15, h: 2.3, fontSize: 11, paraSpaceAfter: 5, fit: "shrink" });
         });
@@ -273,21 +287,29 @@
           { x: 0.4, y: 1.95 + 0.36 * rows.length + 0.15, w: 9.2, h: 0.5, fontSize: 12, fit: "shrink" });
       } },
     { id: "prospects", sec: "prospects", name: "Prospect profile", line: "Primary, secondary and tertiary prospects", ok: function (D) { return !!(D.tiers && D.tierCounts && D.tierCounts[0].n); },
-      preview: function (D) { return "<b>Your best prospects</b>" + D.tiers.tiers.map(function (t, i) { var c = D.tierCounts[i]; return "<p><span>" + t.tier + "</span><i>" + (c.n != null ? approx(c.n) : "—") + "</i></p>"; }).join(""); },
+      preview: function (D) { return "<b>Your best prospects</b>" + D.tiers.tiers.map(function (t, i) { var c = D.tierCounts[i]; return "<p><span>" + t.tier + "</span><i>" + (c.n != null ? approx(c.n) : "—") + "</i></p>"; }).join("") + (D.ctx.buyers ? "<p><span>Likely to buy this year</span><i>" + (D.ctx.buyers.lo != null ? nf(D.ctx.buyers.lo) + "\u2013" + nf(D.ctx.buyers.hi) : "~" + nf(D.ctx.buyers.n)) + "</i></p>" : ""); },
       draw: function (pres, D, n) {
         var s = pres.addSlide(); P.frame(pres, s, D.ctx, n); var tiers = D.tiers.tiers, cols = [C.teal, "3A9E8F", "7CC3B6"];
         head(s, "Your best prospects, in order", D.service + " · counted in your trade area");
-        var y = 1.9, h = 1.5;
+        var LB = D.ctx.buyers, y = 1.9, h = LB ? 1.12 : 1.5, k = h / 1.5;
         tiers.forEach(function (t, i) {
           var c = D.tierCounts[i], yy = y + i * (h + 0.12);
           rect(pres, s, 0.4, yy, 9.2, h, C.band, 0.06); rect(pres, s, 0.4, yy, 0.16, h, cols[i]);
-          T(s, t.tier.toUpperCase(), { x: 0.75, y: yy + 0.12, w: 2.2, h: 0.24, fontSize: 9, bold: true, color: cols[i], charSpacing: 1 });
-          T(s, t.desc, { x: 0.75, y: yy + 0.38, w: 5.6, h: 0.5, fontSize: 14, bold: true, fit: "shrink" });
-          T(s, i ? t.why : "The audience most likely to buy now.", { x: 0.75, y: yy + 0.95, w: 5.6, h: 0.4, fontSize: 11, color: C.muted, fit: "shrink" });
-          T(s, c.n != null ? nf(c.n) : "—", { x: 6.5, y: yy + 0.35, w: 2.95, h: 0.55, fontSize: 26, bold: true, color: cols[i], align: "right" });
-          T(s, D.unit + (c.share != null ? ", " + pct(c.share, 1) + " of the area" : ""), { x: 6.5, y: yy + 0.92, w: 2.95, h: 0.3, fontSize: 10, color: C.muted, align: "right" });
+          T(s, t.tier.toUpperCase(), { x: 0.75, y: yy + 0.12 * k, w: 2.2, h: 0.24, fontSize: 9, bold: true, color: cols[i], charSpacing: 1 });
+          T(s, t.desc, { x: 0.75, y: yy + 0.38 * k, w: 5.6, h: 0.45, fontSize: 14, bold: true, fit: "shrink" });
+          T(s, i ? t.why : "The audience most likely to buy now.", { x: 0.75, y: yy + 0.95 * k, w: 5.6, h: 0.32, fontSize: 11, color: C.muted, fit: "shrink" });
+          T(s, c.n != null ? nf(c.n) : "—", { x: 6.5, y: yy + 0.35 * k, w: 2.95, h: 0.55, fontSize: 26, bold: true, color: cols[i], align: "right" });
+          T(s, D.unit + (c.share != null ? ", " + pct(c.share, 1) + " of the area" : ""), { x: 6.5, y: yy + 0.92 * k, w: 2.95, h: 0.28, fontSize: 10, color: C.muted, align: "right" });
         });
-        source(s, "Counts: Census ACS 5-year estimates and Adtaxi models for the ZIPs in the trade area. Tiers: Adtaxi, from Scarborough and AdMall category research." + (tiers.some(function (t) { return t.overlap; }) ? " Some tiers overlap." : "") );
+        // The profile counts are everyone who fits; the sales-based estimate is how many are likely to buy this year
+        if (LB) {
+          var yb = y + 3 * (h + 0.12) + 0.04;
+          rect(pres, s, 0.4, yb, 9.2, 0.78, C.teal);
+          T(s, "LIKELY TO BUY IN THE NEXT 12 MONTHS", { x: 0.6, y: yb + 0.1, w: 5.6, h: 0.22, fontSize: 8.5, bold: true, color: "BFE3DC", charSpacing: 1 });
+          T(s, "Not everyone who fits the profile is shopping now. Based on actual sales, this many in your trade area are likely to buy this year.", { x: 0.6, y: yb + 0.34, w: 5.7, h: 0.42, fontSize: 10.5, color: C.white, fit: "shrink" });
+          T(s, LB.lo != null ? nf(LB.lo) + "\u2013" + nf(LB.hi) : "~" + nf(LB.n), { x: 6.5, y: yb + 0.12, w: 2.95, h: 0.5, fontSize: 24, bold: true, color: C.white, align: "right", fit: "shrink" });
+        }
+        source(s, "Counts: Census ACS 5-year estimates and Adtaxi models for the ZIPs in the trade area. Tiers: Adtaxi, from Scarborough and AdMall category research." + (tiers.some(function (t) { return t.overlap; }) ? " Some tiers overlap." : "") + (LB ? " Likely to buy: " + LB.text + "." : ""));
       } },
     { id: "media", sec: "prospects", name: "How buyers use media", line: "Category media habits", ok: function (D) { return !!D.slideCat; },
       img: function (D) { return SL + D.slideCat + "-media.png"; },
@@ -430,6 +452,7 @@
           ["We know your category", (D.spot && D.spot.stats[0] ? D.spot.stats[0].value + " " + D.spot.stats[0].note.replace(/\s*\([^)]*\)\s*$/, "") : D.ol && D.ol.summary ? D.ol.summary.headline.replace(/\.$/, "") : S && S.digital && !S.noTotal ? S.label + " advertisers will put " + pct(S.digital / (S.digital + (S.traditional || 0))) + " of their ad budgets into digital in 2026" : catName(D) + " customers research before they buy") + (peak ? "; sales peak in " + peak.join(", ") + "." : ".")],
           ["We know your market", nf(x.stats.aud) + " " + x.audienceNoun + " " + x.place.replace(/^Within/, "within") + (x.stats.idx ? ", index " + nf(x.stats.idx) + " vs. the U.S." : ".")],
           ["We know your best prospects", (D.tiers && D.tierCounts && D.tierCounts[0].n ? nf(D.tierCounts[0].n) + " primary prospects: " + D.tiers.tiers[0].desc.charAt(0).toLowerCase() + D.tiers.tiers[0].desc.slice(1) : "The " + x.audienceNoun + " most likely to buy, mapped ZIP by ZIP") +
+            (x.buyers ? "; about " + (x.buyers.lo != null ? nf(x.buyers.lo) + "\u2013" + nf(x.buyers.hi) : nf(x.buyers.n)) + " likely to buy in the next 12 months" : "") +
             (D.print && D.nvp && D.nvp.index ? "; newspaper reach index " + Math.round(D.nvp.index) + " in the ZIPs where they're concentrated." : D.print && D.tierCounts && D.tierCounts[0].news ? "; newspaper reach index " + Math.round(D.tierCounts[0].news) + "." : ".")],
           ["We know how to reach them", x.strategy.label + ": " + money(x.total) + " a month across " + x.plan.length + " platform" + (x.plan.length === 1 ? "" : "s") + (t.impr ? ", about " + approx(t.impr) + " targeted impressions" : "") + (rf ? " reaching ~" + approx(rf.reach) + " people" : "") + " a month."]];
         items.forEach(function (it, i) {
@@ -659,12 +682,18 @@
       status.textContent = "Building the " + (pdf ? "PDF" : "slides") + "\u2026";
       var pres = pdf ? new window.AdtaxiPdfPres() : new window.PptxGenJS();
       pres.layout = "LAYOUT_4x3"; pres.author = D.brand; pres.company = D.brand; pres.title = "Presentation: " + D.ctx.client;
-      var n = 0;
-      chosen.forEach(function (d, i) {
-        n++;
-        if ((d.img || d.pdf) && !assets[i]) { n--; return; }   // a picture that didn't load: leave the slide out rather than show a gap
-        d.draw(pres, D, n, assets[i]);
-      });
+      var n = 0, ST = P.style || {}, keep = { mint: C.mint, band: C.band };
+      var SEC_KICK = { category: "We know your category", market: "We know your market", prospects: "We know your best prospects", reach: "We know how to reach them", close: "Summary and next steps" };
+      ST.outlook = true; ST.foot = "Prepared for " + D.ctx.client + (D.ctx.placeShort ? " \u00b7 " + D.ctx.placeShort : "") + " \u00b7 " + D.date + " \u00b7 Confidential";
+      C.mint = "E4F1EE"; C.band = OL.panel;
+      try {
+        chosen.forEach(function (d, i) {
+          n++;
+          if ((d.img || d.pdf) && !assets[i]) { n--; return; }   // a picture that didn't load: leave the slide out rather than show a gap
+          ST.kicker = /^div-|^(cover|agenda)$/.test(d.id) ? "" : SEC_KICK[d.sec] || "";
+          d.draw(pres, D, n, assets[i]);
+        });
+      } finally { ST.outlook = false; ST.kicker = ""; ST.foot = ""; C.mint = keep.mint; C.band = keep.band; }
       var name = "Adtaxi presentation - " + D.ctx.client.replace(/[\\\/:*?"<>|]/g, "") + " - " + new Date().toISOString().slice(0, 10);
       return pdf ? pres.writeFile({ fileName: name + ".pdf" }) : P.saveCleanPptx(pres, name + ".pptx");
     });

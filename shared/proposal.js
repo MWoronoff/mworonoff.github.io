@@ -18,8 +18,19 @@
     return "~" + nf(Math.round(x / step) * step);
   }
 
+  // Outlook style (the Full presentation): white page, a teal section kicker, the logo at top right and a quiet footer,
+  // like the inside pages of the Adtaxi Category Outlook reports. Off for the 2-slide proposal.
+  var STYLE = { outlook: false, kicker: "", foot: "" };
   function frame(pres, slide, ctx, n) {
     slide.background = { color: C.white };
+    if (STYLE.outlook) {
+      if (STYLE.kicker) slide.addText(STYLE.kicker.toUpperCase(), { x: 0.4, y: 0.42, w: 7.2, h: 0.25, fontFace: FONT, fontSize: 9, bold: true, color: C.teal, charSpacing: 1, margin: 0, isTextBox: true });
+      if (ctx.logoPng && ctx.logoAspect > 1.2) { var bw = Math.min(2.4, 0.34 * ctx.logoAspect), bh = bw / ctx.logoAspect; slide.addImage({ data: ctx.logoPng, x: 9.6 - bw, y: 0.5 - bh / 2, w: bw, h: bh }); }
+      else if (ctx.logoPng) slide.addImage({ data: ctx.logoPng, x: 8.98, y: 0.2, w: 0.62, h: 0.62 });
+      slide.addText(STYLE.foot || ctx.client, { x: 0.4, y: 7.05, w: 8.4, h: 0.25, fontFace: FONT, fontSize: 8, color: "838383", margin: 0, valign: "middle", isTextBox: true });
+      slide.addText(String(n), { x: 9.1, y: 7.05, w: 0.5, h: 0.25, fontFace: FONT, fontSize: 8, color: "838383", align: "right", valign: "middle", margin: 0, isTextBox: true });
+      return;
+    }
     slide.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0.18, w: 10, h: 0.62, fill: { color: C.black }, line: { color: C.black } });
     slide.addShape(pres.shapes.RECTANGLE, { x: 0.35, y: 0.31, w: 0.08, h: 0.36, fill: { color: C.teal }, line: { color: C.teal } });
     var lh0 = Math.max(0.24, Math.min(0.52, Math.sqrt(0.62 / (ctx.logoAspect || 1)))), wideLogo = ctx.logoPng && ctx.logoAspect > 1.2 ? Math.min(2.6, lh0 * ctx.logoAspect) : 0;
@@ -203,6 +214,6 @@
     });
   }
   // The Full presentation (shared/fullpres.js) reuses the frame and both slides, so the whole deck looks the same
-  window.AdtaxiProposal = { build: build, frame: frame, slideMarket: slideMarket, slideInvestment: slideInvestment, totals: totals,
+  window.AdtaxiProposal = { style: STYLE, build: build, frame: frame, slideMarket: slideMarket, slideInvestment: slideInvestment, totals: totals,
     reachFreq: reachFreq, saveCleanPptx: saveCleanPptx, C: C, FONT: FONT };
 })();

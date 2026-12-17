@@ -89,7 +89,7 @@
       L.items.forEach(function (it) {
         if (/^\s+$/.test(it.w.t)) return;
         setFont(doc, it.w.o, scale); doc.setTextColor.apply(doc, rgb(it.w.o.color || base.color));
-        doc.text(String(it.w.t).replace(/\u2212/g, "\u2013"), lx + it.x, baseline);
+        doc.text(String(it.w.t).replace(/\u2212/g, "\u2013").replace(/\u25B2/g, "+").replace(/\u25BC/g, "\u2013"), lx + it.x, baseline);
       });
       vy += L.height;
     });

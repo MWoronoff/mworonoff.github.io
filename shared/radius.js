@@ -948,9 +948,17 @@
   //  - local (Apartments, Financial): counted from each ZIP's own data (cols, times mult), optionally narrowed by a share
   //    of the ZIP (share.num / share.den), so the figure covers everyone in the area, not only the profile.
   // Returns { n: rounded count, text: label without the place, note: sources }.
+  // The likely-buyer estimate to use: the selected audience's, or else the business type's (e.g. HVAC, new trucks)
+  Radius.prototype.buyerKey = function () {
+    var B = this.cfg.buyers; if (!B) return null;
+    if (this.state.profile) return B[this.state.profile] ? this.state.profile : null;
+    var sub = this.cfg.context ? (this.cfg.context() || {}).sub : null;
+    return sub && B[sub] ? sub : null;
+  };
   Radius.prototype.likelyBuyers = function (rows) {
-    var s = this.state, cfg = this.cfg, c = this.c, bz = cfg.buyers && s.profile && cfg.buyers[s.profile];
+    var s = this.state, cfg = this.cfg, c = this.c, key = this.buyerKey(), bz = key && cfg.buyers[key];
     if (!bz) return null;
+    if (this.natKey !== key) this.computeNational();   // the business type changed since the last update
     var B = 0, self = this;
     if (bz.local) {
       var got = false;
@@ -992,13 +1000,13 @@
     return f;
   };
   Radius.prototype.computeNational = function () {
-    var A = 0, P = 0, W = 0, c = this.c, bz = this.cfg.buyers && this.state.profile && this.cfg.buyers[this.state.profile];
+    var A = 0, P = 0, W = 0, c = this.c, key = this.buyerKey(), bz = key && this.cfg.buyers[key];
     for (var i = 0; i < this.n; i++) {
       var a = this.audience(i), p = this.baseOf(i);
       if (a != null && p) { A += a; P += p; }
       if (bz && !bz.local) { var w = bz.by ? c[bz.by] && c[bz.by][i] : a; if (w) W += w * this.buyerFactor(bz, c.state[i], c.dma[i]); }
     }
-    this.natBuyW = W;   // state-adjusted U.S. total, so likely buyers across every ZIP add back up to U.S. sales
+    this.natKey = key; this.natBuyW = W;   // state-adjusted U.S. total, so likely buyers across every ZIP add back up to U.S. sales
     this.natRate = P ? A / P : 0;
     this.natAud = A;   // U.S. total for the current selection: likely buyers are shared out in proportion to it
   };
