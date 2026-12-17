@@ -18,6 +18,28 @@
   // Site view (Digital / Print & Digital), the same switch as shared/engine.js; on the standalone Trade Area Tool page
   // the Print & Digital view adds newspaper coverage for the area (shared/media/newspapers.json).
   var RZ_NEWS_FILE = VENDOR.replace(/vendor\/$/, "") + "media/newspapers.json";
+  // Download helpers (PowerPoint, PDF, Google Slides). The analyzers get them from shared/engine.js; the standalone Radius page
+  // (radius/index.html) loads only this file, so set up the same helpers here when engine.js isn't on the page.
+  if (!window.AZ_DL) (function () {
+    var src = VENDOR.replace(/vendor\/$/, "") + "download.js?v=20261217c";
+    function withDownload() {
+      if (window.AdtaxiDownload) return Promise.resolve(window.AdtaxiDownload);
+      if (withDownload.p) return withDownload.p;
+      return (withDownload.p = new Promise(function (ok, fail) {
+        var sc = document.createElement("script"); sc.src = src;
+        sc.onload = function () { ok(window.AdtaxiDownload); }; sc.onerror = function () { withDownload.p = null; fail(new Error("the download tools didn't load")); };
+        document.head.appendChild(sc);
+      }));
+    }
+    function formatItems(label, run) {
+      return [
+        { label: label + " (PowerPoint)", note: "Opens in PowerPoint", run: function () { run("pptx"); } },
+        { label: label + " (PDF)", note: "Opens the print window: choose Save as PDF", run: function () { run("pdf"); } },
+        { label: label + " (Google Slides)", note: "Downloads the file and opens Google Drive to upload it",
+          run: function () { try { window.open("https://drive.google.com/drive/my-drive", "_blank", "noopener"); } catch (e) { /* pop-up blocked */ } run("pptx"); } }];
+    }
+    window.AZ_DL = { withDownload: withDownload, formatItems: formatItems };
+  })();
   var RzView = {
     isPrint: function () {
       var q = /[?&]view=(print|digital)\b/.exec(location.search);
