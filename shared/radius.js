@@ -1458,6 +1458,13 @@
      Totals for the ZIPs in the area against their households: Gross (print + web monthly uniques) first when web is loaded,
      then each print day, then web. Papers stay separate because their readers can overlap. */
   var NEWS_DAY = { Sun: "Sunday", Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday", Thu: "Thursday", Fri: "Friday", Sat: "Saturday" };
+  // Papers whose NMS copies were brought forward by their own monthly circulation change (data-build: trend from the Daily Pub Data Log)
+  function newsTrend(list) {
+    var t = null; (list || []).forEach(function (x) { if (x.p && x.p.trend) t = x.p.trend.to; });
+    if (!t) return "";
+    var all = (list || []).every(function (x) { return x.p && x.p.trend; });
+    return ", brought forward to " + t.replace(/^(\w+) (\d+)$/, "$1. $2").replace("May.", "May").replace("Jun.", "June").replace("Jul.", "July").replace("Sep.", "Sept.") + (all ? " by each paper's monthly circulation change" : " for the papers with monthly circulation figures");
+  }
   function newsDate(iso) {
     var p = String(iso || "").split("-");
     return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : String(iso || "");
@@ -1651,7 +1658,7 @@
       null   // only the web line for the chosen Web setting: Network already includes in-market; Adtaxi includes both
     ])]));
     var dates = {}; T.list.forEach(function (x) { dates[x.p.asOf] = 1; });
-    bar.appendChild(el("span", { class: "az-news-hint", text: "Print: NMS circulation, " + Object.keys(dates).sort().map(newsDate).join(" and ") + "." +
+    bar.appendChild(el("span", { class: "az-news-hint", text: "Print: NMS circulation, " + Object.keys(dates).sort().map(newsDate).join(" and ") + newsTrend(T.list) + "." +
       (R ? " Replica: paid digital-only subscribers (they include the e-edition), week ending " + newsDate(R.asOf) + "." : "") +
       (W ? " Web: Google Analytics, " + W.label + ", converted to estimated reader households; Web counts each site in its own markets, network reach counts all our sites." : "") +
       (ad ? " Adtaxi: households with an internet subscription (Census " + I.asOf + "); Adtaxi reaches 97% of online U.S. adults." : "") + " % of the area's " + NF0.format(T.hh) + " households." }));
@@ -1673,7 +1680,7 @@
     bar.appendChild(el("select", { "aria-label": "Newspaper", onchange: function () { s.newsZip = s.newsPick = this.value; redraw(); } },
       T.list.map(function (x) { return el("option", { value: x.i, selected: x.i === s.newsZip ? "selected" : null, text: x.p.name + (x.p.free ? " (mostly non-paid)" : "") }); })));
     var dates = {}; T.list.forEach(function (x) { dates[x.p.asOf] = 1; });
-    bar.appendChild(el("span", { class: "az-news-hint", text: "Print: NMS circulation, " + Object.keys(dates).sort().map(newsDate).join(" and ") + "; e-edition copies with no ZIP aren't included." }));
+    bar.appendChild(el("span", { class: "az-news-hint", text: "Print: NMS circulation, " + Object.keys(dates).sort().map(newsDate).join(" and ") + newsTrend(T.list) + "; e-edition copies with no ZIP aren't included." }));
   };
   // ZIP list columns for the paper picked above; cells read "copies · % of households" and sort by the %
   Radius.prototype.newsZipCols = function (rows) {

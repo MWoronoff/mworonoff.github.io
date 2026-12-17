@@ -1476,6 +1476,13 @@
     var ln = document.createElementNS(NS, "line"); ln.setAttribute("x1", "0"); ln.setAttribute("y1", "0"); ln.setAttribute("x2", "0"); ln.setAttribute("y2", "6"); ln.setAttribute("stroke", "#9aa8b6"); ln.setAttribute("stroke-width", "2");
     pat.appendChild(bg); pat.appendChild(ln); defs.appendChild(pat); svg.insertBefore(defs, svg.firstChild);
   }
+  // Papers whose NMS copies were brought forward by their own monthly circulation change (data-build: trend from the Daily Pub Data Log)
+  function newsTrend(list) {
+    var t = null; (list || []).forEach(function (x) { if (x.p && x.p.trend) t = x.p.trend.to; });
+    if (!t) return "";
+    var all = (list || []).every(function (x) { return x.p && x.p.trend; });
+    return ", brought forward to " + t.replace(/^(\w+) (\d+)$/, "$1. $2").replace("May.", "May").replace("Jun.", "June").replace("Jul.", "July").replace("Sep.", "Sept.") + (all ? " by each paper's monthly circulation change" : " for the papers with monthly circulation figures");
+  }
   function newsDate(iso) {
     var p = String(iso || "").split("-");
     return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : String(iso || "");
@@ -1672,7 +1679,7 @@
     });
     if (list.length > MAX) box.appendChild(el("button", { type: "button", class: "az-news-more", text: showAll ? "Show fewer papers" : "Show " + NF0.format(list.length - MAX) + " more", onclick: function () { self.newsAll = !showAll; self.newsOpen = true; self.renderDetail(); } }));
     var dates = {}; list.forEach(function (x) { dates[x.p.asOf] = 1; });
-    box.appendChild(el("p", { class: "az-news-src", text: "Print: NMS circulation, " + Object.keys(dates).sort().map(newsDate).join(" and ") + "." +
+    box.appendChild(el("p", { class: "az-news-src", text: "Print: NMS circulation, " + Object.keys(dates).sort().map(newsDate).join(" and ") + newsTrend(list) + "." +
       (this.news.replica ? " Replica: paid digital-only subscribers (they include the e-edition), week ending " + newsDate(this.news.replica.asOf) + "." : "") +
       (this.news.web ? " Web: Google Analytics, " + this.news.web.label + ", converted to estimated reader households; each site is counted in its own markets." : "") +
       (hh ? " % of households uses this area's " + NF0.format(hh) + " households." : "") + " Papers are shown separately because their readers can overlap." }));
@@ -1985,7 +1992,7 @@
         el("span", { class: "az-legend-ramp" }, colors.slice().reverse().map(function (cl) { return el("span", { style: "background:" + cl }); })), el("span", { text: "Lowest" })]));
       this.legend.appendChild(el("p", { class: "az-legend-note", text: (lv === "zip" ? "ZIPs" : lv === "metro" ? "Metros" : "Counties") + " ranked against each other by " + NEWS_CH[this.newsCh()][0].toLowerCase() + " HH penetration. Point to one for its figures." + (this.newsCh() === "gross" ? " Gross includes duplication." : "") + (this.state.webNet && this.news.web && this.news.web.net && /^(web|gross)$/.test(this.newsCh()) ? " Web: network (all our sites, wherever their readers live)." : "") }));
       var nd = {}; (this.news.papers || []).forEach(function (q) { if (q.asOf) nd[q.asOf] = 1; });
-      this.legend.appendChild(el("p", { class: "az-legend-note", text: "Print: NMS circulation, " + Object.keys(nd).sort().map(newsDate).join(" and ") + "." +
+      this.legend.appendChild(el("p", { class: "az-legend-note", text: "Print: NMS circulation, " + Object.keys(nd).sort().map(newsDate).join(" and ") + newsTrend((this.news.papers || []).map(function (q) { return { p: q }; })) + "." +
         (this.news.replica ? " Replica: e-edition subscribers, week ending " + newsDate(this.news.replica.asOf) + "." : "") +
         (this.news.web ? " Web: est. reader households, " + this.news.web.label + "." : "") }));
       this.renderPoints(d);
