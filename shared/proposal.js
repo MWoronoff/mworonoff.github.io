@@ -36,9 +36,9 @@
     slide.addText(String(n), { x: 9.2, y: 7.06, w: 0.45, h: 0.3, fontFace: FONT, fontSize: 11, color: C.ink, align: "right", valign: "middle", margin: 0, isTextBox: true });
   }
 
-  function slideMarket(pres, ctx) {
+  function slideMarket(pres, ctx, n) {
     var s = pres.addSlide();
-    frame(pres, s, ctx, 1);
+    frame(pres, s, ctx, n || 1);
     s.addText("Your Trade Area", { x: 0.4, y: 0.98, w: 9.2, h: 0.45, fontFace: FONT, fontSize: 22, bold: true, color: C.ink, margin: 0, isTextBox: true });
     s.addText(ctx.place, { x: 0.4, y: 1.42, w: 9.2, h: 0.3, fontFace: FONT, fontSize: 11, color: C.muted, margin: 0, isTextBox: true });
     if (ctx.mapPng) {
@@ -107,9 +107,9 @@
   }
   var money2 = function (x) { return "$" + x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
 
-  function slideInvestment(pres, ctx) {
+  function slideInvestment(pres, ctx, n) {
     var s = pres.addSlide();
-    frame(pres, s, ctx, 2);
+    frame(pres, s, ctx, n || 2);
     s.addText("Recommended Monthly Investment & Targeted Impressions", { x: 0.4, y: 0.98, w: 9.2, h: 0.45, fontFace: FONT, fontSize: 19, bold: true, color: C.ink, margin: 0, isTextBox: true });
     var crowd = ctx.plan.length > 4;
     s.addText(ctx.strategy.label + " · " + money(ctx.total) + " a month · investment includes " + (ctx.brand ? "" : "Adtaxi ") + "management" + (crowd ? " · Goal: " + ctx.strategy.success : ""), { x: 0.4, y: 1.42, w: 9.2, h: 0.3, fontFace: FONT, fontSize: 11, color: C.muted, margin: 0, isTextBox: true });
@@ -202,5 +202,7 @@
       return fileName;
     });
   }
-  window.AdtaxiProposal = { build: build };
+  // The Full presentation (shared/fullpres.js) reuses the frame and both slides, so the whole deck looks the same
+  window.AdtaxiProposal = { build: build, frame: frame, slideMarket: slideMarket, slideInvestment: slideInvestment, totals: totals,
+    reachFreq: reachFreq, saveCleanPptx: saveCleanPptx, C: C, FONT: FONT };
 })();

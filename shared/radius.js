@@ -1530,6 +1530,26 @@
     n = ch === "replica" ? rp : ch === "web" ? wb : ch === "gross" ? n + rp + wb : n;
     return { n: n, hh: hh, pct: hh > 0 ? n / hh : 0, few: !noFew && hh < NEWS_MIN_HH, ch: ch };
   };
+  // Full presentation: newspaper reach by ZIP next to the prospect map, and how much more of the households our papers reach
+  // in the ZIPs with the most prospects than across the whole area (index, 100 = area average). Relative shading (fifths),
+  // as on the site's newspaper map.
+  Radius.prototype.newsVsProspects = function () {
+    if (!this.news) return null;
+    var self = this, rows = this.visible().filter(function (r) { return (r.pop || 0) >= SMALL_ZIP; }), per = {};
+    if (rows.length < 3) return null;
+    rows.forEach(function (r) { per[r.zip] = self.newsPen([r]); });
+    var br = newsBreaks(rows.map(function (r) { var q = per[r.zip]; return q && !q.few ? q.pct : 0; }));
+    if (!br.length) return null;
+    var map = this.mapImage({ color: function (z) { return newsFill(per[z], br); },
+      legend: { title: "Newspaper reach", items: [[NEWS_RAMP[4], "Highest fifth of ZIPs"], [NEWS_RAMP[3], ""], [NEWS_RAMP[2], ""], [NEWS_RAMP[1], ""], [NEWS_RAMP[0], "Lowest fifth"], [NEWS_NONE, "No papers reported"]] } });
+    var sc = rows.some(function (r) { return r.score != null; });
+    var ranked = rows.filter(function (r) { return sc ? r.score != null : r.idx != null; }).sort(function (a, z) { return sc ? z.score - a.score : z.idx - a.idx; });
+    var nTop = Math.max(3, Math.round(ranked.length / 3)), top = ranked.slice(0, nTop);
+    var sum = function (list) { var n = 0, hh = 0; list.forEach(function (r) { var q = per[r.zip]; if (q) { n += q.n; hh += q.hh; } }); return hh ? n / hh : null; };
+    var pt = sum(top), pa = sum(rows), rest = sum(ranked.slice(nTop));
+    return { map: map, index: pt != null && pa ? pt / pa * 100 : null, vsRest: pt != null && rest ? pt / rest : null, nTop: top.length, nAll: rows.length, by: sc ? "Score" : "index",
+      ch: this.newsCh(), papers: (this.newsLast && this.newsLast.papers || []).map(function (p) { return p.name; }) };
+  };
   Radius.prototype.newsMapOn = function () { return !!(this.cfg.newspapers && this.news && this.state.mapMode === "news" && this.newsHas); };
   Radius.prototype.renderMapMode = function () {
     var self = this, s = this.state, bar = this.mapModeBar;
@@ -1552,6 +1572,7 @@
   // No per-county or per-ZIP newspaper columns.
   Radius.prototype.renderNewsSummary = function (rows) {
     var self = this, s = this.state, bar = this.newsBar, T0 = this.newsTotals(rows), typ = s.newsType || "both";
+    this.newsLast = null;
     if (!bar) return;
     bar.innerHTML = ""; s.newsZip = null;
     var R = this.news && this.news.replica, rp = 0, W = this.news && this.news.web, wb = 0;
@@ -1575,6 +1596,9 @@
     if (!T.list.length && !rp && !wb) { bar.appendChild(el("span", { class: "az-news-hint", text: "No " + (typ === "daily" ? "daily" : "weekly") + " papers report copies in this area." })); return; }
     var gn = 0; T.list.forEach(function (x) { var L = newsLines(x.p, x.vals, 0); gn += (L[0] && L[0].n) || 0; });
     var wl = wb, wo = wn; if (net) { wb = wn; wo = wl; } if (ad) { wo = wl; wb = ai; }
+    this.newsLast = { hh: T.hh, print: gn, papers: T.list.map(function (x) { return { name: x.p.name, kind: newsKind(x.p), n: (newsLines(x.p, x.vals, 0)[0] || {}).n || 0 }; }),
+      replica: R && typ !== "weekly" ? rp : null, web: W && typ !== "weekly" ? wb : null, webMode: mode,
+      undup: T.hh > 0 && (rp || wb) ? 1 - (1 - Math.min(1, (gn + rp) / T.hh)) * (1 - Math.min(1, wb / T.hh)) : null };
     var P = function (n) { return NF1.format((T.hh > 0 ? n / T.hh : 0) * 100) + "%"; }, soon = function (lab) { return el("tr", { class: "rz-ch-soon" }, [el("th", { scope: "row", text: lab }), el("td", { class: "num", text: "\u2013" }), el("td")]); };
     bar.appendChild(el("table", { class: "rz-ch" }, [el("tbody", null, [
       el("tr", null, [el("th", { scope: "row", text: "Print" }), el("td", { class: "num" }, [el("b", { text: P(gn) })]), el("td", null, [NF0.format(gn) + " copies · ",
@@ -1707,7 +1731,15 @@
           this.pDl = el("button", { type: "button", class: "az-btn primary", text: PFORMATS[0][2], onclick: function () {
             if (self.pFormat === "gslides") self.driveTab = window.open("https://drive.google.com/drive/my-drive", "_blank");   // opened on the click itself so the browser doesn't block it
             self.buildProposal({ format: self.pFormat }).catch(function () {}); } }), this.pStatus]),
-        this.pHint = el("p", { class: "rz-phint", text: PFORMATS[0][3] })])]);
+        this.pHint = el("p", { class: "rz-phint", text: PFORMATS[0][3] })]),
+      // Full presentation (shared/fullpres.js): a storyboard of every slide that fits this category, strategy and area
+      this.fpBox = el("div", { class: "rz-fullpres" }, [
+        el("p", { class: "rz-fptitle" }, [el("b", { text: "Full presentation" }), " One deck for the meeting: the category, the market, the best prospects and how to reach them, with the proposal, case studies and a summary. Pick the slides on the next screen."]),
+        el("div", { class: "rz-fpact" }, [
+          el("label", { class: "az-field rz-fpgoal" }, [el("span", { text: "Client's goal (optional, for the agenda)" }),
+            this.fpGoal = el("input", { type: "text", placeholder: "e.g. More AC replacement leads this summer", "aria-label": "Client's goal" })]),
+          this.fpBtn = el("button", { type: "button", class: "az-btn primary", text: "Full presentation", onclick: function () { self.openFullPres(); } }),
+          this.fpStatus = el("span", { class: "rz-pstatus", role: "status" })])])]);
     this.pFormat = "pptx";
     // Results shows only when this category has case studies of its own
     // Hidden only when the case-study file has loaded and says this category has none of its own
@@ -2315,7 +2347,8 @@
       return B.industries[key ? key[0] : "all"] || B.industries.all || null;
     });
   };
-  Radius.prototype.mapImage = function () {
+  // opt (optional): { color: fn(zip) -> fill, legend: { title, items: [[fill, label], ...] } } to shade by something else
+  Radius.prototype.mapImage = function (opt) {
     var feats = this.mapFeats || [], byZip = this.mapByZip || {}, vis = this.mapVis || {}, s = this.state, c = this.c, self = this;
     if (!feats.length) return null;
     var W = 1080, H = 810, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
@@ -2340,7 +2373,7 @@
     feats.forEach(function (f) {
       var r = byZip[f.properties.zip];
       g.globalAlpha = vis[f.properties.zip] ? 0.92 : 0.3;
-      g.fillStyle = self.colorFor(r && r.idx); g.strokeStyle = "#ffffff"; g.lineWidth = 1;
+      g.fillStyle = opt && opt.color ? opt.color(f.properties.zip) : self.colorFor(r && r.idx); g.strokeStyle = "#ffffff"; g.lineWidth = 1;
       each(f.geometry, function (poly) {
         g.beginPath();
         poly.forEach(function (lin) { lin.forEach(function (pt, i) { var q = P(pt[0], pt[1]); if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }); g.closePath(); });
@@ -2354,6 +2387,13 @@
       g.fillStyle = "#0f2742"; g.strokeStyle = "#fff"; g.lineWidth = 3; g.beginPath(); g.arc(cp[0], cp[1], 9, 0, Math.PI * 2); g.fill(); g.stroke();
     }
     // Legend
+    if (opt && opt.legend) {
+      var L = opt.legend.items, lx2 = 22, ly2 = H - 22 - 26 * L.length;
+      g.globalAlpha = 0.92; g.fillStyle = "#fff"; g.fillRect(lx2 - 10, ly2 - 32, 250, 26 * L.length + 44); g.globalAlpha = 1;
+      g.fillStyle = "#0f2742"; g.font = "bold 19px Arial"; g.fillText(opt.legend.title, lx2, ly2 - 8);
+      L.forEach(function (it, row) { g.fillStyle = it[0]; g.fillRect(lx2, ly2 + row * 26 + 4, 22, 18); g.fillStyle = "#222"; g.font = "17px Arial"; g.fillText(it[1], lx2 + 32, ly2 + row * 26 + 19); });
+      return cv.toDataURL("image/png");
+    }
     var lx = 22, ly = H - 22 - 26 * CLASSES.length;
     g.globalAlpha = 0.92; g.fillStyle = "#fff"; g.fillRect(lx - 10, ly - 32, 190, 26 * CLASSES.length + 44); g.globalAlpha = 1;
     g.fillStyle = "#0f2742"; g.font = "bold 19px Arial"; g.fillText("Index vs. U.S.", lx, ly - 8);
@@ -2459,14 +2499,53 @@
       fileName: "Adtaxi proposal - " + client.replace(/[\\/:*?"<>|]/g, "") + " - " + d.toISOString().slice(0, 10) + ".pptx"
     };
   };
+  // Full presentation: loads its builder and the libraries it uses, then opens the storyboard
+  Radius.prototype.openFullPres = function () {
+    var self = this, st = this.fpStatus, b = this.budget || {};
+    if (!b.strat || !b.amount) { st.textContent = "Choose a media strategy and enter a monthly budget first."; return; }
+    st.textContent = "Loading the slides\u2026"; this.fpBtn.disabled = true;
+    var base = this.proposalBase();
+    Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261217a"),
+      loadScriptOnce(base + "download.js?v=20261217a"), loadScriptOnce(base + "media/category-spend.js?v=20261217a"), loadScriptOnce(base + "fullpres.js?v=20261217a")])
+      .then(function () { return window.AdtaxiFullPres.open(self); })
+      .then(function () { st.textContent = ""; }, function (e) { st.textContent = "The storyboard couldn't open (" + e.message + "). Try again in a minute."; })
+      .then(function () { self.fpBtn.disabled = false; });
+  };
+  // Audience count in the current area for any filter selection (the Full presentation's prospect tiers). A flag set to
+  // false means "without it": the count without that filter minus the count with it.
+  // byZip: also return each ZIP's count ({ total, zip: { 32789: n, ... } })
+  Radius.prototype.countSel = function (sel, byZip) {
+    var self = this, s = this.state, keep = { sel: s.sel, profile: s.profile }, rows = this.visible(), neg = null;
+    Object.keys(sel).forEach(function (k) { if (sel[k] === false) neg = k; });
+    function each(x) {
+      s.sel = x; s.profile = null; var out = {};
+      rows.forEach(function (r) { var v = self.audience(r.i); if (v != null) out[r.zip] = v; });
+      return out;
+    }
+    try {
+      var z;
+      if (neg) { var a = Object.assign({}, sel); delete a[neg]; var b = Object.assign({}, sel); b[neg] = true; var x = each(a), y = each(b); z = {}; Object.keys(x).forEach(function (k) { if (y[k] != null) z[k] = Math.max(0, x[k] - y[k]); }); }
+      else z = each(sel);
+      var keys = Object.keys(z), total = keys.length ? keys.reduce(function (t, k) { return t + z[k]; }, 0) : null;
+      return byZip ? { total: total, zip: z } : total;
+    } finally { s.sel = keep.sel; s.profile = keep.profile; }
+  };
+  // Newspaper reach (share of households) in each of the area's ZIPs and across the whole area, for the Full presentation's indexes
+  Radius.prototype.newsReach = function () {
+    if (!this.news) return null;
+    var self = this, rows = this.visible(), z = {};
+    rows.forEach(function (r) { var q = self.newsPen([r], true); if (q && q.hh > 0) z[r.zip] = q.pct; });
+    var all = this.newsPen(rows, true);
+    return all && all.pct > 0 ? { zip: z, area: all.pct } : null;
+  };
   Radius.prototype.buildProposal = function (opt) {
     var self = this, b = this.budget, A = this.allocation(), st = this.pStatus;
     if (!b.amount || !A.strat || !A.withDollars || !A.plan || !A.plan.tier || !A.channels.length) { st.textContent = "Enter a monthly budget and choose a media strategy first."; return Promise.resolve(null); }
     st.textContent = "Building…";
     var base = this.proposalBase();
     var pdf = opt && opt.format === "pdf", gs = opt && opt.format === "gslides";
-    return Promise.all([loadScriptOnce(pdf ? VENDOR + "jspdf-2.5.2.umd.min.js" : this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261216g"),
-        this.benchmarks(), this.logoImage(), pdf ? loadScriptOnce(base + "proposal-pdf.js?v=20261216g") : null])
+    return Promise.all([loadScriptOnce(pdf ? VENDOR + "jspdf-2.5.2.umd.min.js" : this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261217a"),
+        this.benchmarks(), this.logoImage(), pdf ? loadScriptOnce(base + "proposal-pdf.js?v=20261217a") : null])
       .then(function (res) {
         var ctx = self.proposalContext(res[2], res[3]);
         if (pdf) ctx.fileName = ctx.fileName.replace(/\.pptx$/, ".pdf");

@@ -1,0 +1,4114 @@
+{
+ "status": "draft",
+ "note": "Primary = each profile's recommended audience. Secondary and tertiary drafted Dec 2026 for review.",
+ "cats": {
+  "apartment-analyzer": {
+   "all": {
+    "label": "All apartments",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Renters 18\u201344 who moved in since 2020, in apartment buildings",
+      "sel": {
+       "age": [
+        "18_24",
+        "25_34",
+        "35_44"
+       ],
+       "rtype": [
+        "apt"
+       ],
+       "rmoved": true
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Renters 18\u201344 in apartments who haven't moved since 2020",
+      "sel": {
+       "age": [
+        "18_24",
+        "25_34",
+        "35_44"
+       ],
+       "rtype": [
+        "apt"
+       ]
+      },
+      "why": "Lease-renewal decision makers; ready to upgrade",
+      "channels": "Social, Search, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Renters 45+ in apartments",
+      "sel": {
+       "age": [
+        "45_54",
+        "55p"
+       ],
+       "rtype": [
+        "apt"
+       ]
+      },
+      "why": "Downsizers and long-term renters",
+      "channels": "Search, Newspaper, CTV"
+     }
+    ]
+   },
+   "luxury": {
+    "label": "Luxury (renters earning $100K+)",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Apartment renters 25\u201344 earning $100K+",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44"
+       ],
+       "rinc": [
+        "100_150",
+        "150p"
+       ],
+       "rtype": [
+        "apt"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Apartment renters 25\u201344 earning $75K\u2013$99K",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44"
+       ],
+       "rinc": [
+        "75_100"
+       ],
+       "rtype": [
+        "apt"
+       ]
+      },
+      "why": "Stretch-to-luxury renters",
+      "channels": "Social, Search, YouTube"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Renters 45+ earning $100K+",
+      "sel": {
+       "age": [
+        "45_54",
+        "55p"
+       ],
+       "rinc": [
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "Empty-nesters trading a house for amenities",
+      "channels": "CTV, Search, Newspaper"
+     }
+    ]
+   },
+   "mid": {
+    "label": "Mid-market (renters earning $35K\u2013$99K)",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Apartment renters 18\u201344 earning $35K\u2013$99K",
+      "sel": {
+       "age": [
+        "18_24",
+        "25_34",
+        "35_44"
+       ],
+       "rinc": [
+        "35_50",
+        "50_75",
+        "75_100"
+       ],
+       "rtype": [
+        "apt"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Apartment renters 45+ earning $35K\u2013$99K",
+      "sel": {
+       "age": [
+        "45_54",
+        "55p"
+       ],
+       "rinc": [
+        "35_50",
+        "50_75",
+        "75_100"
+       ],
+       "rtype": [
+        "apt"
+       ]
+      },
+      "why": "Value-focused, stable long-term renters",
+      "channels": "Search, Newspaper, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Single-family-house renters 18\u201344, $35K\u2013$99K",
+      "sel": {
+       "age": [
+        "18_24",
+        "25_34",
+        "35_44"
+       ],
+       "rinc": [
+        "35_50",
+        "50_75",
+        "75_100"
+       ],
+       "rtype": [
+        "sfd"
+       ]
+      },
+      "why": "Families who may move to an apartment for price",
+      "channels": "Social, Search, Display"
+     }
+    ]
+   },
+   "affordable": {
+    "label": "Income-restricted (renters earning under $50K)",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Renters earning under $50K",
+      "sel": {
+       "rinc": [
+        "lt35",
+        "35_50"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Rent-burdened renters earning $50K\u2013$74K",
+      "sel": {
+       "rinc": [
+        "50_75"
+       ],
+       "rburden": true
+      },
+      "why": "Paying 30%+ of income; looking for relief",
+      "channels": "Search, Social, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Renters 55+ earning under $50K",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "rinc": [
+        "lt35",
+        "35_50"
+       ]
+      },
+      "why": "Fixed-income seniors",
+      "channels": "Newspaper, Search, Display",
+      "overlap": true
+     }
+    ]
+   },
+   "student": {
+    "label": "Student housing (college renters 18\u201324)",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "College renters 18\u201324 in apartments",
+      "sel": {
+       "age": [
+        "18_24"
+       ],
+       "renter": true,
+       "enrolled": true,
+       "rtype": [
+        "apt"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "College renters 18\u201324 in houses",
+      "sel": {
+       "age": [
+        "18_24"
+       ],
+       "renter": true,
+       "enrolled": true,
+       "rtype": [
+        "sfd"
+       ]
+      },
+      "why": "Shared houses; switch for amenities",
+      "channels": "Social, Search, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Grad-age renters 25\u201334 in apartments",
+      "sel": {
+       "age": [
+        "25_34"
+       ],
+       "renter": true,
+       "rtype": [
+        "apt"
+       ]
+      },
+      "why": "Graduate students and young professionals near campus",
+      "channels": "Social, YouTube, Search"
+     }
+    ]
+   },
+   "senior": {
+    "label": "55+ active adult (independent living)",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Renters 55+",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "renter": true
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Homeowners 55+ in homes under $400K",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "home": [
+        "ownlt200",
+        "own200_400"
+       ]
+      },
+      "why": "Owners ready to sell and downsize",
+      "channels": "Newspaper, CTV, Search"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Renters 45\u201354",
+      "sel": {
+       "age": [
+        "45_54"
+       ],
+       "renter": true
+      },
+      "why": "Planning ahead; often adult children researching",
+      "channels": "Search, Social, Newspaper"
+     }
+    ]
+   }
+  },
+  "auto": {
+   "newcar": {
+    "label": "New cars",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 35+ with income $50K+",
+      "sel": {
+       "age": [
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "income": [
+        "50_75",
+        "75_100",
+        "100_150",
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 25\u201334 with income $50K+",
+      "sel": {
+       "age": [
+        "25_34"
+       ],
+       "income": [
+        "50_75",
+        "75_100",
+        "100_150",
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "First new car; payment-focused",
+      "channels": "Social, YouTube, Search"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 35+ with income $35K\u2013$49K",
+      "sel": {
+       "age": [
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "income": [
+        "35_50"
+       ]
+      },
+      "why": "Lease and incentive shoppers",
+      "channels": "Search, Newspaper, Display"
+     }
+    ]
+   },
+   "newtruck": {
+    "label": "New trucks and SUVs",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 45+ earning $100K+ with 2+ vehicles",
+      "sel": {
+       "age": [
+        "45_54",
+        "55p"
+       ],
+       "income": [
+        "100_150",
+        "150_200",
+        "200p"
+       ],
+       "vehicles": [
+        "2",
+        "3p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 25\u201344 earning $100K+ with 2+ vehicles",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44"
+       ],
+       "income": [
+        "100_150",
+        "150_200",
+        "200p"
+       ],
+       "vehicles": [
+        "2",
+        "3p"
+       ]
+      },
+      "why": "Growing families moving to SUVs",
+      "channels": "YouTube, Social, CTV"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 45+ earning $75K\u2013$99K with 2+ vehicles",
+      "sel": {
+       "age": [
+        "45_54",
+        "55p"
+       ],
+       "income": [
+        "75_100"
+       ],
+       "vehicles": [
+        "2",
+        "3p"
+       ]
+      },
+      "why": "Value-minded truck buyers",
+      "channels": "Search, Newspaper, CTV"
+     }
+    ]
+   },
+   "usedcar": {
+    "label": "Used cars",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 18\u201354 earning under $75K",
+      "sel": {
+       "age": [
+        "18_24",
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income": [
+        "lt35",
+        "35_50",
+        "50_75"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 55+ earning under $75K",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "income": [
+        "lt35",
+        "35_50",
+        "50_75"
+       ]
+      },
+      "why": "Reliable second cars; trust the dealer",
+      "channels": "Newspaper, Search, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 18\u201354 earning $75K\u2013$99K",
+      "sel": {
+       "age": [
+        "18_24",
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income": [
+        "75_100"
+       ]
+      },
+      "why": "Certified pre-owned shoppers",
+      "channels": "Search, Social, YouTube"
+     }
+    ]
+   },
+   "usedtruck": {
+    "label": "Used trucks and SUVs",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 25\u201354 earning under $75K with 2+ vehicles",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income": [
+        "lt35",
+        "35_50",
+        "50_75"
+       ],
+       "vehicles": [
+        "2",
+        "3p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 25\u201354 earning $75K\u2013$99K with 2+ vehicles",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income": [
+        "75_100"
+       ],
+       "vehicles": [
+        "2",
+        "3p"
+       ]
+      },
+      "why": "Certified pre-owned truck and SUV shoppers",
+      "channels": "Search, YouTube, Social"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 55+ earning under $75K with 2+ vehicles",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "income": [
+        "lt35",
+        "35_50",
+        "50_75"
+       ],
+       "vehicles": [
+        "2",
+        "3p"
+       ]
+      },
+      "why": "Work trucks and towing",
+      "channels": "Newspaper, Search, Display"
+     }
+    ]
+   },
+   "hybrid": {
+    "label": "Hybrid vehicles",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Homeowners 35+ earning $75K+",
+      "sel": {
+       "age": [
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "income": [
+        "75_100",
+        "100_150",
+        "150_200",
+        "200p"
+       ],
+       "home": [
+        "ownlt200",
+        "own200_400",
+        "own400_750",
+        "own750p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Homeowners 25\u201334 earning $75K+",
+      "sel": {
+       "age": [
+        "25_34"
+       ],
+       "income": [
+        "75_100",
+        "100_150",
+        "150_200",
+        "200p"
+       ],
+       "home": [
+        "ownlt200",
+        "own200_400",
+        "own400_750",
+        "own750p"
+       ]
+      },
+      "why": "Fuel savings for commuters",
+      "channels": "Social, YouTube, Search"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Renters 35+ earning $75K+",
+      "sel": {
+       "age": [
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "income": [
+        "75_100",
+        "100_150",
+        "150_200",
+        "200p"
+       ],
+       "home": [
+        "rent"
+       ]
+      },
+      "why": "Hybrids fit renters who can't charge at home",
+      "channels": "Search, Social, Display"
+     }
+    ]
+   },
+   "ev": {
+    "label": "Electric vehicles",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Homeowners 25\u201354 earning $100K+",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income": [
+        "100_150",
+        "150_200",
+        "200p"
+       ],
+       "home": [
+        "ownlt200",
+        "own200_400",
+        "own400_750",
+        "own750p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Homeowners 55+ earning $100K+",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "income": [
+        "100_150",
+        "150_200",
+        "200p"
+       ],
+       "home": [
+        "ownlt200",
+        "own200_400",
+        "own400_750",
+        "own750p"
+       ]
+      },
+      "why": "Second-car EV buyers",
+      "channels": "CTV, Search, Newspaper"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Homeowners 25\u201354 earning $75K\u2013$99K",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income": [
+        "75_100"
+       ],
+       "home": [
+        "ownlt200",
+        "own200_400",
+        "own400_750",
+        "own750p"
+       ]
+      },
+      "why": "Tax-credit and lease shoppers",
+      "channels": "Search, YouTube, Social"
+     }
+    ]
+   }
+  },
+  "ecommerce": {
+   "any": {
+    "label": "Online-first shoppers",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 25\u201354",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 18\u201324",
+      "sel": {
+       "age": [
+        "18_24"
+       ]
+      },
+      "why": "Mobile-first, social-led shoppers",
+      "channels": "Social, YouTube, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 55+",
+      "sel": {
+       "age": [
+        "55p"
+       ]
+      },
+      "why": "Fast-growing online shoppers; value convenience",
+      "channels": "Search, Display, CTV"
+     }
+    ]
+   },
+   "apparel": {
+    "label": "Apparel and shoes",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Women 25\u201354",
+      "sel": {
+       "gender": [
+        "f"
+       ],
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Women 18\u201324",
+      "sel": {
+       "gender": [
+        "f"
+       ],
+       "age": [
+        "18_24"
+       ]
+      },
+      "why": "Trend-driven, social discovery",
+      "channels": "Social, YouTube, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Men 25\u201354",
+      "sel": {
+       "gender": [
+        "m"
+       ],
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ]
+      },
+      "why": "Replenishment and gift buyers",
+      "channels": "Search, Social, YouTube"
+     }
+    ]
+   },
+   "home": {
+    "label": "Home and furniture",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 25\u201354 with income $100K+",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income5": [
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 25\u201354 with income $50K\u2013$99K",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income5": [
+        "50_75",
+        "75_100"
+       ]
+      },
+      "why": "Sale-driven home buyers",
+      "channels": "Social, Search, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 55+ with income $100K+",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "income5": [
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "Refreshing and downsizing",
+      "channels": "Search, CTV, Display"
+     }
+    ]
+   },
+   "pets": {
+    "label": "Pet supplies",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 35+",
+      "sel": {
+       "age": [
+        "35_44",
+        "45_54",
+        "55p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 25\u201334",
+      "sel": {
+       "age": [
+        "25_34"
+       ]
+      },
+      "why": "New pet owners, subscription buyers",
+      "channels": "Social, YouTube, Search"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 18\u201324",
+      "sel": {
+       "age": [
+        "18_24"
+       ]
+      },
+      "why": "First pets; price-sensitive",
+      "channels": "Social, Display, YouTube"
+     }
+    ]
+   },
+   "sports": {
+    "label": "Sporting goods",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 25\u201354 with children",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "kids": true
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 25\u201354 without children",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "kids": false
+      },
+      "why": "Fitness and outdoor hobbyists",
+      "channels": "YouTube, Social, Search"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 18\u201324",
+      "sel": {
+       "age": [
+        "18_24"
+       ]
+      },
+      "why": "Team sports and gear upgrades",
+      "channels": "Social, YouTube, Display"
+     }
+    ]
+   },
+   "electronics": {
+    "label": "Electronics and computers",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 25\u201354 with income $100K+",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income5": [
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 25\u201354 with income $50K\u2013$99K",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income5": [
+        "50_75",
+        "75_100"
+       ]
+      },
+      "why": "Deal-driven upgraders",
+      "channels": "Search, YouTube, Social"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 18\u201324",
+      "sel": {
+       "age": [
+        "18_24"
+       ]
+      },
+      "why": "Gaming and mobile tech buyers",
+      "channels": "YouTube, Social, Display"
+     }
+    ]
+   },
+   "beauty": {
+    "label": "Beauty and personal care",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Women 25\u201354",
+      "sel": {
+       "gender": [
+        "f"
+       ],
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Women 18\u201324",
+      "sel": {
+       "gender": [
+        "f"
+       ],
+       "age": [
+        "18_24"
+       ]
+      },
+      "why": "Trend and creator-driven buyers",
+      "channels": "Social, YouTube, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Women 55+",
+      "sel": {
+       "gender": [
+        "f"
+       ],
+       "age": [
+        "55p"
+       ]
+      },
+      "why": "Skincare and replenishment buyers",
+      "channels": "Search, Display, CTV"
+     }
+    ]
+   },
+   "any-affluent": {
+    "label": "Online-first shoppers, $100K+",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 25\u201344 with income $100K+",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44"
+       ],
+       "income5": [
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 45\u201354 with income $100K+",
+      "sel": {
+       "age": [
+        "45_54"
+       ],
+       "income5": [
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "High-basket, brand-loyal shoppers",
+      "channels": "Search, CTV, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 25\u201344 with income $75K\u2013$99K",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44"
+       ],
+       "income5": [
+        "75_100"
+       ]
+      },
+      "why": "Aspirational shoppers",
+      "channels": "Social, YouTube, Search"
+     }
+    ]
+   }
+  },
+  "financial": {
+   "tax": {
+    "label": "Tax preparation",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 25+",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54",
+        "55p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 18\u201324",
+      "sel": {
+       "age": [
+        "18_24"
+       ]
+      },
+      "why": "First returns; price- and app-driven",
+      "channels": "Social, Search, YouTube"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 25+ who moved in the past year",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "mover": true
+      },
+      "why": "New residents with no local preparer",
+      "channels": "Search, Display, Newspaper",
+      "overlap": true
+     }
+    ]
+   },
+   "wealth": {
+    "label": "Wealth management",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 55+ earning $100K+",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "income": [
+        "100_150",
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 45\u201354 earning $150K+",
+      "sel": {
+       "age": [
+        "45_54"
+       ],
+       "income": [
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "Peak earners planning ahead",
+      "channels": "CTV, Search, YouTube"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 55+ earning $75K\u2013$99K",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "income": [
+        "75_100"
+       ]
+      },
+      "why": "Retirement-income and rollover clients",
+      "channels": "Newspaper, Search, CTV"
+     }
+    ]
+   },
+   "retire": {
+    "label": "Retirement planning",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 55+ earning $75K+",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "income": [
+        "75_100",
+        "100_150",
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 45\u201354 earning $75K+",
+      "sel": {
+       "age": [
+        "45_54"
+       ],
+       "income": [
+        "75_100",
+        "100_150",
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "Catching up before retirement",
+      "channels": "Search, YouTube, CTV"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 55+ earning $50K\u2013$74K",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "income": [
+        "50_75"
+       ]
+      },
+      "why": "Social Security and income planning",
+      "channels": "Newspaper, Search, Display"
+     }
+    ]
+   },
+   "purchase": {
+    "label": "Home purchase mortgage",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 25\u201354 earning $100K+",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income": [
+        "100_150",
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 25\u201354 earning $75K\u2013$99K",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income": [
+        "75_100"
+       ]
+      },
+      "why": "First-time buyers using assistance programs",
+      "channels": "Search, Social, YouTube"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Renters 25\u201344 who moved in the past year",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44"
+       ],
+       "renter": true,
+       "mover": true
+      },
+      "why": "New arrivals renting before they buy",
+      "channels": "Social, Search, Display",
+      "overlap": true
+     }
+    ]
+   },
+   "refi": {
+    "label": "Refinance and home equity",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Owners 25\u201354 with a mortgage, earning $100K+",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income": [
+        "100_150",
+        "150_200",
+        "200p"
+       ],
+       "mortg": [
+        "with"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Owners 55+ with a mortgage, $100K+",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "income": [
+        "100_150",
+        "150_200",
+        "200p"
+       ],
+       "mortg": [
+        "with"
+       ]
+      },
+      "why": "Home-equity for renovations and retirement",
+      "channels": "Newspaper, Search, CTV"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Owners 25\u201354 with a mortgage, $50K\u2013$99K",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income": [
+        "50_75",
+        "75_100"
+       ],
+       "mortg": [
+        "with"
+       ]
+      },
+      "why": "Debt consolidation",
+      "channels": "Search, Display, Social"
+     }
+    ]
+   },
+   "bank": {
+    "label": "Banks",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 18\u201354 earning $75K+",
+      "sel": {
+       "age": [
+        "18_24",
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income": [
+        "75_100",
+        "100_150",
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 55+ earning $75K+",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "income": [
+        "75_100",
+        "100_150",
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "Deposit and CD customers",
+      "channels": "Newspaper, CTV, Search"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 18\u201354 who moved in the past year",
+      "sel": {
+       "age": [
+        "18_24",
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "mover": true
+      },
+      "why": "New residents choosing a local bank",
+      "channels": "Search, Social, Display",
+      "overlap": true
+     }
+    ]
+   },
+   "cu": {
+    "label": "Credit unions",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 25+ earning $50K+",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "income": [
+        "50_75",
+        "75_100",
+        "100_150",
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 18\u201324",
+      "sel": {
+       "age": [
+        "18_24"
+       ]
+      },
+      "why": "First accounts and auto loans",
+      "channels": "Social, YouTube, Search"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 25+ earning $35K\u2013$49K",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "income": [
+        "35_50"
+       ]
+      },
+      "why": "Lower-fee seekers leaving big banks",
+      "channels": "Search, Newspaper, Display"
+     }
+    ]
+   },
+   "invest": {
+    "label": "Second & investment home buyers",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Owners 25\u201354 earning $100K+",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income": [
+        "100_150",
+        "150_200",
+        "200p"
+       ],
+       "mortg": [
+        "with",
+        "free"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Owners 55+ earning $100K+",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "income": [
+        "100_150",
+        "150_200",
+        "200p"
+       ],
+       "mortg": [
+        "with",
+        "free"
+       ]
+      },
+      "why": "Second homes for retirement",
+      "channels": "CTV, Newspaper, Search"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Owners 25\u201354 earning $75K\u2013$99K",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income": [
+        "75_100"
+       ],
+       "mortg": [
+        "with",
+        "free"
+       ]
+      },
+      "why": "First investment property",
+      "channels": "Search, YouTube, Social"
+     }
+    ]
+   }
+  },
+  "franchise": {
+   "exec": {
+    "label": "Multi-unit and master franchise candidates",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Householders 45\u201364 earning $125K+",
+      "sel": {
+       "age": [
+        "4564"
+       ],
+       "income8": [
+        "125_150",
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Householders 25\u201344 earning $150K+",
+      "sel": {
+       "age": [
+        "2544"
+       ],
+       "income8": [
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "Younger executives ready to scale",
+      "channels": "Search, CTV, YouTube"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Householders 65+ earning $125K+",
+      "sel": {
+       "age": [
+        "65p"
+       ],
+       "income8": [
+        "125_150",
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "Early retirees with capital",
+      "channels": "Newspaper, CTV, Search"
+     }
+    ]
+   },
+   "owner": {
+    "label": "First-time franchise buyers",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Householders 25\u201364 earning $100K+",
+      "sel": {
+       "age": [
+        "2544",
+        "4564"
+       ],
+       "income8": [
+        "100_125",
+        "125_150",
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Householders 25\u201364 earning $75K\u2013$99K",
+      "sel": {
+       "age": [
+        "2544",
+        "4564"
+       ],
+       "income8": [
+        "75_100"
+       ]
+      },
+      "why": "Lower-investment franchise buyers",
+      "channels": "Search, Social, YouTube"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Veteran householders 25\u201364",
+      "sel": {
+       "age": [
+        "2544",
+        "4564"
+       ],
+       "veterans": true
+      },
+      "why": "Veterans: franchise discounts and programs",
+      "channels": "Search, Social, Newspaper",
+      "overlap": true
+     }
+    ]
+   }
+  },
+  "furniture-analyzer": {
+   "any": {
+    "label": "Any furniture",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 25\u201354 with income $100K+",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income5": [
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 25\u201354 with income $50K\u2013$99K",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income5": [
+        "50_75",
+        "75_100"
+       ]
+      },
+      "why": "Financing and sale-event shoppers",
+      "channels": "Search, Social, Newspaper"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 55+ with income $100K+",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "income5": [
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "Downsizing and refreshing",
+      "channels": "Newspaper, CTV, Search"
+     }
+    ]
+   },
+   "living": {
+    "label": "Sofas and living room",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 25\u201354 with income $50K+",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income5": [
+        "50_75",
+        "75_100",
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 55+ with income $50K+",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "income5": [
+        "50_75",
+        "75_100",
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "Replacing a long-held sofa",
+      "channels": "Newspaper, CTV, Search"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 18\u201324",
+      "sel": {
+       "age": [
+        "18_24"
+       ]
+      },
+      "why": "First apartment furniture",
+      "channels": "Social, YouTube, Display"
+     }
+    ]
+   },
+   "bedroom": {
+    "label": "Bedroom furniture",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 25\u201344",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 45\u201354",
+      "sel": {
+       "age": [
+        "45_54"
+       ]
+      },
+      "why": "Guest rooms and kids' rooms",
+      "channels": "Search, CTV, Newspaper"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 18\u201324",
+      "sel": {
+       "age": [
+        "18_24"
+       ]
+      },
+      "why": "First full bedroom set",
+      "channels": "Social, YouTube, Display"
+     }
+    ]
+   },
+   "mattress": {
+    "label": "Mattresses",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 25\u201354",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 55+",
+      "sel": {
+       "age": [
+        "55p"
+       ]
+      },
+      "why": "Comfort and adjustable bases",
+      "channels": "Newspaper, CTV, Search"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 18\u201324",
+      "sel": {
+       "age": [
+        "18_24"
+       ]
+      },
+      "why": "First mattress; online comparison",
+      "channels": "Social, YouTube, Search"
+     }
+    ]
+   },
+   "dining": {
+    "label": "Kitchen and dining",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Homeowners 35\u201354",
+      "sel": {
+       "age": [
+        "35_44",
+        "45_54"
+       ],
+       "home": [
+        "ownlt200",
+        "own200_400",
+        "own400_750",
+        "own750p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Homeowners 55+",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "home": [
+        "ownlt200",
+        "own200_400",
+        "own400_750",
+        "own750p"
+       ]
+      },
+      "why": "Hosting family gatherings",
+      "channels": "Newspaper, CTV, Search"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Homeowners 25\u201334",
+      "sel": {
+       "age": [
+        "25_34"
+       ],
+       "home": [
+        "ownlt200",
+        "own200_400",
+        "own400_750",
+        "own750p"
+       ]
+      },
+      "why": "First homes to furnish",
+      "channels": "Social, Search, YouTube"
+     }
+    ]
+   },
+   "outdoor": {
+    "label": "Outdoor and patio",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Homeowners 35+ earning $75K+",
+      "sel": {
+       "age": [
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "home": [
+        "ownlt200",
+        "own200_400",
+        "own400_750",
+        "own750p"
+       ],
+       "income5": [
+        "75_100",
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Homeowners 25\u201334 earning $75K+",
+      "sel": {
+       "age": [
+        "25_34"
+       ],
+       "home": [
+        "ownlt200",
+        "own200_400",
+        "own400_750",
+        "own750p"
+       ],
+       "income5": [
+        "75_100",
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "New owners building out a yard",
+      "channels": "Social, YouTube, Search"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Homeowners 35+ earning $50K\u2013$74K",
+      "sel": {
+       "age": [
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "home": [
+        "ownlt200",
+        "own200_400",
+        "own400_750",
+        "own750p"
+       ],
+       "income5": [
+        "50_75"
+       ]
+      },
+      "why": "Season-end sale shoppers",
+      "channels": "Search, Newspaper, Display"
+     }
+    ]
+   },
+   "baby": {
+    "label": "Baby and nursery",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 25\u201344",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 18\u201324",
+      "sel": {
+       "age": [
+        "18_24"
+       ]
+      },
+      "why": "Young parents; price-sensitive",
+      "channels": "Social, Display, YouTube"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 45\u201354",
+      "sel": {
+       "age": [
+        "45_54"
+       ]
+      },
+      "why": "Grandparents and gift buyers",
+      "channels": "Search, Newspaper, CTV"
+     }
+    ]
+   }
+  },
+  "healthcare": {
+   "primary": {
+    "label": "Primary care",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Insured adults 18+",
+      "sel": {
+       "age": [
+        "18_34",
+        "35_64",
+        "65_74",
+        "75p"
+       ],
+       "insurance": [
+        "ins"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Uninsured adults 18\u201364",
+      "sel": {
+       "age": [
+        "18_34",
+        "35_64"
+       ],
+       "insurance": [
+        "unins"
+       ]
+      },
+      "why": "Self-pay and sliding-scale patients",
+      "channels": "Search, Social, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Insured children under 18 (their parents)",
+      "sel": {
+       "age": [
+        "u18"
+       ],
+       "insurance": [
+        "ins"
+       ]
+      },
+      "why": "Parents choosing a family practice",
+      "channels": "Social, Search, Display"
+     }
+    ]
+   },
+   "hospital": {
+    "label": "Hospitals and health systems",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Insured adults 35+",
+      "sel": {
+       "age": [
+        "35_64",
+        "65_74",
+        "75p"
+       ],
+       "insurance": [
+        "ins"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Insured adults 18\u201334",
+      "sel": {
+       "age": [
+        "18_34"
+       ],
+       "insurance": [
+        "ins"
+       ]
+      },
+      "why": "Maternity and urgent needs",
+      "channels": "Social, YouTube, Search"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Uninsured adults 35\u201364",
+      "sel": {
+       "age": [
+        "35_64"
+       ],
+       "insurance": [
+        "unins"
+       ]
+      },
+      "why": "Emergency and financial-assistance patients",
+      "channels": "Search, Display, Newspaper"
+     }
+    ]
+   },
+   "urgent": {
+    "label": "Urgent and emergency care",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Insured children and adults 35\u201364",
+      "sel": {
+       "age": [
+        "u18",
+        "35_64"
+       ],
+       "insurance": [
+        "ins"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Insured adults 18\u201334",
+      "sel": {
+       "age": [
+        "18_34"
+       ],
+       "insurance": [
+        "ins"
+       ]
+      },
+      "why": "Convenience-first walk-ins",
+      "channels": "Social, Search, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Insured adults 65+",
+      "sel": {
+       "age": [
+        "65_74",
+        "75p"
+       ],
+       "insurance": [
+        "ins"
+       ]
+      },
+      "why": "After-hours care for older adults",
+      "channels": "Newspaper, Search, CTV"
+     }
+    ]
+   },
+   "pharmacy": {
+    "label": "Pharmacy",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 35+",
+      "sel": {
+       "age": [
+        "35_64",
+        "65_74",
+        "75p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 18\u201334",
+      "sel": {
+       "age": [
+        "18_34"
+       ]
+      },
+      "why": "Vaccines and convenience care",
+      "channels": "Social, Search, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 75+ living alone",
+      "sel": {
+       "age": [
+        "75p"
+       ],
+       "alone": true
+      },
+      "why": "Delivery and refill reminders",
+      "channels": "Newspaper, CTV, Search",
+      "overlap": true
+     }
+    ]
+   },
+   "dental": {
+    "label": "Dental",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Insured adults 35+ earning $75K+",
+      "sel": {
+       "age": [
+        "35_64",
+        "65_74",
+        "75p"
+       ],
+       "income5": [
+        "75_100",
+        "100_150",
+        "150p"
+       ],
+       "insurance": [
+        "ins"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Insured adults 18\u201334 earning $75K+",
+      "sel": {
+       "age": [
+        "18_34"
+       ],
+       "income5": [
+        "75_100",
+        "100_150",
+        "150p"
+       ],
+       "insurance": [
+        "ins"
+       ]
+      },
+      "why": "Whitening, aligners and cosmetic",
+      "channels": "Social, YouTube, Search"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Insured adults 35+ earning $50K\u2013$74K",
+      "sel": {
+       "age": [
+        "35_64",
+        "65_74",
+        "75p"
+       ],
+       "income5": [
+        "50_75"
+       ],
+       "insurance": [
+        "ins"
+       ]
+      },
+      "why": "Routine care and payment plans",
+      "channels": "Search, Newspaper, Display"
+     }
+    ]
+   },
+   "hearing": {
+    "label": "Hearing and audiology",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 65+ with hearing difficulty",
+      "sel": {
+       "age": [
+        "65_74",
+        "75p"
+       ],
+       "hearing": true
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 35\u201364 with hearing difficulty",
+      "sel": {
+       "age": [
+        "35_64"
+       ],
+       "hearing": true
+      },
+      "why": "Early hearing loss; work-driven",
+      "channels": "Search, YouTube, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 75+ living alone",
+      "sel": {
+       "age": [
+        "75p"
+       ],
+       "alone": true
+      },
+      "why": "Adult children often researching for them",
+      "channels": "Newspaper, CTV, Search",
+      "overlap": true
+     }
+    ]
+   },
+   "eye": {
+    "label": "Eye care",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 35+ with vision difficulty",
+      "sel": {
+       "age": [
+        "35_64",
+        "65_74",
+        "75p"
+       ],
+       "vision": true
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 18\u201334",
+      "sel": {
+       "age": [
+        "18_34"
+       ]
+      },
+      "why": "Contacts, glasses and LASIK",
+      "channels": "Social, Search, YouTube"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 35+ earning $100K+",
+      "sel": {
+       "age": [
+        "35_64",
+        "65_74",
+        "75p"
+       ],
+       "income5": [
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "Premium eyewear and lens upgrades",
+      "channels": "Search, CTV, Newspaper",
+      "overlap": true
+     }
+    ]
+   },
+   "chiro": {
+    "label": "Chiropractic and physical therapy",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 35+ earning $75K+",
+      "sel": {
+       "age": [
+        "35_64",
+        "65_74",
+        "75p"
+       ],
+       "income5": [
+        "75_100",
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 18\u201334 earning $75K+",
+      "sel": {
+       "age": [
+        "18_34"
+       ],
+       "income5": [
+        "75_100",
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "Sports and fitness injuries",
+      "channels": "Social, YouTube, Search"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 35+ earning $50K\u2013$74K",
+      "sel": {
+       "age": [
+        "35_64",
+        "65_74",
+        "75p"
+       ],
+       "income5": [
+        "50_75"
+       ]
+      },
+      "why": "Insurance-covered visit seekers",
+      "channels": "Search, Newspaper, Display"
+     }
+    ]
+   },
+   "behavioral": {
+    "label": "Behavioral and mental health",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Insured adults 18\u201334",
+      "sel": {
+       "age": [
+        "18_34"
+       ],
+       "insurance": [
+        "ins"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Insured adults 35\u201364",
+      "sel": {
+       "age": [
+        "35_64"
+       ],
+       "insurance": [
+        "ins"
+       ]
+      },
+      "why": "Stress, family and work-related care",
+      "channels": "Search, Display, Social"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Uninsured adults 18\u201334",
+      "sel": {
+       "age": [
+        "18_34"
+       ],
+       "insurance": [
+        "unins"
+       ]
+      },
+      "why": "Sliding-scale and telehealth",
+      "channels": "Social, Search, Display"
+     }
+    ]
+   },
+   "medspa": {
+    "label": "Med spa and aesthetics",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Women 35\u201364 earning $100K+",
+      "sel": {
+       "gender": [
+        "f"
+       ],
+       "age": [
+        "35_64"
+       ],
+       "income5": [
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Women 18\u201334 earning $100K+",
+      "sel": {
+       "gender": [
+        "f"
+       ],
+       "age": [
+        "18_34"
+       ],
+       "income5": [
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "Preventive treatments",
+      "channels": "Social, YouTube, Search"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Men 35\u201364 earning $100K+",
+      "sel": {
+       "gender": [
+        "m"
+       ],
+       "age": [
+        "35_64"
+       ],
+       "income5": [
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "Growing male aesthetics market",
+      "channels": "Search, Social, CTV"
+     }
+    ]
+   },
+   "senior": {
+    "label": "Assisted living and home care",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 75+ living alone",
+      "sel": {
+       "age": [
+        "75p"
+       ],
+       "alone": true
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 65\u201374 living alone",
+      "sel": {
+       "age": [
+        "65_74"
+       ],
+       "alone": true
+      },
+      "why": "Planning ahead for home care",
+      "channels": "Newspaper, Search, CTV"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 35\u201364 (adult children)",
+      "sel": {
+       "age": [
+        "35_64"
+       ]
+      },
+      "why": "Adult children who research and decide",
+      "channels": "Search, Social, Display"
+     }
+    ]
+   }
+  },
+  "higher-ed": {
+   "fouryear": {
+    "label": "Four-year colleges and universities",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Teens 15\u201324 in households earning $50K+",
+      "sel": {
+       "age": [
+        "15_17",
+        "18_24"
+       ],
+       "income5": [
+        "50_75",
+        "75_100",
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Teens 15\u201324 in households earning under $50K",
+      "sel": {
+       "age": [
+        "15_17",
+        "18_24"
+       ],
+       "income5": [
+        "lt50"
+       ]
+      },
+      "why": "First-generation and aid-driven students",
+      "channels": "Social, YouTube, Search"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Parents 35\u201354 with children at home, $75K+",
+      "sel": {
+       "age": [
+        "35_44",
+        "45_54"
+       ],
+       "kids": true,
+       "income5": [
+        "75_100",
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "Parents who co-decide and pay",
+      "channels": "Search, CTV, Newspaper"
+     }
+    ]
+   },
+   "community": {
+    "label": "Community colleges",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 18\u201334 in households earning under $75K",
+      "sel": {
+       "age": [
+        "18_24",
+        "25_34"
+       ],
+       "income5": [
+        "lt50",
+        "50_75"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 35\u201344 earning under $75K",
+      "sel": {
+       "age": [
+        "35_44"
+       ],
+       "income5": [
+        "lt50",
+        "50_75"
+       ]
+      },
+      "why": "Career changers",
+      "channels": "Search, Social, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Teens 15\u201317",
+      "sel": {
+       "age": [
+        "15_17"
+       ]
+      },
+      "why": "Dual-enrollment and next year's freshmen",
+      "channels": "Social, YouTube, Display"
+     }
+    ]
+   },
+   "trade": {
+    "label": "Trade and career schools",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 18\u201334 whose parents didn't attend college, under $75K",
+      "sel": {
+       "age": [
+        "18_24",
+        "25_34"
+       ],
+       "parented": [
+        "nocol"
+       ],
+       "income5": [
+        "lt50",
+        "50_75"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 18\u201334 with some college, no degree",
+      "sel": {
+       "age": [
+        "18_24",
+        "25_34"
+       ],
+       "somecollege": true
+      },
+      "why": "College stop-outs wanting a faster path",
+      "channels": "Social, YouTube, Search"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Veterans 25\u201344",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44"
+       ],
+       "veterans": true
+      },
+      "why": "GI Bill-eligible career changers",
+      "channels": "Search, Social, Display",
+      "overlap": true
+     }
+    ]
+   },
+   "graduate": {
+    "label": "Graduate and professional programs",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 18\u201344, $75K+, with college-educated parents",
+      "sel": {
+       "age": [
+        "18_24",
+        "25_34",
+        "35_44"
+       ],
+       "income5": [
+        "75_100",
+        "100_150",
+        "150p"
+       ],
+       "parented": [
+        "ba"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 25\u201344 earning $50K\u2013$74K",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44"
+       ],
+       "income5": [
+        "50_75"
+       ]
+      },
+      "why": "Credential-for-promotion seekers",
+      "channels": "Search, Social, YouTube"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 45\u201354 earning $100K+",
+      "sel": {
+       "age": [
+        "45_54"
+       ],
+       "income5": [
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "Executive and online programs",
+      "channels": "Search, CTV, Display"
+     }
+    ]
+   },
+   "adult": {
+    "label": "Adult and online degree completion",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 25\u201344 with some college, no degree",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44"
+       ],
+       "somecollege": true
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 45\u201354 with some college, no degree",
+      "sel": {
+       "age": [
+        "45_54"
+       ],
+       "somecollege": true
+      },
+      "why": "Finishing for advancement",
+      "channels": "Search, Display, Newspaper"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Veterans 25\u201344",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44"
+       ],
+       "veterans": true
+      },
+      "why": "Military benefit users",
+      "channels": "Search, Social, Display",
+      "overlap": true
+     }
+    ]
+   },
+   "privatehs": {
+    "label": "Private high schools (parents of students)",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Parents 35\u201354 with children, earning $100K+",
+      "sel": {
+       "age": [
+        "35_44",
+        "45_54"
+       ],
+       "income5": [
+        "100_150",
+        "150p"
+       ],
+       "kids": true
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Parents 35\u201354 with children, earning $75K\u2013$99K",
+      "sel": {
+       "age": [
+        "35_44",
+        "45_54"
+       ],
+       "kids": true,
+       "income5": [
+        "75_100"
+       ]
+      },
+      "why": "Scholarship and aid families",
+      "channels": "Search, Social, Newspaper"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Parents 25\u201334 with children, $100K+",
+      "sel": {
+       "age": [
+        "25_34"
+       ],
+       "kids": true,
+       "income5": [
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "Planning early (feeder schools)",
+      "channels": "Social, Search, YouTube"
+     }
+    ]
+   }
+  },
+  "home-services": {
+   "any": {
+    "label": "Any home service",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Owners 35+ of pre-2000 single-family homes, income $100K+",
+      "sel": {
+       "income4": [
+        "100_150",
+        "150p"
+       ],
+       "age": [
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "built": [
+        "pre1980",
+        "80_99"
+       ],
+       "sfd": true
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Same homes, income $50K\u2013$99K",
+      "sel": {
+       "income4": [
+        "50_100"
+       ],
+       "age": [
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "built": [
+        "pre1980",
+        "80_99"
+       ],
+       "sfd": true
+      },
+      "why": "Do the same projects, more often spread out or financed",
+      "channels": "Search, Social, Newspaper"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Younger owners 25\u201334, pre-2000 homes, $100K+",
+      "sel": {
+       "income4": [
+        "100_150",
+        "150p"
+       ],
+       "age": [
+        "25_34"
+       ],
+       "built": [
+        "pre1980",
+        "80_99"
+       ],
+       "sfd": true
+      },
+      "why": "First-time owners fixing up older houses",
+      "channels": "Social, YouTube, Search"
+     }
+    ]
+   },
+   "hvac": {
+    "label": "HVAC",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Owners 35+ in pre-2000 homes, income $100K+",
+      "sel": {
+       "income4": [
+        "100_150",
+        "150p"
+       ],
+       "age": [
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "built": [
+        "pre1980",
+        "80_99"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Same homes, income $50K\u2013$99K",
+      "sel": {
+       "income4": [
+        "50_100"
+       ],
+       "age": [
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "built": [
+        "pre1980",
+        "80_99"
+       ]
+      },
+      "why": "Replace when a system fails; financing offers matter",
+      "channels": "Search, Newspaper, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Owners 35+ in homes built 2000 or later, $100K+",
+      "sel": {
+       "income4": [
+        "100_150",
+        "150p"
+       ],
+       "age": [
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "built": [
+        "2000p"
+       ]
+      },
+      "why": "Maintenance and repair now, replacement buyers in a few years",
+      "channels": "Search, CTV, Social"
+     }
+    ]
+   },
+   "roof": {
+    "label": "Roofing and gutters",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Owners of pre-2000 single-family homes, income $100K+",
+      "sel": {
+       "income4": [
+        "100_150",
+        "150p"
+       ],
+       "built": [
+        "pre1980",
+        "80_99"
+       ],
+       "sfd": true
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Same homes, income $50K\u2013$99K",
+      "sel": {
+       "income4": [
+        "50_100"
+       ],
+       "built": [
+        "pre1980",
+        "80_99"
+       ],
+       "sfd": true
+      },
+      "why": "Repair-first buyers; insurance claims drive many jobs",
+      "channels": "Search, Newspaper, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Owners of newer single-family homes, $100K+",
+      "sel": {
+       "income4": [
+        "100_150",
+        "150p"
+       ],
+       "built": [
+        "2000p"
+       ],
+       "sfd": true
+      },
+      "why": "Storm repairs, gutters and inspections",
+      "channels": "Search, Social, CTV"
+     }
+    ]
+   },
+   "plumb": {
+    "label": "Plumbing",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Owners of pre-1980 homes, income $100K+",
+      "sel": {
+       "income4": [
+        "100_150",
+        "150p"
+       ],
+       "built": [
+        "pre1980"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Pre-1980 homes, income $50K\u2013$99K",
+      "sel": {
+       "income4": [
+        "50_100"
+       ],
+       "built": [
+        "pre1980"
+       ]
+      },
+      "why": "Emergency repairs and water heaters",
+      "channels": "Search, Newspaper, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Owners of 1980\u20131999 homes, $100K+",
+      "sel": {
+       "income4": [
+        "100_150",
+        "150p"
+       ],
+       "built": [
+        "80_99"
+       ]
+      },
+      "why": "Fixture and water-heater replacement as homes age",
+      "channels": "Search, Social, CTV"
+     }
+    ]
+   },
+   "elec": {
+    "label": "Electrical",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Owners of pre-1980 homes worth $200K+, income $100K+",
+      "sel": {
+       "income4": [
+        "100_150",
+        "150p"
+       ],
+       "built": [
+        "pre1980"
+       ],
+       "ownval": [
+        "200_400",
+        "400_750",
+        "750p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Same homes, income $50K\u2013$99K",
+      "sel": {
+       "income4": [
+        "50_100"
+       ],
+       "built": [
+        "pre1980"
+       ],
+       "ownval": [
+        "200_400",
+        "400_750",
+        "750p"
+       ]
+      },
+      "why": "Safety updates and panel upgrades",
+      "channels": "Search, Newspaper, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Owners of 1980\u20131999 homes worth $200K+, $100K+",
+      "sel": {
+       "income4": [
+        "100_150",
+        "150p"
+       ],
+       "built": [
+        "80_99"
+       ],
+       "ownval": [
+        "200_400",
+        "400_750",
+        "750p"
+       ]
+      },
+      "why": "EV chargers, generators and remodel wiring",
+      "channels": "Search, YouTube, Social"
+     }
+    ]
+   },
+   "paint": {
+    "label": "Painting and wallpaper",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Long-time owners (pre-2010) of $200K+ homes, income $100K+",
+      "sel": {
+       "income4": [
+        "100_150",
+        "150p"
+       ],
+       "ownval": [
+        "200_400",
+        "400_750",
+        "750p"
+       ],
+       "longten": true
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Same owners, income $50K\u2013$99K",
+      "sel": {
+       "income4": [
+        "50_100"
+       ],
+       "ownval": [
+        "200_400",
+        "400_750",
+        "750p"
+       ],
+       "longten": true
+      },
+      "why": "Repaint one room or exterior at a time",
+      "channels": "Search, Newspaper, Social"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Owners of homes under $200K, $100K+",
+      "sel": {
+       "income4": [
+        "100_150",
+        "150p"
+       ],
+       "ownval": [
+        "lt200"
+       ],
+       "longten": true
+      },
+      "why": "Smaller jobs, often before a sale",
+      "channels": "Search, Social, Display"
+     }
+    ]
+   },
+   "floor": {
+    "label": "Flooring",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Long-time owners of pre-2000 homes, income $100K+",
+      "sel": {
+       "income4": [
+        "100_150",
+        "150p"
+       ],
+       "built": [
+        "pre1980",
+        "80_99"
+       ],
+       "longten": true
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Same owners, income $50K\u2013$99K",
+      "sel": {
+       "income4": [
+        "50_100"
+       ],
+       "built": [
+        "pre1980",
+        "80_99"
+       ],
+       "longten": true
+      },
+      "why": "Room-by-room replacement, price-driven",
+      "channels": "Search, Newspaper, Social"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Owners of homes built 2000 or later, $100K+",
+      "sel": {
+       "income4": [
+        "100_150",
+        "150p"
+       ],
+       "built": [
+        "2000p"
+       ],
+       "longten": true
+      },
+      "why": "Upgrading builder-grade floors",
+      "channels": "Social, YouTube, Search"
+     }
+    ]
+   },
+   "windows": {
+    "label": "Windows and doors",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Owners 25+ of single-family homes, income $100K+",
+      "sel": {
+       "income4": [
+        "100_150",
+        "150p"
+       ],
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "sfd": true
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Same owners, income $50K\u2013$99K",
+      "sel": {
+       "income4": [
+        "50_100"
+       ],
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "sfd": true
+      },
+      "why": "Energy savings and financing offers resonate",
+      "channels": "Search, Newspaper, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Owners of attached homes or condos, $100K+",
+      "sel": {
+       "income4": [
+        "100_150",
+        "150p"
+       ],
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "sfd": false
+      },
+      "why": "Smaller jobs: doors, patio and single windows",
+      "channels": "Search, Social, Display"
+     }
+    ]
+   }
+  },
+  "legal": {
+   "pi": {
+    "label": "Personal injury",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Employed adults 25+ who commute by car",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "employ": [
+        "emp"
+       ],
+       "car": true
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Employed adults 18\u201324 who commute by car",
+      "sel": {
+       "age": [
+        "18_24"
+       ],
+       "employ": [
+        "emp"
+       ],
+       "car": true
+      },
+      "why": "Young drivers, high accident risk",
+      "channels": "Social, YouTube, Search"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 55+ not in the labor force",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "employ": [
+        "nilf"
+       ]
+      },
+      "why": "Falls, medical and auto claims",
+      "channels": "Newspaper, CTV, Search"
+     }
+    ]
+   },
+   "family": {
+    "label": "Family law and divorce",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Divorced or separated adults 25\u201354",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "divsep": true
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Divorced or separated adults 55+",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "divsep": true
+      },
+      "why": "Gray divorce and estate overlap",
+      "channels": "Newspaper, Search, CTV"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 25\u201344 in limited-English households",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44"
+       ],
+       "lep": true
+      },
+      "why": "Need in-language help",
+      "channels": "Search, Social, Display",
+      "overlap": true
+     }
+    ]
+   },
+   "estate": {
+    "label": "Estate planning and elder law",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Homeowners 55+ earning $100K+",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "home": [
+        "ownlt200",
+        "own200_400",
+        "own400_750",
+        "own750p"
+       ],
+       "income5": [
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Homeowners 55+ earning $50K\u2013$99K",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "home": [
+        "ownlt200",
+        "own200_400",
+        "own400_750",
+        "own750p"
+       ],
+       "income5": [
+        "50_75",
+        "75_100"
+       ]
+      },
+      "why": "Wills, POA and Medicaid planning",
+      "channels": "Newspaper, Search, CTV"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Homeowners 45\u201354 earning $100K+",
+      "sel": {
+       "age": [
+        "45_54"
+       ],
+       "home": [
+        "ownlt200",
+        "own200_400",
+        "own400_750",
+        "own750p"
+       ],
+       "income5": [
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "Planning for parents and kids",
+      "channels": "Search, CTV, Social"
+     }
+    ]
+   },
+   "bankruptcy": {
+    "label": "Bankruptcy and debt relief",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 25\u201354 earning under $50K",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income5": [
+        "lt50"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 55+ earning under $50K",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "income5": [
+        "lt50"
+       ]
+      },
+      "why": "Medical debt and fixed income",
+      "channels": "Newspaper, Search, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 25\u201354 earning $50K\u2013$74K",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income5": [
+        "50_75"
+       ]
+      },
+      "why": "Overextended middle-income households",
+      "channels": "Search, Social, Display"
+     }
+    ]
+   },
+   "employment": {
+    "label": "Employment law",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Employed or unemployed adults 25+",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "employ": [
+        "emp",
+        "unemp"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Employed adults 18\u201324",
+      "sel": {
+       "age": [
+        "18_24"
+       ],
+       "employ": [
+        "emp"
+       ]
+      },
+      "why": "Wage and hour claims",
+      "channels": "Social, Search, YouTube"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 25+ in limited-English households",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "lep": true
+      },
+      "why": "Workers who need in-language counsel",
+      "channels": "Search, Social, Display",
+      "overlap": true
+     }
+    ]
+   }
+  },
+  "restaurants": {
+   "qsr": {
+    "label": "Quick-service / fast food (QSR)",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 18\u201354",
+      "sel": {
+       "age": [
+        "18_24",
+        "25_34",
+        "35_44",
+        "45_54"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 55+",
+      "sel": {
+       "age": [
+        "55p"
+       ]
+      },
+      "why": "Value menus and breakfast",
+      "channels": "Newspaper, CTV, Search"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Parents 25\u201344 with children",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44"
+       ],
+       "kids": true
+      },
+      "why": "Family meal deals",
+      "channels": "Social, YouTube, CTV",
+      "overlap": true
+     }
+    ]
+   },
+   "fastcasual": {
+    "label": "Fast casual (upscale counter service)",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 25\u201354 earning $100K+",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income5": [
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 25\u201354 earning $50K\u2013$99K",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income5": [
+        "50_75",
+        "75_100"
+       ]
+      },
+      "why": "Lunch regulars and app ordering",
+      "channels": "Social, Search, YouTube"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 18\u201324",
+      "sel": {
+       "age": [
+        "18_24"
+       ]
+      },
+      "why": "Students and new grads",
+      "channels": "Social, YouTube, Display"
+     }
+    ]
+   },
+   "pizza": {
+    "label": "Pizza and delivery",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Parents 25\u201354 with children",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "kids": true
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 18\u201324",
+      "sel": {
+       "age": [
+        "18_24"
+       ]
+      },
+      "why": "Late-night and group orders",
+      "channels": "Social, YouTube, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 25\u201354 without children",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "kids": false
+      },
+      "why": "Game-day and delivery",
+      "channels": "Social, CTV, Search"
+     }
+    ]
+   },
+   "full": {
+    "label": "Full-service (casual and family)",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 25+ earning $100K+",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "income5": [
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 25+ earning $50K\u2013$99K",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "income5": [
+        "50_75",
+        "75_100"
+       ]
+      },
+      "why": "Occasion and family dining",
+      "channels": "Social, Search, Newspaper"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 18\u201324",
+      "sel": {
+       "age": [
+        "18_24"
+       ]
+      },
+      "why": "Date nights and celebrations",
+      "channels": "Social, YouTube, Display"
+     }
+    ]
+   },
+   "catering": {
+    "label": "Catering",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 35+ earning $75K+",
+      "sel": {
+       "age": [
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "income5": [
+        "75_100",
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 25\u201334 earning $75K+",
+      "sel": {
+       "age": [
+        "25_34"
+       ],
+       "income5": [
+        "75_100",
+        "100_150",
+        "150p"
+       ]
+      },
+      "why": "Weddings, showers and office orders",
+      "channels": "Social, Search, YouTube"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 35+ earning $50K\u2013$74K",
+      "sel": {
+       "age": [
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "income5": [
+        "50_75"
+       ]
+      },
+      "why": "Family events and holidays",
+      "channels": "Newspaper, Search, Social"
+     }
+    ]
+   }
+  },
+  "travel": {
+   "hotels": {
+    "label": "Hotels and lodging",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 25+ earning $100K+",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "income": [
+        "100_150",
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 25+ earning $75K\u2013$99K",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "income": [
+        "75_100"
+       ]
+      },
+      "why": "Weekend and value-package travelers",
+      "channels": "Search, Social, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 18\u201324",
+      "sel": {
+       "age": [
+        "18_24"
+       ]
+      },
+      "why": "Events, sports and group travel",
+      "channels": "Social, YouTube, Display"
+     }
+    ]
+   },
+   "resorts": {
+    "label": "Resorts",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 25+ earning $100K+",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "income": [
+        "100_150",
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Families 25\u201344 earning $75K\u2013$99K",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44"
+       ],
+       "income": [
+        "75_100"
+       ],
+       "kids": true
+      },
+      "why": "Family vacation planners",
+      "channels": "Social, YouTube, CTV"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 55+ earning $75K\u2013$99K",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "income": [
+        "75_100"
+       ]
+      },
+      "why": "Off-season and anniversary trips",
+      "channels": "Newspaper, CTV, Search"
+     }
+    ]
+   },
+   "cruises": {
+    "label": "Cruises",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 45+ earning $75K+",
+      "sel": {
+       "age": [
+        "45_54",
+        "55p"
+       ],
+       "income": [
+        "75_100",
+        "100_150",
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 25\u201344 earning $100K+",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44"
+       ],
+       "income": [
+        "100_150",
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "First cruisers and short sailings",
+      "channels": "Social, YouTube, Search"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 55+ earning $50K\u2013$74K",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "income": [
+        "50_75"
+       ]
+      },
+      "why": "Deal and repositioning cruisers",
+      "channels": "Newspaper, Search, CTV"
+     }
+    ]
+   },
+   "casinos": {
+    "label": "Casinos",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 35+ earning $75K+",
+      "sel": {
+       "age": [
+        "35_44",
+        "45_54",
+        "55p"
+       ],
+       "income": [
+        "75_100",
+        "100_150",
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 25\u201334 earning $75K+",
+      "sel": {
+       "age": [
+        "25_34"
+       ],
+       "income": [
+        "75_100",
+        "100_150",
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "Entertainment and nightlife",
+      "channels": "Social, YouTube, Display"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 55+ earning $50K\u2013$74K",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "income": [
+        "50_75"
+       ]
+      },
+      "why": "Midweek and bus-trip players",
+      "channels": "Newspaper, CTV, Search"
+     }
+    ]
+   },
+   "tours": {
+    "label": "Tour operators",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 55+ earning $100K+",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "income": [
+        "100_150",
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 55+ earning $75K\u2013$99K",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "income": [
+        "75_100"
+       ]
+      },
+      "why": "Value group tours",
+      "channels": "Newspaper, Search, CTV"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Adults 45\u201354 earning $100K+",
+      "sel": {
+       "age": [
+        "45_54"
+       ],
+       "income": [
+        "100_150",
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "Bucket-list planners",
+      "channels": "Search, CTV, YouTube"
+     }
+    ]
+   },
+   "cvb": {
+    "label": "Visitors bureaus (tourism marketing)",
+    "tiers": [
+     {
+      "tier": "Primary",
+      "desc": "Adults 25\u201354 earning $75K+",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44",
+        "45_54"
+       ],
+       "income": [
+        "75_100",
+        "100_150",
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "The recommended audience for this category (Scarborough, AdMall)"
+     },
+     {
+      "tier": "Secondary",
+      "desc": "Adults 55+ earning $75K+",
+      "sel": {
+       "age": [
+        "55p"
+       ],
+       "income": [
+        "75_100",
+        "100_150",
+        "150_200",
+        "200p"
+       ]
+      },
+      "why": "Leisure and heritage travelers",
+      "channels": "Newspaper, CTV, Search"
+     },
+     {
+      "tier": "Tertiary",
+      "desc": "Families 25\u201344 with children",
+      "sel": {
+       "age": [
+        "25_34",
+        "35_44"
+       ],
+       "kids": true
+      },
+      "why": "Weekend and school-break trips",
+      "channels": "Social, YouTube, CTV",
+      "overlap": true
+     }
+    ]
+   }
+  }
+ }
+}

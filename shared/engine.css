@@ -917,3 +917,11 @@ details.az-sources.az-fold > summary { font-size: 14px; font-weight: 700; }
 .rz-pact { flex-wrap: wrap; align-items: flex-end; }
 .rz-pfmt .az-seg button { padding-left: 14px; padding-right: 14px; }
 .rz-phint { margin: 6px 0 0; font-size: 13px; color: #5b6b7c; }
+
+/* Full presentation box (inside the proposal panel) and its storyboard (shared/fullpres.js) */
+.rz-fullpres { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line, #d6e0e3); }
+.rz-fptitle { margin: 0 0 10px; color: var(--muted, #5b6b7a); font-size: 14px; }
+.rz-fptitle b { color: var(--ink, #13263a); font-size: 16px; margin-right: 6px; }
+.rz-fpact { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.rz-fpgoal { flex: 1 1 320px; max-width: 520px; }
+.rz-fpgoal input { width: 100%; }

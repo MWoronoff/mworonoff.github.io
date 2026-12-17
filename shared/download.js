@@ -69,7 +69,7 @@
     addCss();
     var wrap = document.createElement("span"); wrap.className = "dlm";
     var btn = document.createElement("button"); btn.type = "button"; btn.className = opts.cls || "dlm-link";
-    var label = (opts.label || "Download") + " \u25be";
+    var labelOf = function () { return (typeof opts.label === "function" ? opts.label() : opts.label || "Download") + " \u25be"; }, label = labelOf();
     btn.textContent = label; btn.setAttribute("aria-haspopup", "menu"); btn.setAttribute("aria-expanded", "false");
     var list = document.createElement("div"); list.className = "dlm-menu" + (opts.align === "left" ? " left" : "") + (opts.up ? " up" : "");
     list.setAttribute("role", "menu"); list.hidden = true;
@@ -91,7 +91,7 @@
             setStatus(gs ? GS_DONE + (tab ? "" : " (Open drive.google.com if the tab didn't open.)") : f[0] === "pdf" ? (opts.printPdf ? "" : "Downloaded the PDF.") : "Downloaded the PowerPoint file.");
           })
           .catch(function (err) { setStatus("The file couldn't be made (" + (err && err.message || err) + "). Try again in a minute."); if (!opts.status) alertless(err); })
-          .then(function () { busy = false; btn.disabled = false; btn.textContent = label; });
+          .then(function () { busy = false; btn.disabled = false; btn.textContent = labelOf(); });
       });
       list.appendChild(b);
     });
@@ -110,6 +110,7 @@
     });
     wrap.appendChild(btn); wrap.appendChild(list);
     openMenus.push({ wrap: wrap, close: close });
+    wrap.refresh = function () { if (!busy) btn.textContent = labelOf(); };   // re-read a label given as a function
     return wrap;
   }
   function alertless(err) { if (window.console) console.error(err); }
@@ -293,6 +294,6 @@
       .then(function (cs) { restore(); return pagesToPptx(canvasesToPages(cs, [612, 792]), name); }, function (e) { restore(); throw e; });
   }
 
-  window.AdtaxiDownload = { printToPptx: printToPptx, saveCleanPptx: saveCleanPptx, menu: menu, formatItems: formatItems, fromPdfUrl: fromPdfUrl, fromCanvases: fromCanvases, capture: capture,
+  window.AdtaxiDownload = { pdfPages: pdfPages, printToPptx: printToPptx, saveCleanPptx: saveCleanPptx, menu: menu, formatItems: formatItems, fromPdfUrl: fromPdfUrl, fromCanvases: fromCanvases, capture: capture,
     applyPrintStyles: applyPrintStyles, pagesToPptx: pagesToPptx, pagesToPdf: pagesToPdf, load: load, LIBS: LIBS, saveBlob: saveBlob, FORMATS: FORMATS };
 })();

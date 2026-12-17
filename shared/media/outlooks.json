@@ -1,0 +1,329 @@
+{
+ "note": "Content from the Adtaxi Category Outlooks (reports/outlook-<category>.pdf) for the Full presentation (shared/fullpres.js). Refresh with each Outlook edition. Items marked news: true are newspaper-specific: the Digital view uses digitalAlt in their place, or leaves them out.",
+ "cats": {
+  "home-services": {
+   "edition": "Winter 2027",
+   "asOf": "Nov. 2026",
+   "file": "outlook-home-services.pdf",
+   "summary": {
+    "headline": "Repairs can’t wait. Upgrades are waiting.",
+    "lead": "Homeowners facing 7% mortgage rates are staying put, and remodeling spending fell 18% in a year. Repairs and replacements can’t be put off: building-materials store sales are up 4.3% this year and hardware stores 9.2%.",
+    "kpis": [
+     {
+      "value": "−18.0%",
+      "label": "Remodeling spending",
+      "note": "Home improvement spending, Sept. 2026 vs. a year earlier (Census, via NAHB)"
+     },
+     {
+      "value": "+4.3%",
+      "label": "Building materials",
+      "note": "Dealer sales, Jan.–Sept. 2026 vs. 2025 (Census, not seasonally adjusted)"
+     },
+     {
+      "value": "7.28%",
+      "label": "Mortgage rate",
+      "note": "30-year fixed average, Nov. 19, 2026, vs. 6.26% a year earlier (Freddie Mac)"
+     },
+     {
+      "value": "+66%",
+      "label": "Newspaper lift",
+      "note": "HVAC shoppers vs. U.S. adults acting on a newspaper ad in 30 days (AudienceSCAN 2026)",
+      "news": true,
+      "digitalAlt": {
+       "value": "+9.2%",
+       "label": "Hardware stores",
+       "note": "Store sales, Jan.–Sept. 2026 vs. 2025, nearly double total retail (Census, not seasonally adjusted)"
+      }
+     }
+    ],
+    "means": "Lead with repair, replacement and maintenance, where demand can’t wait, and keep remodel offers aimed at in-market owners. Make financing visible on every job and build trust before peak season."
+   },
+   "spotlights": {
+    "hvac": {
+     "title": "HVAC: Replacement you can plan for.",
+     "lead": "Air conditioner and heat pump shipments are rising again, and most systems wear out on a 12- to 17-year cycle. Contractors who reach owners before the breakdown, and make the big decision easy, win the replacement.",
+     "stats": [
+      {
+       "value": "10.5%",
+       "label": "Plan to buy",
+       "note": "of U.S. adults plan a heating or AC purchase in the next 12 months (AdMall)"
+      },
+      {
+       "value": "+7.9%",
+       "label": "Shipments",
+       "note": "central AC and heat pump shipments, Jan.–Sept. 2026 vs. 2025 (AHRI)"
+      },
+      {
+       "value": "$133.7B",
+       "label": "Industry",
+       "note": "revenue across 118,400 HVAC businesses (AdMall)"
+      },
+      {
+       "value": "49%",
+       "label": "Financing",
+       "note": "close rate when financing is offered, vs. 38% without (AdMall)"
+      }
+     ],
+     "market": [
+      "September shipments jumped 27.3% from a year earlier, the strongest month of 2026 (AHRI).",
+      "Heat pumps made up 44.7% of cooling shipments in August, up from 31% a decade earlier (AHRI).",
+      "Contractors who present four or more options close 52% of proposals vs. a 42% average, yet only about 10% do (AdMall).",
+      "60% of HVAC businesses name labor and overhead costs as a top risk (AdMall)."
+     ],
+     "buyers": [
+      "Owner-occupied single-family homes are the core: about 75% have central air, replaced every 12–17 years.",
+      "91% of homeowners check online reviews before choosing a contractor.",
+      "Owners choose on trust, reviews, upfront pricing and speed; only 25.5% find home-service marketing credible (AdMall).",
+      "Small and midsize businesses supply an estimated 30%–40% of contractor revenue (AdMall)."
+     ],
+     "means": "Be the name owners already trust when the system fails. Build awareness with streaming and newspaper before peak season, capture the call with search, and lead every quote with options and financing.",
+     "meansDigital": "Be the name owners already trust when the system fails. Build awareness with streaming and social before peak season, capture the call with search, and lead every quote with options and financing.",
+     "mix": [
+      {
+       "ch": "Streaming TV",
+       "why": "The top response channel (53.5%). Build awareness from March into summer."
+      },
+      {
+       "ch": "Search + maps",
+       "why": "Capture emergency and “near me” calls; keep reviews and hours current."
+      },
+      {
+       "ch": "Newspaper + e-edition",
+       "why": "66% more likely than U.S. adults to act. Run tune-up and financing offers.",
+       "news": true,
+       "digitalAlt": {
+        "ch": "Social",
+        "why": "Top-three response channel for HVAC shoppers (50.5%). Show real jobs and reviews."
+       }
+      }
+     ],
+     "sources": "SalesFuel/AdMall HVAC Dealers report and AudienceSCAN® 2026 (licensed); AHRI heating and cooling shipment data, Aug. and Sept. 2026."
+    },
+    "plumb": {
+     "title": "Plumbing: Be the first call.",
+     "lead": "Plumbing is need-driven: when a pipe bursts or a water heater fails, owners call whoever they find first and trust. Plumbers who own the urgent search and sell service plans keep work steady between emergencies.",
+     "stats": [
+      {
+       "value": "14.4%",
+       "label": "Plan to hire",
+       "note": "of U.S. adults plan to pay for home plumbing services within a year, down 10% from 2025 (AudienceSCAN 2026)"
+      },
+      {
+       "value": "$129B",
+       "label": "Industry",
+       "note": "revenue across nearly 128,000 plumbing businesses (AdMall)"
+      },
+      {
+       "value": "−3%",
+       "label": "Water heaters",
+       "note": "residential storage water heater shipments, Sept. 2026 vs. a year earlier (AHRI)"
+      },
+      {
+       "value": "+54%",
+       "label": "Newspaper lift",
+       "note": "plumbing audience vs. U.S. adults acting on a newspaper ad (AudienceSCAN 2026)",
+       "news": true,
+       "digitalAlt": {
+        "value": "51.2%",
+        "label": "Streaming response",
+        "note": "of the plumbing audience acted on a streaming TV ad in 30 days (AudienceSCAN 2026)"
+       }
+      }
+     ],
+     "market": [
+      "The industry is mostly small local contractors; franchises total about 2,980 locations (AdMall).",
+      "Subscription and maintenance programs help smooth out emergency-driven demand (AdMall).",
+      "Water heater shipments are running slightly below 2025, so replacement demand is steady, not surging (AHRI).",
+      "Tankless water heaters, smart pipe systems and water-saving technology are growing (AdMall)."
+     ],
+     "buyers": [
+      "Homeowners are the core; the homeownership rate was 65.7% at the end of 2025 (Census, via AdMall).",
+      "About 79% of households headed by someone 55 or older own their home, vs. 38% under 35 (Census).",
+      "Only 25.5% of adults find home-maintenance marketing credible, so reviews and licensing matter (AdMall).",
+      "Building managers and general contractors on new homes and remodels are also customers (AdMall)."
+     ],
+     "means": "Own the moment something breaks. Keep search, maps and reviews current with call tracking, promote maintenance plans and water heater replacement, and use streaming and newspaper to be the name owners already know.",
+     "meansDigital": "Own the moment something breaks. Keep search, maps and reviews current with call tracking, promote maintenance plans and water heater replacement, and use streaming to be the name owners already know.",
+     "mix": [
+      {
+       "ch": "Search + maps",
+       "why": "Capture emergency and “near me” calls with 24/7 messaging."
+      },
+      {
+       "ch": "Streaming TV",
+       "why": "Top response channel (51.2%). Build name recognition before fall."
+      },
+      {
+       "ch": "Newspaper + e-edition",
+       "why": "54% more likely than U.S. adults to act. Promote service plans.",
+       "news": true,
+       "digitalAlt": {
+        "ch": "Social",
+        "why": "48.5% of the plumbing audience acted on a social ad. Promote service plans."
+       }
+      }
+     ],
+     "sources": "SalesFuel/AdMall Plumbing Contractors report and AudienceSCAN® 2026 (licensed); AHRI water heater shipment data, Aug.–Sept. 2026; Census Housing Vacancies and Homeownership."
+    },
+    "roof": {
+     "title": "Roofing: Storms drive the calendar.",
+     "lead": "Roof replacements follow the weather and the season. Storm activity ran above average in early 2026 even as insured losses came in lower, and many homeowners still struggle to find a contractor they trust.",
+     "stats": [
+      {
+       "value": "9.2%",
+       "label": "Plan to buy",
+       "note": "of U.S. adults plan a new roof in the next 12 months (AdMall)"
+      },
+      {
+       "value": "$27B",
+       "label": "Storm losses",
+       "note": "U.S. severe storm insured losses, first half of 2026, vs. $40B+ in 2023–25 (Aon)"
+      },
+      {
+       "value": "40%",
+       "label": "Insurance work",
+       "note": "of roofing contractors handle storm-driven insurance claims (AdMall)"
+      },
+      {
+       "value": "+67%",
+       "label": "Newspaper lift",
+       "note": "roofing audience vs. U.S. adults acting on a newspaper ad, their top lift (AudienceSCAN 2026)",
+       "news": true,
+       "digitalAlt": {
+        "value": "49.9%",
+        "label": "Streaming response",
+        "note": "of the roofing audience acted on a streaming TV ad in 30 days, their top channel (AudienceSCAN 2026)"
+       }
+      }
+     ],
+     "market": [
+      "Severe storm reports through June ran 36% above the 2016–2025 average (Guy Carpenter).",
+      "New energy codes affect 25% of projects and add about 10% to costs (AdMall).",
+      "54% of homeowners struggle to find skilled contractors (AdMall).",
+      "Solar rose from 2% to 6% of residential roofing revenue in a year (AdMall)."
+     ],
+     "buyers": [
+      "Homeowners find roofers through word of mouth (74%), repeat business (62%) and search (54%) (AdMall).",
+      "65% of homeowners favor transparent pricing (AdMall).",
+      "Only 19.4% of adults find renovation-contractor marketing credible (AdMall).",
+      "Commercial property owners generate 28% of contractor revenue (AdMall)."
+     ],
+     "means": "Build trust before the storm and be visible after it. Use newspaper and streaming to establish credibility, keep search and maps ready for post-storm demand, and lead with transparent pricing and insurance-claim help.",
+     "meansDigital": "Build trust before the storm and be visible after it. Use streaming and social to establish credibility, keep search and maps ready for post-storm demand, and lead with transparent pricing and insurance-claim help.",
+     "mix": [
+      {
+       "ch": "Newspaper + e-edition",
+       "why": "67% more likely than U.S. adults to act. Build local trust.",
+       "news": true,
+       "digitalAlt": {
+        "ch": "Social",
+        "why": "47.2% of the roofing audience acted on a social ad. Show storm-response work and reviews."
+       }
+      },
+      {
+       "ch": "Streaming TV",
+       "why": "Top response channel (49.9%) through spring and summer."
+      },
+      {
+       "ch": "Search + maps",
+       "why": "Raise budgets after storms; promote free inspections."
+      }
+     ],
+     "sources": "SalesFuel/AdMall Roofing/Siding Contractors report and AudienceSCAN® 2026 (licensed); Aon Global Catastrophe Recap, H1 2026; Guy Carpenter SCS update, July 2026."
+    },
+    "windows": {
+     "title": "Windows & Doors: Sell the upgrade.",
+     "lead": "Window and door replacement is a planned upgrade. With the federal energy tax credit gone for 2026 projects, dealers need to sell comfort, energy savings and looks on their own merits.",
+     "stats": [
+      {
+       "value": "11.9%",
+       "label": "Plan to buy",
+       "note": "of U.S. adults plan to buy new windows in the next 12 months (AdMall)"
+      },
+      {
+       "value": "$5.5B",
+       "label": "Industry",
+       "note": "revenue across nearly 26,000 window installation businesses (AdMall)"
+      },
+      {
+       "value": "Ended",
+       "label": "Tax credit",
+       "note": "the 25C credit (up to $600 for windows) does not apply to work placed in service after 2025 (IRS)"
+      },
+      {
+       "value": "80%+",
+       "label": "Energy Star",
+       "note": "of homeowners consider Energy Star–rated windows and doors essential (AdMall)"
+      }
+     ],
+     "market": [
+      "Homeowners are favoring smaller replacement projects over large renovations while rates stay high (AdMall).",
+      "Once a house is about 20 years old, owners are more willing to replace windows for insulation and comfort (AdMall).",
+      "96% of industry experts say looks and durability matter most to homeowners (AdMall).",
+      "Smart and tint-adjusting glass is growing in high-end homes; vinyl is gaining on cost and efficiency (AdMall)."
+     ],
+     "buyers": [
+      "Owners of homes 20 or more years old who want comfort, quiet and lower energy bills.",
+      "About 79% of households headed by someone 55 or older own their home (Census).",
+      "Only 19.4% of adults find renovation-contractor marketing credible (AdMall).",
+      "Builders, remodelers, apartment complexes and businesses also buy (AdMall)."
+     ],
+     "means": "Replace the tax credit with your own reasons to buy. Lead with comfort, energy savings, looks and financing, show real installs and reviews, and reach owners of older homes in late winter, ahead of the spring install season.",
+     "mix": [
+      {
+       "ch": "Search",
+       "why": "Top response channel (39.8%). Capture replacement and estimate searches."
+      },
+      {
+       "ch": "Social + retargeting",
+       "why": "Show before-and-after installs and financing offers."
+      },
+      {
+       "ch": "Newspaper + e-edition",
+       "why": "Reach older homeowners with consultation offers.",
+       "news": true,
+       "digitalAlt": {
+        "ch": "Streaming TV",
+        "why": "38.5% of home improvers acted on a streaming ad. Reach owners of older homes before spring."
+       }
+      }
+     ],
+     "sources": "SalesFuel/AdMall Door/Window Dealers report and AudienceSCAN® 2026 (licensed); IRS Form 5695 instructions; Census Housing Vacancies and Homeownership."
+    }
+   },
+   "challenges": {
+    "headline": "Remodeling is cooling; repair demand holds.",
+    "lead": "Higher rates, rising costs and fewer home sales are slowing upgrades. Each challenge points to a way to win repair and replacement jobs.",
+    "rows": [
+     {
+      "challenge": "Remodeling pullback",
+      "opportunity": "Improvement spending fell 18% in a year, yet 6.0% of adults still plan a major remodel.",
+      "response": "Keep remodel campaigns aimed at in-market owners; lead with phased projects and financing."
+     },
+     {
+      "challenge": "High borrowing costs",
+      "opportunity": "With mortgage rates above 7%, owners stay put and fix what they have.",
+      "response": "Promote repair, replacement and maintenance plans, and present financing on every job."
+     },
+     {
+      "challenge": "Seasonal crunch",
+      "opportunity": "HVAC sales peak April–July; roofing and painting peak in spring and summer.",
+      "response": "Build presence before each peak and run pre-season tune-up and inspection offers."
+     },
+     {
+      "challenge": "Earning trust fast",
+      "opportunity": "Repair audiences are 54%–68% more likely than U.S. adults to act on a newspaper ad.",
+      "response": "Pair search and reviews for urgent needs with newspaper and streaming to build trust first.",
+      "news": true,
+      "digitalAlt": {
+       "challenge": "Earning trust fast",
+       "opportunity": "91% of homeowners check online reviews before choosing a contractor (AdMall).",
+       "response": "Pair search and reviews for urgent needs with streaming and social to build trust first."
+      }
+     }
+    ],
+    "sources": "Census Construction Spending (Sept. 2026); Freddie Mac PMMS; SalesFuel/AdMall reports and AudienceSCAN® 2026 (licensed)."
+   }
+  }
+ }
+}
