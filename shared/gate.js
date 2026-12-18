@@ -104,6 +104,39 @@
     window.addEventListener("pagehide", function () { flush(true); });
   }
 
+  // ---------- Problem reports ----------
+  // A script error, or a page still showing its "Loading…" message after 25 seconds, is sent to the visit log as an
+  // "error" entry (page, message, browser), and the log emails the site owner. A stuck page also tells the user plainly.
+  (function () {
+    var sent = 0, lastErr = "";
+    function report(kind, msg) {
+      if (!LOG_URL || sent >= 3) return; sent++;
+      send({ t: "error", v: visitId(), p: location.pathname + location.search, m: viewMode(), k: kind,
+             x: String(msg || "").slice(0, 400), ua: navigator.userAgent.slice(0, 200), w: window.innerWidth });
+    }
+    window.addEventListener("error", function (e) {
+      if (e && e.target && e.target !== window && (e.target.src || e.target.href)) return;   // a picture or file that didn't load: not a script error
+      lastErr = (e && e.message ? e.message : "Script error") + (e && e.filename ? " (" + e.filename.replace(location.origin, "") + ":" + e.lineno + ")" : "");
+      if (/^Script error\.?$/.test(lastErr)) return;   // from another site's script: no detail, and not ours to fix
+      report("script", lastErr);
+    }, true);
+    window.addEventListener("unhandledrejection", function (e) {
+      var r = e && e.reason; lastErr = (r && (r.message || String(r))) || "Unhandled promise rejection";
+      report("promise", lastErr);
+    });
+    function stuckCheck() {
+      var p = document.querySelector("#app > .az-loading");
+      if (!p || p.getAttribute("data-stuck")) return;
+      p.setAttribute("data-stuck", "1");
+      p.innerHTML = "<b>This page didn\u2019t finish loading.</b><br>We\u2019ve been notified and are looking into it. " +
+        "Please try again in a few minutes.<br><button type=\"button\" class=\"az-btn\" style=\"margin-top:12px\">Try again</button>";
+      p.querySelector("button").addEventListener("click", function () { location.reload(); });
+      report("stuck", "Still loading after 25 seconds" + (lastErr ? ". Last error: " + lastErr : ""));
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(stuckCheck, 25000); });
+    else setTimeout(stuckCheck, 25000);
+  })();
+
   var em = String(s.email || "").trim().toLowerCase();
   // ---------- Newspaper branding ----------
   // Site pages carry the MAPPi logo for everyone. On downloads and printouts (leave-behinds, proposals), a newspaper email
