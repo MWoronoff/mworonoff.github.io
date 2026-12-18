@@ -101,7 +101,7 @@
     return [
       { label: label + " (PowerPoint)", note: "Opens in PowerPoint", run: function () { run("pptx"); } },
       { label: label + " (PDF)", note: "Opens the print window: choose Save as PDF", run: function () { run("pdf"); } },
-      { label: label + " (Google Slides)", note: "Downloads the file and opens Google Drive to upload it",
+      { label: label + " (Google Slides)", note: "Upload to Drive, then File \u2192 Save as Google Slides",
         run: function () { try { window.open("https://drive.google.com/drive/my-drive", "_blank", "noopener"); } catch (e) { /* pop-up blocked */ } run("pptx"); } }];
   }
   window.AZ_DL = { withDownload: withDownload, formatItems: formatItems };

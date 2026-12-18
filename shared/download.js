@@ -12,7 +12,7 @@
      .withPrintStyles(fn)         -> runs fn with the page's @media print rules applied on screen, for capturing a print layout
      .formatItems(label, run)     -> three items for an existing Export menu ("<label> (PowerPoint)" ...)
    PowerPoint files made from a PDF or a page show each page as a picture on its own slide: they look the same, but the
-   text isn't editable. Google Slides downloads the PowerPoint file and opens Google Drive in a new tab to upload it. */
+   text isn't editable. Google Slides downloads the PowerPoint file and opens Google Drive in a new tab to upload it; the menu tells people to use File > Save as Google Slides there. */
 (function () {
   "use strict";
   var me = document.currentScript && document.currentScript.src;
@@ -28,7 +28,7 @@
   var FORMATS = [
     ["pptx", "PowerPoint", "Opens in PowerPoint"],
     ["pdf", "PDF", "Ready to email or print"],
-    ["gslides", "Google Slides", "Downloads the file and opens Google Drive to upload it"]
+    ["gslides", "Google Slides", "Upload to Drive, then File \u2192 Save as Google Slides"]
   ];
 
   var loaded = {};
@@ -60,7 +60,7 @@
 
   // Open Google Drive straight from the click (a later window.open would be blocked as a pop-up)
   function openDrive() { try { return window.open(DRIVE, "_blank", "noopener"); } catch (e) { return null; } }
-  var GS_DONE = "Downloaded. In the Google Drive tab: New \u2192 File upload, choose the file, then open it with Google Slides.";
+  var GS_DONE = "Downloaded. In the Google Drive tab: New \u2192 File upload, choose the file, open it, then File \u2192 Save as Google Slides.";
 
   var openMenus = [];
   document.addEventListener("click", function (e) { openMenus.forEach(function (m) { if (!m.wrap.contains(e.target)) m.close(); }); });
