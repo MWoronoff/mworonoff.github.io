@@ -102,7 +102,7 @@
   /* ---------- Data for the deck ---------- */
   function gather(R) {
     var A = R.allocation(), s = R.state;
-    return Promise.all([R.benchmarks(), R.logoImage(), getJSON(BASE + "media/prospects.json?v=20261219b"), getJSON("../analyzers/economy.json?v=" + Date.now()),
+    return Promise.all([R.benchmarks(), R.logoImage(), getJSON(BASE + "media/prospects.json?v=20261219d"), getJSON("../analyzers/economy.json?v=" + Date.now()),
       getJSON(BASE + "timing.json?v=20261205t"), getJSON(BASE + "media/outlooks.json?v=20261217d")]).then(function (r) {
       var bench = r[0], logo = r[1], ctx = R.proposalContext(bench, logo), ctx0 = R.cfg.context ? R.cfg.context() || {} : {};
       var cat = R.resultsCat(), catKey = cat === "apartment" ? "apartments" : cat;
@@ -161,8 +161,8 @@
   function catName(D) { return D.spend ? D.spend.label : D.service; }
   var SLIDES = [
     { id: "cover", sec: "open", name: "Cover", line: "Client, market, date and logo, in the Outlook cover design", ok: function () { return true; },
-      bg: function (D) { return SL + "cover-" + D.folder + ".jpg?v=20261219b"; },
-      preview: function (D) { return '<div class="fp-dark"' + (D.folder ? ' style="justify-content:flex-start;background:#000 url(' + SL + "cover-" + D.folder + '.jpg?v=20261219b) center/cover"' : "") + '><small>PREPARED FOR</small><b>' + esc(D.ctx.client) + '</b><span>' + esc(D.service) + " plan</span></div>"; },
+      bg: function (D) { return SL + "cover-" + D.folder + ".jpg?v=20261219d"; },
+      preview: function (D) { return '<div class="fp-dark"' + (D.folder ? ' style="justify-content:flex-start;background:#000 url(' + SL + "cover-" + D.folder + '.jpg?v=20261219d) center/cover"' : "") + '><small>PREPARED FOR</small><b>' + esc(D.ctx.client) + '</b><span>' + esc(D.service) + " plan</span></div>"; },
       draw: function (pres, D, n, a) {   // the Outlook cover's design: rings and logo at top right, the photo in a tilted window, the category icon on a teal tile
         var s = pres.addSlide(); s.background = { color: "000000" };
         if (a) s.addImage({ data: a.data, x: 0, y: 0, w: 10, h: 7.5 });
@@ -672,7 +672,7 @@
   /* ---------- Build the deck ---------- */
   function build(D, chosen, fmt, status) {
     var pdf = fmt === "pdf";
-    var libs = pdf ? [load(VENDOR + "jspdf-2.5.2.umd.min.js"), load(BASE + "proposal-pdf.js?v=20261219b")] : [load(VENDOR + "pptxgenjs-4.0.1.bundle.js")];
+    var libs = pdf ? [load(VENDOR + "jspdf-2.5.2.umd.min.js"), load(BASE + "proposal-pdf.js?v=20261219d")] : [load(VENDOR + "pptxgenjs-4.0.1.bundle.js")];
     status.textContent = "Gathering " + chosen.length + " slides\u2026";
     return Promise.all(libs).then(function () {
       // Pictures first: category slides and one-sheets as images, case studies' first pages drawn from their PDFs

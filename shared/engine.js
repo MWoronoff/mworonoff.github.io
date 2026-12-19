@@ -86,7 +86,7 @@
 
   // Export menu: one button that opens a short list of choices (Leave-behind PDF, data CSV)
   // Downloads: PowerPoint, PDF or Google Slides (shared/download.js, loaded on first use)
-  var DL_SRC = "../shared/download.js?v=20261219b";
+  var DL_SRC = "../shared/download.js?v=20261219d";
   function withDownload() {
     if (window.AdtaxiDownload) return Promise.resolve(window.AdtaxiDownload);
     if (withDownload.p) return withDownload.p;
@@ -332,6 +332,14 @@
   };
   Analyzer.prototype.relevant = function (m) { return !m.subs || !this.state.sub || m.subs.indexOf(this.state.sub) >= 0; };
   Analyzer.prototype.valueKey = function (m) { return m.perSub && this.state.sub ? m.key + "@" + this.state.sub : m.key; };
+  // Census withholds small county business counts; the build estimates them from the state total, and a share under one
+  // business rounds to 0 while its rate per 10,000 stays above 0. Those counts show as "<1" (table) / "less than 1" (details).
+  var UNDER1_NOTE = "Census withholds business counts for small counties. This county's count is estimated from the state total and is above zero but under one business, so county figures may not add up exactly to the state.";
+  Analyzer.prototype.underOne = function (row, m) {
+    if (!row || !m || m.key !== "est" || !row.v) return false;
+    var k = this.valueKey(m), v = row.v[k], r = row.v[k.replace(/^est/, "per10k")];
+    return v === 0 && typeof r === "number" && r > 0;
+  };
   Analyzer.prototype.val = function (row, m) {
     if (!row || !m) return undefined;
     if (m.get) return m.get(row);
@@ -1400,7 +1408,7 @@
     }
     if (window.AdtaxiRadius) go();
     else {
-      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261219b";   // version tag: browsers fetch the new file after an update
+      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261219d";   // version tag: browsers fetch the new file after an update
       sc.onload = go; sc.onerror = function () { self.showError("The radius tool didn't load. Refresh the page and try again."); };
       document.head.appendChild(sc);
     }
@@ -1811,7 +1819,7 @@
     if (loadSlides.waiting) { loadSlides.waiting.push(done); return; }
     loadSlides.waiting = [done];
     var go = function () {
-      var sc = document.createElement("script"); sc.src = "../shared/slides.js?v=20261219b";
+      var sc = document.createElement("script"); sc.src = "../shared/slides.js?v=20261219d";
       sc.onload = sc.onerror = function () { var w = loadSlides.waiting; loadSlides.waiting = null; w.forEach(function (f) { f(); }); };
       document.head.appendChild(sc);
     };
@@ -2266,7 +2274,7 @@
     if (inCol) hr.appendChild(el("th", { scope: "col", class: "az-incol", title: "Rank the smaller areas inside a market", text: "Look inside" }));
     this.thead.appendChild(hr);
 
-    var frag = document.createDocumentFragment(), anyMark = false;
+    var frag = document.createDocumentFragment(), anyMark = false, u1Mark = false;
     // On the U.S. view (drill-down) a DMA row opens the DMA view with that DMA selected
     var choose = function (id) { if (tl !== s.level) { s.level = tl; s.area = id; s.sortKey = null; s.query = ""; self.search.value = ""; self.refresh(); } else self.select(id, { zoom: true }); };
     shown.forEach(function (r) {
@@ -2282,7 +2290,8 @@
         mkCol ? el("td", { class: "az-mkcol", text: r.mk || "" }) : null
       ]);
       cols.forEach(function (m) {
-        var v = m.cell ? m.cell(r) : fmt(self.val(r, m), m.format);
+        var v = m.cell ? m.cell(r) : fmt(self.val(r, m), m.format), u1 = self.underOne(r, m);
+        if (u1) { u1Mark = true; tr.appendChild(el("td", { class: "num", title: UNDER1_NOTE, text: "<1*" })); return; }
         if (m.news) tr.appendChild(el("td", { class: "num az-news-cell" + (v == null ? " az-na" : ""), title: v == null ? "No copies reported here" : null, text: v == null ? "\u2013" : v }));
         else if (v == null && r.u && (m.key === s.rank || m.key.indexOf("score") === 0 || m.key.indexOf("p_") === 0)) tr.appendChild(el("td", { class: "az-na", title: (r.f && r.f[0]) || "Not ranked", text: "Not ranked" }));
         else if (v == null) tr.appendChild(el("td", { class: "az-na", title: "No data for this area", text: "No data" }));
@@ -2308,6 +2317,7 @@
     }
     if (cols.some(function (m) { return m.news; })) this.tableNote.textContent += " Newspaper cells show copies \u00b7 % of households.";
     if (anyMark) this.tableNote.textContent += " * Uses estimated health values; select the market and see its Data notes.";
+    if (u1Mark) this.tableNote.textContent += " <1* An estimated business count above zero but under one (Census withholds small county counts).";
     if (pickable) this.tableNote.textContent += inCol ? " Tick \u201cAdd to trade area\u201d to combine markets into one trade area; the buttons on the right rank the areas inside a market." : " Tick \u201cAdd to trade area\u201d on several markets to open them together as one trade area.";
     this.renderPick();
   };
@@ -2409,10 +2419,12 @@
     }
 
     var details = (cfg.detailMeasures || []).map(function (k) { return self.measure(k); }).filter(function (m) { return m && self.relevant(m); });
+    var u1Any = false;
     if (details.length) {
       box.appendChild(el("div", { class: "az-measures" }, details.map(function (m) {
         if (!self.availableAt(m, s.level) && m.hideWhenUnavailable) return null;
         if (!self.availableAt(m, s.level)) return el("div", { class: "az-measure", title: m.help || null }, [el("span", { text: m.label }), el("b", { class: "az-na", text: "Not available at this level" })]);
+        if (self.underOne(row, m)) { u1Any = true; return el("div", { class: "az-measure", title: UNDER1_NOTE }, [el("span", { text: m.label }), el("b", { class: "num", text: "less than 1*" })]); }
         var v = fmt(self.val(row, m), m.format);
         // "e" lists measures filled in for this area rather than taken from the current source release
         var mk = v != null ? self.mark(row, m) : "";
@@ -2439,7 +2451,8 @@
         text: cfg.radiusProfiles && this.subLabel() ? "Find likely customers around this ZIP" : "Build a radius audience from this ZIP" }));
       if (!cfg.footprint && !cfg.drill) box.appendChild(el("button", { type: "button", class: "az-btn az-drill", text: "Back to " + this.parentName(), onclick: function () { self.setLevel(s.parent.level); } }));
     }
-    if (row.f && row.f.length) box.appendChild(el("div", { class: "az-flags" }, [el("b", { text: "Data notes" }), el("ul", null, row.f.map(function (t) { return el("li", { text: t }); }))]));
+    var notes = (row.f || []).concat(u1Any ? ["* " + UNDER1_NOTE] : []);
+    if (notes.length) box.appendChild(el("div", { class: "az-flags" }, [el("b", { text: "Data notes" }), el("ul", null, notes.map(function (t) { return el("li", { text: t }); }))]));
   };
 
   /* ---------- Methodology + export ---------- */

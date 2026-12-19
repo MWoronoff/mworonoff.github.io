@@ -21,7 +21,7 @@
   // Download helpers (PowerPoint, PDF, Google Slides). The analyzers get them from shared/engine.js; the standalone Radius page
   // (radius/index.html) loads only this file, so set up the same helpers here when engine.js isn't on the page.
   if (!window.AZ_DL) (function () {
-    var src = VENDOR.replace(/vendor\/$/, "") + "download.js?v=20261219b";
+    var src = VENDOR.replace(/vendor\/$/, "") + "download.js?v=20261219d";
     function withDownload() {
       if (window.AdtaxiDownload) return Promise.resolve(window.AdtaxiDownload);
       if (withDownload.p) return withDownload.p;
@@ -2349,7 +2349,7 @@
   // Proposal download formats: [id, label, button text, note]
   var PFORMATS = [["pptx", "PowerPoint", "Download PowerPoint", "Editable in PowerPoint."],
     ["pdf", "PDF", "Download PDF", "A PDF of the same 2 slides, ready to email. Not editable."],
-    ["gslides", "Google Slides", "Save for Google Slides", "Downloads the file and opens your Google Drive: upload it, then choose Open with \u2192 Google Slides."]];
+    ["gslides", "Google Slides", "Save for Google Slides", "Downloads the file and opens your Google Drive: upload it, open it, then File \u2192 Save as Google Slides."]];
   Radius.prototype.setProposalFormat = function (f) {
     var o = PFORMATS.filter(function (x) { return x[0] === f; })[0] || PFORMATS[0];
     this.pFormat = o[0];
@@ -2542,8 +2542,8 @@
     if (!b.strat || !b.amount) { st.textContent = "Choose a media strategy and enter a monthly budget first."; return; }
     st.textContent = "Loading the slides\u2026"; this.fpBtn.disabled = true;
     var base = this.proposalBase();
-    Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261219b"),
-      loadScriptOnce(base + "download.js?v=20261219b"), loadScriptOnce(base + "media/category-spend.js?v=20261219b"), loadScriptOnce(base + "fullpres.js?v=20261219b")])
+    Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261219d"),
+      loadScriptOnce(base + "download.js?v=20261219d"), loadScriptOnce(base + "media/category-spend.js?v=20261219d"), loadScriptOnce(base + "fullpres.js?v=20261219d")])
       .then(function () { return window.AdtaxiFullPres.open(self); })
       .then(function () { st.textContent = ""; }, function (e) { st.textContent = "The storyboard couldn't open (" + e.message + "). Try again in a minute."; })
       .then(function () { self.fpBtn.disabled = false; });
@@ -2581,8 +2581,8 @@
     st.textContent = "Building…";
     var base = this.proposalBase();
     var pdf = opt && opt.format === "pdf", gs = opt && opt.format === "gslides";
-    return Promise.all([loadScriptOnce(pdf ? VENDOR + "jspdf-2.5.2.umd.min.js" : this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261219b"),
-        this.benchmarks(), this.logoImage(), pdf ? loadScriptOnce(base + "proposal-pdf.js?v=20261219b") : null])
+    return Promise.all([loadScriptOnce(pdf ? VENDOR + "jspdf-2.5.2.umd.min.js" : this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261219d"),
+        this.benchmarks(), this.logoImage(), pdf ? loadScriptOnce(base + "proposal-pdf.js?v=20261219d") : null])
       .then(function (res) {
         var ctx = self.proposalContext(res[2], res[3]);
         if (pdf) ctx.fileName = ctx.fileName.replace(/\.pptx$/, ".pdf");
