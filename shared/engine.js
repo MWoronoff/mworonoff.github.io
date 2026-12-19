@@ -348,7 +348,28 @@
   };
 
   /* ---------- Levels: U.S., DMA, Metro, and ZIPs inside one DMA or metro ---------- */
+  /* A DMA or metro opened from a state's list stays inside that state: its counties, metros and ZIPs are only the
+     in-state ones ("St. Louis DMA (Illinois part)"). inState() is that state's FIPS code, or null. */
+  Analyzer.prototype.inState = function () {
+    var s = this.state, p = s.parent, c = s.chain || [], last = c[c.length - 1];
+    return p && (p.level === "dma" || p.level === "metro") && last && last.level === "state" ? String(last.id) : null;
+  };
   Analyzer.prototype.key = function (level) {
+    var k = this.key0(level), st = this.inState();
+    return k && st && k !== level ? k + "@" + st : k;
+  };
+  Analyzer.prototype.stateGeo = function (level) {
+    var p = this.state.parent;
+    if (!p || p.level !== "state" || (level !== "dma" && level !== "metro")) return null;
+    return (this.cfg.stateGeo || "../shared/geo/state_{level}/{id}.json").replace("{level}", level).replace("{id}", encodeURIComponent(p.id));
+  };
+  // The state part's row for a DMA or metro opened from a state (its tag says when only part of it is in the state)
+  Analyzer.prototype.statePart = function (f) {
+    var st = this.inState(); if (!st || !f || f !== this.state.parent) return null;
+    var d = this.data[f.level + ":state:" + st + "@" + st] || this.data[f.level + ":state:" + st];
+    return d ? d.byId[f.id] || null : null;
+  };
+  Analyzer.prototype.key0 = function (level) {
     var p = this.state.parent;
     if (level === "county" && this.cfg.footprint && this.state.level === "county" && p && p.level !== "county") return "county:" + p.level + ":" + p.id;
     // Drill-down (cfg.drill): a DMA's metros, or a DMA's or metro's counties
@@ -367,6 +388,7 @@
   Analyzer.prototype.levelLabel = function (level) { return (this.cfg.levels[level] && this.cfg.levels[level].label) || LEVEL_LABELS[level]; };
   Analyzer.prototype.parentName = function () {
     var p = this.state.parent;
+    if (p && this.inState()) return this.marketName(p);
     if (p && p.level === "sel") return this.marketName(p);
     var pd = p && this.data[p.level], row = pd && pd.byId[p.id];
     return row ? row.name + (p.level === "county" || p.level === "state" ? "" : " " + LEVEL_LABELS[p.level]) : "";   // county names already say County/Parish
@@ -402,7 +424,8 @@
   Analyzer.prototype.marketName = function (f) {
     if (f && f.level === "sel") { var n = selIds(f).length; return NF0.format(n) + " selected DMA" + (n === 1 ? "" : "s"); }
     var d = f && this.data[f.level], row = d && d.byId[f.id];
-    return row ? row.name + (f.level === "county" || f.level === "state" ? "" : " " + LEVEL_LABELS[f.level]) : "";
+    var part = this.statePart(f), sd = this.data.state, sn = part && part.t && sd && sd.byId[this.inState()];
+    return row ? row.name + (f.level === "county" || f.level === "state" ? "" : " " + LEVEL_LABELS[f.level]) + (sn ? " (" + sn.name + " part)" : "") : "";
   };
   Analyzer.prototype.goNational = function (lv) {
     var s = this.state, back = s.parent && s.parent.level === lv ? s.parent.id : (s.chain[0] && s.chain[0].level === lv ? s.chain[0].id : (s.level === lv ? s.area : null));
@@ -517,7 +540,8 @@
     // How many of each are inside (shared/geo/county_market.json and county_zips.json)
     Promise.all([this.countyMarket(), this.countyZips(), this.cfg.levels.metro ? this.ensureLevel("metro", true).catch(function () {}) : null]).then(function (r) {
       var cm = r[0] || {}, cz = (r[1] && r[1].counties) || {}, inC = {};
-      var cs = level === "county" ? [row.id] : level === "state" ? Object.keys(cz).filter(function (c) { return c.slice(0, 2) === String(row.id); }) : ((cm[level] || {})[row.id] || []);
+      var stC = s.parent && s.parent.level === "state" ? String(s.parent.id) : (self.inState() || null);
+      var cs = level === "county" ? [row.id] : level === "state" ? Object.keys(cz).filter(function (c) { return c.slice(0, 2) === String(row.id); }) : ((cm[level] || {})[row.id] || []).filter(function (c) { return !stC || c.slice(0, 2) === stC; });
       cs.forEach(function (c) { inC[c] = 1; });
       var n = { county: cs.length, zip: 0, metro: 0, dma: 0 };
       cs.forEach(function (c) { var z = cz[c]; n.zip += Array.isArray(z) ? z.length : (z && z.z ? z.z.length : 0); });
@@ -568,6 +592,12 @@
         onclick: function () { var ca = whole.map(function (id) { return "d" + id; }).join(","), sub = self.cfg.radiusProfiles ? s.sub : null;
           self.openRadius({ mode: "area", ca: ca, p: sub, view: "area", carry: { key: ca + "|" + (sub || ""), label: self.marketName(s.parent) || "the selected DMA", sub: self.subSel && self.subSel.selectedIndex >= 0 ? self.subSel.options[self.subSel.selectedIndex].text : "", ca: ca, p: sub } }); } }));
     }
+    var part = this.statePart(s.parent);
+    if (part && part.t) {   // opened from a state and only partly in it: one click to the whole market
+      var whole1 = { level: s.parent.level, id: s.parent.id }, wd = this.data[whole1.level], wr = wd && wd.byId[whole1.id];
+      crumbs.appendChild(el("button", { type: "button", class: "az-inbtn az-whole", text: "See the whole " + (wr ? wr.name + " " + LEVEL_LABELS[whole1.level] : LEVEL_LABELS[whole1.level]),
+        title: "Rank inside the whole market, on both sides of the state line", onclick: function () { self.drillInto(whole1, s.level, []); } }));
+    }
     bar.appendChild(el("div", { class: "az-drill-tabs" }, [el("span", { text: "Rank inside " + here }),
       el("div", { class: "az-seg", role: "group", "aria-label": "Rank inside " + here }, tabs.map(function (t) {
         return el("button", { type: "button", "aria-pressed": String(s.level === t[0]), text: t[1], onclick: function () { self.drillTab(t[0]); } });
@@ -617,7 +647,8 @@
   Analyzer.prototype.inBasket = function (level, id) { return this.basket.some(function (b) { return b.level === level && b.id === id; }); };
   Analyzer.prototype.areaName = function (level, row) {
     if (!row) return "";
-    return level === "zip" ? "ZIP " + row.name : level === "dma" ? row.name + " DMA" : level === "metro" ? row.name + " metro" : row.name;
+    var m = /^(.*) (\([^()]+ part\))$/.exec(row.name || ""), nm = m ? m[1] : row.name, tail = m ? " " + m[2] : "";   // "St. Louis (Illinois part)" -> "St. Louis DMA (Illinois part)"
+    return level === "zip" ? "ZIP " + row.name : level === "dma" ? nm + " DMA" + tail : level === "metro" ? nm + " metro" + tail : row.name;
   };
   Analyzer.prototype.toggleBasket = function (level, id, row, on) {
     var self = this;
@@ -867,17 +898,29 @@
   Analyzer.prototype.ensureLevel = function (level, plain) {
     var self = this, L = this.cfg.levels[level], jobs = [], key = plain ? level : this.key(level);
     var chainJobs = !plain && this.cfg.drill ? (this.state.chain || []).map(function (x) { return self.ensureLevel(x.level === "sel" ? "dma" : x.level, true); }) : [];   // breadcrumb names
+    var pS = this.state.parent;
+    if (!plain && (level === "dma" || level === "metro") && key !== level && pS && pS.level === "state") {
+      // DMA or metro parts inside a state: data/state_<level>/<FIPS>.json, built from the in-state ZIPs, with shapes clipped to the state
+      var sd = (L.stateData || "data/state_" + level + "/{id}.json").replace("{id}", encodeURIComponent(pS.id)), sg = this.stateGeo(level);
+      var sj = [this.ensureLevel("state", true), this.ensureLevel(level, true)].concat(chainJobs);
+      if (!this.data[key]) sj.push(this.loadJSON(sd).then(function (d) { var byId = {}; stretchScores(d.rows); d.rows.forEach(function (r) { byId[r.id] = r; }); self.data[key] = { rows: d.rows, byId: byId, meta: d }; }));
+      if (sg && !(sg in this.geo)) sj.push(this.loadJSON(sg).then(function (t) { self.geo[sg] = topojson.feature(t, t.objects[Object.keys(t.objects)[0]]); }, function () { self.geo[sg] = null; }));
+      return Promise.all(sj);
+    }
     if (!plain && (level === "county" || level === "metro" || level === "dma") && key !== level) {
       // Counties inside a DMA or metro: the national county rows for that market's counties (shared/geo/county_market.json).
       // Metros inside a DMA: every metro with at least one county in the DMA, tagged when part of it lies outside.
       // Several selected DMAs ("sel"): the same, across all of them, with a DMA column (row.mk)
       var p = this.state.parent, isSel = p.level === "sel";
-      return Promise.all([this.ensureLevel(level, true), this.ensureLevel(isSel ? "dma" : p.level, true), this.countyMarket()].concat(chainJobs)).then(function (r) {
+      var stQ = this.inState(), partsJob = stQ && level === "metro" ? this.loadJSON((L.stateData || "data/state_metro/{id}.json").replace("{id}", stQ)).catch(function () { return null; }) : null;
+      return Promise.all([this.ensureLevel(level, true), this.ensureLevel(isSel ? "dma" : p.level, true), this.countyMarket(), partsJob].concat(chainJobs)).then(function (r) {
         if (self.data[key]) return;
         var nat = self.data[level], cm = r[2] || {}, byId = {}, rows, ids = [], dmaOf = {}, dd = self.data.dma;
         if (isSel) selIds(p).forEach(function (d) { ((cm.dma || {})[d] || []).forEach(function (c) { if (!dmaOf[c]) { dmaOf[c] = d; ids.push(c); } }); });
+        var stIn = self.inState();
+        if (!isSel && stIn) ids = ((cm[p.level] || {})[p.id] || []).filter(function (c) { return c.slice(0, 2) === stIn; });
         else if (p.level === "state") { var seen = {}; Object.keys(cm.dma || {}).forEach(function (d) { cm.dma[d].forEach(function (c) { if (c.slice(0, 2) === String(p.id) && !seen[c]) { seen[c] = 1; ids.push(c); } }); }); }   // a state's counties: county FIPS start with the state's
-        else ids = (cm[p.level] || {})[p.id] || [];
+        else if (!stIn) ids = (cm[p.level] || {})[p.id] || [];
         var dmaName = function (d) { var x = dd && dd.byId[d]; return x ? x.name : d; };
         var tag = function (row, mk) { if (!isSel) return row; var c = {}; for (var x in row) c[x] = row[x]; c.mk = mk; return c; };
         if (level === "county") rows = ids.map(function (id) { return nat.byId[id] && tag(nat.byId[id], dmaName(dmaOf[id])); }).filter(Boolean);
@@ -886,6 +929,7 @@
           rows = [];
           Object.keys(cm[level] || {}).forEach(function (mid) {
             var mc = cm[level][mid], row = nat.byId[mid], k = mc.filter(function (c) { return inMkt[c]; }).length;
+            if (stIn && r[3]) { row = null; r[3].rows.some(function (x) { if (x.id === mid) { row = x; return true; } }); mc = mc.filter(function (c) { return c.slice(0, 2) === stIn; }); }   // the state's metro part
             if (!k || !row) return;
             if (isSel) { var dl = []; mc.forEach(function (c) { var d = dmaOf[c]; if (d && dl.indexOf(d) < 0) dl.push(d); }); row = tag(row, dl.map(dmaName).join("; ")); }
             if (k < mc.length) {
@@ -906,7 +950,11 @@
     if (level === "zip") jobs.push(this.ensureLevel(this.state.parent.level, true));  // parent names and outline
     if (level === "zip" && this.cfg.footprint && this.state.chain && this.state.chain[0]) jobs.push(this.ensureLevel(this.state.chain[0].level, true));   // breadcrumb names
     if (level === "zip") jobs = jobs.concat(chainJobs);
+    var zSt = level === "zip" && !plain ? this.inState() : null;   // ZIPs of a DMA or metro opened from a state: only that state's ZIPs
     if (key && !this.data[key]) jobs.push(this.loadJSON(level === "zip" ? this.url(L.data) : L.data).then(function (d) { return level === "zip" ? self.expandZips(d) : d; }).then(function (d) {
+      if (!zSt) return d;
+      return self.zipLookup().then(function (zx) { var c = {}; for (var x in d) c[x] = d[x]; c.rows = d.rows.filter(function (r) { var e = zx[r.id]; return e && String(e[0]).slice(0, 2) === zSt; }); return c; });
+    }).then(function (d) {
       var byId = {};
       if (level === "zip") self.rescoreMissingZips(d.rows);   // lines added after the ZIP files were built
       if (level !== "uszip") stretchScores(d.rows);   // national ZIP scores (uszip) are already scaled against every U.S. ZIP
@@ -1916,11 +1964,11 @@
     SCORE_DEC = this.state.level === "uszip";
     var self = this, s = this.state, lv = this.mapLevel, L0 = this.cfg.levels[lv];
     var m = this.measure(s.rank), d = this.d(lv);
-    var fc = this.geo[lv === "zip" ? this.url(L0.geo) : L0.geo];
+    var fc = this.geo[lv === "zip" ? this.url(L0.geo) : this.stateGeo(lv) || L0.geo];
     var idField = L0.idField;
     var inside = lv === "zip" || ((lv === "county" || lv === "metro" || lv === "dma") && this.key(lv) !== lv);   // a market's metros, counties or ZIPs (or a state's DMAs)
     var usSolid = !!this.cfg.drill && s.level === "us";   // the U.S. view: one color for the national total, not the DMA shading
-    if (fc && (lv === "county" || lv === "metro" || lv === "dma") && inside) fc ={ type: "FeatureCollection", features: fc.features.filter(function (f) { return d.byId[String(f.properties[idField])]; }) };
+    if (fc && (lv === "county" || lv === "metro" || lv === "dma" || (lv === "zip" && this.inState())) && inside) fc ={ type: "FeatureCollection", features: fc.features.filter(function (f) { return d.byId[String(f.properties[idField])]; }) };
     // Print & Digital view, inside a market: "Map: Market potential | Newspaper". Newspaper shades each area by Gross HH Penetration
     // on fixed steps; areas without copies are grey, ZIPs with very few homes are hatched. National views keep the score map.
     // Not inside a DMA: our papers cover only part of most DMAs, so the map would be mostly grey

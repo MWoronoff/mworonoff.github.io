@@ -99,3 +99,41 @@ def state_checks(rep, df, subcat_ids):
     sc = df[[f"score@{i}" for i in subcat_ids if f"score@{i}" in df.columns]]
     bad = int(((sc < 0) | (sc > 100)).sum().sum())
     rep.append(("State scores within 0–100", "PASS" if bad == 0 else "FAIL", f"{bad} out of range; {int(sc.notna().sum().sum()):,} scores computed"))
+
+
+# ---------------- DMA and metro parts inside each state (Dec 2026) ----------------
+# A DMA or metro that crosses a state line is cut down to its ZIPs in that state, built with the build's own frame() and
+# scored among the DMA (or metro) parts in the same state. Parts entirely inside one state are the whole market.
+def state_pieces(zd, zm, frame, score_fn):
+    """Yields (state, level, scored frame, set of ids that are only partly in the state)."""
+    for lv, src, col in (("dma", zd, "dma_code"), ("metro", zm, "cbsa_code")):
+        sz = state_zips(src)
+        whole = src.groupby(col).size()
+        for st, g in sz.groupby("state_fips"):
+            df = score_fn(frame(g.groupby(col)))
+            df = df.drop(columns=[c for c in df.columns if str(c).startswith("easi_")])
+            cnt = g.groupby(col).size()
+            partial = {str(i) for i in cnt.index if cnt[i] < whole.get(i, 0)}
+            yield st, lv, df, partial
+
+
+def piece_mask(df):
+    return df.population >= MIN_COUNTY_POP
+
+
+def piece_name(name, partial, st):
+    return f"{name} ({STATE_NAMES[st]} part)" if partial else name
+
+
+def piece_rows(rows_out, df, partial, st, lv):
+    """Flags the parts and marks small ones not ranked (the same 10,000-resident floor as counties)."""
+    small = set(df.index[~piece_mask(df)].astype(str))
+    noun = "DMA" if lv == "dma" else "metro"
+    for row in rows_out:
+        if row["id"] in partial:
+            row["t"] = f"{STATE_NAMES[st]} part"
+            row["f"] = [f"Only the part of this {noun} inside {STATE_NAMES[st]}: its figures are built from that part's ZIPs and ranked against the other {noun}s in the state."] + row.get("f", [])
+        if row["id"] in small:
+            row["u"] = 1
+            row["f"] = row.get("f", []) + [f"Fewer than {MIN_COUNTY_POP:,} residents in {STATE_NAMES[st]}, so this part isn't ranked."]
+    return rows_out
