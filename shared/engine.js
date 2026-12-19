@@ -318,7 +318,7 @@
   };
   Analyzer.prototype.availableAt = function (m, level) { if (level === "uszip") level = "zip";
     var p = this.state.parent;   // DMA and metro parts inside a state have the State level's measures (no EASI spending)
-    if ((level === "dma" || level === "metro") && this.state.level === level && ((p && p.level === "state") || (level === "metro" && this.inState()))) level = "state";
+    if ((level === "dma" || level === "metro") && this.state.level === level && ((p && p.level === "state" && !this.state.whole) || (level === "metro" && this.inState()))) level = "state";
     return !m.levels || m.levels.indexOf(level) >= 0; };
   // A measure with "subs" belongs only to those categories (e.g. "No dental visit" only with Dental).
   // "*" marks a value filled in for this area (row.e lists measure keys) and the score and demand of any category whose
@@ -355,15 +355,16 @@
      in-state ones ("St. Louis DMA (Illinois part)"). inState() is that state's FIPS code, or null. */
   Analyzer.prototype.inState = function () {
     var s = this.state, p = s.parent, c = s.chain || [], last = c[c.length - 1];
-    return p && (p.level === "dma" || p.level === "metro") && last && last.level === "state" ? String(last.id) : null;
+    return !s.whole && p && (p.level === "dma" || p.level === "metro") && last && last.level === "state" ? String(last.id) : null;
   };
   Analyzer.prototype.key = function (level) {
-    var k = this.key0(level), st = this.inState();
+    var k = this.key0(level), st = this.inState(), p = this.state.parent;
+    if (k && this.state.whole && p && p.level === "state" && (level === "dma" || level === "metro") && k !== level) return k + "+whole";
     return k && st && k !== level ? k + "@" + st : k;
   };
   Analyzer.prototype.stateGeo = function (level, st) {
     var p = this.state.parent;
-    if (!st && (!p || p.level !== "state")) return null;
+    if (!st && (!p || p.level !== "state" || this.state.whole)) return null;
     if (level !== "dma" && level !== "metro") return null;
     return (this.cfg.stateGeo || "../shared/geo/state_{level}/{id}.json").replace("{level}", level).replace("{id}", encodeURIComponent(st || p.id));
   };
@@ -544,7 +545,7 @@
     // How many of each are inside (shared/geo/county_market.json and county_zips.json)
     Promise.all([this.countyMarket(), this.countyZips(), this.cfg.levels.metro ? this.ensureLevel("metro", true).catch(function () {}) : null]).then(function (r) {
       var cm = r[0] || {}, cz = (r[1] && r[1].counties) || {}, inC = {};
-      var stC = s.parent && s.parent.level === "state" ? String(s.parent.id) : (self.inState() || null);
+      var stC = s.parent && s.parent.level === "state" && !s.whole ? String(s.parent.id) : (self.inState() || null);
       var cs = level === "county" ? [row.id] : level === "state" ? Object.keys(cz).filter(function (c) { return c.slice(0, 2) === String(row.id); }) : ((cm[level] || {})[row.id] || []).filter(function (c) { return !stC || c.slice(0, 2) === stC; });
       cs.forEach(function (c) { inC[c] = 1; });
       var n = { county: cs.length, zip: 0, metro: 0, dma: 0 };
@@ -600,11 +601,17 @@
         onclick: function () { var ca = whole.map(function (id) { return "d" + id; }).join(","), sub = self.cfg.radiusProfiles ? s.sub : null;
           self.openRadius({ mode: "area", ca: ca, p: sub, view: "area", carry: { key: ca + "|" + (sub || ""), label: self.marketName(s.parent) || "the selected DMA", sub: self.subSel && self.subSel.selectedIndex >= 0 ? self.subSel.options[self.subSel.selectedIndex].text : "", ca: ca, p: sub } }); } }));
     }
-    var part = this.statePart(s.parent);
-    if (part && part.t) {   // opened from a state and only partly in it: one click to the whole market
-      var whole1 = { level: s.parent.level, id: s.parent.id }, wd = this.data[whole1.level], wr = wd && wd.byId[whole1.id];
-      crumbs.appendChild(el("button", { type: "button", class: "az-inbtn az-whole", text: "See the whole " + (wr ? wr.name + " " + LEVEL_LABELS[whole1.level] : LEVEL_LABELS[whole1.level]),
-        title: "Rank inside the whole market, on both sides of the state line", onclick: function () { self.drillInto(whole1, s.level, []); } }));
+    // A state's DMAs or metros, or one of them opened from the state: only the part inside the state, or the whole markets
+    var stOf = s.parent.level === "state" ? s.parent : (s.chain || []).filter(function (x) { return x.level === "state"; }).slice(-1)[0];
+    var swOn = stOf && ((s.parent.level === "state" && (s.level === "dma" || s.level === "metro")) || (s.chain[s.chain.length - 1] === stOf && (s.parent.level === "dma" || s.parent.level === "metro")));
+    if (swOn) {
+      var sd0 = this.data.state, stName = sd0 && sd0.byId[stOf.id] ? sd0.byId[stOf.id].name : "the state";
+      var plural = (s.parent.level === "state" ? s.level : s.parent.level) === "metro" ? "metros" : "DMAs";
+      crumbs.appendChild(el("div", { class: "az-seg az-stateseg", role: "group", "aria-label": "Inside " + stName + " or the whole markets" }, [
+        el("button", { type: "button", "aria-pressed": String(!s.whole), text: "Inside " + stName + " only", title: "Only the part of each market inside " + stName + ", ranked within the state",
+          onclick: function () { if (!s.whole) return; s.whole = false; self.clearView(); self.refresh(); } }),
+        el("button", { type: "button", "aria-pressed": String(!!s.whole), text: "Whole " + plural, title: "Every market that reaches into " + stName + ", with whole-market figures",
+          onclick: function () { if (s.whole) return; s.whole = true; self.clearView(); self.refresh(); } })]));
     }
     bar.appendChild(el("div", { class: "az-drill-tabs" }, [el("span", { text: "Rank inside " + here }),
       el("div", { class: "az-seg", role: "group", "aria-label": "Rank inside " + here }, tabs.map(function (t) {
@@ -846,6 +853,7 @@
         .map(function (m) { return { level: m[1], id: m[2] }; }) : [];
     }
     if ((cfg.subcategories || []).some(function (s) { return s.id === p.sub; })) this.state.sub = p.sub;
+    this.state.whole = p.whole === "1";   // a state's whole DMAs or metros, not only the parts inside it
     if ((cfg.rankBy || []).indexOf(p.rank) >= 0) this.state.rank = p.rank;
     if (p.area) this.state.area = p.area;
     this.state.pts = {};
@@ -869,6 +877,7 @@
     if (s.sub) parts.push("sub=" + encodeURIComponent(s.sub));
     if (s.rank) parts.push("rank=" + encodeURIComponent(s.rank));
     if ((s.level === "zip" || s.level === "county" || s.level === "metro" || s.level === "dma") && s.parent) parts.push("in=" + s.parent.level + ":" + encodeURIComponent(s.parent.id));
+    if (s.whole && ((s.parent && s.parent.level === "state") || (s.chain || []).some(function (x) { return x.level === "state"; }))) parts.push("whole=1");
     if (s.parent && s.chain && s.chain[0]) parts.push("via=" + (this.cfg.drill ? s.chain : s.chain.slice(0, 1)).map(function (x) { return x.level + ":" + encodeURIComponent(x.id); }).join(this.cfg.drill ? "|" : ","));
     if (s.area && s.level !== "us") parts.push("area=" + encodeURIComponent(s.area));
     var onPts = (this.ptLayers || []).filter(function (L0) { return s.pts && s.pts[L0.key]; }).map(function (L0) { return L0.key; });
@@ -907,9 +916,12 @@
     var self = this, L = this.cfg.levels[level], jobs = [], key = plain ? level : this.key(level);
     var chainJobs = !plain && this.cfg.drill ? (this.state.chain || []).map(function (x) { return self.ensureLevel(x.level === "sel" ? "dma" : x.level, true); }) : [];   // breadcrumb names
     var oSt = !plain && this.inState(), oUrl = oSt && this.stateGeo(this.state.parent.level, oSt);   // the outline of a market's part in a state
-    if (oUrl && !(oUrl in this.geo)) chainJobs.push(this.loadJSON(oUrl).then(function (t) { self.geo[oUrl] = topojson.feature(t, t.objects[Object.keys(t.objects)[0]]); }, function () { self.geo[oUrl] = null; }));   // ZIPs of a DMA or metro opened from a state: only that state's ZIPs
+    if (oUrl && !(oUrl in this.geo)) chainJobs.push(this.loadJSON(oUrl).then(function (t) { self.geo[oUrl] = topojson.feature(t, t.objects[Object.keys(t.objects)[0]]); }, function () { self.geo[oUrl] = null; }));
+    var pKey = oSt && this.state.parent.level + ":state:" + oSt;   // the state's list of parts (names and "part" labels)
+    if (pKey && !this.data[pKey]) chainJobs.push(this.loadJSON(((this.cfg.levels[this.state.parent.level] || {}).stateData || "data/state_" + this.state.parent.level + "/{id}.json").replace("{id}", oSt)).then(function (d) {
+      var byId = {}; stretchScores(d.rows); d.rows.forEach(function (r) { byId[r.id] = r; }); if (!self.data[pKey]) self.data[pKey] = { rows: d.rows, byId: byId, meta: d }; }, function () {}));   // ZIPs of a DMA or metro opened from a state: only that state's ZIPs
     var pS = this.state.parent;
-    if (!plain && (level === "dma" || level === "metro") && key !== level && pS && pS.level === "state") {
+    if (!plain && (level === "dma" || level === "metro") && key !== level && pS && pS.level === "state" && !this.state.whole) {
       // DMA or metro parts inside a state: data/state_<level>/<FIPS>.json, built from the in-state ZIPs, with shapes clipped to the state
       var sd = (L.stateData || "data/state_" + level + "/{id}.json").replace("{id}", encodeURIComponent(pS.id)), sg = this.stateGeo(level);
       var sj = [this.ensureLevel("state", true), this.ensureLevel(level, true)].concat(chainJobs);
