@@ -314,6 +314,7 @@ def main():
     dump({"level": "metro", "meta": meta, "rows": rows(met, lambda i: mname.get(i, i))}, os.path.join(OUT, "metro.json"))
     dump({"level": "county", "meta": meta, "rows": mark_unranked(rows(cty, lambda i: cname.get(str(i), str(i)), lambda i, r: county_flag(r)), cty)}, os.path.join(OUT, "county.json"))
     dump({"level": "state", "meta": meta, "rows": rows(stt, lambda i: STATE_NAMES.get(str(i), str(i)))}, os.path.join(OUT, "state.json"))
+    from build_state_extra import patch as _state_extra; _state_extra(OUT)   # state-only BEA/IRS/Census/DOE figures (context, not scored)
     # DMA and metro parts inside each state, ranked within the state
     for st_, lv_, df_, part_ in state_pieces(zd, zm, frame, lambda d: score(d, parts=parts, mask=piece_mask(d))):
         names_ = (lambda i: tidy(dname.get(i, i))) if lv_ == "dma" else (lambda i: mname.get(i, i))

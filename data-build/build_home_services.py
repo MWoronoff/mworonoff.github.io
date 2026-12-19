@@ -607,6 +607,7 @@ def main():
               open(os.path.join(OUT, "county.json"), "w"), separators=(",", ":"))
     json.dump({"level": "state", "meta": meta, "rows": rows(stt, lambda i: STATE_NAMES.get(str(i), str(i)), lambda i, r: mflags(i, r))},
               open(os.path.join(OUT, "state.json"), "w"), separators=(",", ":"))
+    from build_state_extra import patch as _state_extra; _state_extra(OUT)   # state-only BEA/IRS/Census/DOE figures (context, not scored)
     # DMA and metro parts inside each state, ranked within the state
     for st_, lv_, df_, part_ in state_pieces(zd, zm, frame, lambda d: score(d, parts=COUNTY_PARTS, mask=piece_mask(d))):
         names_ = (lambda i: tidy(dname.get(i, i))) if lv_ == "dma" else (lambda i: mname.get(i, i))

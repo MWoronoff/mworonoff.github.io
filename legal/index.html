@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=16"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261219a";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261219b";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Legal Market Analyzer | MAPPi</title>
 <meta name="robots" content="noindex">
@@ -13,14 +13,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../shared/vendor/leaflet-1.9.4/leaflet.css">
-<link rel="stylesheet" href="../shared/engine.css?v=20261219a">
+<link rel="stylesheet" href="../shared/engine.css?v=20261219b">
 <link rel="stylesheet" href="../shared/depth.css?v=20261119a">
 </head>
 <body>
 <div id="app"><p class="az-loading">Loading the Legal Market Analyzer…</p></div>
 <script src="../shared/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script src="../shared/vendor/topojson-client-3.1.0.min.js"></script>
-<script src="../shared/engine.js?v=20261219a"></script>
+<script src="../shared/engine.js?v=20261219b"></script>
 <script src="radius-config.js?v=20261215a"></script>
 <script>
 AdtaxiAnalyzer.start({
@@ -441,6 +441,39 @@ AdtaxiAnalyzer.start({
    "label": "Limited-English households",
    "format": "pct",
    "help": "Households where no one 14 or older speaks English very well: a signal for bilingual practices."
+  },
+  {
+   "key": "x_spend_pc",
+   "label": "Legal services spending per person",
+   "format": "money",
+   "short": "Legal services spending/person",
+   "help": "What residents spent in 2025 on legal services, divided by the state's population (BEA consumer spending by state). State figure only; not part of the score.",
+   "levels": [
+    "state"
+   ],
+   "stateOnly": true
+  },
+  {
+   "key": "x_pi_growth",
+   "label": "Personal income growth, 2024–2025",
+   "format": "pct",
+   "short": "Income growth",
+   "help": "Change in total personal income from 2024 to 2025: wages, business income, investment income and benefits (BEA). State figure only; not part of the score.",
+   "levels": [
+    "state"
+   ],
+   "stateOnly": true
+  },
+  {
+   "key": "x_bizapps",
+   "label": "New business applications per 10,000 residents",
+   "format": "dec1",
+   "short": "New biz apps/10K",
+   "help": "Applications for a new employer ID (EIN) in the past 12 months (Dec 2025–Nov 2026) that are likely to become businesses with payroll, per 10,000 residents (Census Business Formation Statistics, not seasonally adjusted). State figure only; not part of the score.",
+   "levels": [
+    "state"
+   ],
+   "stateOnly": true
   }
  ],
  "rankBy": [
@@ -457,6 +490,9 @@ AdtaxiAnalyzer.start({
   "comp"
  ],
  "detailMeasures": [
+  "x_spend_pc",
+  "x_pi_growth",
+  "x_bizapps",
   "easi_hh",
   "easi_idx",
   "easi_total",
@@ -490,7 +526,8 @@ AdtaxiAnalyzer.start({
   "easi_total",
   "density",
   "population",
-  "under"
+  "under",
+  "x_spend_pc"
  ],
  "methodology": [
   {
@@ -551,6 +588,14 @@ AdtaxiAnalyzer.start({
     "\"Vs. average\" is a percent difference: 53.5% vs. 36.7% is 46% more likely, not 17 points.",
     "The panel follows the radius tool's \"Target audience\" preset."
    ]
+  },
+  {
+   "title": "State figures (shown, not scored)",
+   "body": [
+    "On the State level the list also shows figures that government agencies publish only for whole states: Legal services spending per person; Personal income growth, 2024–2025; New business applications per 10,000 residents.",
+    "They give context for a state's score; they are not part of any score, and they are not split down to DMAs, metros, counties or ZIPs, because the sources don't measure those areas.",
+    "Dollars and rates are per person or per resident so large and small states compare fairly. Each figure's source and period is in its help text and under Sources."
+   ]
   }
  ],
  "sources": [
@@ -573,9 +618,21 @@ AdtaxiAnalyzer.start({
   {
    "label": "ZIP-level DMA list",
    "url": "https://github.com/BritCrit/dma_county_zip"
+  },
+  {
+   "label": "BEA Personal Consumption Expenditures by State, 2025 (state spending by category)",
+   "url": "https://www.bea.gov/data/consumer-spending/state"
+  },
+  {
+   "label": "BEA State Personal Income, 2024–2025 (income growth)",
+   "url": "https://www.bea.gov/data/income-saving/personal-income-by-state"
+  },
+  {
+   "label": "Census Business Formation Statistics, Dec 2025–Nov 2026 (new business applications)",
+   "url": "https://www.census.gov/econ/bfs/index.html"
   }
  ],
- "sourcesNote": "Legal fees spending: EASI. Law offices: Census Business Patterns. Client measures and income: Census ACS. Population and households: Deluxe. Ad response: AudienceSCAN 2026.",
+ "sourcesNote": "Legal fees spending: EASI. Law offices: Census Business Patterns. Client measures and income: Census ACS. Population and households: Deluxe. Ad response: AudienceSCAN 2026. State-only figures: consumer spending and income growth, BEA; new business applications, Census.",
  "pointLayer": {
   "key": "est",
   "label": "Show competitor locations",

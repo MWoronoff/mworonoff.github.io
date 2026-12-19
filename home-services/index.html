@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/shared/gate.js?v=16"></script>
 <script>/* site-version: if this page is an old saved copy, reload it once with the current version (shared/version.json; bump both on each release) */
-(function(){var V="20261219a";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+(function(){var V="20261219b";try{fetch("../shared/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j||!j.v||j.v===V)return;var k="az-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(e){}var u=new URL(location.href);u.searchParams.set("_v",j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home Services Market Analyzer | MAPPi</title>
 <meta name="robots" content="noindex">
@@ -13,14 +13,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../shared/vendor/leaflet-1.9.4/leaflet.css">
-<link rel="stylesheet" href="../shared/engine.css?v=20261219a">
+<link rel="stylesheet" href="../shared/engine.css?v=20261219b">
 <link rel="stylesheet" href="../shared/depth.css?v=20261119a">
 </head>
 <body>
 <div id="app"><p class="az-loading">Loading the Home Services Market Analyzer…</p></div>
 <script src="../shared/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script src="../shared/vendor/topojson-client-3.1.0.min.js"></script>
-<script src="../shared/engine.js?v=20261219a"></script>
+<script src="../shared/engine.js?v=20261219b"></script>
 <script src="radius-config.js?v=20261215a"></script>
 <script>
 AdtaxiAnalyzer.start({
@@ -931,6 +931,39 @@ AdtaxiAnalyzer.start({
    "label": "Households earning $100K+",
    "format": "pct",
    "short": "$100K+"
+  },
+  {
+   "key": "x_spend_pc",
+   "label": "Home maintenance spending per person",
+   "format": "money",
+   "short": "Home maintenance spending/person",
+   "help": "What residents spent in 2025 on household maintenance services (cleaning, repairs, lawn and garden, pest control and the like), divided by the state's population (BEA consumer spending by state). State figure only; not part of the score.",
+   "levels": [
+    "state"
+   ],
+   "stateOnly": true
+  },
+  {
+   "key": "x_pi_growth",
+   "label": "Personal income growth, 2024–2025",
+   "format": "pct",
+   "short": "Income growth",
+   "help": "Change in total personal income from 2024 to 2025: wages, business income, investment income and benefits (BEA). State figure only; not part of the score.",
+   "levels": [
+    "state"
+   ],
+   "stateOnly": true
+  },
+  {
+   "key": "x_netmove",
+   "label": "Net move-ins per 1,000 residents",
+   "format": "dec1",
+   "short": "Net move-ins/1K",
+   "help": "People who moved in from other states minus people who moved out, tax years 2023–2024 (IRS), per 1,000 residents. Below zero means more left than arrived. New arrivals furnish, repair and set up homes and accounts. State figure only; not part of the score.",
+   "levels": [
+    "state"
+   ],
+   "stateOnly": true
   }
  ],
  "rankBy": [
@@ -946,6 +979,9 @@ AdtaxiAnalyzer.start({
   "comp"
  ],
  "detailMeasures": [
+  "x_spend_pc",
+  "x_pi_growth",
+  "x_netmove",
   "easi_hh",
   "easi_idx",
   "easi_total",
@@ -984,7 +1020,8 @@ AdtaxiAnalyzer.start({
   "easi_total",
   "density",
   "owners",
-  "under"
+  "under",
+  "x_spend_pc"
  ],
  "methodology": [
   {
@@ -1055,6 +1092,14 @@ AdtaxiAnalyzer.start({
     "\"Vs. average\" is a percent difference: 53.5% vs. 36.7% is 46% more likely, not 17 points.",
     "The panel follows the radius tool's \"Target audience\" preset."
    ]
+  },
+  {
+   "title": "State figures (shown, not scored)",
+   "body": [
+    "On the State level the list also shows figures that government agencies publish only for whole states: Home maintenance spending per person; Personal income growth, 2024–2025; Net move-ins per 1,000 residents.",
+    "They give context for a state's score; they are not part of any score, and they are not split down to DMAs, metros, counties or ZIPs, because the sources don't measure those areas.",
+    "Dollars and rates are per person or per resident so large and small states compare fairly. Each figure's source and period is in its help text and under Sources."
+   ]
   }
  ],
  "sources": [
@@ -1088,9 +1133,21 @@ AdtaxiAnalyzer.start({
   {
    "label": "ZIP-level DMA list",
    "url": "https://github.com/BritCrit/dma_county_zip"
+  },
+  {
+   "label": "BEA Personal Consumption Expenditures by State, 2025 (state spending by category)",
+   "url": "https://www.bea.gov/data/consumer-spending/state"
+  },
+  {
+   "label": "BEA State Personal Income, 2024–2025 (income growth)",
+   "url": "https://www.bea.gov/data/income-saving/personal-income-by-state"
+  },
+  {
+   "label": "IRS Statistics of Income state-to-state migration, tax years 2023–2024",
+   "url": "https://www.irs.gov/statistics/soi-tax-stats-migration-data"
   }
  ],
- "sourcesNote": "Home services spending: EASI. Contractors: Census Business Patterns. Homes, homeowners and income: Census ACS. Degree days and hail: NOAA. Population and households: Deluxe. Ad response: AudienceSCAN 2026. Windows and doors profile: Nielsen Scarborough USA+ 2026 and AdMall.",
+ "sourcesNote": "Home services spending: EASI. Contractors: Census Business Patterns. Homes, homeowners and income: Census ACS. Degree days and hail: NOAA. Population and households: Deluxe. Ad response: AudienceSCAN 2026. Windows and doors profile: Nielsen Scarborough USA+ 2026 and AdMall. State-only figures: consumer spending and income growth, BEA; moves between states, IRS.",
  "pointLayer": {
   "key": "est",
   "label": "Show contractor locations",
