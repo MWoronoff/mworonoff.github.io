@@ -112,23 +112,23 @@ def measures(folder):
     key, label, what = SPEND[folder]
     ms = [{"key": "x_spend_pc", "label": label, "format": "money", "short": label.replace(" per person", "") + "/person",
            "help": f"What residents spent in 2025 on {what}, divided by the state's population (BEA consumer spending by state). {NOTE}",
-           "levels": ["state"], "stateOnly": True},
+           "levels": ["state"], "stateOnly": True, "hideWhenUnavailable": True},
           {"key": "x_pi_growth", "label": "Personal income growth, 2024–2025", "format": "pct", "short": "Income growth",
            "help": f"Change in total personal income from 2024 to 2025: wages, business income, investment income and benefits (BEA). {NOTE}",
-           "levels": ["state"], "stateOnly": True}]
+           "levels": ["state"], "stateOnly": True, "hideWhenUnavailable": True}]
     if folder in MOVES:
         ms.append({"key": "x_netmove", "label": "Net move-ins per 1,000 residents", "format": "dec1", "short": "Net move-ins/1K",
                    "help": f"People who moved in from other states minus people who moved out, tax years 2023–2024 (IRS), per 1,000 residents. Below zero means more left than arrived. New arrivals furnish, repair and set up homes and accounts. {NOTE}",
-                   "levels": ["state"], "stateOnly": True})
+                   "levels": ["state"], "stateOnly": True, "hideWhenUnavailable": True})
     if folder in BIZAPPS:
         ms.append({"key": "x_bizapps", "label": "New business applications per 10,000 residents", "format": "dec1", "short": "New biz apps/10K",
                    "help": f"Applications for a new employer ID (EIN) in the past 12 months (Dec 2025–Nov 2026) that are likely to become businesses with payroll, per 10,000 residents (Census Business Formation Statistics, not seasonally adjusted). {NOTE}",
-                   "levels": ["state"], "stateOnly": True})
+                   "levels": ["state"], "stateOnly": True, "hideWhenUnavailable": True})
     if folder == "auto":
         ms += [{"key": "x_ev_share", "label": "Electric share of registered vehicles", "format": "pct", "short": "EV share",
-                "help": f"Battery-electric cars and light trucks as a share of all light-duty vehicles registered in the state, 2025 (U.S. Dept. of Energy). {NOTE}", "levels": ["state"], "stateOnly": True},
+                "help": f"Battery-electric cars and light trucks as a share of all light-duty vehicles registered in the state, 2025 (U.S. Dept. of Energy). {NOTE}", "levels": ["state"], "stateOnly": True, "hideWhenUnavailable": True},
                {"key": "x_hev_share", "label": "Hybrid share of registered vehicles", "format": "pct", "short": "Hybrid share",
-                "help": f"Hybrids (not plug-in) as a share of all light-duty vehicles registered in the state, 2025 (U.S. Dept. of Energy). {NOTE}", "levels": ["state"], "stateOnly": True}]
+                "help": f"Hybrids (not plug-in) as a share of all light-duty vehicles registered in the state, 2025 (U.S. Dept. of Energy). {NOTE}", "levels": ["state"], "stateOnly": True, "hideWhenUnavailable": True}]
     return ms
 
 

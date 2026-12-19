@@ -21,7 +21,7 @@
   // Download helpers (PowerPoint, PDF, Google Slides). The analyzers get them from shared/engine.js; the standalone Radius page
   // (radius/index.html) loads only this file, so set up the same helpers here when engine.js isn't on the page.
   if (!window.AZ_DL) (function () {
-    var src = VENDOR.replace(/vendor\/$/, "") + "download.js?v=20261219d";
+    var src = VENDOR.replace(/vendor\/$/, "") + "download.js?v=20261219e";
     function withDownload() {
       if (window.AdtaxiDownload) return Promise.resolve(window.AdtaxiDownload);
       if (withDownload.p) return withDownload.p;
@@ -2542,8 +2542,8 @@
     if (!b.strat || !b.amount) { st.textContent = "Choose a media strategy and enter a monthly budget first."; return; }
     st.textContent = "Loading the slides\u2026"; this.fpBtn.disabled = true;
     var base = this.proposalBase();
-    Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261219d"),
-      loadScriptOnce(base + "download.js?v=20261219d"), loadScriptOnce(base + "media/category-spend.js?v=20261219d"), loadScriptOnce(base + "fullpres.js?v=20261219d")])
+    Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261219e"),
+      loadScriptOnce(base + "download.js?v=20261219e"), loadScriptOnce(base + "media/category-spend.js?v=20261219e"), loadScriptOnce(base + "fullpres.js?v=20261219e")])
       .then(function () { return window.AdtaxiFullPres.open(self); })
       .then(function () { st.textContent = ""; }, function (e) { st.textContent = "The storyboard couldn't open (" + e.message + "). Try again in a minute."; })
       .then(function () { self.fpBtn.disabled = false; });
@@ -2581,8 +2581,8 @@
     st.textContent = "Building…";
     var base = this.proposalBase();
     var pdf = opt && opt.format === "pdf", gs = opt && opt.format === "gslides";
-    return Promise.all([loadScriptOnce(pdf ? VENDOR + "jspdf-2.5.2.umd.min.js" : this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261219d"),
-        this.benchmarks(), this.logoImage(), pdf ? loadScriptOnce(base + "proposal-pdf.js?v=20261219d") : null])
+    return Promise.all([loadScriptOnce(pdf ? VENDOR + "jspdf-2.5.2.umd.min.js" : this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261219e"),
+        this.benchmarks(), this.logoImage(), pdf ? loadScriptOnce(base + "proposal-pdf.js?v=20261219e") : null])
       .then(function (res) {
         var ctx = self.proposalContext(res[2], res[3]);
         if (pdf) ctx.fileName = ctx.fileName.replace(/\.pptx$/, ".pdf");
