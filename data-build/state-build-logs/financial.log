@@ -11468,5 +11468,311 @@ See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace 
 /home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
+/home/runner/work/mworonoff.github.io/mworonoff.github.io/data-build/build_financial.py:273: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(columns=[f"comp@{i}"], inplace=True)
 Wrote 210 DMAs, 387 metros, 3144 counties and 3792 ZIP files to /home/runner/work/mworonoff.github.io/mworonoff.github.io/financial/data
 Wrote radius columns for 33,641 ZIPs
