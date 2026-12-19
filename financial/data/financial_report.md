@@ -1,11 +1,11 @@
 # Financial data check report
 
-Built 2026-11-20. Result: **PASSED**
+Built 2026-12-19. Result: **PASSED**
 
 | Check | Result | Detail |
 | --- | --- | --- |
 | Formula tests | PASS | percentile and weighted-average hand checks reproduce exactly |
-| Bank and credit union branches | INFO | FDIC 2026: 75,859 bank branches; NCUA 2026-06: 22,827 credit union branches |
+| Bank and credit union branches | INFO | FDIC 2026: 75,859 bank branches; NCUA 2026-09: 22,925 credit union branches |
 | HMDA mortgage data | INFO | 2025: 2,984,541 purchase, 1,175,299 refinance and 1,896,690 home equity loans on owner-occupied homes; 0.2% had no census tract and aren't placed |
 | IRS tax year | INFO | 2023 |
 | Land area source | INFO | Census 2026 Gazetteer ZCTA file (33,791 ZIPs) |
@@ -71,3 +71,5 @@ Built 2026-11-20. Result: **PASSED**
 | Top DMAs: Second & investment home buyers | INFO | San Francisco-Oakland-San Jose, Boston, Seattle-Tacoma, Washington, Dc-Hagrstwn, San Diego |
 | Counties built from ZIPs | PASS | 3,144 counties (2,400 with 10,000+ residents are ranked) |
 | County scores within 0–100 | PASS | 0 out of range; 19,200 scores computed |
+| States built from ZIPs | PASS | 51 of 51 (50 states and DC) |
+| State scores within 0–100 | PASS | 0 out of range; 408 scores computed |

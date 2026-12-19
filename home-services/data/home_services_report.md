@@ -1,12 +1,12 @@
 # Home Services data check report
 
-Built 2026-11-20. Result: **PASSED**
+Built 2026-12-19. Result: **PASSED**
 
 | Check | Result | Detail |
 | --- | --- | --- |
 | Formula tests | PASS | percentile, weighted-average, degree-day and NOAA state-code hand checks reproduce exactly |
 | Land area source | INFO | Census 2026 Gazetteer ZCTA file (33,791 ZIPs) |
-| Climate source | INFO | NOAA county degree-day files (climdiv-hddccy-v1.0.0-20261105, climdiv-cddccy-v1.0.0-20261105); years 2016–2025 |
+| Climate source | INFO | NOAA county degree-day files (climdiv-hddccy-v1.0.0-20261207, climdiv-cddccy-v1.0.0-20261207); years 2016–2025 |
 | Hail source | INFO | NOAA Storm Events, hail 1-inch+ by county, 2016–2025; 35,475 county-days with hail |
 | Alaska and Hawaii climate normals | PASS | NOAA 1991-2020 station normals: Honolulu 0 HDD / 4,767 CDD; Hilo 0 HDD / 3,283 CDD; Kahului 0 HDD / 4,423 CDD; Lihue 0 HDD / 4,124 CDD; Anchorage 9,979 HDD / 8 CDD; Fairbanks 13,420 HDD / 68 CDD; Juneau 8,335 HDD / 3 CDD; 35 counties filled |
 | ZIPs with NOAA climate data | INFO | 100.0% of population; none for nobody (Alaska and Hawaii come from NOAA station normals when available) |
@@ -25,7 +25,7 @@ Built 2026-11-20. Result: **PASSED**
 | EASI Palm Springs (painting and flooring) | INFO | EASI includes Palm Springs in Los Angeles, so the provisional Palm Springs DMA uses the Los Angeles rate |
 | EASI U.S. painting and flooring spending per household | INFO | paint $94.48; floor $51.73; paintsup $17.79 |
 | HVAC validation, DMAs: rank correlation with contractor employees per 1,000 households | INFO | before (degree days summed, home age): 0.16 (without Competition 0.36); A: fixes, standard 40/25/15/20: 0.33 (without Competition 0.54); A2: fixes + climate x2, standard 40/25/15/20: 0.31 (without Competition 0.54); C: fixes + climate x2, 48/17/15/20: 0.29 (without Competition 0.54); B: fixes + climate x2, 55/10/15/20: 0.27 (without Competition 0.53) |
-| HVAC validation, metros: rank correlation with contractor employees per 1,000 households | INFO | before (degree days summed, home age): 0.10 (without Competition 0.32); A: fixes, standard 40/25/15/20: 0.22 (without Competition 0.43); A2: fixes + climate x2, standard 40/25/15/20: 0.21 (without Competition 0.44); C: fixes + climate x2, 48/17/15/20: 0.19 (without Competition 0.44); B: fixes + climate x2, 55/10/15/20: 0.17 (without Competition 0.43) |
+| HVAC validation, metros: rank correlation with contractor employees per 1,000 households | INFO | before (degree days summed, home age): 0.10 (without Competition 0.32); A: fixes, standard 40/25/15/20: 0.22 (without Competition 0.43); A2: fixes + climate x2, standard 40/25/15/20: 0.20 (without Competition 0.44); C: fixes + climate x2, 48/17/15/20: 0.19 (without Competition 0.44); B: fixes + climate x2, 55/10/15/20: 0.17 (without Competition 0.43) |
 | Windows and doors check: rank correlation with Scarborough households replacing or planning to replace windows or doors | INFO | 0.41 across 83 DMAs (past-year and planned rates agree 0.24 with each other) |
 | Score reality check, DMAs: rank correlation with contractors' employees per 1,000 households, score (without Competition) | INFO | Any home service 0.07 (0.37); HVAC 0.33 (0.53); Roofing and gutters -0.05 (0.27); Plumbing 0.21 (0.42); Electrical 0.37 (0.52); Painting and wallpaper 0.39 (0.61); Flooring 0.05 (0.37). None weak. |
 | Score reality check, metros: rank correlation with contractors' employees per 1,000 households, score (without Competition) | INFO | Any home service 0.02 (0.34); HVAC 0.24 (0.43); Roofing and gutters -0.08 (0.26); Plumbing 0.12 (0.34); Electrical 0.24 (0.41); Painting and wallpaper 0.22 (0.48); Flooring 0.03 (0.32). None weak. |
@@ -54,3 +54,5 @@ Built 2026-11-20. Result: **PASSED**
 | Density sense check: New York DMA is far denser than the U.S. | PASS | 725 vs 46 households per square mile |
 | Counties built from ZIPs | PASS | 3,144 counties (2,400 with 10,000+ residents are ranked) |
 | County scores within 0–100 | PASS | 0 out of range; 19,200 scores computed |
+| States built from ZIPs | PASS | 51 of 51 (50 states and DC) |
+| State scores within 0–100 | PASS | 0 out of range; 408 scores computed |

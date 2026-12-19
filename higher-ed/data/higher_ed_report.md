@@ -1,6 +1,6 @@
 # Education data check report
 
-Built 2026-12-09. Result: **PASSED**
+Built 2026-12-19. Result: **PASSED**
 
 | Check | Result | Detail |
 | --- | --- | --- |
@@ -37,3 +37,5 @@ Built 2026-12-09. Result: **PASSED**
 | U.S. unemployment rate | PASS | 5.2% (expected 3%–8%) |
 | Counties built from ZIPs | PASS | 3,144 counties (2,400 with 10,000+ residents are ranked) |
 | County scores within 0–100 | PASS | 0 out of range; 14,400 scores computed |
+| States built from ZIPs | PASS | 51 of 51 (50 states and DC) |
+| State scores within 0–100 | PASS | 0 out of range; 306 scores computed |

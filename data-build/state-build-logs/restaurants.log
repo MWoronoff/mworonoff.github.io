@@ -1,0 +1,23 @@
+[PASS] Formula tests: percentile and weighted-average hand checks reproduce exactly
+[PASS] Land area matched (Deluxe, square miles): 100.0% of ZIPs
+[PASS] Restaurants counted (Census ZIP Code Business Patterns 2023): full-service 722511: 248,564; limited-service 722513: 262,715; snack and coffee 722515: 76,862; caterers 722320: 6,297
+[INFO] ZIP cells withheld: Census doesn't publish ZIP cells with fewer than 3 businesses, so area counts slightly undercount
+[PASS] EASI metros matched to metro codes: 925 of 925
+[INFO] EASI spending: Palm Springs: EASI includes Palm Springs in Los Angeles; the provisional Palm Springs DMA uses the Riverside–San Bernardino metro's per-household spending
+[INFO] EASI U.S. spending per household: Quick-service / fast food (QSR) $1,873.66; Fast casual (upscale counter service) $1,873.66; Pizza and delivery $1,873.66; Full-service (casual and family) $1,542.95; Catering $35.03; eating out is 39.6% of all food spending
+[PASS] EASI spending matched to DMAs: 210 of 210
+[PASS] EASI spending matched to metros: 387 of 387
+[PASS] EASI full-service total, DMAs vs. EASI's own total: 98.7% of EASI's $201.8B
+[PASS] DMA scores within 0–100: 0 out of range; 1,050 scores computed, 0 not computed (missing input)
+[PASS] Metro scores within 0–100: 0 out of range; 1,935 scores computed, 0 not computed (missing input)
+[PASS] DMA roll-up matches ZIP totals: restaurants and caterers: DMAs 594,248 vs ZIPs 594,248
+[PASS] U.S. homeowner share: 65.2% (expected 58%–72%)
+[PASS] U.S. share of households with children: 29.5% (expected 22%–36%)
+[PASS] U.S. share of households earning $75k+: 53.1% (expected 35%–60%)
+[PASS] U.S. share of households earning $150k+: 23.0% (expected 12%–30%)
+[INFO] Lines rank DMAs differently (rank correlation between lines): qsr/full 0.88; qsr/pizza 0.98; fastcasual/full 0.88; full/catering 0.76
+[PASS] Counties built from ZIPs: 3,144 counties (2,400 with 10,000+ residents are ranked)
+[PASS] County scores within 0–100: 0 out of range; 12,000 scores computed
+[PASS] States built from ZIPs: 51 of 51 (50 states and DC)
+[PASS] State scores within 0–100: 0 out of range; 255 scores computed
+Wrote 210 DMAs, 387 metros, 3144 counties and 3792 ZIP files to /home/runner/work/mworonoff.github.io/mworonoff.github.io/restaurants/data

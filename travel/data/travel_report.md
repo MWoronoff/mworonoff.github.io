@@ -1,6 +1,6 @@
 # Travel data check report
 
-Built 2026-11-12. Result: **PASSED**
+Built 2026-12-19. Result: **PASSED**
 
 | Check | Result | Detail |
 | --- | --- | --- |
@@ -32,6 +32,8 @@ Built 2026-11-12. Result: **PASSED**
 | Top DMAs: Cruises | INFO | New York, Boston, San Francisco-Oakland-San Jose, Philadelphia, Hartford-New Haven |
 | Top DMAs: Casinos | INFO | Washington, Dc-Hagrstwn, Atlanta, San Francisco-Oakland-San Jose, Los Angeles, Seattle-Tacoma |
 | Top DMAs: Tour operators | INFO | Boston, New York, Philadelphia, West Palm Beach-Ft Pierce, Honolulu |
-| Top DMAs: Visitors bureaus | INFO | Los Angeles, Washington, Dc-Hagrstwn, Dallas-Fort Worth, Salt Lake City, San Francisco-Oakland-San Jose |
+| Top DMAs: Visitors bureaus (tourism marketing) | INFO | Los Angeles, Washington, Dc-Hagrstwn, Dallas-Fort Worth, Salt Lake City, San Francisco-Oakland-San Jose |
 | Counties built from ZIPs | PASS | 3,144 counties (2,400 with 10,000+ residents are ranked) |
 | County scores within 0–100 | PASS | 0 out of range; 14,400 scores computed |
+| States built from ZIPs | PASS | 51 of 51 (50 states and DC) |
+| State scores within 0–100 | PASS | 0 out of range; 306 scores computed |

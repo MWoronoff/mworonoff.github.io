@@ -1,6 +1,6 @@
 # Franchise Development data check report (national)
 
-Built 2026-11-12. Result: **PASSED**
+Built 2026-12-19. Result: **PASSED**
 
 | Check | Result | Detail |
 | --- | --- | --- |
@@ -16,11 +16,13 @@ Built 2026-11-12. Result: **PASSED**
 | U.S. ba_share | PASS | 35.7% (expected 30%–42%) |
 | U.S. mgmt_share | PASS | 11.5% (expected 9%–15%) |
 | U.S. average wages per return with wages (IRS) | PASS | $79,352 (expected $55K–$95K) |
-| U.S. businesses with employees (ZIP Business Patterns) | PASS | 8,315,301 (expected 7–9 million) |
+| U.S. businesses with employees (ZIP Business Patterns) | PASS | 8,315,298 (expected 7–9 million) |
 | U.S. householders 45–64 earning $125K+ | PASS | 17,852,632 |
 | DMA scores within 0–100 | PASS | 0 out of range; 420 computed |
 | Metro scores within 0–100 | PASS | 0 out of range; 774 computed |
-| Top DMAs: Master franchise candidates | INFO | San Francisco-Oakland-San Jose, Boston, New York, Denver, Seattle-Tacoma |
+| Top DMAs: Multi-unit and master franchise candidates | INFO | San Francisco-Oakland-San Jose, Boston, New York, Denver, Seattle-Tacoma |
 | Top DMAs: First-time franchise buyers | INFO | San Francisco-Oakland-San Jose, Seattle-Tacoma, San Diego, Denver, Boston |
 | Counties built from ZIPs | PASS | 3,144 counties (2,400 with 10,000+ residents are ranked) |
 | County scores within 0–100 | PASS | 0 out of range; 4,800 scores computed |
+| States built from ZIPs | PASS | 51 of 51 (50 states and DC) |
+| State scores within 0–100 | PASS | 0 out of range; 102 scores computed |

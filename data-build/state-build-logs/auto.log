@@ -1,0 +1,59 @@
+Business Patterns 2025: not available -> HTTP Error 404: Not Found
+Business Patterns 2024: not available -> HTTP Error 404: Not Found
+Business Patterns 2023: available
+Downloading https://www2.census.gov/programs-surveys/cbp/datasets/2023/zbp23detail.zip
+Downloading https://www2.census.gov/programs-surveys/cbp/datasets/2022/zbp22detail.zip
+Downloading https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23co.zip
+Downloading https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23st.zip
+County Business Patterns 2023: 1,633,783 hidden county-industry counts filled from the state totals (507,016 establishments)
+Downloading https://www2.census.gov/programs-surveys/cbp/datasets/2022/cbp22co.zip
+Downloading https://www2.census.gov/programs-surveys/cbp/datasets/2022/cbp22st.zip
+County Business Patterns 2022: 1,638,032 hidden county-industry counts filled from the state totals (507,462 establishments)
+Downloading https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23us.zip
+Downloading https://www2.census.gov/programs-surveys/cbp/datasets/2022/cbp22us.zip
+[PASS] Formula tests: percentile and weighted-average hand checks reproduce exactly
+[INFO] Land area source: Census 2026 Gazetteer ZCTA file (33,791 ZIPs)
+[INFO] Business Patterns years: 2023 (growth measured from 2022)
+[PASS] Published benchmark: new establishments: 21,908 (expected 15,000–30,000)
+[PASS] Published benchmark: used establishments: 25,146 (expected 15,000–60,000)
+[INFO] EASI U.S. new cars per household: $513.14
+[INFO] EASI U.S. new trucks per household: $1,359.92
+[INFO] EASI U.S. used cars per household: $368.70
+[INFO] EASI U.S. used trucks per household: $1,337.30
+[PASS] EASI auto spending matched to DMAs: 210 of 210
+[PASS] EASI auto spending matched to metros: 387 of 387
+[INFO] Score reality check, DMAs: rank correlation with category businesses' employees per 1,000 households, score (without Competition): New cars 0.05 (0.19); New trucks and SUVs 0.03 (0.13); Used cars -0.24 (0.17); Used trucks and SUVs -0.20 (0.15); Hybrid vehicles 0.08 (0.22); Electric vehicles 0.11 (0.24). None weak. Reviewed and kept (benchmark doesn't fit): New cars, New trucks and SUVs, Used cars, Used trucks and SUVs (dealers cluster in regional hubs and small towns and buyers travel to them; every score part, including EASI new-vehicle spending, runs against dealer density; same as new cars).
+[INFO] Score reality check, metros: rank correlation with category businesses' employees per 1,000 households, score (without Competition): New cars -0.20 (0.02); New trucks and SUVs -0.16 (0.02); Used cars -0.36 (0.21); Used trucks and SUVs -0.21 (0.25); Hybrid vehicles -0.18 (0.05); Electric vehicles -0.20 (0.04). None weak. Reviewed and kept (benchmark doesn't fit): New cars, New trucks and SUVs, Hybrid vehicles, Electric vehicles (dealers cluster in regional hubs and small towns and buyers travel to them; every score part, including EASI new-vehicle spending, runs against dealer density; same as new cars).
+[PASS] EASI new cars, DMAs vs. EASI's own total: 98.7%
+[PASS] EASI new trucks, DMAs vs. EASI's own total: 98.7%
+[PASS] EASI used cars, DMAs vs. EASI's own total: 98.7%
+[PASS] EASI used trucks, DMAs vs. EASI's own total: 98.7%
+[PASS] U.S. households earning $35k+: 78.7% (expected 70%–84%)
+[PASS] U.S. households earning under $50k: 31.4% (expected 20%–34%)
+[PASS] U.S. households earning under $75k: 46.9% (expected 34%–52%)
+[PASS] U.S. adults 18–54 (share of adults): 61.7% (expected 52%–68%)
+[PASS] U.S. adults 18–44 (share of adults): 46.1% (expected 40%–54%)
+[PASS] U.S. adults 25–54 (share of adults): 50.0% (expected 42%–56%)
+[PASS] U.S. adults 45+ (share of adults): 53.9% (expected 46%–58%)
+[PASS] U.S. households earning $100k+: 40.5% (expected 30%–48%)
+[PASS] U.S. households earning $35k–$99k: 38.2% (expected 30%–45%)
+[PASS] U.S. share of workers commuting by car: 77.3% (expected 70%–90%)
+[PASS] U.S. households with 3+ vehicles: 21.9% (expected 18%–26%)
+[PASS] U.S. noveh_share: 8.4% (expected 6%–11%)
+[PASS] U.S. share of residents in small-town and rural zips: 16.7% (expected 12%–25%)
+[PASS] U.S. households with children: 29.5% (expected 25%–35%)
+[PASS] U.S. vehicles per household: 1.83 (expected 1.7–2.1)
+[PASS] DMA scores within 0–100: 0 out of range; 1,260 computed, 0 not computed (missing input)
+[PASS] Metro scores within 0–100: 0 out of range; 2,322 computed, 0 not computed (missing input)
+[INFO] Top DMAs: New cars: Washington, Dc-Hagrstwn, San Francisco-Oakland-San Jose, Dallas-Fort Worth, Houston, Los Angeles
+[INFO] Top DMAs: New trucks and SUVs: Salt Lake City, Denver, Phoenix, Monterey-Salinas, Reno
+[INFO] Top DMAs: Used cars: Fresno-Visalia, Denver, Bakersfield, Los Angeles, Corpus Christi
+[INFO] Top DMAs: Used trucks and SUVs: Denver, Fresno-Visalia, Portland, Or, Salt Lake City, Minneapolis-Saint Paul
+[INFO] Top DMAs: Hybrid vehicles: Washington, Dc-Hagrstwn, San Francisco-Oakland-San Jose, West Palm Beach-Ft Pierce, New York, Minneapolis-Saint Paul
+[INFO] Top DMAs: Electric vehicles: Washington, Dc-Hagrstwn, San Francisco-Oakland-San Jose, Austin, New York, Atlanta
+[PASS] Counties built from ZIPs: 3,144 counties (2,400 with 10,000+ residents are ranked)
+[PASS] County scores within 0–100: 0 out of range; 14,400 scores computed
+[PASS] States built from ZIPs: 51 of 51 (50 states and DC)
+[PASS] State scores within 0–100: 0 out of range; 306 scores computed
+Wrote 210 DMAs, 387 metros, 3144 counties and 3792 ZIP files to /home/runner/work/mworonoff.github.io/mworonoff.github.io/auto/data
+Wrote radius columns for 33,632 ZIPs

@@ -1,6 +1,6 @@
 # Restaurants data check report
 
-Built 2026-12-01. Result: **PASSED**
+Built 2026-12-19. Result: **PASSED**
 
 | Check | Result | Detail |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Built 2026-12-01. Result: **PASSED**
 | ZIP cells withheld | INFO | Census doesn't publish ZIP cells with fewer than 3 businesses, so area counts slightly undercount |
 | EASI metros matched to metro codes | PASS | 925 of 925 |
 | EASI spending: Palm Springs | INFO | EASI includes Palm Springs in Los Angeles; the provisional Palm Springs DMA uses the Riverside–San Bernardino metro's per-household spending |
-| EASI U.S. spending per household | INFO | Quick-service (QSR) $1,873.66; Fast casual $1,873.66; Pizza and delivery $1,873.66; Full-service (casual and family) $1,542.95; Catering $35.03; eating out is 39.6% of all food spending |
+| EASI U.S. spending per household | INFO | Quick-service / fast food (QSR) $1,873.66; Fast casual (upscale counter service) $1,873.66; Pizza and delivery $1,873.66; Full-service (casual and family) $1,542.95; Catering $35.03; eating out is 39.6% of all food spending |
 | EASI spending matched to DMAs | PASS | 210 of 210 |
 | EASI spending matched to metros | PASS | 387 of 387 |
 | EASI full-service total, DMAs vs. EASI's own total | PASS | 98.7% of EASI's $201.8B |
@@ -24,3 +24,5 @@ Built 2026-12-01. Result: **PASSED**
 | Lines rank DMAs differently (rank correlation between lines) | INFO | qsr/full 0.88; qsr/pizza 0.98; fastcasual/full 0.88; full/catering 0.76 |
 | Counties built from ZIPs | PASS | 3,144 counties (2,400 with 10,000+ residents are ranked) |
 | County scores within 0–100 | PASS | 0 out of range; 12,000 scores computed |
+| States built from ZIPs | PASS | 51 of 51 (50 states and DC) |
+| State scores within 0–100 | PASS | 0 out of range; 255 scores computed |

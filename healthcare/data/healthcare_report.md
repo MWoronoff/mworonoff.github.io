@@ -1,6 +1,6 @@
 # Healthcare data check report
 
-Built 2026-11-12. Result: **PASSED**
+Built 2026-12-19. Result: **PASSED**
 
 | Check | Result | Detail |
 | --- | --- | --- |
@@ -8,12 +8,12 @@ Built 2026-11-12. Result: **PASSED**
 | Land area source | INFO | Census 2026 Gazetteer ZCTA file (33,791 ZIPs) |
 | Business Patterns years | INFO | 2023 (growth measured from 2022) |
 | Business ZIPs matched to the ZIP geography | PASS | 823 of 564,557 healthcare businesses sit in ZIPs not in the geography table |
-| ZIP detail coverage of county counts (cells under 3 businesses aren't published) | INFO | Primary care 96%; Hospitals and health systems 11%; Urgent and emergency care 52%; Pharmacy 75%; Dental 95%; Hearing and audiology 78%; Eye care 65%; Chiropractic and physical therapy 83%; Behavioral health 80%; Med spa and aesthetics 96%; Senior and home care 77% |
+| ZIP detail coverage of county counts (cells under 3 businesses aren't published) | INFO | Primary care 96%; Hospitals and health systems 11%; Urgent and emergency care 52%; Pharmacy 75%; Dental 95%; Hearing and audiology 78%; Eye care 65%; Chiropractic and physical therapy 83%; Behavioral and mental health 80%; Med spa and aesthetics 96%; Assisted living and home care 77% |
 | Published benchmark: dentist offices | PASS | 135,665 (expected 110,000–150,000) |
 | Published benchmark: pharmacies | PASS | 41,790 (expected 35,000–50,000) |
 | County businesses outside the ZIP geography | INFO | 632 of 659,222 (mostly Census 'statewide' records with no county); counted in U.S. totals only |
 | CDC PLACES release | INFO | 2025; measures found: fairpoor, diabetes, bphigh, nodental, hearing, vision, arthritis, obesity, depression, mhlth, indeplive |
-| CDC PLACES ZCTA gaps filled with county values | INFO | Fair or poor health 10,764 ZIPs; Diabetes 10,764 ZIPs; High blood pressure 10,764 ZIPs; No dental visit in past year 8,227 ZIPs; Hearing disability 10,764 ZIPs; Vision disability 10,764 ZIPs; Arthritis 10,764 ZIPs; Obesity 10,764 ZIPs; Depression 10,764 ZIPs; Frequent mental distress 10,764 ZIPs; Independent-living disability 10,764 ZIPs |
+| CDC PLACES ZCTA gaps filled with county values | INFO | Fair or poor health 10,763 ZIPs; Diabetes 10,763 ZIPs; High blood pressure 10,763 ZIPs; No dental visit in past year 8,226 ZIPs; Hearing disability 10,763 ZIPs; Vision disability 10,763 ZIPs; Arthritis 10,763 ZIPs; Obesity 10,763 ZIPs; Depression 10,763 ZIPs; Frequent mental distress 10,763 ZIPs; Independent-living disability 10,763 ZIPs |
 | Adults covered by CDC PLACES | PASS | 94.7% |
 | Filling CDC 2025 gaps: Fair or poor health | PASS | used; tested average county error (pts): prev region 0.99; prev local 1.05; neighbors 3.15; model 1.38. Best: prev region (Ohio 1.69, West Virginia 1.08, New York 0.60, Maryland 1.33, Tennessee 0.68, Indiana 0.56); 3,104 ZIPs |
 | Filling CDC 2025 gaps: Diabetes | PASS | used; tested average county error (pts): prev region 0.42; prev local 0.58; neighbors 1.95; model 1.02. Best: prev region (Ohio 0.40, West Virginia 0.35, New York 0.38, Maryland 0.29, Tennessee 0.53, Indiana 0.57); 3,104 ZIPs |
@@ -36,8 +36,8 @@ Built 2026-11-12. Result: **PASSED**
 | EASI healthcare spending matched to DMAs | PASS | 210 of 210 |
 | EASI healthcare spending matched to metros | PASS | 387 of 387 |
 | Score reality check: categories not checked | INFO | Urgent and emergency care; Hearing and audiology; Med spa and aesthetics (no Census industry matches these categories, so business employment isn't a meaningful benchmark) |
-| Score reality check, DMAs: rank correlation with category businesses' employees per 1,000 households, score (without Competition) | INFO | Primary care 0.03 (0.23); Hospitals and health systems -0.03 (-0.09); Pharmacy -0.14 (0.35); Dental 0.09 (0.46); Eye care -0.06 (0.26); Chiropractic and physical therapy -0.05 (0.31); Behavioral health 0.07 (0.40); Senior and home care 0.20 (0.43). Weak (under 0.20 without Competition): Hospitals and health systems |
-| Score reality check, metros: rank correlation with category businesses' employees per 1,000 households, score (without Competition) | INFO | Primary care -0.09 (0.07); Hospitals and health systems -0.28 (-0.22); Pharmacy -0.27 (0.21); Dental -0.08 (0.28); Eye care -0.19 (0.08); Chiropractic and physical therapy -0.10 (0.24); Behavioral health -0.04 (0.27); Senior and home care 0.05 (0.29). Weak (under 0.20 without Competition): Primary care, Hospitals and health systems Reviewed and kept (benchmark doesn't fit): Eye care (need (age 45+, diabetes, vision difficulty) runs highest where providers are scarcer; the DMA check passes). |
+| Score reality check, DMAs: rank correlation with category businesses' employees per 1,000 households, score (without Competition) | INFO | Primary care 0.03 (0.23); Hospitals and health systems -0.03 (-0.09); Pharmacy -0.14 (0.35); Dental 0.09 (0.46); Eye care -0.06 (0.26); Chiropractic and physical therapy -0.05 (0.31); Behavioral and mental health 0.07 (0.40); Assisted living and home care 0.20 (0.43). Weak (under 0.20 without Competition): Hospitals and health systems |
+| Score reality check, metros: rank correlation with category businesses' employees per 1,000 households, score (without Competition) | INFO | Primary care -0.09 (0.07); Hospitals and health systems -0.28 (-0.22); Pharmacy -0.27 (0.21); Dental -0.08 (0.28); Eye care -0.19 (0.08); Chiropractic and physical therapy -0.10 (0.24); Behavioral and mental health -0.04 (0.27); Assisted living and home care 0.05 (0.29). Weak (under 0.20 without Competition): Primary care, Hospitals and health systems Reviewed and kept (benchmark doesn't fit): Eye care (need (age 45+, diabetes, vision difficulty) runs highest where providers are scarcer; the DMA check passes). |
 | EASI medical services total, DMAs vs. EASI's own total | PASS | 98.7% of EASI's $159.0B |
 | EASI prescription drugs total, DMAs vs. EASI's own total | PASS | 98.7% of EASI's $28.2B |
 | EASI physician's services total, DMAs vs. EASI's own total | PASS | 98.7% of EASI's $31.1B |
@@ -61,9 +61,11 @@ Built 2026-11-12. Result: **PASSED**
 | DMA roll-up matches county totals: Hearing and audiology | PASS | DMAs 62,064 vs counties 62,069 |
 | DMA roll-up matches county totals: Eye care | PASS | DMAs 34,208 vs counties 34,210 |
 | DMA roll-up matches county totals: Chiropractic and physical therapy | PASS | DMAs 91,788 vs counties 91,794 |
-| DMA roll-up matches county totals: Behavioral health | PASS | DMAs 63,308 vs counties 63,316 |
+| DMA roll-up matches county totals: Behavioral and mental health | PASS | DMAs 63,308 vs counties 63,316 |
 | DMA roll-up matches county totals: Med spa and aesthetics | PASS | DMAs 204,293 vs counties 204,303 |
-| DMA roll-up matches county totals: Senior and home care | PASS | DMAs 61,448 vs counties 61,451 |
+| DMA roll-up matches county totals: Assisted living and home care | PASS | DMAs 61,448 vs counties 61,451 |
 | U.S. population (Deluxe) | INFO | 334,913,506 |
 | Counties built from ZIPs | PASS | 3,144 counties (2,400 with 10,000+ residents are ranked) |
 | County scores within 0–100 | PASS | 0 out of range; 26,400 scores computed |
+| States built from ZIPs | PASS | 51 of 51 (50 states and DC) |
+| State scores within 0–100 | PASS | 0 out of range; 561 scores computed |

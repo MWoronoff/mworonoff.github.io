@@ -1,6 +1,6 @@
 # Furniture data check report
 
-Built 2026-11-12. Result: **PASSED**
+Built 2026-12-19. Result: **PASSED**
 
 | Check | Result | Detail |
 | --- | --- | --- |
@@ -26,3 +26,5 @@ Built 2026-11-12. Result: **PASSED**
 | U.S. inc75_share | PASS | 53.1% (expected 35%–60%) |
 | Counties built from ZIPs | PASS | 3,144 counties (2,400 with 10,000+ residents are ranked) |
 | County scores within 0–100 | PASS | 0 out of range; 16,800 scores computed |
+| States built from ZIPs | PASS | 51 of 51 (50 states and DC) |
+| State scores within 0–100 | PASS | 0 out of range; 357 scores computed |
