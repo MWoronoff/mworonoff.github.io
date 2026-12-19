@@ -934,3 +934,9 @@ details.az-sources.az-fold > summary { font-size: 14px; font-weight: 700; }
 .rz-fpgoal input { width: 100%; }
 .az-stateseg { margin-left: 10px; }
 .az-stateseg button { font-size: 13px; padding: 5px 12px; }
+@media (max-width: 640px) {
+  /* Phones: the Look inside menu opens as a list along the bottom of the screen */
+  .az-lookmenu, .az-lookmenu-up { position: fixed; left: 10px; right: 10px; bottom: 10px; top: auto; min-width: 0; z-index: 1000; padding: 8px 0; box-shadow: 0 -4px 24px rgba(0,0,0,.18); }
+  .az-lookmenu-item { padding: 12px 16px; font-size: 16px; }
+  .az-stateseg { margin-left: 0; margin-top: 6px; }
+}

@@ -4,7 +4,7 @@ from common import *
 BASE = "http://localhost:8770/"; OUT = "/home/claude/review/out"; os.makedirs(OUT, exist_ok=True)
 AN = sys.argv[1].split(","); EM = os.environ.get("EM", "alex@adtaxi.com"); TAG = os.environ.get("TAG", "a")
 VAL = "/root/.claude/skills/synced/82e2c1fd-0259-4d52-84e0-2c4dc2563349_a4bb701d-8735-40d9-adfe-7e30e00c4b5f/pptx/scripts/office/validate.py"
-LEVELS = ["", "#level=dma", "#level=metro", "#level=county&in=dma:751", "#level=zip&in=dma:751", "#level=zip&in=metro:19740", "#level=radius&zip=80202&r=10"]
+LEVELS = ["", "#level=dma", "#level=metro", "#level=county&in=dma:751", "#level=zip&in=dma:751", "#level=zip&in=metro:19740", "#level=state", "#level=dma&in=state:17", "#level=county&in=dma:609&via=state:17", "#level=zip&in=dma:609&via=state:17", "#level=dma&in=state:17&whole=1", "#level=radius&zip=80202&r=10"]
 res = []
 def rec(a, view, step, ok, note=""):
     res.append({"an": a, "view": view, "step": step, "ok": ok, "note": note}); print(("ok   " if ok else "FAIL ") + a, view, step, note[:220], flush=True)
