@@ -515,13 +515,14 @@
     this._lookMenu = { btn: btn, close: close };
     var first = box.querySelector(".az-lookmenu-item"); if (first) first.focus();
     // How many of each are inside (shared/geo/county_market.json and county_zips.json)
-    Promise.all([this.countyMarket(), this.countyZips()]).then(function (r) {
+    Promise.all([this.countyMarket(), this.countyZips(), this.cfg.levels.metro ? this.ensureLevel("metro", true).catch(function () {}) : null]).then(function (r) {
       var cm = r[0] || {}, cz = (r[1] && r[1].counties) || {}, inC = {};
       var cs = level === "county" ? [row.id] : level === "state" ? Object.keys(cz).filter(function (c) { return c.slice(0, 2) === String(row.id); }) : ((cm[level] || {})[row.id] || []);
       cs.forEach(function (c) { inC[c] = 1; });
       var n = { county: cs.length, zip: 0, metro: 0, dma: 0 };
       cs.forEach(function (c) { var z = cz[c]; n.zip += Array.isArray(z) ? z.length : (z && z.z ? z.z.length : 0); });
-      ["metro", "dma"].forEach(function (L) { Object.keys(cm[L] || {}).forEach(function (m) { if (cm[L][m].some(function (c) { return inC[c]; })) n[L]++; }); });
+      ["metro", "dma"].forEach(function (L) { var nat = self.data[L];   // only markets this analyzer lists (metros: not micropolitan areas)
+        Object.keys(cm[L] || {}).forEach(function (m) { if ((!nat || nat.byId[m]) && cm[L][m].some(function (c) { return inC[c]; })) n[L]++; }); });
       Object.keys(cnt).forEach(function (k) { if (n[k]) cnt[k].textContent = NF0.format(n[k]); });
     });
   };
@@ -2015,7 +2016,7 @@
     this.mapHead.appendChild(el("span", { text: usSolid ? "United States total. Click a DMA, or see the DMAs ranked below." :
       inside ? (lv === "zip" ? "ZIPs" : lv === "metro" ? "Metros" : lv === "dma" ? "DMAs" : "Counties") + " in " + this.parentName() + (newsMap ? ": share of households getting our papers. Hover for " + NEWS_CH[this.newsCh()][1] + "." : lv === "zip" || lv === "county" ? ", ranked within this " + (s.parent && s.parent.level === "state" ? "state." : "market.") : ", ranked against each other (whole-market figures).") :
       pointsView ? "The top-ranked ZIPs for this line, each scored against every ZIP in the country. Click a dot for details." :
-      "By " + this.levelLabel(lv) + (s.level === "us" ? ". Click a market to rank at that level." : ". Click a market for details.") }));
+      "By " + (lv === "state" ? "state" : this.levelLabel(lv)) + (s.level === "us" ? ". Click a market to rank at that level." : ". Click a market for details.") }));
     (this.ptLayers || []).forEach(function (P0) {
       var pm = self.measure(P0.key);
       if (pointsView) return;                    // national ZIP dots: no count circles
@@ -2264,7 +2265,7 @@
     var head = this.measure(cfg.headlineMeasure || s.rank);
     // Rank among the other markets at this level (ties share the better rank); null at the U.S. level or with no value
     var metroIn = s.level === "metro" && this.key("metro") !== "metro";
-    var LEVEL_PLURAL = { territory: "territories", state: "states", dma: s.level === "dma" && this.key("dma") !== "dma" ? "DMAs in this state" : "DMAs", metro: metroIn ? (s.parent.level === "sel" ? "metros in these DMAs" : s.parent.level === "state" ? "metros in this state" : "metros in this DMA") : "metros", county: this.key("county") !== "county" && s.level === "county" ? "counties in this market" : "counties", zip: "ZIPs in this market" };
+    var LEVEL_PLURAL = { territory: "territories", state: "states", dma: s.level === "dma" && this.key("dma") !== "dma" ? "DMAs in this state" : "DMAs", metro: metroIn ? (s.parent.level === "sel" ? "metros in these DMAs" : s.parent.level === "state" ? "metros in this state" : "metros in this DMA") : "metros", county: this.key("county") !== "county" && s.level === "county" ? (s.parent && s.parent.level === "state" ? "counties in this state" : "counties in this market") : "counties", zip: s.parent && s.parent.level === "state" ? "ZIPs in this state" : "ZIPs in this market" };
     var rankOf = function (m, v) {
       if (s.level === "us" || s.level === "uszip" || typeof v !== "number") return null;
       var vals = [], tm = self.tieMeasure(m), tv = self.tieVal(row, tm), better = 0, ties = 0;
@@ -2294,7 +2295,7 @@
         var sorted = hr.vals.slice().sort(function (a, b) { return head.lowerIsBetter ? a - b : b - a; });
         var mid = sorted.length % 2 ? sorted[(sorted.length - 1) / 2] : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2;
         var lvNoun = LEVEL_PLURAL[s.level] || "markets";
-        var typical = s.level === "zip" ? "typical ZIP here " : "typical " + (s.level === "county" ? (this.key("county") !== "county" ? "county here" : "county") : s.level === "metro" ? (metroIn ? "metro here" : "metro") : s.level === "territory" ? "territory" : "DMA") + " ";
+        var typical = s.level === "zip" ? "typical ZIP here " : "typical " + (s.level === "county" ? (this.key("county") !== "county" ? "county here" : "county") : s.level === "metro" ? (metroIn ? "metro here" : "metro") : s.level === "territory" ? "territory" : s.level === "state" ? "state" : this.key("dma") !== "dma" ? "DMA here" : "DMA") + " ";
         var ties = hr.ties;
         var nextBest = sorted.filter(function (x) { return x !== hv; })[0];
         var ref = hr.rank === 1 ? (nextBest != null ? "next best " + fmt(nextBest, head.format) : null) : "#1 " + (head.format === "score" ? "scores " : "is ") + fmt(sorted[0], head.format);
