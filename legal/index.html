@@ -94,6 +94,12 @@ AdtaxiAnalyzer.start({
    "label": "U.S.",
    "data": "data/us.json"
   },
+  "state": {
+   "label": "State",
+   "data": "data/state.json",
+   "geo": "../shared/geo/states.topo.json",
+   "idField": "st"
+  },
   "dma": {
    "label": "DMA",
    "data": "data/dma.json",
@@ -158,6 +164,7 @@ AdtaxiAnalyzer.start({
    "levels": [
     "dma",
     "metro",
+    "state",
     "county",
     "zip"
    ],
@@ -172,6 +179,7 @@ AdtaxiAnalyzer.start({
    "levels": [
     "dma",
     "metro",
+    "state",
     "county",
     "zip"
    ],
@@ -198,6 +206,7 @@ AdtaxiAnalyzer.start({
    "levels": [
     "dma",
     "metro",
+    "state",
     "county",
     "zip"
    ],
@@ -212,6 +221,7 @@ AdtaxiAnalyzer.start({
    "levels": [
     "dma",
     "metro",
+    "state",
     "county"
    ],
    "help": "Percentile of law offices per 10,000 residents, reversed: fewer competing offices scores higher, since each ad dollar faces less competition."
@@ -260,6 +270,7 @@ AdtaxiAnalyzer.start({
    "levels": [
     "dma",
     "metro",
+    "state",
     "county",
     "zip"
    ],

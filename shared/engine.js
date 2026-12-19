@@ -16,7 +16,7 @@
 
   var PICK_PREFIX = { dma: "d", metro: "m", county: "c" };   // Custom area tokens in the Trade area tool
   var PICK_NOUN = { dma: ["DMA", "DMAs"], metro: ["metro", "metros"], county: ["county", "counties"] };
-  var LEVEL_LABELS = { us: "U.S.", territory: "Territory", dma: "DMA", metro: "Metro", county: "County", zip: "ZIP" };
+  var LEVEL_LABELS = { us: "U.S.", state: "State", territory: "Territory", dma: "DMA", metro: "Metro", county: "County", zip: "ZIP" };
   var RAMP = ["--ramp-1", "--ramp-2", "--ramp-3", "--ramp-4", "--ramp-5"];
 
   function el(tag, attrs, children) {
@@ -352,7 +352,7 @@
     var p = this.state.parent;
     if (level === "county" && this.cfg.footprint && this.state.level === "county" && p && p.level !== "county") return "county:" + p.level + ":" + p.id;
     // Drill-down (cfg.drill): a DMA's metros, or a DMA's or metro's counties
-    if (this.cfg.drill && p && this.state.level === level && ((level === "county" && (p.level === "dma" || p.level === "metro" || p.level === "sel")) || (level === "metro" && (p.level === "dma" || p.level === "sel")))) return level + ":" + p.level + ":" + p.id;
+    if (this.cfg.drill && p && this.state.level === level && ((level === "county" && (p.level === "dma" || p.level === "metro" || p.level === "sel" || p.level === "state")) || (level === "metro" && (p.level === "dma" || p.level === "sel" || p.level === "state")) || (level === "dma" && p.level === "state"))) return level + ":" + p.level + ":" + p.id;
     return level === "zip" ? (p ? "zip:" + p.level + ":" + p.id : null) : level;
   };
   Analyzer.prototype.isInside = function (level) { var k = this.key(level); return level === "zip" || (k !== level && k !== null); };
@@ -369,14 +369,14 @@
     var p = this.state.parent;
     if (p && p.level === "sel") return this.marketName(p);
     var pd = p && this.data[p.level], row = pd && pd.byId[p.id];
-    return row ? row.name + (p.level === "county" ? "" : " " + LEVEL_LABELS[p.level]) : "";   // county names already say County/Parish
+    return row ? row.name + (p.level === "county" || p.level === "state" ? "" : " " + LEVEL_LABELS[p.level]) : "";   // county names already say County/Parish
   };
   Analyzer.prototype.canDrill = function () {
     var s = this.state;
     return !!this.cfg.levels.zip && (this.drillable(s.level) && !!s.area || s.level === "zip" || (!!this.cfg.drill && !!s.parent));
   };
   // ZIPs in market opens from a DMA, a metro or (when the site has a County view) a county
-  Analyzer.prototype.drillable = function (level) { return level === "dma" || level === "metro" || level === "territory" || (level === "county" && !!this.cfg.levels.county); };
+  Analyzer.prototype.drillable = function (level) { return level === "state" || level === "dma" || level === "metro" || level === "territory" || (level === "county" && !!this.cfg.levels.county); };
   Analyzer.prototype.drill = function () {
     var s = this.state;
     if (!this.cfg.levels.zip || !this.drillable(s.level) || !s.area) return;
@@ -402,7 +402,7 @@
   Analyzer.prototype.marketName = function (f) {
     if (f && f.level === "sel") { var n = selIds(f).length; return NF0.format(n) + " selected DMA" + (n === 1 ? "" : "s"); }
     var d = f && this.data[f.level], row = d && d.byId[f.id];
-    return row ? row.name + (f.level === "county" ? "" : " " + LEVEL_LABELS[f.level]) : "";
+    return row ? row.name + (f.level === "county" || f.level === "state" ? "" : " " + LEVEL_LABELS[f.level]) : "";
   };
   Analyzer.prototype.goNational = function (lv) {
     var s = this.state, back = s.parent && s.parent.level === lv ? s.parent.id : (s.chain[0] && s.chain[0].level === lv ? s.chain[0].id : (s.level === lv ? s.area : null));
@@ -462,8 +462,9 @@
   Analyzer.prototype.drillTabs = function (p) {
     var L = this.cfg.levels, out = [];
     if (!p) return out;
-    if ((p.level === "dma" || p.level === "sel") && L.metro) out.push(["metro", "Metros"]);
-    if ((p.level === "dma" || p.level === "sel" || p.level === "metro") && L.county) out.push(["county", "Counties"]);
+    if (p.level === "state" && L.dma) out.push(["dma", "DMAs"]);
+    if ((p.level === "state" || p.level === "dma" || p.level === "sel") && L.metro) out.push(["metro", "Metros"]);
+    if ((p.level === "state" || p.level === "dma" || p.level === "sel" || p.level === "metro") && L.county) out.push(["county", "Counties"]);
     if (L.zip) out.push(["zip", "ZIPs"]);
     return out;
   };
@@ -475,7 +476,7 @@
     s.chain = chain || [];
     s.parent = { level: f.level, id: f.id };
     // Inside DMAs: metros first; inside a metro: counties; inside a county: ZIPs
-    s.level = kind || (f.level === "county" ? "zip" : (f.level === "dma" || f.level === "sel") && this.cfg.levels.metro ? "metro" : this.cfg.levels.county ? "county" : "zip");
+    s.level = kind || (f.level === "state" && this.cfg.levels.dma ? "dma" : f.level === "county" ? "zip" : (f.level === "dma" || f.level === "sel") && this.cfg.levels.metro ? "metro" : this.cfg.levels.county ? "county" : "zip");
     this.clearView();
     this.refresh();
   };
@@ -483,6 +484,46 @@
   Analyzer.prototype.lookInside = function (level, id) {
     var s = this.state, chain = s.parent ? s.chain.concat([s.parent]) : [];
     this.drillInto({ level: level, id: id }, null, chain);
+  };
+  /* "Look inside" menu on a ranked list's rows: the levels inside that market, each with how many there are; one click ranks them */
+  Analyzer.prototype.countyZips = function () {
+    if (!this.czLoad) this.czLoad = this.loadJSON(this.cfg.countyZips || "../shared/geo/county_zips.json").catch(function () { return {}; });
+    return this.czLoad;
+  };
+  Analyzer.prototype.lookMenu = function (btn, level, row) {
+    var self = this, s = this.state, open = this._lookMenu;
+    if (open) { open.close(); if (open.btn === btn) return; }
+    var kinds = this.drillTabs({ level: level, id: row.id });
+    var cnt = {}, box = el("div", { class: "az-lookmenu", role: "menu", "aria-label": "Look inside " + this.areaName(level, row) });
+    box.appendChild(el("div", { class: "az-lookmenu-head", text: "Rank inside " + this.areaName(level, row) }));
+    kinds.forEach(function (k) {
+      cnt[k[0]] = el("span", { class: "az-lookmenu-n" });
+      box.appendChild(el("button", { type: "button", role: "menuitem", class: "az-lookmenu-item", onclick: function (e) {
+        e.stopPropagation(); close(); var chain = s.parent ? s.chain.concat([s.parent]) : []; self.drillInto({ level: level, id: row.id }, k[0], chain); } },
+        [el("span", { text: k[1] }), cnt[k[0]]]));
+    });
+    var cell = btn.parentNode; cell.classList.add("az-lookcell"); cell.appendChild(box);
+    // Near the bottom of the list (the table scrolls inside its frame): open upward so the menu isn't cut off
+    var wrap = cell.closest(".az-tablewrap"), br = box.getBoundingClientRect(), wr = wrap && wrap.getBoundingClientRect();
+    if (wr && br.bottom > wr.bottom - 2 && br.height < cell.getBoundingClientRect().top - wr.top) box.classList.add("az-lookmenu-up");
+    btn.setAttribute("aria-expanded", "true");
+    function close() { if (box.parentNode) box.parentNode.removeChild(box); btn.setAttribute("aria-expanded", "false"); document.removeEventListener("click", outside, true); document.removeEventListener("keydown", esc); self._lookMenu = null; }
+    function outside(e) { if (!box.contains(e.target) && e.target !== btn) close(); }
+    function esc(e) { if (e.key === "Escape") { close(); btn.focus(); } }
+    setTimeout(function () { document.addEventListener("click", outside, true); }, 0);
+    document.addEventListener("keydown", esc);
+    this._lookMenu = { btn: btn, close: close };
+    var first = box.querySelector(".az-lookmenu-item"); if (first) first.focus();
+    // How many of each are inside (shared/geo/county_market.json and county_zips.json)
+    Promise.all([this.countyMarket(), this.countyZips()]).then(function (r) {
+      var cm = r[0] || {}, cz = (r[1] && r[1].counties) || {}, inC = {};
+      var cs = level === "county" ? [row.id] : level === "state" ? Object.keys(cz).filter(function (c) { return c.slice(0, 2) === String(row.id); }) : ((cm[level] || {})[row.id] || []);
+      cs.forEach(function (c) { inC[c] = 1; });
+      var n = { county: cs.length, zip: 0, metro: 0, dma: 0 };
+      cs.forEach(function (c) { var z = cz[c]; n.zip += Array.isArray(z) ? z.length : (z && z.z ? z.z.length : 0); });
+      ["metro", "dma"].forEach(function (L) { Object.keys(cm[L] || {}).forEach(function (m) { if (cm[L][m].some(function (c) { return inC[c]; })) n[L]++; }); });
+      Object.keys(cnt).forEach(function (k) { if (n[k]) cnt[k].textContent = NF0.format(n[k]); });
+    });
   };
   Analyzer.prototype.drillTab = function (kind) {
     var s = this.state;
@@ -506,7 +547,7 @@
     if (bar.hidden) return;
     var top = s.chain[0] || s.parent, here = this.marketName(s.parent);
     var items = [el("button", { type: "button", class: "az-crumb", text: "U.S.", onclick: function () { self.goLevel("us"); } }),
-      el("button", { type: "button", class: "az-crumb", text: top.level === "metro" ? "Metros" : top.level === "county" ? "Counties" : "DMAs", onclick: function () { self.goLevel(top.level === "sel" ? "dma" : top.level); } })];
+      el("button", { type: "button", class: "az-crumb", text: top.level === "state" ? "States" : top.level === "metro" ? "Metros" : top.level === "county" ? "Counties" : "DMAs", onclick: function () { self.goLevel(top.level === "sel" ? "dma" : top.level); } })];
     s.chain.forEach(function (x, i) {
       items.push(el("button", { type: "button", class: "az-crumb", text: self.marketName(x), onclick: function () { self.drillInto(x, null, s.chain.slice(0, i)); } }));
     });
@@ -758,10 +799,10 @@
     if (cfg.drill) {
       // Inside a market: in= is the market, via= the markets above it (e.g. in=metro:14460&via=dma:506)
       if (p.level !== "zip") this.state.parent = null;
-      var md = /^(dma|metro|sel):(.+)$/.exec(p["in"] || "");
-      if (md && (cfg.levels[md[1]] || md[1] === "sel") && (p.level === "county" || (p.level === "metro" && md[1] !== "metro"))) this.state.parent = { level: md[1], id: md[2] };
+      var md = /^(state|dma|metro|sel):(.+)$/.exec(p["in"] || "");
+      if (md && (cfg.levels[md[1]] || md[1] === "sel") && (p.level === "county" || (p.level === "metro" && md[1] !== "metro") || (p.level === "dma" && md[1] === "state"))) this.state.parent = { level: md[1], id: md[2] };
       var vv = (p.via || "").split("|"); if (vv.length === 1 && !/^sel:/.test(vv[0])) vv = vv[0].split(",");   // older links used commas
-      this.state.chain = this.state.parent ? vv.map(function (x) { return /^(dma|metro|county|sel):(.+)$/.exec(x); }).filter(function (m) { return m && (cfg.levels[m[1]] || m[1] === "sel"); })
+      this.state.chain = this.state.parent ? vv.map(function (x) { return /^(state|dma|metro|county|sel):(.+)$/.exec(x); }).filter(function (m) { return m && (cfg.levels[m[1]] || m[1] === "sel"); })
         .map(function (m) { return { level: m[1], id: m[2] }; }) : [];
     }
     if ((cfg.subcategories || []).some(function (s) { return s.id === p.sub; })) this.state.sub = p.sub;
@@ -787,7 +828,7 @@
     }
     if (s.sub) parts.push("sub=" + encodeURIComponent(s.sub));
     if (s.rank) parts.push("rank=" + encodeURIComponent(s.rank));
-    if ((s.level === "zip" || s.level === "county" || s.level === "metro") && s.parent) parts.push("in=" + s.parent.level + ":" + encodeURIComponent(s.parent.id));
+    if ((s.level === "zip" || s.level === "county" || s.level === "metro" || s.level === "dma") && s.parent) parts.push("in=" + s.parent.level + ":" + encodeURIComponent(s.parent.id));
     if (s.parent && s.chain && s.chain[0]) parts.push("via=" + (this.cfg.drill ? s.chain : s.chain.slice(0, 1)).map(function (x) { return x.level + ":" + encodeURIComponent(x.id); }).join(this.cfg.drill ? "|" : ","));
     if (s.area && s.level !== "us") parts.push("area=" + encodeURIComponent(s.area));
     var onPts = (this.ptLayers || []).filter(function (L0) { return s.pts && s.pts[L0.key]; }).map(function (L0) { return L0.key; });
@@ -825,7 +866,7 @@
   Analyzer.prototype.ensureLevel = function (level, plain) {
     var self = this, L = this.cfg.levels[level], jobs = [], key = plain ? level : this.key(level);
     var chainJobs = !plain && this.cfg.drill ? (this.state.chain || []).map(function (x) { return self.ensureLevel(x.level === "sel" ? "dma" : x.level, true); }) : [];   // breadcrumb names
-    if (!plain && (level === "county" || level === "metro") && key !== level) {
+    if (!plain && (level === "county" || level === "metro" || level === "dma") && key !== level) {
       // Counties inside a DMA or metro: the national county rows for that market's counties (shared/geo/county_market.json).
       // Metros inside a DMA: every metro with at least one county in the DMA, tagged when part of it lies outside.
       // Several selected DMAs ("sel"): the same, across all of them, with a DMA column (row.mk)
@@ -834,6 +875,7 @@
         if (self.data[key]) return;
         var nat = self.data[level], cm = r[2] || {}, byId = {}, rows, ids = [], dmaOf = {}, dd = self.data.dma;
         if (isSel) selIds(p).forEach(function (d) { ((cm.dma || {})[d] || []).forEach(function (c) { if (!dmaOf[c]) { dmaOf[c] = d; ids.push(c); } }); });
+        else if (p.level === "state") { var seen = {}; Object.keys(cm.dma || {}).forEach(function (d) { cm.dma[d].forEach(function (c) { if (c.slice(0, 2) === String(p.id) && !seen[c]) { seen[c] = 1; ids.push(c); } }); }); }   // a state's counties: county FIPS start with the state's
         else ids = (cm[p.level] || {})[p.id] || [];
         var dmaName = function (d) { var x = dd && dd.byId[d]; return x ? x.name : d; };
         var tag = function (row, mk) { if (!isSel) return row; var c = {}; for (var x in row) c[x] = row[x]; c.mk = mk; return c; };
@@ -841,14 +883,15 @@
         else {
           var inMkt = {}; ids.forEach(function (c) { inMkt[c] = 1; });
           rows = [];
-          Object.keys(cm.metro || {}).forEach(function (mid) {
-            var mc = cm.metro[mid], row = nat.byId[mid], k = mc.filter(function (c) { return inMkt[c]; }).length;
+          Object.keys(cm[level] || {}).forEach(function (mid) {
+            var mc = cm[level][mid], row = nat.byId[mid], k = mc.filter(function (c) { return inMkt[c]; }).length;
             if (!k || !row) return;
             if (isSel) { var dl = []; mc.forEach(function (c) { var d = dmaOf[c]; if (d && dl.indexOf(d) < 0) dl.push(d); }); row = tag(row, dl.map(dmaName).join("; ")); }
             if (k < mc.length) {
               var copy = {}; for (var x in row) copy[x] = row[x];
               copy.t = "Partly outside";
-              copy.f = ["Part of this metro lies outside " + self.marketName(p) + ". Its figures and rank are for the whole metro."].concat(row.f || []);
+              var noun = level === "dma" ? "DMA" : "metro";
+              copy.f = ["Part of this " + noun + " lies outside " + self.marketName(p) + ". Its figures and rank are for the whole " + noun + "."].concat(row.f || []);
               row = copy;
             }
             rows.push(row);
@@ -876,9 +919,9 @@
       if (level !== "zip") throw e;
       self.geo[geoUrl] = null;  // ZIP boundaries missing for this market: the table still works
     }));
-    var states = this.cfg.statesGeo;
-    if (states && !this.geo[states]) jobs.push(this.loadJSON(states).then(function (t) {
-      self.geo[states] = topojson.mesh(t, t.objects[Object.keys(t.objects)[0]], function (a, b) { return a !== b; });
+    var states = this.cfg.statesGeo, meshKey = states + "#lines";   // state lines; the State level's own shapes use the plain URL
+    if (states && !this.geo[meshKey]) jobs.push(this.loadJSON(states).then(function (t) {
+      self.geo[meshKey] = topojson.mesh(t, t.objects[Object.keys(t.objects)[0]], function (a, b) { return a !== b; });
     }));
     return Promise.all(jobs);
   };
@@ -928,7 +971,7 @@
     var fill = function (t, d) { return (typeof t === "object" ? t.dma || t["default"] : t).replace("{level}", "dma").replace("{id}", encodeURIComponent(d)); };
     var geoKey = this.url(L.geo), states = this.cfg.statesGeo;
     var jobs = [this.ensureLevel("dma", true)].concat(chainJobs);
-    if (states && !this.geo[states]) jobs.push(this.loadJSON(states).then(function (t) { self.geo[states] = topojson.mesh(t, t.objects[Object.keys(t.objects)[0]], function (a, b) { return a !== b; }); }));
+    if (states && !this.geo[states + "#lines"]) jobs.push(this.loadJSON(states).then(function (t) { self.geo[states + "#lines"] = topojson.mesh(t, t.objects[Object.keys(t.objects)[0]], function (a, b) { return a !== b; }); }));
     if (this.data[key] && geoKey in this.geo) return Promise.all(jobs);
     var parts = ids.map(function (d) {
       return Promise.all([self.loadJSON(fill(L.data, d)), L.geo ? self.loadJSON(fill(L.geo, d)).catch(function () { return null; }) : null]).then(function (r) { return { d: d, data: r[0], topo: r[1] }; });
@@ -1874,9 +1917,9 @@
     var m = this.measure(s.rank), d = this.d(lv);
     var fc = this.geo[lv === "zip" ? this.url(L0.geo) : L0.geo];
     var idField = L0.idField;
-    var inside = lv === "zip" || ((lv === "county" || lv === "metro") && this.key(lv) !== lv);   // a market's metros, counties or ZIPs
+    var inside = lv === "zip" || ((lv === "county" || lv === "metro" || lv === "dma") && this.key(lv) !== lv);   // a market's metros, counties or ZIPs (or a state's DMAs)
     var usSolid = !!this.cfg.drill && s.level === "us";   // the U.S. view: one color for the national total, not the DMA shading
-    if (fc && (lv === "county" || lv === "metro") && inside) fc ={ type: "FeatureCollection", features: fc.features.filter(function (f) { return d.byId[String(f.properties[idField])]; }) };
+    if (fc && (lv === "county" || lv === "metro" || lv === "dma") && inside) fc ={ type: "FeatureCollection", features: fc.features.filter(function (f) { return d.byId[String(f.properties[idField])]; }) };
     // Print & Digital view, inside a market: "Map: Market potential | Newspaper". Newspaper shades each area by Gross HH Penetration
     // on fixed steps; areas without copies are grey, ZIPs with very few homes are hatched. National views keep the score map.
     // Not inside a DMA: our papers cover only part of most DMAs, so the map would be mostly grey
@@ -1961,7 +2004,7 @@
       this.map.fitBounds([[24.4, -125], [49.5, -66.9]]);
     }
     this.resetView = false;
-    var mesh = this.cfg.statesGeo && this.geo[this.cfg.statesGeo];
+    var mesh = this.cfg.statesGeo && this.geo[this.cfg.statesGeo + "#lines"];
     if (mesh) this.stateLayer = L.geoJSON(mesh, { interactive: false, style: { color: "#0f2742", weight: 1.1, opacity: 0.55, fill: false } }).addTo(this.map);
     this.highlight();
     // Header and legend
@@ -1970,7 +2013,7 @@
     this.mapHead.appendChild(el("b", { text: newsMap ? "Newspaper HH Penetration: " + NEWS_CH[this.newsCh()][0].toLowerCase() + ((s.newsType || "both") === "daily" ? " (dailies)" : (s.newsType || "both") === "weekly" ? " (weeklies)" : "") :
       (m ? m.label : "") + (m && m.perSub && this.subLabel() ? ": " + this.subLabel() : "") }));
     this.mapHead.appendChild(el("span", { text: usSolid ? "United States total. Click a DMA, or see the DMAs ranked below." :
-      inside ? (lv === "zip" ? "ZIPs" : lv === "metro" ? "Metros" : "Counties") + " in " + this.parentName() + (newsMap ? ": share of households getting our papers. Hover for " + NEWS_CH[this.newsCh()][1] + "." : ", ranked within this market.") :
+      inside ? (lv === "zip" ? "ZIPs" : lv === "metro" ? "Metros" : lv === "dma" ? "DMAs" : "Counties") + " in " + this.parentName() + (newsMap ? ": share of households getting our papers. Hover for " + NEWS_CH[this.newsCh()][1] + "." : lv === "zip" || lv === "county" ? ", ranked within this " + (s.parent && s.parent.level === "state" ? "state." : "market.") : ", ranked against each other (whole-market figures).") :
       pointsView ? "The top-ranked ZIPs for this line, each scored against every ZIP in the country. Click a dot for details." :
       "By " + this.levelLabel(lv) + (s.level === "us" ? ". Click a market to rank at that level." : ". Click a market for details.") }));
     (this.ptLayers || []).forEach(function (P0) {
@@ -2120,13 +2163,13 @@
     this.topSeg.style.display = usZ ? "" : "none";   // .az-seg sets display, so the hidden attribute alone wouldn't hide it
     Array.prototype.forEach.call(this.topSeg.children, function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-n") === nShow)); });
     var isZip = tl === "zip", lvLabel = isZip ? "ZIP" : this.levelLabel(tl);
-    var inCounties = tl === "county" && this.key("county") !== "county", inMetros = tl === "metro" && this.key("metro") !== "metro", fp = !!this.cfg.footprint;
+    var inCounties = tl === "county" && this.key("county") !== "county", inMetros = tl === "metro" && this.key("metro") !== "metro", inDmas = tl === "dma" && this.key("dma") !== "dma", fp = !!this.cfg.footprint;
     var natTitle = fp ? lvLabel + "s nationally" : drillNav ? (tl === "county" ? "Counties" : lvLabel + "s") + " ranked" : lvLabel + " rankings";
-    this.tableTitle.textContent = (usZ ? "ZIPs ranked" : isZip ? "ZIPs in " + this.parentName() : inCounties ? "Counties in " + this.parentName() : inMetros ? "Metros in " + this.parentName() : natTitle) + (this.subLabel() ? ": " + this.subLabel() : "");
+    this.tableTitle.textContent = (usZ ? "ZIPs ranked" : isZip ? "ZIPs in " + this.parentName() : inCounties ? "Counties in " + this.parentName() : inMetros ? "Metros in " + this.parentName() : inDmas ? "DMAs in " + this.parentName() : natTitle) + (this.subLabel() ? ": " + this.subLabel() : "");
     this.backBtn.hidden = !isZip || fp || drillNav;
     this.search.placeholder = isZip || usZ ? "Find a ZIP or town" : "Find a market";
     if (isZip) this.backBtn.textContent = "Back to " + LEVEL_LABELS[s.parent.level] + " rankings";
-    this.tableNote.textContent = "Showing " + NF0.format(shown.length) + " of " + NF0.format(all.length) + (isZip ? " ZIPs" : inCounties ? " counties" : inMetros ? " metros" : drillNav ? { dma: " DMAs", metro: " metros", county: " counties" }[tl] || " markets" : " markets") + ", ranked by " + (rankM ? rankM.label.toLowerCase() : "") + ". Click a column to sort.";
+    this.tableNote.textContent = "Showing " + NF0.format(shown.length) + " of " + NF0.format(all.length) + (isZip ? " ZIPs" : inCounties ? " counties" : inMetros ? " metros" : inDmas ? " DMAs" : drillNav ? { state: " states", dma: " DMAs", metro: " metros", county: " counties" }[tl] || " markets" : " markets") + ", ranked by " + (rankM ? rankM.label.toLowerCase() : "") + ". Click a column to sort.";
 
     this.thead.innerHTML = "";
     var cfg = this.cfg, RCf = cfg.radius === true ? window.ADTAXI_RADIUS : cfg.radius;
@@ -2173,8 +2216,11 @@
         else if (v == null) tr.appendChild(el("td", { class: "az-na", title: "No data for this area", text: "No data" }));
         else { var mk = self.mark(r, m); if (mk) anyMark = true; tr.appendChild(el("td", { class: "num", title: mk ? "Uses estimated values; see this market's Data notes" : null, text: v + mk })); }
       });
-      if (inCol && drillNav) tr.appendChild(el("td", { class: "az-incol" }, [el("button", { type: "button", class: "az-inbtn", text: tl === "county" ? "ZIPs \u203a" : tl === "dma" && self.cfg.levels.metro ? "Metros \u203a" : "Counties \u203a",
-        title: tl === "county" ? "Rank the ZIPs in " + r.name : "Rank the " + (tl === "dma" ? "metros, " : "") + "counties and ZIPs in " + self.areaName(tl, r), onclick: function (e) { e.stopPropagation(); self.lookInside(tl, r.id); } })]));
+      if (inCol && drillNav) tr.appendChild(el("td", { class: "az-incol" }, [self.drillTabs({ level: tl, id: r.id }).length > 1
+        ? el("button", { type: "button", class: "az-inbtn", "aria-haspopup": "menu", "aria-expanded": "false", text: "Look inside \u25be",
+            title: "Rank the " + (tl === "dma" && self.cfg.levels.metro ? "metros, " : "") + "counties or ZIPs in " + self.areaName(tl, r),
+            onclick: function (e) { e.stopPropagation(); self.lookMenu(this, tl, r); } })
+        : el("button", { type: "button", class: "az-inbtn", text: "ZIPs \u203a", title: "Rank the ZIPs in " + r.name, onclick: function (e) { e.stopPropagation(); self.lookInside(tl, r.id); } })]));
       else if (inCol) tr.appendChild(el("td", { class: "az-incol" }, [el("button", { type: "button", class: "az-inbtn", text: s.level === "county" ? "ZIPs \u203a" : "Counties \u203a",
         title: (s.level === "county" ? "Rank the ZIPs in " : "Rank the counties and ZIPs in ") + r.name, onclick: function (e) { e.stopPropagation(); self.openInside(r.id); } })]));
       frag.appendChild(tr);
@@ -2218,7 +2264,7 @@
     var head = this.measure(cfg.headlineMeasure || s.rank);
     // Rank among the other markets at this level (ties share the better rank); null at the U.S. level or with no value
     var metroIn = s.level === "metro" && this.key("metro") !== "metro";
-    var LEVEL_PLURAL = { territory: "territories", dma: "DMAs", metro: metroIn ? (s.parent.level === "sel" ? "metros in these DMAs" : "metros in this DMA") : "metros", county: this.key("county") !== "county" && s.level === "county" ? "counties in this market" : "counties", zip: "ZIPs in this market" };
+    var LEVEL_PLURAL = { territory: "territories", state: "states", dma: s.level === "dma" && this.key("dma") !== "dma" ? "DMAs in this state" : "DMAs", metro: metroIn ? (s.parent.level === "sel" ? "metros in these DMAs" : s.parent.level === "state" ? "metros in this state" : "metros in this DMA") : "metros", county: this.key("county") !== "county" && s.level === "county" ? "counties in this market" : "counties", zip: "ZIPs in this market" };
     var rankOf = function (m, v) {
       if (s.level === "us" || s.level === "uszip" || typeof v !== "number") return null;
       var vals = [], tm = self.tieMeasure(m), tv = self.tieVal(row, tm), better = 0, ties = 0;

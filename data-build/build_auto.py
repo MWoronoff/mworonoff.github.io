@@ -20,7 +20,7 @@ import argparse, datetime, json, os, re, sys
 import numpy as np
 import pandas as pd
 from build_healthcare import cbp_years, zbp, cbp_county, pct, combine, zcta_land, validate_scores, nat_or
-from county_level import county_frame, county_mask, county_checks, county_flag, county_names, mark_unranked, COUNTY_PARTS
+from county_level import county_frame, county_mask, county_checks, county_flag, county_names, mark_unranked, COUNTY_PARTS, state_frame, state_mask, state_checks, state_zips, STATE_NAMES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -237,6 +237,7 @@ def main():
     zm = z[z.cbsa_code.isin(metros)]
     met = frame(zm.groupby("cbsa_code")); add_easi(met, sm, "cbsa_code", "metros"); met = score(met)
     cty = county_frame(z, frame); cty = score(cty, parts=COUNTY_PARTS, mask=county_mask(cty))
+    stt = state_frame(z, frame); stt = score(stt, parts=COUNTY_PARTS, mask=state_mask(stt))
     validate_scores(rep, z, co, [(s["id"], s["label"], NAICS[s["naics"]]) for s in SUBCATS],
                     [("DMAs", dma, "dma_code"), ("metros", met, "cbsa_code")], "category businesses")
     us = frame([("us", z)])
@@ -269,6 +270,7 @@ def main():
         top = ", ".join(dma_list.set_index("dma_code").dma_name.get(x, x).title() for x in d.index[:5])
         rep.append((f"Top DMAs: {s['label']}", "INFO", top))
     county_checks(rep, cty, [s["id"] for s in SUBCATS])
+    state_checks(rep, stt, [s["id"] for s in SUBCATS])
     failed = [r for r in rep if r[1] == "FAIL"]
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "auto_report.md"), "w") as f:
@@ -322,6 +324,8 @@ def main():
     cname = county_names()
     json.dump({"level": "county", "meta": meta, "rows": mark_unranked(rows(cty, lambda i: cname.get(str(i), str(i)), lambda i, r: county_flag(r)), cty)},
               open(os.path.join(OUT, "county.json"), "w"), separators=(",", ":"))
+    json.dump({"level": "state", "meta": meta, "rows": rows(stt, lambda i: STATE_NAMES.get(str(i), str(i)))},
+              open(os.path.join(OUT, "state.json"), "w"), separators=(",", ":"))
     json.dump({"level": "us", "meta": meta, "rows": rows(us, lambda i: "United States")}, open(os.path.join(OUT, "us.json"), "w"), separators=(",", ":"))
 
     # ZIPs inside each market, ranked within the market (Consumer Demand and Spending Power). Each ZIP's own values are
@@ -338,7 +342,7 @@ def main():
     nfiles = 0
     zip_parts = ("demand", "spend")
     for level, col, src_ in (("dma", "dma_code", zd), ("metro", "cbsa_code", zm),
-                             ("county", "county_fips", z[z.county_fips.astype(str).str.len() == 5])):
+                             ("county", "county_fips", z[z.county_fips.astype(str).str.len() == 5]), ("state", "state_fips", state_zips(z))):
         folder = os.path.join(OUT, "zip", level); os.makedirs(folder, exist_ok=True)
         for code, g in src_.groupby(col):
             f = zf.loc[g.zip].copy()

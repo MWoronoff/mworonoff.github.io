@@ -60,3 +60,42 @@ def mark_unranked(rows_out, df):
     for row in rows_out:
         if row["id"] in small: row["u"] = 1
     return rows_out
+
+
+# ---------------- States (Dec 2026) ----------------
+# Built the same way as counties: the build's own frame() over every ZIP in the state (each ZIP counts in the state of its
+# main county), scored with the county parts (EASI isn't published by state), each a percentile among the 50 states and DC.
+STATE_NAMES = {
+    "01": "Alabama", "02": "Alaska", "04": "Arizona", "05": "Arkansas", "06": "California", "08": "Colorado", "09": "Connecticut",
+    "10": "Delaware", "11": "District of Columbia", "12": "Florida", "13": "Georgia", "15": "Hawaii", "16": "Idaho", "17": "Illinois",
+    "18": "Indiana", "19": "Iowa", "20": "Kansas", "21": "Kentucky", "22": "Louisiana", "23": "Maine", "24": "Maryland",
+    "25": "Massachusetts", "26": "Michigan", "27": "Minnesota", "28": "Mississippi", "29": "Missouri", "30": "Montana",
+    "31": "Nebraska", "32": "Nevada", "33": "New Hampshire", "34": "New Jersey", "35": "New Mexico", "36": "New York",
+    "37": "North Carolina", "38": "North Dakota", "39": "Ohio", "40": "Oklahoma", "41": "Oregon", "42": "Pennsylvania",
+    "44": "Rhode Island", "45": "South Carolina", "46": "South Dakota", "47": "Tennessee", "48": "Texas", "49": "Utah",
+    "50": "Vermont", "51": "Virginia", "53": "Washington", "54": "West Virginia", "55": "Wisconsin", "56": "Wyoming"}
+
+
+def state_zips(z):
+    """ZIP rows with a state_fips column, limited to the 50 states and DC."""
+    zc = z[z.county_fips.notna() & (z.county_fips.astype(str).str.len() == 5)].copy()
+    zc["state_fips"] = zc.county_fips.astype(str).str[:2]
+    return zc[zc.state_fips.isin(STATE_NAMES)]
+
+
+def state_frame(z, frame):
+    """Roll ZIP rows up to states with the build's own frame(). Drops EASI columns (not published by state)."""
+    df = frame(state_zips(z).groupby("state_fips"))
+    return df.drop(columns=[c for c in df.columns if str(c).startswith("easi_")])
+
+
+def state_mask(df):
+    return pd.Series(True, index=df.index)
+
+
+def state_checks(rep, df, subcat_ids):
+    n = len(df)
+    rep.append(("States built from ZIPs", "PASS" if n == len(STATE_NAMES) else "FAIL", f"{n} of {len(STATE_NAMES)} (50 states and DC)"))
+    sc = df[[f"score@{i}" for i in subcat_ids if f"score@{i}" in df.columns]]
+    bad = int(((sc < 0) | (sc > 100)).sum().sum())
+    rep.append(("State scores within 0–100", "PASS" if bad == 0 else "FAIL", f"{bad} out of range; {int(sc.notna().sum().sum()):,} scores computed"))

@@ -101,6 +101,12 @@ AdtaxiAnalyzer.start({
    "label": "U.S.",
    "data": "data/us.json"
   },
+  "state": {
+   "label": "State",
+   "data": "data/state.json",
+   "geo": "../shared/geo/states.topo.json",
+   "idField": "st"
+  },
   "dma": {
    "label": "DMA",
    "data": "data/dma.json",
@@ -169,6 +175,7 @@ AdtaxiAnalyzer.start({
    "levels": [
     "dma",
     "metro",
+    "state",
     "county",
     "zip"
    ],
@@ -183,6 +190,7 @@ AdtaxiAnalyzer.start({
    "levels": [
     "dma",
     "metro",
+    "state",
     "county",
     "zip"
    ],
@@ -209,6 +217,7 @@ AdtaxiAnalyzer.start({
    "levels": [
     "dma",
     "metro",
+    "state",
     "county",
     "zip"
    ],
@@ -228,6 +237,7 @@ AdtaxiAnalyzer.start({
    "levels": [
     "dma",
     "metro",
+    "state",
     "county"
    ],
    "help": "Percentile of residential landlords and property managers per 10,000 renter households, reversed: fewer competing landlords and managers scores higher, since each ad dollar faces less competition."
@@ -241,6 +251,7 @@ AdtaxiAnalyzer.start({
     "us",
     "dma",
     "metro",
+    "state",
     "county"
    ],
    "help": "Annual rent per household (typical rent × 12 × share renting) vs. the U.S., times 100. Above 100: households here spend more on rent. Census ACS."
@@ -289,6 +300,7 @@ AdtaxiAnalyzer.start({
     "us",
     "dma",
     "metro",
+    "state",
     "county"
    ],
    "help": "Typical rent x 12 x the share of households renting: average yearly rent spending across all households."
@@ -309,6 +321,7 @@ AdtaxiAnalyzer.start({
     "us",
     "dma",
     "metro",
+    "state",
     "county"
    ],
    "help": "Units in new buildings with 5 or more units, from the Census Building Permits Survey (latest full year, by county). New buildings in lease-up are heavy advertisers. Shown, not scored."
@@ -322,6 +335,7 @@ AdtaxiAnalyzer.start({
     "us",
     "dma",
     "metro",
+    "state",
     "county"
    ],
    "help": "Permitted units in new 5+ unit buildings per 1,000 renter households: how much new supply is coming relative to the market. Shown, not scored."
@@ -366,6 +380,7 @@ AdtaxiAnalyzer.start({
    "levels": [
     "dma",
     "metro",
+    "state",
     "county",
     "zip"
    ],

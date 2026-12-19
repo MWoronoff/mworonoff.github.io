@@ -226,6 +226,12 @@ AdtaxiAnalyzer.start({
    "label": "U.S.",
    "data": "data/us.json"
   },
+  "state": {
+   "label": "State",
+   "data": "data/state.json",
+   "geo": "../shared/geo/states.topo.json",
+   "idField": "st"
+  },
   "dma": {
    "label": "DMA",
    "data": "data/dma.json",
@@ -298,6 +304,7 @@ AdtaxiAnalyzer.start({
    "levels": [
     "dma",
     "metro",
+    "state",
     "county",
     "zip"
    ],
@@ -312,6 +319,7 @@ AdtaxiAnalyzer.start({
    "levels": [
     "dma",
     "metro",
+    "state",
     "county",
     "zip"
    ],
@@ -338,6 +346,7 @@ AdtaxiAnalyzer.start({
    "levels": [
     "dma",
     "metro",
+    "state",
     "county",
     "zip"
    ],
@@ -352,6 +361,7 @@ AdtaxiAnalyzer.start({
    "levels": [
     "dma",
     "metro",
+    "state",
     "county"
    ],
    "help": "Percentile of the share of households with a broadband internet subscription (Census ACS). Higher scores higher. Online sellers' competitors aren't local, so this takes the place of local competition."

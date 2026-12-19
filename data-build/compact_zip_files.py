@@ -12,7 +12,7 @@ Run it after an analyzer's build script writes data/zip/{county,metro,dma}.
 import json, os, re, sys, glob
 
 AREA_KEY = re.compile(r'^(score|demand|spend|under)(@|$)')
-LEVELS = ("county", "metro")
+LEVELS = ("county", "metro", "state")
 
 
 def compact(folder):

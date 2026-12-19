@@ -34,7 +34,7 @@ import argparse, datetime, glob, json, os, re, sys
 import numpy as np
 import pandas as pd
 from build_healthcare import pct, combine, zcta_land
-from county_level import county_frame, county_mask, county_checks, county_flag, county_names, mark_unranked
+from county_level import county_frame, county_mask, county_checks, county_flag, county_names, mark_unranked, state_frame, state_mask, state_checks, state_zips, STATE_NAMES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -285,6 +285,7 @@ def main():
     dma = score(frame(zd.groupby("dma_code")), parts=parts)
     met = score(frame(zm.groupby("cbsa_code")), parts=parts)
     cty = county_frame(z, frame); cty = score(cty, parts=parts, mask=county_mask(cty))
+    stt = state_frame(z, frame); stt = score(stt, parts=parts, mask=state_mask(stt))
     us = frame([("us", z)])
     U = lambda k: float(us[k].iloc[0])
     for k, lo, hi in (("x125_share", .28, .50), ("o100_share", .30, .55), ("hi200_share", .04, .12), ("cg_share", .10, .28),
@@ -301,6 +302,7 @@ def main():
         d = dma.sort_values(f"score@{s['id']}", ascending=False)
         rep.append((f"Top DMAs: {s['label']}", "INFO", ", ".join(dma_list.set_index("dma_code").dma_name.get(x, x).title() for x in d.index[:5])))
     county_checks(rep, cty, [s["id"] for s in SUBCATS])
+    state_checks(rep, stt, [s["id"] for s in SUBCATS])
     os.makedirs(OUT, exist_ok=True)
     if report(os.path.join(OUT, "franchise_report.md"), "Franchise Development data check report (national)", rep, built):
         sys.exit("A check failed; the franchise data was not updated. See franchise/data/franchise_report.md.")
@@ -311,10 +313,11 @@ def main():
     dump({"level": "dma", "meta": meta, "rows": rows(dma, lambda i: tidy(dname.get(i, i)))}, os.path.join(OUT, "dma.json"))
     dump({"level": "metro", "meta": meta, "rows": rows(met, lambda i: mname.get(i, i))}, os.path.join(OUT, "metro.json"))
     dump({"level": "county", "meta": meta, "rows": mark_unranked(rows(cty, lambda i: cname.get(str(i), str(i)), lambda i, r: county_flag(r)), cty)}, os.path.join(OUT, "county.json"))
+    dump({"level": "state", "meta": meta, "rows": rows(stt, lambda i: STATE_NAMES.get(str(i), str(i)))}, os.path.join(OUT, "state.json"))
     dump({"level": "us", "meta": meta, "rows": rows(us, lambda i: "United States")}, os.path.join(OUT, "us.json"))
     zf = zip_frame(z)
     nz = sum(write_zip_files(z, zf, src.groupby(col), os.path.join(OUT, "zip", lv), lv)
-             for lv, col, src in (("dma", "dma_code", zd), ("metro", "cbsa_code", zm), ("county", "county_fips", z[z.county_fips.astype(str).str.len() == 5])))
+             for lv, col, src in (("dma", "dma_code", zd), ("metro", "cbsa_code", zm), ("county", "county_fips", z[z.county_fips.astype(str).str.len() == 5]), ("state", "state_fips", state_zips(z))))
     log(f"National: {len(dma)} DMAs, {len(met)} metros, {len(cty)} counties, {nz} ZIP files")
 
     # ---------------- Clients: territories ----------------

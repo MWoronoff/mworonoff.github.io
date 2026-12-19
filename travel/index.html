@@ -101,6 +101,12 @@ AdtaxiAnalyzer.start({
    "label": "U.S.",
    "data": "data/us.json"
   },
+  "state": {
+   "label": "State",
+   "data": "data/state.json",
+   "geo": "../shared/geo/states.topo.json",
+   "idField": "st"
+  },
   "dma": {
    "label": "DMA",
    "data": "data/dma.json",
@@ -169,6 +175,7 @@ AdtaxiAnalyzer.start({
    "levels": [
     "dma",
     "metro",
+    "state",
     "county",
     "zip"
    ],
@@ -183,6 +190,7 @@ AdtaxiAnalyzer.start({
    "levels": [
     "dma",
     "metro",
+    "state",
     "county",
     "zip"
    ],

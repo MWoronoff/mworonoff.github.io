@@ -102,6 +102,12 @@ AdtaxiAnalyzer.start({
    "label": "U.S.",
    "data": "data/us.json"
   },
+  "state": {
+   "label": "State",
+   "data": "data/state.json",
+   "geo": "../shared/geo/states.topo.json",
+   "idField": "st"
+  },
   "dma": {
    "label": "DMA",
    "data": "data/dma.json",
@@ -170,6 +176,7 @@ AdtaxiAnalyzer.start({
    "levels": [
     "dma",
     "metro",
+    "state",
     "county",
     "zip"
    ],
@@ -184,6 +191,7 @@ AdtaxiAnalyzer.start({
    "levels": [
     "dma",
     "metro",
+    "state",
     "county",
     "zip"
    ],
@@ -210,6 +218,7 @@ AdtaxiAnalyzer.start({
    "levels": [
     "dma",
     "metro",
+    "state",
     "county",
     "zip"
    ],
@@ -224,6 +233,7 @@ AdtaxiAnalyzer.start({
    "levels": [
     "dma",
     "metro",
+    "state",
     "county"
    ],
    "help": "Percentile of competing schools of this type per 100,000 residents, reversed: fewer competing schools scores higher, since each ad dollar faces less competition."
@@ -269,6 +279,7 @@ AdtaxiAnalyzer.start({
     "us",
     "dma",
     "metro",
+    "state",
     "county"
    ],
    "hideWhenUnavailable": true
@@ -282,6 +293,7 @@ AdtaxiAnalyzer.start({
    "levels": [
     "dma",
     "metro",
+    "state",
     "county"
    ],
    "help": "Strong student demand (70th percentile or higher) but few competing schools per resident (30th percentile or lower): worth a look for schools weighing a new campus or a recruiting push. Shown, not scored."
