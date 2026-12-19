@@ -330,17 +330,6 @@ AdtaxiAnalyzer.start({
     "state"
    ],
    "stateOnly": true
-  },
-  {
-   "key": "x_fr_rule",
-   "label": "State franchise sales rule",
-   "format": "text",
-   "short": "Franchise rule",
-   "help": "Registration: the franchisor must register its Franchise Disclosure Document with the state before selling there, which adds time and cost. Filing: a simpler state filing is required. No: the federal FTC rule only. Not part of the score.",
-   "levels": [
-    "state"
-   ],
-   "stateOnly": true
   }
  ],
  "rankBy": [
@@ -362,7 +351,6 @@ AdtaxiAnalyzer.start({
   "x_spend_pc",
   "x_pi_growth",
   "x_bizapps",
-  "x_fr_rule",
   "x125",
   "x125_share",
   "hi200_share",
@@ -416,7 +404,7 @@ AdtaxiAnalyzer.start({
   {
    "title": "State figures (shown, not scored)",
    "body": [
-    "On the State level the list also shows figures that government agencies publish only for whole states: Consumer spending per person; Personal income growth, 2024–2025; New business applications per 10,000 residents; State franchise sales rule.",
+    "On the State level the list also shows figures that government agencies publish only for whole states: Consumer spending per person; Personal income growth, 2024–2025; New business applications per 10,000 residents.",
     "They give context for a state's score; they are not part of any score, and they are not split down to DMAs, metros, counties or ZIPs, because the sources don't measure those areas.",
     "Dollars and rates are per person or per resident so large and small states compare fairly. Each figure's source and period is in its help text and under Sources."
    ]
@@ -453,13 +441,9 @@ AdtaxiAnalyzer.start({
   {
    "label": "Census Business Formation Statistics, Dec 2025–Nov 2026 (new business applications)",
    "url": "https://www.census.gov/econ/bfs/index.html"
-  },
-  {
-   "label": "State franchise registration and filing laws (13 registration states)",
-   "url": "https://www.ftc.gov/business-guidance/resources/franchise-rule-compliance-guide"
   }
  ],
- "sourcesNote": "Candidates: Census ACS and IRS. Businesses: Census Business Patterns. Jobs: Census LODES. State-only figures: consumer spending and income growth, BEA; new business applications, Census; franchise rules, state law.",
+ "sourcesNote": "Candidates: Census ACS and IRS. Businesses: Census Business Patterns. Jobs: Census LODES. State-only figures: consumer spending and income growth, BEA; new business applications, Census.",
  "radius": true,
  "adResponse": {
   "title": "How likely franchise candidates respond to advertising",

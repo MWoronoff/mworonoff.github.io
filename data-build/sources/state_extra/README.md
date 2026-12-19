@@ -10,4 +10,3 @@ Fetched Dec 19, 2026 through a browser (the build machine cannot reach these sit
 | bfs_state_12mo.csv | Census Business Formation Statistics, bfs_monthly.csv | Dec 2025 to Nov 2026 | Not seasonally adjusted. High-propensity applications = those likely to become businesses with payroll |
 | irs_migration_2324.csv | IRS SOI state-to-state migration (stateinflow2324 / stateoutflow2324), "Total Migration-US" rows | Tax years 2023 to 2024 | people = individuals (n2); agi in $ thousands |
 | afdc_registrations_2025.csv | Dept. of Energy, Alternative Fuels Data Center, light-duty vehicle registrations by state | 2025 | EV = battery electric |
-| franchise_state_rules.csv | State franchise laws (13 registration states; filing states require a business-opportunity or FDD filing) | 2026 | |

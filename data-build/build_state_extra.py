@@ -47,7 +47,6 @@ SOURCES = {
     "irs": {"label": "IRS Statistics of Income state-to-state migration, tax years 2023–2024", "url": "https://www.irs.gov/statistics/soi-tax-stats-migration-data"},
     "bfs": {"label": "Census Business Formation Statistics, Dec 2025–Nov 2026 (new business applications)", "url": "https://www.census.gov/econ/bfs/index.html"},
     "afdc": {"label": "U.S. Dept. of Energy, Alternative Fuels Data Center: 2025 vehicle registrations by state", "url": "https://afdc.energy.gov/vehicle-registration"},
-    "fr": {"label": "State franchise registration and filing laws (13 registration states)", "url": "https://www.ftc.gov/business-guidance/resources/franchise-rule-compliance-guide"},
 }
 
 
@@ -71,11 +70,10 @@ def load():
     for r in rd("afdc_registrations_2025.csv"):
         tot = sum(int(v) for k, v in r.items() if k != "State")
         names[r["State"]] = (int(r["EV"]) / tot, int(r["HEV"]) / tot)
-    rules = {r["st"]: r["rule"] for r in rd("franchise_state_rules.csv")}
-    return d, names, rules
+    return d, names
 
 
-def values(folder, row, raw, evs, rules):
+def values(folder, row, raw, evs):
     """The x_ fields for one state row (row = {'id','name','v'})."""
     f = row["id"]; x = raw.get(f)
     if x is None:
@@ -88,8 +86,6 @@ def values(folder, row, raw, evs, rules):
         out["x_bizapps"] = round(x["bizapps"] / pop * 10000, 1)
     if folder == "auto" and row["name"] in evs:
         out["x_ev_share"], out["x_hev_share"] = round(evs[row["name"]][0], 4), round(evs[row["name"]][1], 4)
-    if folder == "franchise":
-        out["x_fr_rule"] = rules.get(ABBR[f], "No")
     return out
 
 
@@ -100,11 +96,11 @@ def patch(out_dir):
         return
     p = os.path.join(out_dir, "state.json")
     d = json.load(open(p))
-    raw, evs, rules = load()
+    raw, evs = load()
     for r in d["rows"]:
         for k in [k for k in r["v"] if k.startswith("x_")]:
             del r["v"][k]
-        r["v"].update(values(folder, r, raw, evs, rules))
+        r["v"].update(values(folder, r, raw, evs))
     d.setdefault("meta", {})["stateExtra"] = "BEA spending 2025; BEA income 2024-2025; IRS migration 2023-2024; Census BFS Dec 2025-Nov 2026; AFDC 2025"
     json.dump(d, open(p, "w"), separators=(",", ":"))
 
@@ -133,10 +129,6 @@ def measures(folder):
                 "help": f"Battery-electric cars and light trucks as a share of all light-duty vehicles registered in the state, 2025 (U.S. Dept. of Energy). {NOTE}", "levels": ["state"], "stateOnly": True},
                {"key": "x_hev_share", "label": "Hybrid share of registered vehicles", "format": "pct", "short": "Hybrid share",
                 "help": f"Hybrids (not plug-in) as a share of all light-duty vehicles registered in the state, 2025 (U.S. Dept. of Energy). {NOTE}", "levels": ["state"], "stateOnly": True}]
-    if folder == "franchise":
-        ms.append({"key": "x_fr_rule", "label": "State franchise sales rule", "format": "text", "short": "Franchise rule",
-                   "help": "Registration: the franchisor must register its Franchise Disclosure Document with the state before selling there, which adds time and cost. Filing: a simpler state filing is required. No: the federal FTC rule only. Not part of the score.",
-                   "levels": ["state"], "stateOnly": True})
     return ms
 
 
@@ -150,7 +142,7 @@ def method(folder):
 
 def page_sources(folder):
     keys = ["bea", "pi"] + (["irs"] if folder in MOVES else []) + (["bfs"] if folder in BIZAPPS else []) + \
-           (["afdc"] if folder == "auto" else []) + (["fr"] if folder == "franchise" else [])
+           (["afdc"] if folder == "auto" else [])
     return [SOURCES[k] for k in keys]
 
 
@@ -174,9 +166,9 @@ def pages():
         if tag in note:
             note = note[:note.index(tag)]
         extra = {"bea": "consumer spending and income growth, BEA", "irs": "moves between states, IRS", "bfs": "new business applications, Census",
-                 "afdc": "EV and hybrid registrations, Dept. of Energy", "fr": "franchise rules, state law"}
-        parts = ["consumer spending and income growth, BEA"] + [extra[k] for k in ("irs", "bfs", "afdc", "fr")
-                 if (k == "irs" and folder in MOVES) or (k == "bfs" and folder in BIZAPPS) or (k == "afdc" and folder == "auto") or (k == "fr" and folder == "franchise")]
+                 "afdc": "EV and hybrid registrations, Dept. of Energy"}
+        parts = ["consumer spending and income growth, BEA"] + [extra[k] for k in ("irs", "bfs", "afdc")
+                 if (k == "irs" and folder in MOVES) or (k == "bfs" and folder in BIZAPPS) or (k == "afdc" and folder == "auto")]
         cfg["sourcesNote"] = note.rstrip() + tag + " " + "; ".join(parts) + "."
         s = s[:i] + json.dumps(cfg, indent=1, ensure_ascii=False) + s[j:]
         open(p, "w", encoding="utf8").write(s)
