@@ -9,11 +9,12 @@
  *   Visits: Visit ID | Email | Name | Company | Start | Last activity | Pages | Seconds
  *   Pages:  Time | Visit ID | Email | Page | View
  *   Errors: Time | Email | Name | Company | Page | View | Kind | Message | Browser | Width
+ *   Downloads: Time | Visit ID | Email | Page | View | File | Format
  *
  * Problem emails: an "error" entry (a script error, or a page still loading after 25 seconds) also emails the script's
  * owner, at most once an hour for the same page; that email counts how many users have hit it so far.
  */
-var VISITS = "Visits", PAGES = "Pages", ERRORS = "Errors";
+var VISITS = "Visits", PAGES = "Pages", ERRORS = "Errors", DOWNLOADS = "Downloads";
 
 function doPost(e) {
   var d;
@@ -38,6 +39,9 @@ function doPost(e) {
       var es = sheet_(ss, ERRORS, ["Time", "Email", "Name", "Company", "Page", "View", "Kind", "Message", "Browser", "Width"]);
       es.appendRow([now, email, name, company, clip_(d.p, 200), clip_(d.m, 20), clip_(d.k, 20), clip_(d.x, 400), clip_(d.ua, 200), Number(d.w) || ""]);
       alert_(d, email, name, company);
+    } else if (d.t === "download") {
+      var ds = sheet_(ss, DOWNLOADS, ["Time", "Visit ID", "Email", "Page", "View", "File", "Format"]);
+      ds.appendRow([now, String(d.v), email, clip_(d.p, 200), clip_(d.m, 20), clip_(d.f, 160), clip_(d.x, 20)]);
     } else if (d.t === "ping" && row) {
       var add = Math.max(0, Math.min(Number(d.s) || 0, 120));   // at most 2 minutes per check-in
       vs.getRange(row, 6).setValue(now);

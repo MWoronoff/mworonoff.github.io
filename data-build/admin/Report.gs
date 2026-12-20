@@ -18,7 +18,7 @@ function doGet() {
 // Fails for anyone without access to the Sheet.
 function getReport() {
   var ss = SpreadsheetApp.openById(SHEET_ID);
-  var vs = ss.getSheetByName("Visits"), ps = ss.getSheetByName("Pages");
+  var vs = ss.getSheetByName("Visits"), ps = ss.getSheetByName("Pages"), ds = ss.getSheetByName("Downloads");
   var iso = function (d) { return d instanceof Date ? d.toISOString() : null; };
   var visits = (vs ? vs.getDataRange().getValues().slice(1) : []).filter(function (r) { return r[1] && r[4] instanceof Date; }).map(function (r) {
     // [email, name, company, start, last activity, pages, seconds]
@@ -28,7 +28,11 @@ function getReport() {
     // [time, email, page name]
     return [iso(r[0]), String(r[2]).toLowerCase(), pageName_(String(r[3] || ""))];
   });
-  return { asOf: new Date().toISOString(), visits: visits, views: views };
+  var downloads = (ds ? ds.getDataRange().getValues().slice(1) : []).filter(function (r) { return r[0] instanceof Date && r[2]; }).map(function (r) {
+    // [time, email, area of the site, file name, format]
+    return [iso(r[0]), String(r[2]).toLowerCase(), pageName_(String(r[3] || "")), String(r[5] || ""), String(r[6] || "")];
+  });
+  return { asOf: new Date().toISOString(), visits: visits, views: views, downloads: downloads };
 }
 
 function weekStart_(d) {

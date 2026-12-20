@@ -104,6 +104,42 @@
     window.addEventListener("pagehide", function () { flush(true); });
   }
 
+  // ---------- Downloads ----------
+  // Each file the site hands over (decks and PDFs it builds, exports, report and walkthrough files) goes to the visit log
+  // as a "download" entry: page, file name and format. Videos and pictures don't count. Google Slides = a PowerPoint
+  // saved while the Google Drive tab the "Google Slides" choice opens is still recent.
+  (function () {
+    if (!LOG_URL) return;
+    var FILE = /\.(pdf|pptx|xlsx|xls|csv|docx|zip)$/i, last = { k: "", t: 0 }, slidesUntil = 0;
+    var NAMES = { pdf: "PDF", pptx: "PowerPoint", xlsx: "Excel", xls: "Excel", csv: "CSV", docx: "Word", zip: "ZIP" };
+    function note(a) {
+      try {
+        var name = a.getAttribute("download") || "", href = a.getAttribute("href") || "";
+        if (!name || !FILE.test(name)) { var f = decodeURIComponent(href.split(/[?#]/)[0].split("/").pop() || ""); if (FILE.test(f)) name = name || f; }
+        if (!FILE.test(name)) return;
+        var now = Date.now(); if (last.k === name && now - last.t < 3000) return; last = { k: name, t: now };
+        var ext = name.split(".").pop().toLowerCase(), fmt = ext === "pptx" && now < slidesUntil ? "Google Slides" : NAMES[ext];
+        send({ t: "download", v: visitId(), p: location.pathname + location.search, m: viewMode(), f: name.slice(0, 160), x: fmt });
+      } catch (e) {}
+    }
+    var click = HTMLAnchorElement.prototype.click, fire = HTMLAnchorElement.prototype.dispatchEvent;
+    HTMLAnchorElement.prototype.click = function () { note(this); return click.apply(this, arguments); };
+    HTMLAnchorElement.prototype.dispatchEvent = function (ev) { if (ev && ev.type === "click") note(this); return fire.apply(this, arguments); };
+    document.addEventListener("click", function (e) { var a = e.isTrusted && e.target && e.target.closest && e.target.closest("a[href]"); if (a) note(a); }, true);
+    // Leave-behinds saved through the browser's print window ("Save as PDF") count once each time the window opens
+    var print = window.print;
+    window.print = function () {
+      try {
+        var now = Date.now();
+        if (!(last.k === "print" && now - last.t < 3000)) { last = { k: "print", t: now };
+          send({ t: "download", v: visitId(), p: location.pathname + location.search, m: viewMode(), f: ((document.title || "Page") + " (print window)").slice(0, 160), x: "PDF (print)" }); }
+      } catch (e) {}
+      return print.apply(window, arguments);
+    };
+    var open = window.open;
+    window.open = function (u) { if (/drive\.google\.com/.test(String(u || ""))) slidesUntil = Date.now() + 60000; return open.apply(window, arguments); };
+  })();
+
   // ---------- Problem reports ----------
   // A script error, or a page still showing its "Loading…" message after 25 seconds, is sent to the visit log as an
   // "error" entry (page, message, browser), and the log emails the site owner. A stuck page also tells the user plainly.

@@ -144,19 +144,28 @@ function data() {
   var b = bounds();
   var visits = R.visits.filter(function (v) { return inRange(v[3], b) && (!F.who || v[0] === F.who); });
   var views = R.views.filter(function (v) { return inRange(v[0], b) && (!F.who || v[1] === F.who); });
+  // Downloads: [time, email, type, what, format], recorded from Dec 2026 on
+  var downloads = (R.downloads || []).filter(function (v) { return inRange(v[0], b) && (!F.who || v[1] === F.who); });
   var users = {};
   visits.forEach(function (v) {
-    var u = users[v[0]] || (users[v[0]] = { email: v[0], name: "", company: "", visits: 0, pages: 0, seconds: 0, first: null, last: null });
+    var u = users[v[0]] || (users[v[0]] = { email: v[0], name: "", company: "", visits: 0, pages: 0, seconds: 0, downloads: 0, first: null, last: null });
     if (v[1]) u.name = v[1]; if (v[2]) u.company = v[2];
     u.visits++; u.pages += v[5]; u.seconds += v[6];
     if (!u.first || v[3] < u.first) u.first = v[3]; if (!u.last || v[4] > u.last) u.last = v[4];
   });
+  downloads.forEach(function (d) { if (users[d[1]]) users[d[1]].downloads++; });
   var list = Object.keys(users).map(function (k) { var u = users[k]; u.avg = u.visits ? u.seconds / u.visits : 0; return u; });
-  return { b: b, visits: visits, views: views, users: list };
+  return { b: b, visits: visits, views: views, downloads: downloads, users: list };
 }
 function topPages(views) {
   var top = {}; views.forEach(function (v) { top[v[2]] = (top[v[2]] || 0) + 1; });
   return Object.keys(top).map(function (k) { return [k, top[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
+}
+// The same file in the same format counts once, with how many times it was downloaded in the period
+function dlRows(list) {
+  var n = {}, o = [];
+  list.forEach(function (d) { var what = d[2] + (d[3] ? ": " + d[3] : ""), k = what + "|" + d[4]; if (!n[k]) { n[k] = [what, d[4], 0]; o.push(n[k]); } n[k][2]++; });
+  return o.sort(function (a, b) { return b[2] - a[2] || a[0].localeCompare(b[0]); });
 }
 function barRows(rows, max, label) {
   return rows.map(function (p) { return "<tr><td>" + esc(label ? label(p[0]) : p[0]) + '</td><td class="num">' + NF.format(p[1]) + '</td><td style="width:45%"><div class="bar"><i style="width:' + (p[1] / max * 100) + '%"></i></div></td></tr>'; }).join("");
@@ -174,21 +183,21 @@ function draw() {
 }
 
 function drawUsers(m, D) {
-  var cols = [["name", "User"], ["company", "Company"], ["visits", "Visits", 1], ["pages", "Pages", 1], ["seconds", "Time on site", 1], ["avg", "Avg. per visit", 1], ["first", "First visit"], ["last", "Last visit"]];
+  var cols = [["name", "User"], ["company", "Company"], ["visits", "Visits", 1], ["pages", "Pages", 1], ["seconds", "Time on site", 1], ["avg", "Avg. per visit", 1], ["downloads", "Downloads", 1], ["first", "First visit"], ["last", "Last visit"]];
   var list = D.users.filter(function (u) { return !q || (u.name + " " + u.email + " " + u.company).toLowerCase().indexOf(q) >= 0; })
     .sort(function (a, b) { var x = a[sortKey], y = b[sortKey]; if (typeof x === "string" || typeof y === "string") return sortDir * String(x || "").localeCompare(String(y || "")); return sortDir * ((x || 0) - (y || 0)); });
   m.innerHTML = '<div class="card"><div class="top"><input type="search" id="q" placeholder="Search name, email or company" value="' + esc(q) + '"><button class="dl" id="dl">Download CSV</button></div>' +
     "<table><thead><tr>" + cols.map(function (c) { return '<th data-k="' + c[0] + '"' + (c[2] ? ' class="num"' : "") + (sortKey === c[0] ? ' aria-sort="' + (sortDir > 0 ? "ascending" : "descending") + '"' : "") + ">" + c[1] + (sortKey === c[0] ? (sortDir > 0 ? " ▲" : " ▼") : "") + "</th>"; }).join("") + "</tr></thead><tbody>" +
     list.map(function (u) {
       return '<tr class="pick" data-e="' + esc(u.email) + '" title="See this visitor\'s visits"><td class="who"><b>' + esc(u.name || u.email) + "</b><span>" + esc(u.email) + "</span></td><td>" + esc(u.company) + '</td><td class="num">' + NF.format(u.visits) +
-        '</td><td class="num">' + NF.format(u.pages) + '</td><td class="num">' + dur(u.seconds) + '</td><td class="num">' + dur(u.avg) + "</td><td>" + day(u.first) + "</td><td>" + day(u.last) + "</td></tr>";
+        '</td><td class="num">' + NF.format(u.pages) + '</td><td class="num">' + dur(u.seconds) + '</td><td class="num">' + dur(u.avg) + '</td><td class="num">' + NF.format(u.downloads) + "</td><td>" + day(u.first) + "</td><td>" + day(u.last) + "</td></tr>";
     }).join("") + '</tbody></table><p class="note">' + list.length + " of " + D.users.length + " users in this period. Click a row to see that person's visits. Time counts only while a page is open and on screen. A new visit starts after 30 minutes without activity.</p></div>";
   m.querySelectorAll("th[data-k]").forEach(function (th) { th.onclick = function () { var k = th.dataset.k; if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = (k === "name" || k === "company") ? 1 : -1; } draw(); }; });
   m.querySelectorAll("tr.pick").forEach(function (tr) { tr.onclick = function () { $w.value = tr.dataset.e; F.who = $w.value; draw(); window.scrollTo(0, 0); }; });
   var qi = document.getElementById("q"); qi.oninput = function () { q = qi.value.trim().toLowerCase(); var pos = qi.selectionStart; draw(); var n = document.getElementById("q"); n.focus(); n.setSelectionRange(pos, pos); };
   document.getElementById("dl").onclick = function () {
-    csvDownload([["Name", "Email", "Company", "Visits", "Pages", "Minutes on site", "Avg. minutes per visit", "First visit", "Last visit"]].concat(list.map(function (u) {
-      return [u.name, u.email, u.company, u.visits, u.pages, Math.round(u.seconds / 60), Math.round(u.avg / 60), day(u.first), day(u.last)]; })), "analyzer-site-users.csv");
+    csvDownload([["Name", "Email", "Company", "Visits", "Pages", "Minutes on site", "Avg. minutes per visit", "Downloads", "First visit", "Last visit"]].concat(list.map(function (u) {
+      return [u.name, u.email, u.company, u.visits, u.pages, Math.round(u.seconds / 60), Math.round(u.avg / 60), u.downloads, day(u.first), day(u.last)]; })), "analyzer-site-users.csv");
   };
 }
 
@@ -226,6 +235,9 @@ function drawPerson(m, D) {
     '<div class="two"><div class="card"><div class="top"><h2 style="margin:0">Visits</h2><button class="dl" id="dl">Download CSV</button></div><table><thead><tr><th>Started</th><th class="num">Pages</th><th class="num">Time</th></tr></thead><tbody>' +
     vis.map(function (v) { return "<tr><td>" + when(v[3]) + '</td><td class="num">' + NF.format(v[5]) + '</td><td class="num">' + dur(v[6]) + "</td></tr>"; }).join("") +
     '</tbody></table></div><div class="card"><h2>Pages viewed</h2><table><tbody>' + barRows(pages, pmax) + "</tbody></table></div></div>" +
+    '<div class="card"><h2>Downloads</h2>' + (D.downloads.length ? '<table><thead><tr><th>What</th><th>Format</th><th class="num">Times</th></tr></thead><tbody>' +
+      dlRows(D.downloads).map(function (d) { return "<tr><td>" + esc(d[0]) + "</td><td>" + esc(d[1]) + '</td><td class="num">' + NF.format(d[2]) + "</td></tr>"; }).join("") +
+      "</tbody></table>" : '<p class="note">No downloads in this period.</p>') + "</div>" +
     '<p class="note"><a href="#" id="back">&larr; All visitors</a></p>';
   document.getElementById("back").onclick = function (e) { e.preventDefault(); $w.value = ""; F.who = ""; draw(); };
   document.getElementById("dl").onclick = function () {
