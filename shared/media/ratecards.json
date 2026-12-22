@@ -1,5 +1,5 @@
 {
- "note": "Newspaper rate cards used to price newspaper lines in the Print & Digital view's plan. Keyed by the paper's name in newspapers.json. Rates confirmed current by Adtaxi (Dec. 2026).",
+ "note": "Newspaper rate cards used to price newspaper lines in the Print & Digital view's plan. Keyed by the paper's name in newspapers.json. Rates from the Research Library's Media Co Rate Cards folder (Dec. 2026).",
  "papers": {
   "South Florida Sun-Sentinel": {
    "short": "Sun Sentinel",
@@ -98,11 +98,11 @@
   "Orlando Sentinel": {
    "short": "Orlando Sentinel",
    "site": "orlandosentinel.com",
-   "source": "Orlando Sentinel: print rates same as the Sun Sentinel ROP card (per Adtaxi, Dec. 2026); Florida O&O digital rates",
+   "source": "Orlando Sentinel ROP display rates (Media Co Rate Cards: 2026-TRIB-OrlandoSentinel-Print; same rates as the Sun Sentinel card) and Florida O&O digital rates",
    "print": {
     "days": {
      "Sun": "Sunday",
-     "Wed": "Wednesday",
+     "Wed": "Thursday",
      "Daily": "Daily"
     },
     "sizes": [
@@ -187,6 +187,128 @@
     "rate": 1750,
     "sends": 90000,
     "maxPerMonth": 4
+   }
+  },
+  "The Denver Post": {
+   "short": "Denver Post",
+   "site": "denverpost.com",
+   "source": "The Denver Post 2027 ROP rates (Media Co Rate Cards: 2027-MNG-DenverPost-Print). Print only; no digital rates on file yet.",
+   "print": {
+    "days": {
+     "Sun": "Sunday",
+     "Wed": "Wednesday",
+     "Daily": "Mon–Sat"
+    },
+    "sizes": [
+     [
+      "Full page",
+      5000,
+      5000,
+      6000
+     ],
+     [
+      "1/2 page",
+      2750,
+      2750,
+      3250
+     ],
+     [
+      "1/4 page",
+      1500,
+      1500,
+      1750
+     ]
+    ],
+    "weeks4": 0.1,
+    "weekly2": 0.1,
+    "weeks13": 0.2,
+    "terms": "Modular sizes. Open (1x) rates less the card's frequency rates: 4x about 10% off, 12x about 20% off, 26x about 37% off."
+   }
+  },
+  "Virginian-Pilot": {
+   "short": "Virginian-Pilot",
+   "site": "pilotonline.com",
+   "source": "Virginian-Pilot 2027 full-run rates at the $2,000–$19,999 contract level (Media Co Rate Cards: 2027-TRIB-Virginia-Print). Print only; no digital rates on file yet.",
+   "print": {
+    "days": {
+     "Sun": "Sunday",
+     "Wed": "Wednesday",
+     "Daily": "Mon–Sat"
+    },
+    "sizes": [
+     [
+      "Full page",
+      6700,
+      6700,
+      9000
+     ],
+     [
+      "1/2 page",
+      4000,
+      4000,
+      5000
+     ],
+     [
+      "1/4 page",
+      2000,
+      2000,
+      2500
+     ],
+     [
+      "1/8 page",
+      1500,
+      1500,
+      1875
+     ]
+    ],
+    "weeks4": 0,
+    "weekly2": 0,
+    "weeks13": 0,
+    "terms": "Rates at the $2,000–$19,999 contract level (open rates are higher; larger contracts are lower). Color included; 25% off for non-Main News sections.",
+    "rateNote": "rates at the $2,000–$19,999 contract level"
+   }
+  },
+  "Daily Press": {
+   "short": "Daily Press",
+   "site": "dailypress.com",
+   "source": "Daily Press 2027 full-run rates at the $2,000–$19,999 contract level (Media Co Rate Cards: 2027-TRIB-Virginia-Print). Print only; no digital rates on file yet.",
+   "print": {
+    "days": {
+     "Sun": "Sunday",
+     "Wed": "Wednesday",
+     "Daily": "Mon–Sat"
+    },
+    "sizes": [
+     [
+      "Full page",
+      3200,
+      3200,
+      4000
+     ],
+     [
+      "1/2 page",
+      1700,
+      1700,
+      2200
+     ],
+     [
+      "1/4 page",
+      850,
+      850,
+      1100
+     ],
+     [
+      "1/8 page",
+      650,
+      650,
+      825
+     ]
+    ],
+    "weeks4": 0,
+    "weekly2": 0,
+    "weeks13": 0,
+    "terms": "Rates at the $2,000–$19,999 contract level (open rates are higher; larger contracts are lower). Color included; 25% off for non-Main News sections.",
+    "rateNote": "rates at the $2,000–$19,999 contract level"
    }
   }
  }

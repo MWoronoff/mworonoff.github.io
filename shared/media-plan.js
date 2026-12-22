@@ -672,7 +672,7 @@
     var dayName = function (d) { return P.days[d]; }, perWeek = best.days.length;
     var impr = best.days.reduce(function (t, d) { return t + (copies[d] || copies.Daily || 0); }, 0) * best.n;
     return { cost: best.cost, impr: impr, insertions: perWeek * best.n,
-      text: best.size + ", " + best.days.map(dayName).join(" + ") + ", " + (perWeek > 1 ? perWeek + "x a week for 4 weeks (" : "4 weeks (") + Math.round(best.disc * 100) + "% frequency discount)" };
+      text: best.size + ", " + best.days.map(dayName).join(" + ") + ", " + (perWeek > 1 ? perWeek + "x a week for 4 weeks" : "4 weeks") + (best.disc ? " (" + Math.round(best.disc * 100) + "% frequency discount)" : (P.rateNote ? " (" + P.rateNote + ")" : "")) };
   }
   function setNews(card, ctx) {
     NEWS_IDS.forEach(function (k) { delete CHANNELS[k]; delete MINIMUMS[k]; delete DEFAULTS.min[k]; SERVICE_TIERS.forEach(function (t) { var i = t.available.indexOf(k); if (i >= 0) t.available.splice(i, 1); }); });
