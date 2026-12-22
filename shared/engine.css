@@ -940,3 +940,14 @@ details.az-sources.az-fold > summary { font-size: 14px; font-weight: 700; }
   .az-lookmenu-item { padding: 12px 16px; font-size: 16px; }
   .az-stateseg { margin-left: 0; margin-top: 6px; }
 }
+
+/* Market context strip (cfg.context) */
+.az-context { margin: 0 0 16px; }
+.az-context h2 { margin: 0 0 8px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+.az-context-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.az-context-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+.az-context-num { grid-row: span 2; font-size: 30px; font-weight: 700; color: var(--navy); line-height: 1; }
+.az-context-card p { margin: 0; font-size: 14px; color: var(--ink); }
+.az-context-card p.az-context-src { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.az-context-src a { color: var(--muted); }
+@media print { .az-context { display: none; } }

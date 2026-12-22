@@ -86,7 +86,7 @@
 
   // Export menu: one button that opens a short list of choices (Leave-behind PDF, data CSV)
   // Downloads: PowerPoint, PDF or Google Slides (shared/download.js, loaded on first use)
-  var DL_SRC = "../shared/download.js?v=20261222b";
+  var DL_SRC = "../shared/download.js?v=20261222c";
   function withDownload() {
     if (window.AdtaxiDownload) return Promise.resolve(window.AdtaxiDownload);
     if (withDownload.p) return withDownload.p;
@@ -1328,6 +1328,17 @@
         onclick: function () { self.startOff = true; try { sessionStorage.setItem("az-startline-off:" + location.pathname, "1"); } catch (e) {} self.startLine.hidden = true; } })]) : null;
     this.tabParts = [controlBar, this.startLine, this.notice, this.errorBox, this.drillBar, stage, this.adPanel, this.tablePanel, sources, this.radiusBox];
     var main = el("main", { class: "az-main" }, [controlBar, this.startLine, this.notice, this.errorBox, this.drillBar, stage, this.adPanel, this.tablePanel, sources, this.radiusBox, this.benchPanel, this.timingPanel]);
+    // Market context: short category facts with their source (cfg.context), shown above the controls; not part of any score
+    if (cfg.context && cfg.context.length) main.insertBefore(el("section", { class: "az-context", "aria-label": "Market context" }, [
+      el("h2", { text: "Market context" }),
+      el("div", { class: "az-context-cards" }, cfg.context.map(function (c) {
+        return el("div", { class: "az-context-card" }, [
+          el("div", { class: "az-context-num", text: c.value }),
+          el("p", { text: c.text }),
+          el("p", { class: "az-context-src" }, [c.url ? el("a", { href: c.url, target: "_blank", rel: "noopener", text: c.source }) : c.source])
+        ]);
+      }))
+    ]), main.firstChild);
     if (this.print) main.insertBefore(el("div", { class: "az-printband", role: "note" }, [
       el("b", { text: "Print & Digital view." }),
       " Inside a metro or county, and in Trade area, switch the map to Newspaper to see print penetration by area. In Trade area, the totals appear under the audience count."
@@ -1408,7 +1419,7 @@
     }
     if (window.AdtaxiRadius) go();
     else {
-      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261222b";   // version tag: browsers fetch the new file after an update
+      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261222c";   // version tag: browsers fetch the new file after an update
       sc.onload = go; sc.onerror = function () { self.showError("The radius tool didn't load. Refresh the page and try again."); };
       document.head.appendChild(sc);
     }
@@ -1819,7 +1830,7 @@
     if (loadSlides.waiting) { loadSlides.waiting.push(done); return; }
     loadSlides.waiting = [done];
     var go = function () {
-      var sc = document.createElement("script"); sc.src = "../shared/slides.js?v=20261222b";
+      var sc = document.createElement("script"); sc.src = "../shared/slides.js?v=20261222c";
       sc.onload = sc.onerror = function () { var w = loadSlides.waiting; loadSlides.waiting = null; w.forEach(function (f) { f(); }); };
       document.head.appendChild(sc);
     };
