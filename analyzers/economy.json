@@ -1,6 +1,6 @@
 {
-  "updated": "Dec. 16, 2026",
-  "takeaway": "Consumers turned more upbeat in November. Confidence has risen two months in a row from September's low, and sentiment posted its first gain since July. But both are coming back from weak levels, and November's confidence figure is still preliminary, so treat this as an opening, not a trend. Plan for firmer holiday and early-2027 demand, and keep leading with value, proof and payment options, because price-sensitive shoppers haven't gone away.",
+  "updated": "Dec. 22, 2026",
+  "takeaway": "Confidence gave back most of November's jump in December as stock losses, higher expected interest rates and stubborn prices weighed on households. Expectations fell back below the recession-signal line, and consumers plan fewer big-ticket purchases and vacations, though spending on services such as streaming and personal care edged up. Expect a cautious start to 2027: lead with value, financing and proof, and keep everyday categories funded.",
   "slides": [
     {
       "id": "retail",
@@ -51,12 +51,12 @@
       "id": "confidence",
       "pill": "Consumer confidence",
       "label": "Consumer Confidence Index",
-      "value": "103.3",
-      "change": "▲ 11.4 from October",
-      "tone": "pos",
-      "period": "November 2026 (preliminary)",
-      "bullet": "Confidence jumped to its highest level since January 2025 as midterm-election uncertainty faded and gas prices kept falling. The Expectations Index (83.6) rose above 80, the Conference Board's recession-signal line, for the first time this year.",
-      "source": "The Conference Board, Consumer Confidence Index. Released Nov. 24 (preliminary; final with the December release); October revised to 91.9.",
+      "value": "92.2",
+      "change": "▼ 10.2 from November",
+      "tone": "neg",
+      "period": "December 2026 (preliminary)",
+      "bullet": "Confidence nearly reversed November's surge, dipping to just above October's level. The Expectations Index (73.8) fell back below 80, the Conference Board's recession-signal line, and fewer consumers plan to buy homes or cars or take vacations; falling gas prices were a bright spot.",
+      "source": "The Conference Board, Consumer Confidence Index. Released Dec. 22 (preliminary; final with the January release); November revised to 102.4.",
       "url": "https://www.conference-board.org/topics/consumer-confidence",
       "report": { "label": "View the Consumer Confidence report", "file": "/analyzers/consumer-confidence-report.pdf" },
       "chart": {
@@ -68,8 +68,8 @@
           { "from": 75, "to": 80, "label": "Below 80: recessionary", "color": "red" },
           { "from": 80, "to": 95, "label": "80–95: slowed growth", "color": "amber" }
         ],
-        "labels": ["Nov '25", "Dec '25", "Jan '26", "Feb '26", "Mar '26", "Apr '26", "May '26", "Jun '26", "Jul '26", "Aug '26", "Sep '26", "Oct '26", "Nov '26"],
-        "values": [92.9, 94.2, 89.0, 91.0, 91.8, 93.8, 90.6, 92.2, 90.2, 88.6, 84.2, 91.9, 103.3]
+        "labels": ["Dec '25", "Jan '26", "Feb '26", "Mar '26", "Apr '26", "May '26", "Jun '26", "Jul '26", "Aug '26", "Sep '26", "Oct '26", "Nov '26", "Dec '26"],
+        "values": [94.2, 89.0, 91.0, 91.8, 93.8, 90.6, 92.2, 90.2, 88.6, 84.2, 91.9, 102.4, 92.2]
       }
     },
     {
