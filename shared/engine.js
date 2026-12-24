@@ -86,7 +86,7 @@
 
   // Export menu: one button that opens a short list of choices (Leave-behind PDF, data CSV)
   // Downloads: PowerPoint, PDF or Google Slides (shared/download.js, loaded on first use)
-  var DL_SRC = "../shared/download.js?v=20261222d";
+  var DL_SRC = "../shared/download.js?v=20261224a";
   function withDownload() {
     if (window.AdtaxiDownload) return Promise.resolve(window.AdtaxiDownload);
     if (withDownload.p) return withDownload.p;
@@ -729,7 +729,7 @@
         return el("span", { class: "az-chip" }, [b.name, el("button", { type: "button", "aria-label": "Remove " + b.name, title: "Remove", text: "×", onclick: function () { self.toggleBasket(b.level, b.id, null, false); } })]);
       })),
       msg]));
-    var dmas = B.filter(function (b) { return b.level === "dma"; }), rk = dmas.length && this.cfg.levels.metro;
+    var dmas = B.filter(function (b) { return b.level === "dma"; }), rk = dmas.length > 1 && this.cfg.levels.metro;   // one DMA: its row's "Look inside" already ranks its metros
     bar.appendChild(el("div", { class: "az-pickact" }, [
       rk ? el("button", { type: "button", class: "az-btn primary", text: dmas.length === 1 ? "Rank metros in this DMA" : "Rank metros in these DMAs",
         title: "Rank the metros, counties and ZIPs inside the " + (dmas.length === 1 ? "selected DMA" : NF0.format(dmas.length) + " selected DMAs") + ", then tick the ones you want for the trade area",
@@ -1419,7 +1419,7 @@
     }
     if (window.AdtaxiRadius) go();
     else {
-      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261222d";   // version tag: browsers fetch the new file after an update
+      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261224a";   // version tag: browsers fetch the new file after an update
       sc.onload = go; sc.onerror = function () { self.showError("The radius tool didn't load. Refresh the page and try again."); };
       document.head.appendChild(sc);
     }
@@ -1830,7 +1830,7 @@
     if (loadSlides.waiting) { loadSlides.waiting.push(done); return; }
     loadSlides.waiting = [done];
     var go = function () {
-      var sc = document.createElement("script"); sc.src = "../shared/slides.js?v=20261222d";
+      var sc = document.createElement("script"); sc.src = "../shared/slides.js?v=20261224a";
       sc.onload = sc.onerror = function () { var w = loadSlides.waiting; loadSlides.waiting = null; w.forEach(function (f) { f(); }); };
       document.head.appendChild(sc);
     };
