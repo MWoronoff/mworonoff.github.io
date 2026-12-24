@@ -86,7 +86,7 @@
 
   // Export menu: one button that opens a short list of choices (Leave-behind PDF, data CSV)
   // Downloads: PowerPoint, PDF or Google Slides (shared/download.js, loaded on first use)
-  var DL_SRC = "../shared/download.js?v=20261224d";
+  var DL_SRC = "../shared/download.js?v=20261224e";
   function withDownload() {
     if (window.AdtaxiDownload) return Promise.resolve(window.AdtaxiDownload);
     if (withDownload.p) return withDownload.p;
@@ -1420,7 +1420,7 @@
     }
     if (window.AdtaxiRadius) go();
     else {
-      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261224d";   // version tag: browsers fetch the new file after an update
+      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261224e";   // version tag: browsers fetch the new file after an update
       sc.onload = go; sc.onerror = function () { self.showError("The radius tool didn't load. Refresh the page and try again."); };
       document.head.appendChild(sc);
     }
@@ -1831,7 +1831,7 @@
     if (loadSlides.waiting) { loadSlides.waiting.push(done); return; }
     loadSlides.waiting = [done];
     var go = function () {
-      var sc = document.createElement("script"); sc.src = "../shared/slides.js?v=20261224d";
+      var sc = document.createElement("script"); sc.src = "../shared/slides.js?v=20261224e";
       sc.onload = sc.onerror = function () { var w = loadSlides.waiting; loadSlides.waiting = null; w.forEach(function (f) { f(); }); };
       document.head.appendChild(sc);
     };

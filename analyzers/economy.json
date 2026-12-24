@@ -1,6 +1,6 @@
 {
-  "updated": "Dec. 22, 2026",
-    "slides": [
+  "updated": "Dec. 24, 2026",
+  "slides": [
     {
       "id": "retail",
       "pill": "Retail sales",
@@ -12,15 +12,53 @@
       "bullet": "Gas is a big part of the gain: gas station sales are up 29.4% from a year ago. Building materials (+4.6%), furniture and home furnishings (+2.2%) and auto dealers (+2.0%) all trailed the total.",
       "source": "U.S. Census Bureau, Monthly Retail Trade (not seasonally adjusted). Released Dec. 16; next release Jan. 15.",
       "url": "https://www.census.gov/retail/index.html",
-      "report": { "label": "View the Retail Sales report", "file": "/analyzers/retail-sales-report-2026-10.pdf" },
+      "report": {
+        "label": "View the Retail Sales report",
+        "file": "/analyzers/retail-sales-report-2026-10.pdf"
+      },
       "chart": {
         "type": "bar",
         "title": "Retail sales, % change from a year earlier",
         "unit": "%",
-        "ticks": [0, 2, 4, 6, 8],
-        "labels": ["Oct '25", "Nov '25", "Dec '25", "Jan '26", "Feb '26", "Mar '26", "Apr '26", "May '26", "Jun '26", "Jul '26", "Aug '26", "Sep '26", "Oct '26"],
-        "values": [2.9, 1.4, 3.4, 1.9, 3.4, 4.1, 3.8, 5.1, 7.6, 4.7, 5.1, 7.2, 6.9]
-      }
+        "ticks": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ],
+        "labels": [
+          "Oct '25",
+          "Nov '25",
+          "Dec '25",
+          "Jan '26",
+          "Feb '26",
+          "Mar '26",
+          "Apr '26",
+          "May '26",
+          "Jun '26",
+          "Jul '26",
+          "Aug '26",
+          "Sep '26",
+          "Oct '26"
+        ],
+        "values": [
+          2.9,
+          1.4,
+          3.4,
+          1.9,
+          3.4,
+          4.1,
+          3.8,
+          5.1,
+          7.6,
+          4.7,
+          5.1,
+          7.2,
+          6.9
+        ]
+      },
+      "takeaway": "Shoppers are still spending, with sales up 6.9% from a year ago, but higher gas prices account for much of the gain. Furniture, home improvement and auto grew more slowly, so their customers are comparing more before they buy. Lead with value and proof, and keep search and retargeting funded to reach shoppers while they compare."
     },
     {
       "id": "online",
@@ -33,16 +71,73 @@
       "bullet": "Online sellers have outgrown store-based retailers every month for the past year and now take 18.1% of retail sales.",
       "takeaway": "Online sellers are growing about three times as fast as stores, so local retailers need to be found where shoppers search and buy online.",
       "source": "U.S. Census Bureau, Monthly Retail Trade (not seasonally adjusted): electronic shopping and mail-order houses (NAICS 4541), which includes catalog sellers, vs. all other retailers excluding nonstore retailers and gas stations. Store chains' own website sales are counted with the stores. Released Dec. 16; next release Jan. 15.",
-      "report": { "label": "View the Quarterly Ecommerce report", "file": "/analyzers/ecommerce-report-2026-q3.pdf" },
+      "report": {
+        "label": "View the Quarterly Ecommerce report",
+        "file": "/analyzers/ecommerce-report-2026-q3.pdf"
+      },
       "chart": {
         "type": "line",
         "title": "Sales, % change from a year earlier",
         "unit": "%",
-        "ticks": [0, 4, 8, 12, 16],
-        "labels": ["Oct '25", "Nov '25", "Dec '25", "Jan '26", "Feb '26", "Mar '26", "Apr '26", "May '26", "Jun '26", "Jul '26", "Aug '26", "Sep '26", "Oct '26"],
+        "ticks": [
+          0,
+          4,
+          8,
+          12,
+          16
+        ],
+        "labels": [
+          "Oct '25",
+          "Nov '25",
+          "Dec '25",
+          "Jan '26",
+          "Feb '26",
+          "Mar '26",
+          "Apr '26",
+          "May '26",
+          "Jun '26",
+          "Jul '26",
+          "Aug '26",
+          "Sep '26",
+          "Oct '26"
+        ],
         "series": [
-          { "name": "Non-Store - Online", "values": [5.0, 3.9, 5.9, 4.1, 7.3, 11.1, 8.0, 7.1, 13.5, 4.8, 9.6, 10.2, 8.9] },
-          { "name": "Store retailers, excl. gas", "values": [2.2, 0.1, 2.7, 1.4, 2.5, 1.6, 0.8, 2.4, 5.3, 2.8, 2.4, 3.7, 3.2] }
+          {
+            "name": "Non-Store - Online",
+            "values": [
+              5.0,
+              3.9,
+              5.9,
+              4.1,
+              7.3,
+              11.1,
+              8.0,
+              7.1,
+              13.5,
+              4.8,
+              9.6,
+              10.2,
+              8.9
+            ]
+          },
+          {
+            "name": "Store retailers, excl. gas",
+            "values": [
+              2.2,
+              0.1,
+              2.7,
+              1.4,
+              2.5,
+              1.6,
+              0.8,
+              2.4,
+              5.3,
+              2.8,
+              2.4,
+              3.7,
+              3.2
+            ]
+          }
         ]
       }
     },
@@ -55,42 +150,126 @@
       "tone": "neg",
       "period": "December 2026 (preliminary)",
       "takeaway": "Confidence gave back most of November's jump in December as stock losses, higher expected interest rates and stubborn prices weighed on households. Expectations fell back below the recession-signal line, and consumers plan fewer big-ticket purchases and vacations, though spending on services such as streaming and personal care edged up. Expect a cautious start to 2027: lead with value, financing and proof, and keep everyday categories funded.",
-   "bullet": "Confidence nearly reversed November's surge, dipping to just above October's level. The Expectations Index (73.8) fell back below 80, the Conference Board's recession-signal line, and fewer consumers plan to buy homes or cars or take vacations; falling gas prices were a bright spot.",
+      "bullet": "Confidence nearly reversed November's surge, dipping to just above October's level. The Expectations Index (73.8) fell back below 80, the Conference Board's recession-signal line, and fewer consumers plan to buy homes or cars or take vacations; falling gas prices were a bright spot.",
       "source": "The Conference Board, Consumer Confidence Index. Released Dec. 22 (preliminary; final with the January release); November revised to 102.4.",
       "url": "https://www.conference-board.org/topics/consumer-confidence",
-      "report": { "label": "View the Consumer Confidence report", "file": "/analyzers/consumer-confidence-report.pdf" },
+      "report": {
+        "label": "View the Consumer Confidence report",
+        "file": "/analyzers/consumer-confidence-report.pdf"
+      },
       "chart": {
         "type": "line",
         "title": "Consumer Confidence Index (1985 = 100)",
         "unit": "",
-        "ticks": [75, 80, 85, 90, 95, 100, 105],
-        "bands": [
-          { "from": 75, "to": 80, "label": "Below 80: recessionary", "color": "red" },
-          { "from": 80, "to": 95, "label": "80–95: slowed growth", "color": "amber" }
+        "ticks": [
+          75,
+          80,
+          85,
+          90,
+          95,
+          100,
+          105
         ],
-        "labels": ["Dec '25", "Jan '26", "Feb '26", "Mar '26", "Apr '26", "May '26", "Jun '26", "Jul '26", "Aug '26", "Sep '26", "Oct '26", "Nov '26", "Dec '26"],
-        "values": [94.2, 89.0, 91.0, 91.8, 93.8, 90.6, 92.2, 90.2, 88.6, 84.2, 91.9, 102.4, 92.2]
+        "bands": [
+          {
+            "from": 75,
+            "to": 80,
+            "label": "Below 80: recessionary",
+            "color": "red"
+          },
+          {
+            "from": 80,
+            "to": 95,
+            "label": "80–95: slowed growth",
+            "color": "amber"
+          }
+        ],
+        "labels": [
+          "Dec '25",
+          "Jan '26",
+          "Feb '26",
+          "Mar '26",
+          "Apr '26",
+          "May '26",
+          "Jun '26",
+          "Jul '26",
+          "Aug '26",
+          "Sep '26",
+          "Oct '26",
+          "Nov '26",
+          "Dec '26"
+        ],
+        "values": [
+          94.2,
+          89.0,
+          91.0,
+          91.8,
+          93.8,
+          90.6,
+          92.2,
+          90.2,
+          88.6,
+          84.2,
+          91.9,
+          102.4,
+          92.2
+        ]
       }
     },
     {
       "id": "sentiment",
       "pill": "Consumer sentiment",
       "label": "Index of Consumer Sentiment",
-      "value": "51.5",
-      "change": "▲ 3.5 from October",
+      "value": "56.4",
+      "change": "▲ 4.9 from November",
       "tone": "pos",
-      "period": "November 2026, final",
-      "bullet": "Sentiment rose to its highest level since August, led by post-election gains in expected business conditions. Falling gas prices helped low- and middle-wealth households, and year-ahead inflation expectations dropped to 3.7% from 4.7%.",
-      "source": "University of Michigan, Surveys of Consumers. Final November reading released Nov. 20.",
+      "period": "December 2026, final",
+      "bullet": "Sentiment rose for a second straight month to its highest level since February, with gains across income, education, homeownership and regional groups. Holiday pricing improved buying conditions for big-ticket items, and year-ahead inflation expectations eased to 3.5% from 3.7%.",
+      "source": "University of Michigan, Surveys of Consumers. Final December reading released Dec. 18; next release Jan. 8 (preliminary January).",
       "url": "https://www.sca.isr.umich.edu/",
       "chart": {
         "type": "line",
         "title": "Index of Consumer Sentiment (1966 = 100)",
         "unit": "",
-        "ticks": [40, 45, 50, 55, 60],
-        "labels": ["Nov '25", "Dec '25", "Jan '26", "Feb '26", "Mar '26", "Apr '26", "May '26", "Jun '26", "Jul '26", "Aug '26", "Sep '26", "Oct '26", "Nov '26"],
-        "values": [51.0, 52.9, 56.4, 56.6, 53.3, 49.8, 44.8, 49.5, 55.2, 51.7, 48.1, 48.0, 51.5]
-      }
+        "ticks": [
+          40,
+          45,
+          50,
+          55,
+          60
+        ],
+        "labels": [
+          "Dec '25",
+          "Jan '26",
+          "Feb '26",
+          "Mar '26",
+          "Apr '26",
+          "May '26",
+          "Jun '26",
+          "Jul '26",
+          "Aug '26",
+          "Sep '26",
+          "Oct '26",
+          "Nov '26",
+          "Dec '26"
+        ],
+        "values": [
+          52.9,
+          56.4,
+          56.6,
+          53.3,
+          49.8,
+          44.8,
+          49.5,
+          55.2,
+          51.7,
+          48.1,
+          48.0,
+          51.5,
+          56.4
+        ]
+      },
+      "takeaway": "Sentiment improved again in December, but it is still below February's level and consumers call the gain tentative. Holiday deals lifted big-ticket buying plans, though shoppers don't expect those prices to last, and inflation remains their top worry. Messages about price, value and limited-time offers should land best heading into 2027."
     },
     {
       "id": "beige",
@@ -103,16 +282,65 @@
       "bullet": "Consumer spending was little changed as households stayed price-sensitive and more selective: higher-income shoppers kept spending while lower- and middle-income shoppers traded down. Auto sales softened on fuel prices and interest rates, and rising costs outpaced selling prices.",
       "source": "Federal Reserve Beige Book, released Nov. 25 (information collected through Nov. 16).",
       "url": "https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm",
-      "report": { "label": "View the Beige Book", "file": "/analyzers/beige-book.pdf" },
+      "report": {
+        "label": "View the Beige Book",
+        "file": "/analyzers/beige-book.pdf"
+      },
       "chart": {
         "type": "grid",
         "title": "Consumer spending by Fed district",
         "districts": [
-          ["Boston", "Flat"], ["New York", "Flat"], ["Philadelphia", "Up"], ["Cleveland", "Flat"],
-          ["Richmond", "Up"], ["Atlanta", "Flat"], ["Chicago", "Flat"], ["St. Louis", "Mixed"],
-          ["Minneapolis", "Flat"], ["Kansas City", "Up"], ["Dallas", "Up"], ["San Francisco", "Down"]
+          [
+            "Boston",
+            "Flat"
+          ],
+          [
+            "New York",
+            "Flat"
+          ],
+          [
+            "Philadelphia",
+            "Up"
+          ],
+          [
+            "Cleveland",
+            "Flat"
+          ],
+          [
+            "Richmond",
+            "Up"
+          ],
+          [
+            "Atlanta",
+            "Flat"
+          ],
+          [
+            "Chicago",
+            "Flat"
+          ],
+          [
+            "St. Louis",
+            "Mixed"
+          ],
+          [
+            "Minneapolis",
+            "Flat"
+          ],
+          [
+            "Kansas City",
+            "Up"
+          ],
+          [
+            "Dallas",
+            "Up"
+          ],
+          [
+            "San Francisco",
+            "Down"
+          ]
         ]
-      }
+      },
+      "takeaway": "Spending was flat in most Fed districts as households grew more selective: higher-income shoppers kept spending while others traded down. Advertisers serving value-minded customers should stress price and deals, while premium brands should focus on higher-income ZIPs, which the analyzers can rank."
     }
   ]
 }

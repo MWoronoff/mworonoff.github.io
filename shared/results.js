@@ -38,13 +38,13 @@
     { client: "13,000-unit apartment community", headline: "Occupancy up from 79% to 95%; 163% more leads",
       cats: ["apartment"], channels: ["search", "display"], file: "apartment-occupancy-google-ads-2211.pdf", date: 2211 },
     { client: "USA Kilts", headline: "11.85x ROAS (48% over goal); $536.7K revenue",
-      cats: [], channels: ["tiktok", "social", "display"], file: "ecommerce-usa-kilts-social-2601.pdf", date: 2601 },
+      cats: ["ecommerce"], channels: ["tiktok", "social", "display"], file: "ecommerce-usa-kilts-social-2601.pdf", date: 2601 },
     { client: "Amusement park & hotel resort", headline: "1,310% average ROAS over 9 seasonal campaigns",
       cats: ["travel"], channels: ["ctv", "display", "social"], file: "attractions-hotel-omnichannel-2503.pdf", date: 2503 },
     { client: "Motorcycle parts maker (online)", headline: "62.8% higher ROAS; 46.9% more purchase revenue",
-      cats: [], channels: ["social", "retarget"], group: "meta-advantage", file: "ecommerce-motorcycle-parts-meta-2403.pdf", date: 2403 },
+      cats: ["ecommerce"], channels: ["social", "retarget"], group: "meta-advantage", file: "ecommerce-motorcycle-parts-meta-2403.pdf", date: 2403 },
     { client: "Eco-fashion brand (online)", headline: "62% higher ROAS; 102% more purchase revenue",
-      cats: [], channels: ["social", "retarget"], group: "meta-advantage", file: "ecommerce-fashion-meta-2402.pdf", date: 2402 },
+      cats: ["ecommerce"], channels: ["social", "retarget"], group: "meta-advantage", file: "ecommerce-fashion-meta-2402.pdf", date: 2402 },
     { client: "Hotel management company", headline: "12x ROAS; 30% more revenue from call-in bookings",
       cats: ["travel"], channels: ["search"], related: [{ cat: "apartment", why: "Same problem: filling units with direct bookings instead of relying on third-party sites, as apartments do with listing sites." }], file: "hospitality-hotel-search-2209.pdf", date: 2209 },
     { client: "Nonprofit", headline: "$3.4M in donations in 5 weeks",
@@ -52,9 +52,9 @@
     { client: "Health system (nurse hiring)", headline: "4,000+ conversions for a nursing hiring event",
       cats: [], channels: ["display"], file: "recruitment-nurse-hiring-programmatic-2206.pdf", date: 2206 },
     { client: "Online pet supply retailer", headline: "Peak ROAS of 1,633% on 50% less ad spend",
-      cats: [], channels: ["shopping", "search"], file: "ecommerce-pet-supply-shopping-2202.pdf", date: 2202 },
+      cats: ["ecommerce"], channels: ["shopping", "search"], file: "ecommerce-pet-supply-shopping-2202.pdf", date: 2202 },
     { client: "National CBD brand", headline: "2x revenue; brand share from 19th to 3rd",
-      cats: [], channels: ["display", "social", "youtube", "retarget"], file: "ecommerce-cbd-programmatic-2202.pdf", date: 2202 },
+      cats: ["ecommerce"], channels: ["display", "social", "youtube", "retarget"], file: "ecommerce-cbd-programmatic-2202.pdf", date: 2202 },
     // Added Oct 29 2026
     { client: "Law offices", headline: "300% more new cases and 3x the qualified leads within 90 days",
       cats: ["legal"], channels: ["search", "social", "ctv", "youtube", "display", "retarget"], related: [{ cat: "home-services", why: "Same business model: lead generation measured in qualified leads and cost per lead, using CRM data." }], file: "legal-law-offices-omnichannel-2011.pdf", date: 2011 },
@@ -77,11 +77,11 @@
     { client: "Racetrack", headline: "634% ROAS; 515% more ticket purchases; 77% lower cost per purchase",
       cats: ["travel"], channels: ["social", "display"], file: "attractions-racetrack-social-display-2202.pdf", date: 2202 },
     { client: "Cold-weather apparel brand", headline: "941% average ROAS; $178K average monthly revenue",
-      cats: [], channels: ["display", "social", "retarget"], file: "ecommerce-cold-weather-apparel-2210.pdf", date: 2210 },
+      cats: ["ecommerce"], channels: ["display", "social", "retarget"], file: "ecommerce-cold-weather-apparel-2210.pdf", date: 2210 },
     { client: "National camera retailer", headline: "636% average ROAS; 182% more revenue over six months",
-      cats: [], channels: ["social", "retarget"], file: "ecommerce-camera-retailer-social-2202.pdf", date: 2202 },
+      cats: ["ecommerce"], channels: ["social", "retarget"], file: "ecommerce-camera-retailer-social-2202.pdf", date: 2202 },
     { client: "Online beverage retailer", headline: "1,100% increase in ROAS; 482% more checkouts",
-      cats: [], channels: ["retarget", "display"], file: "ecommerce-beverage-retargeting-2010.pdf", date: 2010 },
+      cats: ["ecommerce"], channels: ["retarget", "display"], file: "ecommerce-beverage-retargeting-2010.pdf", date: 2010 },
     { client: "Loyalty rewards app", headline: "1,442 app installs from an 8-day CTV test; CTV cost per install down 45%",
       cats: [], channels: ["ctv", "display", "retarget"], file: "app-loyalty-rewards-ctv-2010.pdf", date: 2010 },
     { client: "Regional transportation company", headline: "2,428 app downloads at $1.35 each, 1/15th of the goal cost",
@@ -110,7 +110,7 @@
   }
 
   var CATS = { healthcare: "Healthcare", legal: "Legal", "higher-ed": "Education", "home-services": "Home Services",
-    apartment: "Apartments", apartments: "Apartments", auto: "Auto", financial: "Financial", furniture: "Furniture", franchise: "Franchise", travel: "Travel" };
+    apartment: "Apartments", apartments: "Apartments", auto: "Auto", financial: "Financial", furniture: "Furniture", franchise: "Franchise", travel: "Travel", ecommerce: "Ecommerce" };
   var BASE = "../shared/results/";
 
   // The Results panel, shared by every Trade area's Recommended allocation and the Media Mix Planner.
