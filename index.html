@@ -1306,6 +1306,115 @@
   </div>
 </section>
 
+<section id="family-tree">
+  <div class="wide">
+    <div class="section-label">Family Tree</div>
+    <h2>The Ronzitti family</h2>
+    <p class="lead">Four generations, from Genoa and Yekaterinoslav to New York.</p>
+
+    <style>
+      .ft-scroll{overflow-x:auto;}
+      .ft-wrap{position:relative;width:1100px;height:840px;margin:36px auto 0;}
+      .ft-wrap svg{position:absolute;inset:0;}
+      .ft-card{position:absolute;width:230px;background:var(--cream);border:1.5px solid var(--gold);padding:14px 16px 13px;box-shadow:0 4px 14px rgba(0,0,0,.07);}
+      .ft-card.pending{border-style:dashed;}
+      .ft-card.fam{border-color:#a39b91;background:#f3efe8;}
+      .ft-card.sm{width:160px;padding:12px 14px;}
+      .ft-card.sm .ft-name{font-size:17px;margin-bottom:0;}
+      .ft-card.main{border-color:var(--wine);border-width:2px;}
+      .ft-gen{font:700 10px/1 Arial,Helvetica,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);margin-bottom:8px;}
+      .ft-name{font-size:19px;line-height:1.2;color:var(--ink);margin-bottom:7px;}
+      .ft-fact{font-size:13.5px;line-height:1.45;color:#3d3730;}
+      .ft-note{font:12px/1.4 Arial,Helvetica,sans-serif;color:var(--muted);margin-top:7px;}
+      .ft-marr{position:absolute;left:390px;width:320px;top:236px;text-align:center;font:700 11px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--wine);}
+      .ft-legend{max-width:1100px;margin:22px auto 0;font:13px/1.5 Arial,Helvetica,sans-serif;color:var(--muted);display:flex;gap:26px;flex-wrap:wrap;}
+      .ft-legend span{display:inline-block;width:26px;height:14px;vertical-align:-2px;margin-right:6px;background:var(--cream);}
+    </style>
+
+    <div class="ft-scroll"><div class="ft-wrap">
+      <svg width="1100" height="840" viewBox="0 0 1100 840" fill="none" stroke="#b4945a" stroke-width="2">
+        <path d="M250 60H290"/><path d="M810 60H850"/>
+        <path d="M270 60V205"/><path d="M830 60V205"/>
+        <path d="M385 270H715" stroke="#7e2723"/>
+        <path d="M550 270V420"/><path d="M135 420H695"/><path d="M135 420V460"/><path d="M695 420V460"/>
+        <path d="M250 520H290"/><path d="M810 520H850"/>
+        <path d="M270 520V650"/><path d="M100 650H440"/><path d="M100 650V690"/><path d="M270 650V690"/><path d="M440 650V690"/>
+        <path d="M830 520V650"/><path d="M740 650H920"/><path d="M740 650V690"/><path d="M920 650V690"/>
+      </svg>
+
+      <div class="ft-card" style="left:20px;top:0">
+        <div class="ft-gen">Mike's father</div>
+        <div class="ft-name">Nicola Ronzitti</div>
+        <div class="ft-fact">Genoa, Italy</div>
+        <div class="ft-note">Family street: Vico Chiuso Cinque Santi</div>
+      </div>
+      <div class="ft-card pending" style="left:290px;top:0">
+        <div class="ft-gen">Mike's mother</div>
+        <div class="ft-name">Nicoletta Sterelletti</div>
+        <div class="ft-fact">Italy</div>
+        <div class="ft-note">Spelling uncertain; possibly Stivaletti</div>
+      </div>
+      <div class="ft-card" style="left:580px;top:0">
+        <div class="ft-gen">Ester's father</div>
+        <div class="ft-name">Solomon Kavesh</div>
+        <div class="ft-fact">Russian Empire</div>
+      </div>
+      <div class="ft-card" style="left:850px;top:0">
+        <div class="ft-gen">Ester's mother</div>
+        <div class="ft-name">Frunia Kavesh</div>
+        <div class="ft-fact">Russian Empire</div>
+        <div class="ft-note">Listed as Fruma Kohan in the 1942 petition</div>
+      </div>
+
+      <div class="ft-card main" style="left:155px;top:205px">
+        <div class="ft-gen">Father</div>
+        <div class="ft-name">Michele &ldquo;Mike&rdquo; Ronzitti</div>
+        <div class="ft-fact">Born December 21, 1910<br>Genoa, Italy</div>
+        <div class="ft-note">Came ashore in New York, 1926 &middot; The Panda, 13 East 47th Street</div>
+      </div>
+      <div class="ft-marr">Married October 20, 1933<br>Manhattan</div>
+      <div class="ft-card main" style="left:715px;top:205px">
+        <div class="ft-gen">Mother</div>
+        <div class="ft-name">Ester Kavesh Ronzitti</div>
+        <div class="ft-fact">Born October 25, 1915<br>Yekaterinoslav, Russia<br>(today Dnipro, Ukraine)</div>
+      </div>
+
+      <div class="ft-card" style="left:20px;top:460px">
+        <div class="ft-gen">Daughter</div>
+        <div class="ft-name">Nicoletta Sema Ronzitti</div>
+        <div class="ft-fact">Born July 7, 1935<br>New York</div>
+      </div>
+      <div class="ft-card fam" style="left:290px;top:460px">
+        <div class="ft-gen">Husband</div>
+        <div class="ft-name">Joseph Edward Woronoff</div>
+      </div>
+      <div class="ft-card pending" style="left:580px;top:460px">
+        <div class="ft-gen">Daughter</div>
+        <div class="ft-name">Susan Ronzitti</div>
+        <div class="ft-fact">New York</div>
+        <div class="ft-note">Birth date still to be confirmed</div>
+      </div>
+      <div class="ft-card fam" style="left:850px;top:460px">
+        <div class="ft-gen">Husband</div>
+        <div class="ft-name">Ralph Fass</div>
+      </div>
+
+      <div class="ft-card sm fam" style="left:20px;top:690px"><div class="ft-gen">Son</div><div class="ft-name">Michael Woronoff</div></div>
+      <div class="ft-card sm fam" style="left:190px;top:690px"><div class="ft-gen">Son</div><div class="ft-name">Murry Woronoff</div></div>
+      <div class="ft-card sm fam" style="left:360px;top:690px"><div class="ft-gen">Daughter</div><div class="ft-name">Linda Woronoff</div></div>
+      <div class="ft-card sm fam" style="left:660px;top:690px"><div class="ft-gen">Son</div><div class="ft-name">Robert Fass</div></div>
+      <div class="ft-card sm fam" style="left:840px;top:690px"><div class="ft-gen">Son</div><div class="ft-name">Phillip Fass</div></div>
+    </div></div>
+
+    <div class="ft-legend">
+      <div><span style="border:1.5px solid #b4945a"></span>Documented in the family records</div>
+      <div><span style="border:1.5px solid #a39b91;background:#f3efe8"></span>Family-provided</div>
+      <div><span style="border:1.5px dashed #b4945a"></span>Details still being researched</div>
+    </div>
+  </div>
+</section>
+
+
 <section id="timeline">
   <div class="container">
     <div class="section-label">Chronology</div>
