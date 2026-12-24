@@ -1,7 +1,6 @@
 {
   "updated": "Dec. 22, 2026",
-  "takeaway": "Confidence gave back most of November's jump in December as stock losses, higher expected interest rates and stubborn prices weighed on households. Expectations fell back below the recession-signal line, and consumers plan fewer big-ticket purchases and vacations, though spending on services such as streaming and personal care edged up. Expect a cautious start to 2027: lead with value, financing and proof, and keep everyday categories funded.",
-  "slides": [
+    "slides": [
     {
       "id": "retail",
       "pill": "Retail sales",
@@ -55,7 +54,8 @@
       "change": "▼ 10.2 from November",
       "tone": "neg",
       "period": "December 2026 (preliminary)",
-      "bullet": "Confidence nearly reversed November's surge, dipping to just above October's level. The Expectations Index (73.8) fell back below 80, the Conference Board's recession-signal line, and fewer consumers plan to buy homes or cars or take vacations; falling gas prices were a bright spot.",
+      "takeaway": "Confidence gave back most of November's jump in December as stock losses, higher expected interest rates and stubborn prices weighed on households. Expectations fell back below the recession-signal line, and consumers plan fewer big-ticket purchases and vacations, though spending on services such as streaming and personal care edged up. Expect a cautious start to 2027: lead with value, financing and proof, and keep everyday categories funded.",
+   "bullet": "Confidence nearly reversed November's surge, dipping to just above October's level. The Expectations Index (73.8) fell back below 80, the Conference Board's recession-signal line, and fewer consumers plan to buy homes or cars or take vacations; falling gas prices were a bright spot.",
       "source": "The Conference Board, Consumer Confidence Index. Released Dec. 22 (preliminary; final with the January release); November revised to 102.4.",
       "url": "https://www.conference-board.org/topics/consumer-confidence",
       "report": { "label": "View the Consumer Confidence report", "file": "/analyzers/consumer-confidence-report.pdf" },

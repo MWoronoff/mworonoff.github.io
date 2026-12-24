@@ -86,7 +86,7 @@
 
   // Export menu: one button that opens a short list of choices (Leave-behind PDF, data CSV)
   // Downloads: PowerPoint, PDF or Google Slides (shared/download.js, loaded on first use)
-  var DL_SRC = "../shared/download.js?v=20261224b";
+  var DL_SRC = "../shared/download.js?v=20261224c";
   function withDownload() {
     if (window.AdtaxiDownload) return Promise.resolve(window.AdtaxiDownload);
     if (withDownload.p) return withDownload.p;
@@ -1180,7 +1180,8 @@
 
     // Controls
     this.levelSeg = el("div", { class: "az-seg", role: "group", "aria-label": "Geography level" },
-      Object.keys(cfg.levels).concat(cfg.radius ? ["radius", "plan"] : []).map(function (lv) {
+      // Drill-down analyzers reach a market's ZIPs from its row (Look inside) or the bar above the map, so they have no ZIPs button
+      Object.keys(cfg.levels).filter(function (lv) { return !(cfg.drill && lv === "zip"); }).concat(cfg.radius ? ["radius", "plan"] : []).map(function (lv) {
         // Plan: the second half of the trade area (ad response, Recommended allocation, proposal), open once the trade area has ZIPs
         if (lv === "plan") return self.planBtn = el("button", { type: "button", "data-level": "plan", text: "Plan", disabled: "disabled",
           title: "Build a trade area first; then see ad response, the recommended allocation and the proposal", onclick: function () { self.openRadius({ view: "plan" }); } });
@@ -1419,7 +1420,7 @@
     }
     if (window.AdtaxiRadius) go();
     else {
-      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261224b";   // version tag: browsers fetch the new file after an update
+      var sc = document.createElement("script"); sc.src = cfg.radiusScript || "../shared/radius.js?v=20261224c";   // version tag: browsers fetch the new file after an update
       sc.onload = go; sc.onerror = function () { self.showError("The radius tool didn't load. Refresh the page and try again."); };
       document.head.appendChild(sc);
     }
@@ -1830,7 +1831,7 @@
     if (loadSlides.waiting) { loadSlides.waiting.push(done); return; }
     loadSlides.waiting = [done];
     var go = function () {
-      var sc = document.createElement("script"); sc.src = "../shared/slides.js?v=20261224b";
+      var sc = document.createElement("script"); sc.src = "../shared/slides.js?v=20261224c";
       sc.onload = sc.onerror = function () { var w = loadSlides.waiting; loadSlides.waiting = null; w.forEach(function (f) { f(); }); };
       document.head.appendChild(sc);
     };

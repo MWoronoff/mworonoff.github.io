@@ -21,7 +21,7 @@
   // Download helpers (PowerPoint, PDF, Google Slides). The analyzers get them from shared/engine.js; the standalone Radius page
   // (radius/index.html) loads only this file, so set up the same helpers here when engine.js isn't on the page.
   if (!window.AZ_DL) (function () {
-    var src = VENDOR.replace(/vendor\/$/, "") + "download.js?v=20261224b";
+    var src = VENDOR.replace(/vendor\/$/, "") + "download.js?v=20261224c";
     function withDownload() {
       if (window.AdtaxiDownload) return Promise.resolve(window.AdtaxiDownload);
       if (withDownload.p) return withDownload.p;
@@ -648,7 +648,8 @@
     table.appendChild(this.handBar);
     this.planHead = el("section", { class: "az-panel rz-planhead", hidden: true }, [
       el("div", { class: "rz-planhead-top" }, [el("h2", null, GUIDE ? [el("span", { class: "az-step", text: this.stepNo(3) }), "Plan"] : ["Plan"]),
-        el("button", { type: "button", class: "az-btn", text: "\u2190 Change trade area", onclick: function () { self.setView("area"); } })]),
+        // Inside an analyzer the geography row's "Trade area" button goes back, so this one is only for the stand-alone tool
+        cfg.embedded ? null : el("button", { type: "button", class: "az-btn", text: "\u2190 Change trade area", onclick: function () { self.setView("area"); } })]),
       this.planFrom = el("p", { class: "rz-planfrom" }), this.goalBox = el("div", { class: "rz-goals" })]);
     this.extraWrap = el("div", { class: "rz-extra-wrap", hidden: true }, [this.extra]);
     this.viewSeg = cfg.embedded ? null : el("div", { class: "az-seg rz-viewseg", role: "group", "aria-label": "Section" }, [["area", "Trade area"], ["plan", "Plan"]].map(function (v) {
@@ -706,6 +707,8 @@
     var self = this;
     this.carry = c;
     var bar = this.carryBar; bar.innerHTML = ""; bar.classList.remove("rz-carry-new");
+    // While the area came from the market views, "Clear all and start fresh" (here) is the one way to clear; the box's own Clear returns without it
+    if (this.areaClearBtn) this.areaClearBtn.hidden = !!c;
     if (!c) { bar.hidden = true; return; }
     bar.hidden = false;
     var clear = el("button", { type: "button", class: "az-btn", text: "Clear all and start fresh", onclick: function () {
@@ -2123,7 +2126,7 @@
     var aud = this.planAudience(), pc = b.goalPct, F = b.goalFreq;
     b.goalReach = pc && aud ? pc / 100 * aud : null;
     var R = b.goalReach;
-    if (!pc && !F) { out.textContent = "Leave blank to plan from a budget instead."; return; }
+    if (!pc && !F) return;   // both goal fields are marked Optional
     if (!pc || !F) { out.textContent = "Enter both: reach % and average frequency."; return; }
     if (!P || !aud) return;
     if (pc >= P.RF.MAX * 100) {
@@ -2541,8 +2544,8 @@
     if (!b.strat || !b.amount) { st.textContent = "Choose a media strategy and enter a monthly budget first."; return; }
     st.textContent = "Loading the slides\u2026"; this.fpBtn.disabled = true;
     var base = this.proposalBase();
-    Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261224b"),
-      loadScriptOnce(base + "download.js?v=20261224b"), loadScriptOnce(base + "media/category-spend.js?v=20261224b"), loadScriptOnce(base + "fullpres.js?v=20261224b")])
+    Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261224c"),
+      loadScriptOnce(base + "download.js?v=20261224c"), loadScriptOnce(base + "media/category-spend.js?v=20261224c"), loadScriptOnce(base + "fullpres.js?v=20261224c")])
       .then(function () { return window.AdtaxiFullPres.open(self); })
       .then(function () { st.textContent = ""; }, function (e) { st.textContent = "The storyboard couldn't open (" + e.message + "). Try again in a minute."; })
       .then(function () { self.fpBtn.disabled = false; });
@@ -2580,8 +2583,8 @@
     st.textContent = "Building…";
     var base = this.proposalBase();
     var pdf = opt && opt.format === "pdf", gs = opt && opt.format === "gslides";
-    return Promise.all([loadScriptOnce(pdf ? VENDOR + "jspdf-2.5.2.umd.min.js" : this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261224b"),
-        this.benchmarks(), this.logoImage(), pdf ? loadScriptOnce(base + "proposal-pdf.js?v=20261224b") : null])
+    return Promise.all([loadScriptOnce(pdf ? VENDOR + "jspdf-2.5.2.umd.min.js" : this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261224c"),
+        this.benchmarks(), this.logoImage(), pdf ? loadScriptOnce(base + "proposal-pdf.js?v=20261224c") : null])
       .then(function (res) {
         var ctx = self.proposalContext(res[2], res[3]);
         if (pdf) ctx.fileName = ctx.fileName.replace(/\.pptx$/, ".pdf");
@@ -3090,7 +3093,7 @@
           el("button", { type: "button", class: "az-btn primary", text: "Map this area", onclick: function () { self.applyArea(); } }),
           el("button", { type: "button", class: "az-btn", text: "Upload a file", onclick: function () { self.areaFile.click(); } }),
           this.areaFile,
-          el("button", { type: "button", class: "rz-clear", text: "Clear", onclick: function () { self.areaIn.value = ""; self.state.area = null; self.state.areaTokens = null; self.areaReport.hidden = true; self.update(true); self.writeHash(); } })
+          self.areaClearBtn = el("button", { type: "button", class: "rz-clear", text: "Clear", onclick: function () { self.areaIn.value = ""; self.state.area = null; self.state.areaTokens = null; self.areaReport.hidden = true; self.update(true); self.writeHash(); } })
         ]),
         this.areaReport
       ])
