@@ -21,7 +21,7 @@
   // Download helpers (PowerPoint, PDF, Google Slides). The analyzers get them from shared/engine.js; the standalone Radius page
   // (radius/index.html) loads only this file, so set up the same helpers here when engine.js isn't on the page.
   if (!window.AZ_DL) (function () {
-    var src = VENDOR.replace(/vendor\/$/, "") + "download.js?v=20261224a";
+    var src = VENDOR.replace(/vendor\/$/, "") + "download.js?v=20261224b";
     function withDownload() {
       if (window.AdtaxiDownload) return Promise.resolve(window.AdtaxiDownload);
       if (withDownload.p) return withDownload.p;
@@ -1789,24 +1789,36 @@
       self.renderBudget();
       if (self.rows) self.afterRows();
     });
+    // Goal (optional): reach as a percent of the audience, as TV plans it (b.goalPct; b.goalReach = the people it stands for)
+    var gnum = function (v) { var x = parseFloat(String(v).replace(/[^0-9.]/g, "")); return x > 0 ? x : null; };
+    this.gReach = el("input", { type: "text", inputmode: "decimal", placeholder: "Optional, e.g. 40", "aria-label": "Reach goal, percent of the audience",
+      oninput: function () { self.budget.goalPct = gnum(this.value); self.renderBudget(); } });
+    this.gFreq = el("input", { type: "text", inputmode: "decimal", placeholder: "Optional, e.g. 5", "aria-label": "Frequency goal per month",
+      oninput: function () { self.budget.goalFreq = gnum(this.value); self.renderBudget(); } });
+    this.gOut = el("p", { class: "rz-goal-out", "aria-live": "polite" });
     return el("details", { class: "az-panel rz-budget", hidden: true }, [
       el("summary", { text: "Recommended allocation" }),
       el("div", { class: "rz-budget-body" }, [
         el("div", { class: "rz-budget-controls" }, [
+          // Order follows how a plan is built: strategy, goal (reach, frequency), geography (which ZIPs, how the money is
+          // split), then the budget, which the choices before it suggest
           el("label", { class: "az-field" }, [el("span", { text: "Media strategy" }), this.bStrat]),
+          el("label", { class: "az-field rz-goal-pct" }, [el("span", { text: "Reach (% of audience)" }), this.gReach]),
+          el("label", { class: "az-field rz-goal-freq" }, [el("span", { text: "Frequency, per month" }), this.gFreq]),
+          el("label", { class: "az-field" }, [el("span", { text: "Include" }), nSel]),
+          el("label", { class: "az-field" }, [el("span", { text: "Spread by" }), bySel]),
           el("label", { class: "az-field" }, [el("span", null, ["Monthly budget", this.bSugTag = el("span", { class: "rz-sugtag", text: "Suggested", hidden: true })]), this.bAmount]),
           this.bNewsF = el("label", { class: "az-field", hidden: true }, [el("span", { text: "Newspaper share" }), this.bNews = el("select", { "aria-label": "Newspaper share of the budget",
             onchange: function () { self.budget.newsShare = this.value === "" ? null : +this.value; self.renderBudget(); } })]),
-          el("label", { class: "az-field" }, [el("span", { text: "Spread by" }), bySel]),
-          el("label", { class: "az-field" }, [el("span", { text: "Include" }), nSel]),
           el("div", { class: "rz-budget-actions" }, [
-            this.pBtn = el("button", { type: "button", class: "az-btn primary", text: "Build proposal", onclick: function () { self.pBox.hidden = !self.pBox.hidden; if (!self.pBox.hidden) self.pClient.focus(); self.guideNext(); } }),
-            el("button", { type: "button", class: "az-btn", text: "Export allocation (CSV)", onclick: function () { self.exportBudget(); } }),
+            // In the order a rep works, the main action last
+            this.resultsBtn = el("button", { type: "button", class: "az-btn az-results-btn", text: "Results", "aria-haspopup": "dialog", hidden: RESULT_CATS.indexOf(this.resultsCat()) < 0 ? true : null,
+              title: "Case studies from this category and from the same channels as this plan", onclick: function () { self.openResults(); } }),
             el("button", { type: "button", class: "az-btn", text: "TV to Digital", title: "Compare a broadcast TV buy with digital video in this trade area\u2019s main DMA, then bring the shift back to this plan",
               onclick: function () { location.href = self.tvUrl(); } }),
-            this.resultsBtn = el("button", { type: "button", class: "az-btn az-results-btn", text: "Results", "aria-haspopup": "dialog", hidden: RESULT_CATS.indexOf(this.resultsCat()) < 0 ? true : null,
-              title: "Case studies from this category and from the same channels as this plan", onclick: function () { self.openResults(); } })])]),
-        this.bSuggest, this.pBox, this.bRates, this.bHand, this.bSummary, this.bWarn, this.cWrap, this.bDeliver,
+            el("button", { type: "button", class: "az-btn", text: "Export allocation (CSV)", onclick: function () { self.exportBudget(); } }),
+            this.pBtn = el("button", { type: "button", class: "az-btn primary", text: "Build proposal", onclick: function () { self.pBox.hidden = !self.pBox.hidden; if (!self.pBox.hidden) self.pClient.focus(); self.guideNext(); } })])]),
+        this.gOut, this.bSuggest, this.pBox, this.bRates, this.bHand, this.bSummary, this.bWarn, this.cWrap, this.bDeliver,
         el("div", { class: "rz-alloc-block" }, [el("h3", { text: "By ZIP" }),
           el("div", { class: "az-tablewrap" }, [el("table", { class: "az-table" }, [this.bHead, this.bBody])]), this.bNote]),
         this.bFee])]);
@@ -2103,23 +2115,10 @@
     }
   };
   Radius.prototype.renderGoals = function () {
-    var self = this, b = this.budget, box = this.goalBox, P = window.AdtaxiPlan;
-    if (!box || !b) return;
+    var self = this, b = this.budget, P = window.AdtaxiPlan;
+    if (!b) return;
     if (!this.benchVal && !this.benchAsked && this.benchmarks) { this.benchAsked = true; this.benchmarks().then(function (v) { self.benchVal = v; if (self.state.view === "plan") self.renderBudget(); }); }
-    if (!this.gReach) {
-      var num = function (v) { var x = parseFloat(String(v).replace(/[^0-9.]/g, "")); return x > 0 ? x : null; };
-      // Reach is a percent of the audience, as TV plans it; b.goalPct holds it and b.goalReach the people it stands for
-      this.gReach = el("input", { type: "text", inputmode: "decimal", placeholder: "e.g. 40", "aria-label": "Reach, percent of the audience",
-        oninput: function () { b.goalPct = num(this.value); self.renderBudget(); } });
-      this.gFreq = el("input", { type: "text", inputmode: "decimal", placeholder: "e.g. 5", "aria-label": "Average frequency per month",
-        oninput: function () { b.goalFreq = num(this.value); self.renderBudget(); } });
-      this.gOut = el("p", { class: "rz-goal-out", "aria-live": "polite" });
-      box.appendChild(el("div", { class: "rz-goal-row" }, [
-        el("span", { class: "rz-goal-q", text: "Goal (optional): what percent of the audience should the campaign reach, and how often?" }),
-        el("label", { class: "az-field rz-goal-pct" }, [el("span", { text: "Reach (% of audience)" }), this.gReach]),
-        el("label", { class: "az-field" }, [el("span", { text: "Average frequency, per month" }), this.gFreq])]));
-      box.appendChild(this.gOut);
-    }
+    if (!this.gReach) return;
     var out = this.gOut; out.innerHTML = ""; out.className = "rz-goal-out";
     var aud = this.planAudience(), pc = b.goalPct, F = b.goalFreq;
     b.goalReach = pc && aud ? pc / 100 * aud : null;
@@ -2138,13 +2137,13 @@
     // One reach curve sets reach and frequency together: a low-reach, high-frequency goal gets its TRPs spread wider
     var got = P.reachFreq(need, aud);
     if (got && got.freq < F - 0.05) txt += " At that weight the plan's estimate is about " + Math.round(got.share * 100) + "% reach at a " + NF1.format(got.freq) + " frequency: the same TRPs, spread across more people, since digital delivery can't hold reach that low.";
-    if (!strat) { out.textContent = txt + " Choose a media strategy below to size the budget."; return; }
+    if (!strat) { out.textContent = txt + " Choose a media strategy to size the budget."; return; }
     var found = this.budgetFor(pc, F, strat);
     if (!found) { out.textContent = txt + " That's more than " + money(1000000) + " a month with " + strat.label + "; the strategy team can plan a goal this size."; return; }
     out.appendChild(el("span", null, [txt + " With " + strat.label + ", that takes about ", el("b", { text: money(found) + " a month" }), "."]));
     if (b.amount !== found) out.appendChild(el("button", { type: "button", class: "az-btn", text: "Use " + money(found), onclick: function () {
       b.amount = found; b.userBudget = true; self.bAmount.value = money(found); self.renderBudget(); } }));
-    else out.appendChild(el("span", { class: "rz-goal-ok", text: "The budget below is set to this." }));
+    else out.appendChild(el("span", { class: "rz-goal-ok", text: "The monthly budget is set to this." }));
   };
   // Under the channel table: what the plan delivers, in TV terms
   Radius.prototype.renderDeliver = function (A) {
@@ -2542,8 +2541,8 @@
     if (!b.strat || !b.amount) { st.textContent = "Choose a media strategy and enter a monthly budget first."; return; }
     st.textContent = "Loading the slides\u2026"; this.fpBtn.disabled = true;
     var base = this.proposalBase();
-    Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261224a"),
-      loadScriptOnce(base + "download.js?v=20261224a"), loadScriptOnce(base + "media/category-spend.js?v=20261224a"), loadScriptOnce(base + "fullpres.js?v=20261224a")])
+    Promise.all([loadScriptOnce(this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261224b"),
+      loadScriptOnce(base + "download.js?v=20261224b"), loadScriptOnce(base + "media/category-spend.js?v=20261224b"), loadScriptOnce(base + "fullpres.js?v=20261224b")])
       .then(function () { return window.AdtaxiFullPres.open(self); })
       .then(function () { st.textContent = ""; }, function (e) { st.textContent = "The storyboard couldn't open (" + e.message + "). Try again in a minute."; })
       .then(function () { self.fpBtn.disabled = false; });
@@ -2581,8 +2580,8 @@
     st.textContent = "Building…";
     var base = this.proposalBase();
     var pdf = opt && opt.format === "pdf", gs = opt && opt.format === "gslides";
-    return Promise.all([loadScriptOnce(pdf ? VENDOR + "jspdf-2.5.2.umd.min.js" : this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261224a"),
-        this.benchmarks(), this.logoImage(), pdf ? loadScriptOnce(base + "proposal-pdf.js?v=20261224a") : null])
+    return Promise.all([loadScriptOnce(pdf ? VENDOR + "jspdf-2.5.2.umd.min.js" : this.cfg.pptxScript || VENDOR + "pptxgenjs-4.0.1.bundle.js"), loadScriptOnce(base + "proposal.js?v=20261224b"),
+        this.benchmarks(), this.logoImage(), pdf ? loadScriptOnce(base + "proposal-pdf.js?v=20261224b") : null])
       .then(function (res) {
         var ctx = self.proposalContext(res[2], res[3]);
         if (pdf) ctx.fileName = ctx.fileName.replace(/\.pptx$/, ".pdf");
@@ -2697,7 +2696,7 @@
       Array.prototype.push.apply(major[best], g);
     });
     var self = this, names = (this.markets && this.markets.dma) || {};
-    return major.map(function (g) {
+    var groups = major.map(function (g) {
       var A = 0, P = 0, b = L.latLngBounds([]), byDma = {}, set = {};
       g.forEach(function (r) {
         set[r.zip] = 1; b.extend([c.lat[r.i], c.lon[r.i]]);
@@ -2708,8 +2707,18 @@
       var top = d[0] && names[d[0]];
       var name = top ? top + (d.length > 1 ? " area" : " DMA") : (g[0].town || "Market");
       var share = P ? A / P : null;
-      return { rows: g, zips: set, bounds: b, aud: A, pop: P, idx: share != null && self.natRate ? share / self.natRate * 100 : null, name: name, center: centroid(g) };
-    }).sort(function (a, b) { return b.aud - a.aud; });
+      return { rows: g, zips: set, bounds: b, aud: A, pop: P, idx: share != null && self.natRate ? share / self.natRate * 100 : null, name: name, center: centroid(g), dma: d[0] || null };
+    });
+    // One market, one panel: groups whose main DMA is the same (e.g. a far-flung corner of a large DMA) are the same market
+    var out = [], byKey = {};
+    groups.forEach(function (m) {
+      var k = m.dma ? "d" + m.dma : "g" + out.length, t = byKey[k];
+      if (!t) { byKey[k] = m; out.push(m); return; }
+      t.rows = t.rows.concat(m.rows); Object.keys(m.zips).forEach(function (z) { t.zips[z] = 1; }); t.bounds.extend(m.bounds);
+      t.aud += m.aud; t.pop += m.pop; t.idx = t.pop && self.natRate ? t.aud / t.pop / self.natRate * 100 : t.idx;
+      t.center = centroid(t.rows);
+    });
+    return out.sort(function (a, b) { return b.aud - a.aud; });
   };
   Radius.prototype.zipStyle = function (byZip, vis) {
     var self = this, nm = this.newsMapOn();

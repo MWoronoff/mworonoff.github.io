@@ -951,3 +951,10 @@ details.az-sources.az-fold > summary { font-size: 14px; font-weight: 700; }
 .az-context-card p.az-context-src { font-size: 12px; color: var(--muted); margin-top: 3px; }
 .az-context-src a { color: var(--muted); }
 @media print { .az-context { display: none; } }
+/* Recommended allocation: strategy, goal, geography and budget on one row */
+.rz-budget-controls .rz-goal-pct input, .rz-budget-controls .rz-goal-freq input { width: 150px; }
+.rz-budget-controls .az-field select { max-width: 230px; }
+.rz-budget-controls .az-field input[aria-label="Monthly budget"] { width: 150px; }
+.rz-budget-actions { flex-basis: 100%; }
+.rz-budget-actions { display: flex; justify-content: flex-end; }
+.rz-budget-controls .rz-goal-pct, .rz-budget-controls .rz-goal-freq { flex: 0 0 150px; }
