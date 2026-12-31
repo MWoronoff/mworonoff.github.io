@@ -386,6 +386,19 @@
 
     .timeline-item p { margin-top:0; }
 
+    .tl-sub{margin:64px 0 0;padding-top:28px;border-top:2px solid var(--gold);font-size:34px;font-weight:400;}
+    .tl-sub + .timeline{margin-top:30px;}
+    .fh-intro{margin:8px 0 0;color:var(--muted);}
+    .fh-split{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:20px;border-top:2px solid var(--gold);}
+    .fh-split[hidden]{display:none;}
+    .fh-col{padding:26px 30px 6px;}
+    .fh-col+.fh-col{border-left:2px solid var(--gold);}
+    .fh-head{font:700 12px/1 Arial,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin-bottom:24px;}
+    .fh-item{margin-bottom:26px;}
+    .fh-item h4{margin:4px 0 6px;font-size:19px;font-weight:400;}
+    .fh-item p{margin:0;font-size:15.5px;line-height:1.55;}
+    @media (max-width:760px){.fh-split{grid-template-columns:1fr;}.fh-col+.fh-col{border-left:0;border-top:2px solid var(--gold);}.fh-col{padding:22px 4px 4px;}}
+
     .source-note {
       display:inline-block;
       margin-top:4px;
@@ -1092,16 +1105,6 @@
           from Havana to New York on the Ward Line&rsquo;s <em>Siboney</em> and settled at
           307 Columbus Avenue. She was naturalized in 1927.
         </p>
-        <p>
-          Ester followed the next year. With U.S. visas issued in Mexico City on September 13,
-          1927, she (age 12), her brother Nathan (17) and her sister Gertrude (5) sailed from
-          Veracruz on the Ward Line steamer <em>Monterey</em> and arrived in New York on
-          October 2, 1927. The manifest names the relative they left behind, their brother
-          Morris (&ldquo;Maurice&rdquo;), at Academia 9, Mexico City, and the one they were joining,
-          their mother, &ldquo;Froma Cohan,&rdquo; who had paid their passage. Morris married
-          Helen Frankel in Mexico City in 1929 and followed to New York in 1932. The eldest
-          children stayed in Europe: Sonia was living in England in 1927, and Leon in Russia.
-        </p>
         </div>
 
       <div class="j-mike"><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 6px;">
@@ -1170,7 +1173,33 @@
         </p>
         <p class="source-note" style="display:block;">1937 border-crossing record; Conte Biancamano crew report, May 1926 &middot; <a href="#records">see Records</a></p>
 </div>
-      <div class="j-ester"><div style="border:1.5px dashed var(--gold);padding:46px 24px;text-align:center;color:var(--muted);font:14px/1.6 Arial,Helvetica,sans-serif;">Research in progress.<br>Records of Ester's family and their journey to New York will be added here.</div></div>
+      <div class="j-ester"><div class="residence-meta" style="margin-top:16px;">
+      <strong>Evidence note:</strong>
+      The voyage comes from the <em>Monterey</em>&rsquo;s passenger manifest, arriving New York October 2, 1927,
+      and from Frunia&rsquo;s 1927 naturalization petition. The postcard of the ship is undated.
+    </div>
+
+        <h3 style="font-size:26px;font-weight:400;margin:0 0 12px;margin-top:44px;">Arriving from Mexico, 1927</h3>
+        <figure style="margin:0 0 14px;">
+          <a href="monterey-postcard-tampico.png" target="_blank" rel="noopener"><img src="monterey-postcard-tampico.png" alt="Real-photo postcard of the steamer Monterey moored at Tampico, Mexico, with the ship's name on the bow" style="max-height:418px;height:auto;width:auto;max-width:100%;display:block;margin:0 auto;border:1px solid rgba(0,0,0,.15);"></a>
+          <figcaption class="family-caption">
+            The <em>Monterey</em> at Tampico, Mexico, in the 1920s (photo undated).
+            Real-photo postcard, C&aacute;rdenas studio; collection of &ldquo;captainsimos,&rdquo; via
+            <a href="https://www.shipsnostalgia.com/threads/looking-for-more-info-on-ss-monterey-not-matson.173401/" target="_blank" rel="noopener">Ships Nostalgia</a>; public domain.
+          </figcaption>
+        </figure>
+        <p>
+          Ester followed the next year. With U.S. visas issued in Mexico City on September 13,
+          1927, she (age 12), her brother Nathan (17) and her sister Gertrude (5) sailed from
+          Veracruz on the Ward Line steamer <em>Monterey</em> and arrived in New York on
+          October 2, 1927. The manifest names the relative they left behind, their brother
+          Morris (&ldquo;Maurice&rdquo;), at Academia 9, Mexico City, and the one they were joining,
+          their mother, &ldquo;Froma Cohan,&rdquo; who had paid their passage. Morris married
+          Helen Frankel in Mexico City in 1929 and followed to New York in 1932. The eldest
+          children stayed in Europe: Sonia was living in England in 1927, and Leon in Russia.
+        </p>
+        <p class="source-note" style="display:block;">1927 passenger manifest; 1927 naturalization petition &middot; <a href="#records">see Records</a></p>
+</div>
     </div>
   </div>
 </section>
@@ -1405,12 +1434,14 @@
 <section id="family-tree">
   <div class="wide">
     <div class="section-label">Family Tree</div>
-    <h2>The Ronzitti family</h2>
+    <h2>The Ronzitti / Kavesh family</h2>
     <p class="lead">Four generations, from Genoa and Yekaterinoslav to New York.</p>
 
     <style>
       .ft-scroll{overflow-x:auto;}
-      .ft-wrap{position:relative;width:1100px;height:1370px;margin:36px auto 0;}
+      .ft-wrap{position:relative;width:1100px;margin:0 auto;}
+      .ft-upper{height:470px;margin-top:36px;}
+      .ft-lower{height:440px;}
       .ft-wrap svg{position:absolute;inset:0;}
       .ft-card{position:absolute;width:230px;background:var(--cream);border:1.5px solid var(--gold);padding:14px 16px 13px;box-shadow:0 4px 14px rgba(0,0,0,.07);}
       .ft-card.pending{border-style:dashed;}
@@ -1423,20 +1454,24 @@
       .ft-fact{font-size:13.5px;line-height:1.45;color:#3d3730;}
       .ft-note{font:12px/1.4 Arial,Helvetica,sans-serif;color:var(--muted);margin-top:7px;}
       .ft-marr{position:absolute;left:390px;width:320px;top:236px;text-align:center;font:700 11px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--wine);}
+      .sib-split{width:1100px;margin:0 auto;display:grid;grid-template-columns:549px 551px;}
+      .sib-col{padding:6px 36px 22px;}
+      .sib-col+.sib-col{border-left:2px solid var(--gold);}
+      .sib-head{font:700 11px/1 Arial,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--wine);margin-bottom:18px;}
+      .sib{margin-bottom:16px;}
+      .sib-name{font-size:18px;line-height:1.3;color:var(--ink);}
+      .sib-yrs{font:12px Arial,Helvetica,sans-serif;color:var(--muted);margin-left:6px;}
+      .sib-note{font-size:14.5px;line-height:1.5;color:#3d3730;}
       .ft-legend{max-width:1100px;margin:22px auto 0;font:13px/1.5 Arial,Helvetica,sans-serif;color:var(--muted);display:flex;gap:26px;flex-wrap:wrap;}
       .ft-legend span{display:inline-block;width:26px;height:14px;vertical-align:-2px;margin-right:6px;background:var(--cream);}
     </style>
 
-    <div class="ft-scroll"><div class="ft-wrap">
-      <svg width="1100" height="1370" viewBox="0 0 1100 1370" fill="none" stroke="#b4945a" stroke-width="2">
+    <div class="ft-scroll"><div class="ft-wrap ft-upper">
+      <svg width="1100" height="470" viewBox="0 0 1100 470" fill="none" stroke="#b4945a" stroke-width="2">
         <path d="M250 60H290"/><path d="M810 60H850"/>
-        <path d="M270 60V205"/><path d="M270 150H147"/><path d="M147 150V395"/><path d="M147 205H140"/><path d="M147 395H140"/><path d="M830 60V205"/>
-        <path d="M830 150H955"/><path d="M955 150V822"/><path d="M955 210H965"/><path d="M955 336H965"/><path d="M955 462H965"/><path d="M955 659H965"/><path d="M955 822H965"/>
+        <path d="M270 60V205"/><path d="M830 60V205"/>
         <path d="M385 270H715" stroke="#7e2723"/>
-        <path d="M550 270V950"/><path d="M135 950H695"/><path d="M135 950V990"/><path d="M695 950V990"/>
-        <path d="M250 1050H290"/><path d="M810 1050H850"/>
-        <path d="M270 1050V1180"/><path d="M100 1180H440"/><path d="M100 1180V1220"/><path d="M270 1180V1220"/><path d="M440 1180V1220"/>
-        <path d="M830 1050V1180"/><path d="M740 1180H920"/><path d="M740 1180V1220"/><path d="M920 1180V1220"/>
+        <path d="M550 270V470"/>
       </svg>
 
       <div class="ft-card" style="left:20px;top:0">
@@ -1465,14 +1500,7 @@
       </div>
 
 
-      <div class="ft-card sm" style="left:5px;top:165px;width:135px;"><div class="ft-gen">Brother</div><div class="ft-name">Antonio Ronzitti</div><div class="ft-fact" style="margin-top:6px">Born April 24, 1906, Genoa</div><div class="ft-note">Died March 1, 1983 &middot; U.S. veteran</div></div>
-      <div class="ft-card sm" style="left:5px;top:355px;width:135px;"><div class="ft-gen">Sister</div><div class="ft-name">Teresa Ronzitti</div><div class="ft-fact" style="margin-top:6px">Born September 15, 1908, Genoa</div></div>
 
-      <div class="ft-card sm" style="left:965px;top:170px;width:135px;"><div class="ft-gen">Sister</div><div class="ft-name">Sonia Kavesh</div><div class="ft-fact" style="margin-top:6px">Born 1899, Russia</div><div class="ft-note">In England, 1927</div></div>
-      <div class="ft-card sm" style="left:965px;top:296px;width:135px;"><div class="ft-gen">Brother</div><div class="ft-name">Leon Kavesh</div><div class="ft-fact" style="margin-top:6px">Born 1902, Russia</div><div class="ft-note">In Russia, 1927</div></div>
-      <div class="ft-card sm" style="left:965px;top:422px;width:135px;"><div class="ft-gen">Brother</div><div class="ft-name">Morris Kavesh</div><div class="ft-fact" style="margin-top:6px">Born 1904, Russia</div><div class="ft-note">Married in Mexico City, 1929 &middot; Came to New York, 1932 &middot; Died 1985</div></div>
-      <div class="ft-card sm" style="left:965px;top:619px;width:135px;"><div class="ft-gen">Brother</div><div class="ft-name">Nathan Kavesh</div><div class="ft-fact" style="margin-top:6px">Born 1910, Russia</div><div class="ft-note">Came to New York, 1927 &middot; Died 1998</div></div>
-      <div class="ft-card sm" style="left:965px;top:782px;width:135px;"><div class="ft-gen">Sister</div><div class="ft-name">Gertrude Kavesh</div><div class="ft-fact" style="margin-top:6px">Born January 1922, Russia</div><div class="ft-note">Came to New York, 1927 &middot; Died 1964</div></div>
       <div class="ft-card main" style="left:155px;top:205px">
         <div class="ft-gen">Father</div>
         <div class="ft-name">Michele &ldquo;Mike&rdquo; Ronzitti</div>
@@ -1486,32 +1514,54 @@
         <div class="ft-fact">Born July 1, 1915<br>Yekaterinoslav, Russia<br>(today Dnipro, Ukraine)</div>
         <div class="ft-note">Later records give October 25 &middot; Came to New York from Mexico, 1927 &middot; Died August 10, 1970 &middot; Cedar Park Cemetery, Paramus, New Jersey</div>
       </div>
-
-      <div class="ft-card" style="left:20px;top:990px">
+    </div>
+    <div class="sib-split">
+      <div class="sib-col">
+        <div class="sib-head">Mike&rsquo;s brother and sister</div>
+          <div class="sib"><div class="sib-name">Antonio Ronzitti <span class="sib-yrs">1906&ndash;1983</span></div><div class="sib-note">Born April 24, 1906, Via Lagaccio 7, Genoa. Came to New York in 1922; U.S. Army, 1942.</div></div>
+          <div class="sib"><div class="sib-name">Teresa Ronzitti <span class="sib-yrs">born 1908</span></div><div class="sib-note">Born September 15, 1908, Via Lagaccio 3, Genoa.</div></div>
+      </div>
+      <div class="sib-col">
+        <div class="sib-head">Ester&rsquo;s brothers and sisters</div>
+          <div class="sib"><div class="sib-name">Sonia Kavesh <span class="sib-yrs">born 1899</span></div><div class="sib-note">Born February 10, 1899, Russia. Living in England in 1927.</div></div>
+          <div class="sib"><div class="sib-name">Leon Kavesh <span class="sib-yrs">born 1902</span></div><div class="sib-note">Born April 1, 1902, Russia. Still in Russia in 1927.</div></div>
+          <div class="sib"><div class="sib-name">Morris Kavesh <span class="sib-yrs">1904&ndash;1985</span></div><div class="sib-note">Married in Mexico City, 1929; came to New York, 1932. Lived next door to Ester in 1950.</div></div>
+          <div class="sib"><div class="sib-name">Nathan Kavesh <span class="sib-yrs">1910&ndash;1998</span></div><div class="sib-note">Came from Mexico with Ester and Gertrude, 1927.</div></div>
+          <div class="sib"><div class="sib-name">Gertrude Kavesh Jones <span class="sib-yrs">1922&ndash;1964</span></div><div class="sib-note">Came from Mexico with Ester and Nathan, 1927. Married Bruce B. Jones, 1951.</div></div>
+      </div>
+    </div>
+    <div class="ft-wrap ft-lower">
+      <svg width="1100" height="440" viewBox="0 0 1100 440" fill="none" stroke="#b4945a" stroke-width="2">
+        <path d="M550 0V20"/><path d="M135 20H695"/><path d="M135 20V60"/><path d="M695 20V60"/>
+        <path d="M250 120H290"/><path d="M810 120H850"/>
+        <path d="M270 120V250"/><path d="M100 250H440"/><path d="M100 250V290"/><path d="M270 250V290"/><path d="M440 250V290"/>
+        <path d="M830 120V250"/><path d="M740 250H920"/><path d="M740 250V290"/><path d="M920 250V290"/>
+      </svg>
+      <div class="ft-card" style="left:20px;top:60px">
         <div class="ft-gen">Daughter</div>
         <div class="ft-name">Nicoletta Sema Ronzitti</div>
         <div class="ft-fact">Born July 7, 1935<br>New York</div>
       </div>
-      <div class="ft-card fam" style="left:290px;top:990px">
+      <div class="ft-card fam" style="left:290px;top:60px">
         <div class="ft-gen">Husband</div>
         <div class="ft-name">Joseph Edward Woronoff</div>
       </div>
-      <div class="ft-card pending" style="left:580px;top:990px">
+      <div class="ft-card pending" style="left:580px;top:60px">
         <div class="ft-gen">Daughter</div>
         <div class="ft-name">Susan Ronzitti</div>
         <div class="ft-fact">New York</div>
         <div class="ft-note">Birth date still to be confirmed</div>
       </div>
-      <div class="ft-card fam" style="left:850px;top:990px">
+      <div class="ft-card fam" style="left:850px;top:60px">
         <div class="ft-gen">Husband</div>
         <div class="ft-name">Ralph Fass</div>
       </div>
 
-      <div class="ft-card sm fam" style="left:20px;top:1220px"><div class="ft-gen">Son</div><div class="ft-name">Michael Woronoff</div></div>
-      <div class="ft-card sm fam" style="left:190px;top:1220px"><div class="ft-gen">Son</div><div class="ft-name">Murry Woronoff</div></div>
-      <div class="ft-card sm fam" style="left:360px;top:1220px"><div class="ft-gen">Daughter</div><div class="ft-name">Linda Woronoff</div></div>
-      <div class="ft-card sm fam" style="left:660px;top:1220px"><div class="ft-gen">Son</div><div class="ft-name">Robert Fass</div></div>
-      <div class="ft-card sm fam" style="left:840px;top:1220px"><div class="ft-gen">Son</div><div class="ft-name">Phillip Fass</div></div>
+      <div class="ft-card sm fam" style="left:20px;top:290px"><div class="ft-gen">Son</div><div class="ft-name">Michael Woronoff</div></div>
+      <div class="ft-card sm fam" style="left:190px;top:290px"><div class="ft-gen">Son</div><div class="ft-name">Murry Woronoff</div></div>
+      <div class="ft-card sm fam" style="left:360px;top:290px"><div class="ft-gen">Daughter</div><div class="ft-name">Linda Woronoff</div></div>
+      <div class="ft-card sm fam" style="left:660px;top:290px"><div class="ft-gen">Son</div><div class="ft-name">Robert Fass</div></div>
+      <div class="ft-card sm fam" style="left:840px;top:290px"><div class="ft-gen">Son</div><div class="ft-name">Phillip Fass</div></div>
     </div></div>
 
     <div class="ft-legend">
@@ -1527,7 +1577,33 @@
   <div class="container">
     <div class="section-label">Chronology</div>
     <h2>A family and restaurant timeline</h2>
+    <p class="fh-intro">The families Mike and Ester came from, side by side.</p>
+    <div id="family-histories" class="fh-split">
+      <div class="fh-col">
+        <div class="fh-head">The Ronzitti family</div>
+          <div class="fh-item"><div class="year">Early 1900s</div><h4>Nicola and Nicoletta in Genoa</h4><p>Mike&rsquo;s parents, Nicola Ronzitti, a sailor, and Nicoletta Stivaletti, raise their family on Via Lagaccio in Genoa, Italy.</p></div>
+          <div class="fh-item"><div class="year">April 24, 1906</div><h4>Antonio Ronzitti is born</h4><p>Mike&rsquo;s older brother is born at Via Lagaccio 7, Genoa, to Nicola Ronzitti, a sailor, and Nicoletta Stivaletti.</p></div>
+          <div class="fh-item"><div class="year">September 15, 1908</div><h4>Teresa Ronzitti is born</h4><p>Mike&rsquo;s sister is born at Via Lagaccio 3, Genoa.</p></div>
+          <div class="fh-item"><div class="year">January 25, 1922</div><h4>Antonio reaches New York</h4><p>At 17, Antonio arrives at Ellis Island on the <em>America</em> from Genoa. By 1930 he is lodging in Queens.</p></div>
+          <div class="fh-item"><div class="year">October 14, 1942</div><h4>Antonio enters the Army</h4><p>Antonio, single and living in Queens, is inducted into the U.S. Army in New York City.</p></div>
+          <div class="fh-item"><div class="year">March 1, 1983</div><h4>Antonio dies</h4><p>Antonio Ronzitti, U.S. veteran, dies in Queens and is buried at Calverton, Long Island.</p></div>
+      </div>
+      <div class="fh-col">
+        <div class="fh-head">The Kavesh family</div>
+          <div class="fh-item"><div class="year">October 1879</div><h4>Frunia is born</h4><p>Ester&rsquo;s mother is born in Minsk, in the Russian Empire.</p></div>
+          <div class="fh-item"><div class="year">1899&ndash;1910</div><h4>Four children in Russia</h4><p>Sonia (1899), Leon (1902), Morris (1904) and Nathan (1910) are born to Solomon and Frunia Kavesh in Yekaterinoslav.</p></div>
+          <div class="fh-item"><div class="year">1922</div><h4>Gertrude, and a granddaughter</h4><p>Ester&rsquo;s youngest sister, Gertrude, is born in January. In November, Sonia&rsquo;s daughter Sema is born in Yekaterinoslav.</p></div>
+          <div class="fh-item"><div class="year">September 7, 1924</div><h4>Frunia remarries in Mexico</h4><p>Widowed, Frunia marries Morris Cohan, a Russian-born stationer and U.S. citizen, in Mexico.</p></div>
+          <div class="fh-item"><div class="year">March 23, 1926</div><h4>Frunia reaches New York</h4><p>Frunia arrives from Havana on the <em>Siboney</em> and settles at 307 Columbus Avenue. She files for citizenship in April 1927.</p></div>
+          <div class="fh-item"><div class="year">December 5, 1929</div><h4>Morris marries in Mexico City</h4><p>Morris Kavesh marries Helen Frankel in Mexico City. The record names his parents as Salam&oacute;n and Frama Kevesh.</p></div>
+          <div class="fh-item"><div class="year">January 1932</div><h4>Morris comes to New York</h4><p>Morris arrives in New York and is naturalized later in the 1930s. By 1950 he lives next door to Ester on West 97th Street.</p></div>
+          <div class="fh-item"><div class="year">October 2, 1951</div><h4>Gertrude marries</h4><p>Gertrude Kavesh marries Bruce B. Jones in San Francisco.</p></div>
+          <div class="fh-item"><div class="year">1964&ndash;1998</div><h4>Later years</h4><p>Gertrude dies in 1964 and Frunia in 1969; both are buried at Mount Zion Cemetery, Queens. Morris dies in 1985 and Nathan in 1998.</p></div>
+      </div>
+    </div>
 
+
+    <h3 class="tl-sub">Michele &amp; Ester</h3>
     <div class="timeline">
 
       <div class="timeline-item">
@@ -1746,6 +1822,7 @@
       </div>
 
     </div>
+
   </div>
 </section>
 
