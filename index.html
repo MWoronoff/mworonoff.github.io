@@ -1440,6 +1440,7 @@
     <div class="section-label">Family Tree</div>
     <h2>The Ronzitti / Kavesh family</h2>
     <p class="lead">Four generations, from Genoa and Yekaterinoslav to New York.</p>
+    <p class="ft-click-hint">Click on any family member to see their personal documents.</p>
 
     <style>
       .ft-scroll{overflow-x:auto;}
@@ -1577,14 +1578,13 @@
       <div><span style="border:1.5px dashed #b4945a"></span>Details still being researched</div>
     </div>
   </div>
-    <div class="pd-hint">Click a name to see the records found for that person.</div>
     <dialog id="person-docs" class="pd" aria-labelledby="pd-title">
       <div class="pd-head"><div><div class="pd-kicker">Records found</div><h3 id="pd-title"></h3></div><button type="button" class="pd-close" aria-label="Close">&times;</button></div>
       <div id="pd-list" class="pd-list"></div>
       <p class="pd-foot">Record links open FamilySearch, which needs a free account. Images open full size.</p>
     </dialog>
     <style>
-      .pd-hint{max-width:1100px;margin:18px auto 0;font:13px Arial,Helvetica,sans-serif;color:var(--muted);}
+      .ft-click-hint{margin:6px 0 0;font:italic 17px/1.4 Georgia,serif;color:var(--wine);}
       #family-tree .ft-card[data-person],#family-tree .sib-name[data-person]{cursor:pointer;}
       #family-tree .ft-card[data-person]:hover,#family-tree .ft-card[data-person]:focus-visible{outline:2px solid var(--wine);outline-offset:2px;}
       #family-tree .sib-name[data-person]:hover,#family-tree .sib-name[data-person]:focus-visible{text-decoration:underline;text-decoration-color:var(--wine);text-underline-offset:3px;outline:none;}
