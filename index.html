@@ -1516,7 +1516,7 @@
       <div class="ft-marr">Married October 20, 1933<br>Manhattan</div>
       <div class="ft-card main" style="left:715px;top:205px">
         <div class="ft-gen">Mother</div>
-        <div class="ft-name">Esther Kavesh Ronzitti</div>
+        <div class="ft-name">Esther S. Kavesh Ronzitti</div>
         <div class="ft-fact">Born July 1, 1915<br>Yekaterinoslav, Russia<br>(today Dnipro, Ukraine)</div>
         <div class="ft-note">Later records give October 25 &middot; Came to New York from Mexico, 1927 &middot; Married Emanuel Luft, 1955 &middot; Died August 10, 1970 &middot; Buried as Esther Luft, Cedar Park Cemetery, Paramus, New Jersey</div>
       </div>
@@ -1531,7 +1531,7 @@
         <div class="sib-head">Esther&rsquo;s brothers and sisters</div>
           <div class="sib"><div class="sib-name">Sonia Kavesh <span class="sib-yrs">born 1899</span></div><div class="sib-note">Born February 10, 1899, Russia. Living in England in 1927.</div></div>
           <div class="sib"><div class="sib-name">Leon Kavesh <span class="sib-yrs">born 1902</span></div><div class="sib-note">Born April 1, 1902, Russia. Still in Russia in 1927.</div></div>
-          <div class="sib"><div class="sib-name">Morris Salomon Kavesh <span class="sib-yrs">1904&ndash;1985</span></div><div class="sib-note">Married in Mexico City, 1929; came to New York, 1932. Lived next door to Esther in 1950.</div></div>
+          <div class="sib"><div class="sib-name">Morris Solomon Kavesh <span class="sib-yrs">1904&ndash;1985</span></div><div class="sib-note">Married in Mexico City, 1929; came to New York, 1932. Lived next door to Esther in 1950.</div></div>
           <div class="sib"><div class="sib-name">Nathan Solomon Kavesh <span class="sib-yrs">1910&ndash;1998</span></div><div class="sib-note">Came from Mexico with Esther and Gertrude, 1927.</div></div>
           <div class="sib"><div class="sib-name">Gertrude Kavesh Jones <span class="sib-yrs">1922&ndash;1964</span></div><div class="sib-note">Came from Mexico with Esther and Nathan, 1927. Married Bruce B. Jones, 1951.</div></div>
       </div>
@@ -1675,7 +1675,7 @@
         list.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.getAttribute('href').charAt(0)==='#')dlg.close();});
         function wire(el,name,key){el.setAttribute('data-person',key);el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label','Records for '+name);
           el.addEventListener('click',function(){open(name,key);});el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(name,key);}});}
-        document.querySelectorAll('#family-tree .ft-card').forEach(function(c){var n=c.querySelector('.ft-name');if(!n)return;var name=n.textContent.trim();var key=/Mike/.test(name)?'Mike':name;if(P[key])wire(c,name,key);});
+        document.querySelectorAll('#family-tree .ft-card').forEach(function(c){var n=c.querySelector('.ft-name');if(!n)return;var name=n.textContent.trim();var key=/Mike/.test(name)?'Mike':name.replace('Esther S. ','Esther ');if(P[key])wire(c,name,key);});
         document.querySelectorAll('#family-tree .sib-name').forEach(function(s){var name=s.firstChild.textContent.trim();var key=P[name]?name:name.replace(/ (Salomon|Solomon) /,' ');if(P[key])wire(s,name,key);});
       })();
     </script>
