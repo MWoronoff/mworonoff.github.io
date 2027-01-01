@@ -1637,7 +1637,7 @@
           'Teresa Ronzitti':[d('1908 Genoa birth record','Born September 15, 1908, Via Lagaccio 3 (Ufficio Terzo, act 920).',null,null,null)],
           'Sonia Kavesh':[d('Naturalization petition','As Sonia Swetlic: her 1921 marriage, her three children and her 1950 arrival.','sonia-swetlic-naturalization-petition.jpg',FS+'62ZC-R48P','View on FamilySearch'),R.petition27,d('Burial, Mount Zion Cemetery','Died December 10, 1976.',null,FS+'QVLZ-K8Z7','View on FamilySearch')],
           'Leon Kavesh':[R.petition27],
-          'Morris Kavesh':[d('1929 Mexico City marriage','Marries Helen Frankel; names his parents.',null,FS+'QG4T-SKLK','View on FamilySearch'),d('Naturalization papers','Born December 25, 1904, Ekaterinoslav.',null,FS+'QRWZ-V6MM','View on FamilySearch'),R.manifest27],
+          'Morris Kavesh':[d('1929 Mexico City marriage','Marries Helen Frankel; names his parents.',null,FS+'QG4T-SKLK','View on FamilySearch'),d('1932 Declaration of Intention','His first citizenship papers, filed in Brooklyn: born December 25, 1904, in Ekaterinoslav; married in Mexico City, 1929; with his signed photograph.','morris-kavesh-1932-declaration.jpg',FS+'QRWZ-V6MM','View on FamilySearch'),R.manifest27],
           'Nathan Kavesh':[R.manifest27,R.petition27,d('1935 marriage to Betty Friedman','Brooklyn; names his parents Solomon and Fruma.',null,FS+'Q2C6-9SYF','View on FamilySearch'),d('1940 draft registration','Born December 16, 1910, Russia.',null,FS+'WC6K-5MT2','View on FamilySearch')],
           'Gertrude Kavesh Jones':[R.manifest27,R.petition27,d('1951 marriage to Bruce B. Jones','San Francisco, October 2, 1951.',null,FS+'QL4B-ZMHL','View on FamilySearch'),d('Burial, Mount Zion Cemetery','Died May 10, 1964.',null,FS+'QVLS-KN5H','View on FamilySearch')]
         };
@@ -1656,13 +1656,14 @@
         };
         var PH={
           'Mike':['mike-portrait.jpg','Mike Ronzitti, from a studio portrait with Esther. Family collection.'],
-          'Esther Kavesh Ronzitti':['esther-portrait.jpg','Esther Kavesh Ronzitti, from a studio portrait with Mike. Family collection.']
+          'Esther Kavesh Ronzitti':['esther-portrait.jpg','Esther Kavesh Ronzitti, from a studio portrait with Mike. Family collection.'],
+          'Morris Kavesh':['morris-kavesh-portrait.jpg','Morris Kavesh at 27, from the photo on his 1932 Declaration of Intention, signed \u201cMorris Salomon Kevesh.\u201d','morris-kavesh-1932-declaration.jpg']
         };
         var dlg=document.getElementById('person-docs'),list=document.getElementById('pd-list'),ttl=document.getElementById('pd-title');
         function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
         function open(name,key){
           var docs=P[key]||[];ttl.textContent=name;
-          list.innerHTML=(PH[key]?'<div class="pd-portrait"><a href="Mike + Ester.jpg" target="_blank" rel="noopener"><img src="'+esc(PH[key][0])+'" alt="'+esc(name)+'"></a><p class="pd-cap">'+esc(PH[key][1])+'</p></div>':'')+(A[key]?'<p class="pd-about">'+esc(A[key])+'</p><div class="pd-kicker pd-sub">Documents</div>':'')+(docs.length?docs.map(function(x){
+          list.innerHTML=(PH[key]?'<div class="pd-portrait"><a href="'+esc(PH[key][2]||'Mike + Ester.jpg')+'" target="_blank" rel="noopener"><img src="'+esc(PH[key][0])+'" alt="'+esc(name)+'"></a><p class="pd-cap">'+esc(PH[key][1])+'</p></div>':'')+(A[key]?'<p class="pd-about">'+esc(A[key])+'</p><div class="pd-kicker pd-sub">Documents</div>':'')+(docs.length?docs.map(function(x){
             var th=x.img?'<a href="'+esc(x.img)+'" target="_blank" rel="noopener"><img class="pd-thumb" src="'+esc(x.img)+'" alt=""></a>':'<div class="pd-noimg">No image<br>on this site</div>';
             var ln=x.link?'<a class="pd-a" href="'+esc(x.link)+'"'+(x.link.charAt(0)==='#'?'':' target="_blank" rel="noopener"')+'>'+esc(x.lt)+' &rarr;</a>':'';
             return '<div class="pd-item">'+th+'<div><p class="pd-t">'+esc(x.t)+'</p><p class="pd-d">'+esc(x.d)+'</p>'+ln+'</div></div>';
