@@ -1576,6 +1576,84 @@
       <div><span style="border:1.5px dashed #b4945a"></span>Details still being researched</div>
     </div>
   </div>
+    <div class="pd-hint">Click a name to see the records found for that person.</div>
+    <dialog id="person-docs" class="pd" aria-labelledby="pd-title">
+      <div class="pd-head"><div><div class="pd-kicker">Records found</div><h3 id="pd-title"></h3></div><button type="button" class="pd-close" aria-label="Close">&times;</button></div>
+      <div id="pd-list" class="pd-list"></div>
+      <p class="pd-foot">Record links open FamilySearch, which needs a free account. Images open full size.</p>
+    </dialog>
+    <style>
+      .pd-hint{max-width:1100px;margin:18px auto 0;font:13px Arial,Helvetica,sans-serif;color:var(--muted);}
+      #family-tree .ft-card[data-person],#family-tree .sib-name[data-person]{cursor:pointer;}
+      #family-tree .ft-card[data-person]:hover,#family-tree .ft-card[data-person]:focus-visible{outline:2px solid var(--wine);outline-offset:2px;}
+      #family-tree .sib-name[data-person]:hover,#family-tree .sib-name[data-person]:focus-visible{text-decoration:underline;text-decoration-color:var(--wine);text-underline-offset:3px;outline:none;}
+      .pd{width:min(760px,92vw);max-height:86vh;border:1px solid var(--gold);background:var(--cream);color:var(--ink);padding:0;box-shadow:0 18px 50px rgba(0,0,0,.25);}
+      .pd::backdrop{background:rgba(30,20,10,.45);}
+      .pd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 26px 14px;border-bottom:2px solid var(--gold);position:sticky;top:0;background:var(--cream);}
+      .pd-kicker{font:700 11px/1 Arial,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--wine);margin-bottom:8px;}
+      .pd-head h3{margin:0;font-size:26px;font-weight:400;}
+      .pd-close{font-size:28px;line-height:1;background:none;border:0;color:var(--ink);cursor:pointer;padding:0 4px;}
+      .pd-list{padding:10px 26px 6px;}
+      .pd-item{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.1);}
+      .pd-item:last-child{border-bottom:0;}
+      .pd-thumb{width:120px;height:84px;object-fit:cover;object-position:top;border:1px solid rgba(0,0,0,.15);display:block;background:#fff;}
+      .pd-noimg{width:120px;height:84px;border:1px dashed var(--gold);display:flex;align-items:center;justify-content:center;font:11px Arial,Helvetica,sans-serif;color:var(--muted);text-align:center;}
+      .pd-t{font-size:17px;margin:0 0 4px;}
+      .pd-d{font-size:14.5px;line-height:1.5;margin:0 0 6px;color:#3d3730;}
+      .pd-a{font:13px Arial,Helvetica,sans-serif;color:var(--wine);}
+      .pd-empty{padding:18px 0;color:var(--muted);}
+      .pd-foot{margin:0;padding:10px 26px 20px;font:12px Arial,Helvetica,sans-serif;color:var(--muted);}
+      @media (max-width:560px){.pd-item{grid-template-columns:1fr;}}
+    </style>
+    <script>
+      (function(){
+        var FS='https://www.familysearch.org/ark:/61903/1:1:';
+        function d(t,desc,img,link,linkText){return {t:t,d:desc,img:img,link:link,lt:linkText};}
+        var R={
+          marriage33:d('1933 marriage record','Mike and Esther marry in Manhattan, October 20, 1933; names all four parents.','mike-ester-1933-marriage-record.jpg','#records','See the record'),
+          census50:d('1950 census','The Ronzitti household at 308 West 97th Street.','ronzitti-census-record.jpg','#records','See the record'),
+          petition27:d('1927 naturalization petition (Frunia)','Lists all six Kavesh children, her 1926 arrival and her 1924 remarriage in Mexico.','fruma-1927-naturalization-petition.jpg','#records','See the record'),
+          manifest27:d('1927 Monterey passenger manifest','Nota, Esther and Gitel Kevesh arrive from Veracruz, October 2, 1927.','kavesh-1927-monterey-manifest.jpg','#records','See the record')
+        };
+        var P={
+          'Nicola Ronzitti':[d('1919 Caserta crew list','A Nicola Ronzitti, 41, signed on at Genoa as crew; possibly Mike\u2019s father.',null,FS+'J67D-J46','View on FamilySearch'),R.marriage33,d('1937 pre-examination record','Names Nicola Ronzitti of Vico Chiuso Cinque Santi, Genoa, as Mike\u2019s father.','mike-ronzitti-1937-border-crossing-card.jpg','#records','See the record')],
+          'Maria Nicola Stivaletti':[d('1906 Genoa birth of Antonio','Names her as the mother, \u201cMaria Nicola Stivaletta.\u201d',null,FS+'6BH4-H98F','View on FamilySearch'),R.marriage33],
+          'Solomon Kavesh':[d('1929 Mexico City marriage of Morris','Names Morris\u2019s parents as Salam\u00f3n and Frama Kevesh.',null,FS+'QG4T-SKLK','View on FamilySearch'),R.marriage33],
+          'Frunia Kavesh':[R.petition27,d('1926 Siboney arrival','Arrives in New York from Havana, March 23, 1926.',null,FS+'KXLC-ZST','View on FamilySearch'),R.manifest27,d('1950 census','Living with her son Morris\u2019s family.',null,FS+'6X5Q-HMDH','View on FamilySearch'),d('Burial','Died March 1969; Mount Zion Cemetery, Maspeth.',null,null,null)],
+          'Mike':[R.marriage33,d('1937 pre-examination record','Found admissible at Buffalo; gives his 1926 arrival on the Conte Biancamano.','mike-ronzitti-1937-border-crossing-card.jpg','#records','See the record'),d('1937 admission record','His lawful entry from Canada.','mike-ronzitti-1937-admission-card.jpg','#records','See the record'),d('1940 draft registration','Working at 13 East 47th Street.','mike-ronzitti-1940-draft-card.jpg','#records','See the record'),d('1942 naturalization petition','His petition for citizenship.','mike-ronzitti-1942-naturalization-petition.jpg','#records','See the record'),d('1943 naturalization certificate','Mike becomes a U.S. citizen.','mike-ronzitti-naturalization.jpg','#records','See the record'),R.census50],
+          'Esther Kavesh Ronzitti':[R.manifest27,R.petition27,R.marriage33,R.census50,d('1955 marriage to Emanuel Luft','Manhattan marriage license index.',null,FS+'QLS5-5TQL','View on FamilySearch'),d('Burial, Cedar Park Cemetery','Esther Luft, died August 10, 1970.',null,FS+'X7BD-M7S1','View on FamilySearch')],
+          'Nicoletta Sema Ronzitti':[R.census50,d('1956 marriage to Joseph Woronoff','Manhattan marriage license index.',null,FS+'QLS5-8BKY','View on FamilySearch')],
+          'Joseph Edward Woronoff':[d('1956 marriage to Nicoletta Sema Ronzitti','Manhattan marriage license index.',null,FS+'QLS5-8BKY','View on FamilySearch'),d('1950 census','With his parents in Queens Village, age 17.',null,FS+'6X5S-YRV4','View on FamilySearch'),d('1942 draft card of his father','Morris \u201cMurray\u201d Woronoff, born 1890 in Moscow; J. Woronoff & Sons, furs.','morris-murry-woronoff-1942-draft-card.jpg',FS+'F36W-6N5','View on FamilySearch')],
+          'Susan Ronzitti':[R.census50,d('1965 marriage to Ralph Fass','Manhattan marriage license index.',null,FS+'QLS5-Y5FQ','View on FamilySearch')],
+          'Ralph Fass':[d('1965 marriage to Susan Ronzitti','Manhattan marriage license index.',null,FS+'QLS5-Y5FQ','View on FamilySearch')],
+          'Antonio Ronzitti':[d('1906 Genoa birth record','Born April 24, 1906, Via Lagaccio 7.',null,FS+'6BH4-H98F','View on FamilySearch'),d('1922 Ellis Island arrival','Age 17, on the America from Genoa.',null,FS+'JN3V-MQ3','View on FamilySearch'),d('Death record','Died March 1, 1983, Queens.',null,FS+'VS62-K5S','View on FamilySearch')],
+          'Teresa Ronzitti':[d('1908 Genoa birth record','Born September 15, 1908, Via Lagaccio 3 (Ufficio Terzo, act 920).',null,null,null)],
+          'Sonia Kavesh':[d('Naturalization petition','As Sonia Swetlic: her 1921 marriage, her three children and her 1950 arrival.','sonia-swetlic-naturalization-petition.jpg',FS+'62ZC-R48P','View on FamilySearch'),R.petition27,d('Burial, Mount Zion Cemetery','Died December 10, 1976.',null,FS+'QVLZ-K8Z7','View on FamilySearch')],
+          'Leon Kavesh':[R.petition27],
+          'Morris Kavesh':[d('1929 Mexico City marriage','Marries Helen Frankel; names his parents.',null,FS+'QG4T-SKLK','View on FamilySearch'),d('Naturalization papers','Born December 25, 1904, Ekaterinoslav.',null,FS+'QRWZ-V6MM','View on FamilySearch'),R.manifest27],
+          'Nathan Kavesh':[R.manifest27,R.petition27,d('1935 marriage to Betty Friedman','Brooklyn; names his parents Solomon and Fruma.',null,FS+'Q2C6-9SYF','View on FamilySearch'),d('1940 draft registration','Born December 16, 1910, Russia.',null,FS+'WC6K-5MT2','View on FamilySearch')],
+          'Gertrude Kavesh Jones':[R.manifest27,R.petition27,d('1951 marriage to Bruce B. Jones','San Francisco, October 2, 1951.',null,FS+'QL4B-ZMHL','View on FamilySearch'),d('Burial, Mount Zion Cemetery','Died May 10, 1964.',null,FS+'QVLS-KN5H','View on FamilySearch')]
+        };
+        var dlg=document.getElementById('person-docs'),list=document.getElementById('pd-list'),ttl=document.getElementById('pd-title');
+        function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+        function open(name,key){
+          var docs=P[key]||[];ttl.textContent=name;
+          list.innerHTML=docs.length?docs.map(function(x){
+            var th=x.img?'<a href="'+esc(x.img)+'" target="_blank" rel="noopener"><img class="pd-thumb" src="'+esc(x.img)+'" alt=""></a>':'<div class="pd-noimg">No image<br>on this site</div>';
+            var ln=x.link?'<a class="pd-a" href="'+esc(x.link)+'"'+(x.link.charAt(0)==='#'?'':' target="_blank" rel="noopener"')+'>'+esc(x.lt)+' &rarr;</a>':'';
+            return '<div class="pd-item">'+th+'<div><p class="pd-t">'+esc(x.t)+'</p><p class="pd-d">'+esc(x.d)+'</p>'+ln+'</div></div>';
+          }).join(''):'<p class="pd-empty">No records have been added for this person yet.</p>';
+          if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+        }
+        dlg.querySelector('.pd-close').addEventListener('click',function(){dlg.close();});
+        dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+        list.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.getAttribute('href').charAt(0)==='#')dlg.close();});
+        function wire(el,name,key){el.setAttribute('data-person',key);el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label','Records for '+name);
+          el.addEventListener('click',function(){open(name,key);});el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(name,key);}});}
+        document.querySelectorAll('#family-tree .ft-card').forEach(function(c){var n=c.querySelector('.ft-name');if(!n)return;var name=n.textContent.trim();var key=/Mike/.test(name)?'Mike':name;if(P[key])wire(c,name,key);});
+        document.querySelectorAll('#family-tree .sib-name').forEach(function(s){var name=s.firstChild.textContent.trim();if(P[name])wire(s,name,name);});
+      })();
+    </script>
 </section>
 
 
