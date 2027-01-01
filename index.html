@@ -1596,6 +1596,9 @@
       .pd-head h3{margin:0;font-size:26px;font-weight:400;}
       .pd-close{font-size:28px;line-height:1;background:none;border:0;color:var(--ink);cursor:pointer;padding:0 4px;}
       .pd-list{padding:10px 26px 6px;}
+      .pd-portrait{display:flex;gap:18px;align-items:flex-end;margin:14px 0 14px;}
+      .pd-portrait img{width:150px;height:200px;object-fit:cover;border:1px solid rgba(0,0,0,.15);display:block;}
+      .pd-cap{font:12.5px/1.5 Arial,Helvetica,sans-serif;color:var(--muted);margin:0;max-width:260px;}
       .pd-about{font-size:15.5px;line-height:1.6;margin:10px 0 18px;}
       .pd-sub{margin:0;padding-bottom:4px;border-bottom:1px solid rgba(0,0,0,.1);}
       .pd-item{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.1);}
@@ -1651,11 +1654,15 @@
           'Nathan Kavesh':'He came from Mexico with Esther and Gertrude in 1927, married Betty Friedman in Brooklyn in 1935, and was a manager in Brooklyn in 1950. He died in 1998.',
           'Gertrude Kavesh Jones':'The youngest, born in 1922. She came from Mexico with Esther and Nathan in 1927, worked as a bookkeeper in Minneapolis in 1950, and married Bruce B. Jones in San Francisco in 1951. She died May 10, 1964.'
         };
+        var PH={
+          'Mike':['mike-portrait.jpg','Mike Ronzitti, from a studio portrait with Esther. Family collection.'],
+          'Esther Kavesh Ronzitti':['esther-portrait.jpg','Esther Kavesh Ronzitti, from a studio portrait with Mike. Family collection.']
+        };
         var dlg=document.getElementById('person-docs'),list=document.getElementById('pd-list'),ttl=document.getElementById('pd-title');
         function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
         function open(name,key){
           var docs=P[key]||[];ttl.textContent=name;
-          list.innerHTML=(A[key]?'<p class="pd-about">'+esc(A[key])+'</p><div class="pd-kicker pd-sub">Documents</div>':'')+(docs.length?docs.map(function(x){
+          list.innerHTML=(PH[key]?'<div class="pd-portrait"><a href="Mike + Ester.jpg" target="_blank" rel="noopener"><img src="'+esc(PH[key][0])+'" alt="'+esc(name)+'"></a><p class="pd-cap">'+esc(PH[key][1])+'</p></div>':'')+(A[key]?'<p class="pd-about">'+esc(A[key])+'</p><div class="pd-kicker pd-sub">Documents</div>':'')+(docs.length?docs.map(function(x){
             var th=x.img?'<a href="'+esc(x.img)+'" target="_blank" rel="noopener"><img class="pd-thumb" src="'+esc(x.img)+'" alt=""></a>':'<div class="pd-noimg">No image<br>on this site</div>';
             var ln=x.link?'<a class="pd-a" href="'+esc(x.link)+'"'+(x.link.charAt(0)==='#'?'':' target="_blank" rel="noopener"')+'>'+esc(x.lt)+' &rarr;</a>':'';
             return '<div class="pd-item">'+th+'<div><p class="pd-t">'+esc(x.t)+'</p><p class="pd-d">'+esc(x.d)+'</p>'+ln+'</div></div>';
